@@ -7,16 +7,17 @@ D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.j
 sys.path.insert(0, os.path.join(D, 'questionnaire'))
 from questions import Q, DEMOGRAPHICS  # noqa: E402
 LABEL = 'ΣΥΝΘΕΤΙΚΗ ΜΕΛΕΤΗ — ΟΧΙ ΔΗΜΟΣΚΟΠΗΣΗ ΠΕΔΙΟΥ'
-V2 = os.environ.get('VARIANT') == 'v2'
-SFX = '_v2' if V2 else ''
-ev = json.load(open(os.path.join(D, 'run', 'evidence_v2.json' if V2 else 'evidence.json'), encoding='utf-8'))
+V3 = os.environ.get('VARIANT') == 'v3'
+V2 = os.environ.get('VARIANT') in ('v2', 'v3')
+SFX = '_v3' if V3 else ('_v2' if V2 else '')
+ev = json.load(open(os.path.join(D, 'run', ('evidence_v3.json' if V3 else 'evidence_v2.json') if V2 else 'evidence.json'), encoding='utf-8'))
 LK2 = json.load(open(os.path.join(D, 'LOCKED_PREDICTION_BOTTOMUP.json'), encoding='utf-8'))
 H2 = open(os.path.join(D, 'LOCKED_PREDICTION_BOTTOMUP.sha256')).read().split()[0]
 LK = json.load(open(os.path.join(D, 'LOCKED_PREDICTION.json'), encoding='utf-8'))
 H = open(os.path.join(D, 'LOCKED_PREDICTION.sha256')).read().split()[0]
 PM = json.load(open(os.path.join(D, 'run', 'population_meta.json'), encoding='utf-8'))
-R = list(csv.DictReader(open(os.path.join(D, 'run', 'respondents_v2_1000.csv' if V2 else 'respondents_1000.csv'), encoding='utf-8')))
-CLS = {'E': 'E · εμπειρική (ισπανική πηγή)', 'S': 'S · συνθετική (αντιστοίχιση/παραδοχή)', 'NA': 'Μη εκτιμήσιμο'}
+R = list(csv.DictReader(open(os.path.join(D, 'run', ('respondents_v3_1000.csv' if V3 else 'respondents_v2_1000.csv') if V2 else 'respondents_1000.csv'), encoding='utf-8')))
+CLS = {'A': 'A · κρίση AI persona (όχι μέτρηση)', 'E': 'E · εμπειρική (ισπανική πηγή)', 'S': 'S · συνθετική (αντιστοίχιση/παραδοχή)', 'NA': 'Μη εκτιμήσιμο'}
 EV_E7 = dict(cls='S', source='Μέσος όρος 25 δημοσκοπήσεων 17–23/11 (μερίδια κομμάτων) + CIS 3587 P10R (λευκό, άκυρο, αποχή, αναποφάσιστοι, άρνηση) + περιφερειακή δομή 2023/2024',
              note='Συνδυασμός πηγών και περιφερειακό μοντέλο → S. Η εθνική κεντρική εκτίμηση είναι η κλειδωμένη πρόβλεψη.')
 EV_E11 = dict(cls='E', source='Επίσημα αποτελέσματα 23/7/2023 ανά Αυτόνομη Κοινότητα (BOE-A-2023-18907), συμμετοχή επί εκλογέων κατοίκων',
@@ -91,7 +92,7 @@ for x in results:
             groups[f(r)].append(r)
         for gname, rows in sorted(groups.items()):
             n = sum(1 for r in rows if r[x['id']] not in ('SKIPPED', 'NOT_ESTIMATED', ''))
-            note = '' if dn in MODELLED.get(x['id'], set()) else 'ΔΕΝ είναι εύρημα: ο μηχανισμός δεν χρησιμοποιεί αυτή τη διάσταση για την ερώτηση (διαφορές = θόρυβος δείγματος)'
+            note = 'κρίση AI persona: οι διαφορές ομάδων δείχνουν την κρίση του AI για κάθε προφίλ, όχι μέτρηση' if x['cls'] == 'A' else '' if dn in MODELLED.get(x['id'], set()) else 'ΔΕΝ είναι εύρημα: ο μηχανισμός δεν χρησιμοποιεί αυτή τη διάσταση για την ερώτηση (διαφορές = θόρυβος δείγματος)'
             if n < 50:
                 xt.append([x['id'], x['cls'], dn, gname, n, '', '', 'βάση < 50 — δεν παρουσιάζεται'])
                 continue
@@ -165,6 +166,11 @@ if V2:
           '- Ε1 (Eurobarometer) δεν έχει ατομικά δεδομένα → κληρώνεται ανεξάρτητα από το προφίλ.',
           '- Οι διαφορές ανά ηλικία, φύλο, περιοχή και ψήφο είναι πλέον διαφορές πραγματικών ερωτώμενων του CIS (εκτός Ε1)· παραμένει η μεροληψία επιλογής του δείγματος του CIS που δεν διορθώνεται από τη βαθμονόμηση.',
           '- Δεύτερη κλειδωμένη πρόβλεψη: LOCKED_PREDICTION_BOTTOMUP.json (SHA-256 ' + H2 + ').']
+if V3:
+    M += ['', '## Έκδοση 3 — κρίση AI persona για τις 17 ερωτήσεις χωρίς πηγή', '',
+          '- Για Ε3, Ε4, Ε5, Ε8, Ε14, Ε15, Ε18, Ε19, Ε20, Ε21, Ε23, Ε24, Ε25, Ε27, Ε28, Ε29, Ε30 δεν υπάρχει ισπανική πηγή με ισοδύναμη ερώτηση.',
+          '- Κάθε ένα από τα 1.000 πρόσωπα απάντησε μέσω AI (Claude, σε 10 παράλληλες ομάδες των 100, μέσω της συνεδρίας της πλατφόρμας — όχι πληρωμένο API), με είσοδο το προφίλ του και τις απαντήσεις του από δότες CIS (ψήφος, ιδεολογία, αρχηγοί, οικονομία, προβλήματα, ενημέρωση). Έλεγχος εγκυρότητας κάθε απάντησης (ai_persona/validate.py).',
+          '- Κατηγορία A = κρίση AI, ΟΧΙ μέτρηση. Το AI αναπαράγει «κοινή λογική» και στερεότυπα· η επανάληψη μπορεί να δώσει διαφορετικές απαντήσεις (στην πιλοτική του 2026 ταύτιση ≈ 76%). Χρήσιμο για υποθέσεις και για τον σχεδιασμό πραγματικής έρευνας.']
 os.makedirs(os.path.join(D, 'internal_package'), exist_ok=True)
 open(os.path.join(D, 'internal_package', f'METHODOLOGY{SFX}.md'), 'w', encoding='utf-8').write('\n'.join(M) + '\n')
 
@@ -195,7 +201,7 @@ slides.append(('Δύο κλειδωμένες προβλέψεις', f'<div clas
                '<div class="card"><h4>Πρόβλεψη 1 — μέσος όρος δημοσκοπήσεων</h4><p class="small">Τα εθνικά μερίδια = μέσος όρος 25 δημοσκοπήσεων (17–23/11). Τα πρόσωπα ακολουθούν αυτά τα ποσοστά.</p>'
                '<h4>Πρόβλεψη 2 — από κάτω προς τα πάνω</h4><p class="small">Κάθε συνθετικό πρόσωπο απαντά όπως πραγματικοί ερωτώμενοι του CIS (45.074) με το ίδιο προφίλ· η ψήφος 2023 βαθμονομείται στο επίσημο αποτέλεσμα· το εθνικό αποτέλεσμα είναι το άθροισμα. Καμία δημοσκόπηση.</p>'
                f'<p class="small">Κλειδώθηκαν {LK["locked_at_utc"]} και {LK2["locked_at_utc"]} UTC · SHA-256 {H[:12]}… / {H2[:12]}…</p></div></div></div>'))
-slides.append(('Κάλυψη ανά ερώτηση', f'<div class="kpis"><div class="kpi"><b>{cnt["E"]}</b>E · εμπειρική</div><div class="kpi"><b>{cnt["S"]}</b>S · συνθετική</div><div class="kpi"><b>{cnt["NA"]}</b>μη εκτιμήσιμες</div><div class="kpi"><b>30</b>ερωτήσεις</div></div>'
+slides.append(('Κάλυψη ανά ερώτηση', f'<div class="kpis"><div class="kpi"><b>{cnt["E"]}</b>E · εμπειρική</div><div class="kpi"><b>{cnt["S"]}</b>S · συνθετική</div><div class="kpi"><b>{cnt["NA"]}</b>μη εκτιμήσιμες</div>' + (f'<div class="kpi"><b>{cnt["A"]}</b>A · κρίση AI persona</div>' if V3 else '') + f'<div class="kpi"><b>30</b>ερωτήσεις</div></div>'
                '<table class="t"><tr><th>Ερ.</th><th>Κατηγορία</th><th>Πηγή</th></tr>' + ''.join(f'<tr><td>{x["id"]}</td><td>{CLS[x["cls"]]}</td><td>{html.escape((x["source"] or x["note"])[:150])}</td></tr>' for x in results if x['cls'] != 'NA') +
                f'</table><p class="small">Μη εκτιμήσιμες: {", ".join(x["id"] for x in results if x["cls"] == "NA")}</p>'))
 slides.append(('Κλίμα: κατεύθυνση χώρας και οικονομία', f'<div class="cols"><div class="card"><h4>Ε1 · {html.escape(res["E1"]["text"])}</h4>{badge(res["E1"]["cls"])}{bars(res["E1"]["shares"])}<p class="small">{html.escape(res["E1"]["source"])}</p></div>'
@@ -226,7 +232,39 @@ NM = {'PP': 'PP', 'PSOE': 'PSOE', 'Vox': 'Vox', 'FA': 'FA', 'ERC': 'ERC', 'Junts
 rt = ''.join(f'<tr><td>{c}</td>' + ''.join(f'<td>{reg[c].get(k, 0) or ""}</td>' for k in NM) + f'<td><b>{sum(reg[c].values())}</b></td></tr>' for c in sorted(reg, key=lambda c: -sum(reg[c].values())))
 slides.append(('Έδρες ανά Αυτόνομη Κοινότητα — ' + ('πρόβλεψη 2' if V2 else 'πρόβλεψη 1'), f'<table class="t"><tr><th>ΑΚ</th>' + ''.join(f'<th>{v}</th>' for v in NM.values()) + f'<th>Σύνολο</th></tr>{rt}</table>'
                '<p class="small">D\'Hondt ανά επαρχία, όριο 3%. Περιφερειακά μερίδια από αποτελέσματα 2023/Ευρωεκλογές 2024 με raking στον εθνικό μέσο όρο — όχι περιφερειακές μετρήσεις.</p>'))
-slides.append(('Μεθοδολογία και περιορισμοί', '<ul class="lim">' + ('<li><b>Έκδοση 2:</b> απαντήσεις από πραγματικούς δότες του CIS (3584: 45.074 · 3582: 5.025) με ίδιο προφίλ και ψήφο 2023 βαθμονομημένη στο επίσημο αποτέλεσμα</li>' if V2 else '') + '<li>Πληθυσμός: GLOPOP-S Ισπανίας (17 ΑΚ· χωρίς Ceuta/Melilla), ποσοστώσεις εκλογέων INE 2026, raking φύλο × ηλικία Eurostat 2025</li>'
+if V3:
+    AIN = '<p class="small"><b>Κρίση AI persona — ΟΧΙ μέτρηση.</b> Κάθε συνθετικό πρόσωπο απάντησε μέσω AI με βάση το προφίλ του και τις απαντήσεις του από δότες CIS. Χρήσιμο για υποθέσεις, όχι για ποσοστά.</p>'
+    def gsum(qid, pos, top=None):
+        d = res[qid]['items']; return {it: round(sum(v for k, v in dd.items() if k in pos), 1) for it, dd in d.items()}
+    def gmean(qid):
+        out = {}
+        for it in res[qid]['items']:
+            v = [(int(r[f'{qid}|{it}']), float(r['weight'])) for r in R if r[f'{qid}|{it}'].isdigit()]
+            out[it] = round(sum(a * b for a, b in v) / sum(b for _, b in v), 1)
+        return out
+    def card(qid, body, title=None):
+        return f'<div class="card"><h4>{qid.replace("E", "Ε")} · {html.escape(title or res[qid]["text"])}</h4>{badge("A")}{body}</div>'
+    slides.append(('Κρίση AI: κλίμα, ενδιαφέρον, βεβαιότητα (Ε3, Ε4, Ε5, Ε8)', f'<div class="cols">{card("E3", bars(res["E3"]["shares"]))}{card("E4", bars(res["E4"]["shares"], top=11), "Συναίσθημα για την πολιτική κατάσταση (έως 2)")}</div>'
+                   f'<div class="cols" style="margin-top:10px">{card("E5", bars(res["E5"]["shares"]))}{card("E8", bars(res["E8"]["shares"]), "Βεβαιότητα επιλογής (όσοι δήλωσαν κόμμα)")}</div>{AIN}'))
+    E14T = 'Ικανοποίηση από την κυβέρνηση 0–10 (μέση τιμή ' + str(res['E14']['mean']) + ')'
+    e15 = res['E15']['items']
+    t15 = ''.join(f'<tr><td>{html.escape(it)}</td><td>{sum(v for k, v in d.items() if "θετικά" in k and "Ούτε" not in k):.0f}%</td><td>{sum(v for k, v in d.items() if "αρνητικά" in k and "Ούτε" not in k):.0f}%</td></tr>' for it, d in e15.items())
+    slides.append(('Κρίση AI: κυβέρνηση και σενάρια (Ε14, Ε15)', f'<div class="cols">{card("E14", bars(res["E14"]["shares"], top=11), E14T)}'
+                   f'{card("E15", f"<table class=t><tr><th>Σενάριο</th><th>Θετικά</th><th>Αρνητικά</th></tr>{t15}</table>", "Αξιολόγηση σεναρίων διακυβέρνησης")}</div>{AIN}'))
+    vi = gsum('E18', {'Πολύ σημαντικό'})
+    slides.append(('Κρίση AI: θέματα που κρίνουν την ψήφο (Ε18, Ε19)', f'<div class="cols">{card("E18", bars(dict(sorted(vi.items(), key=lambda kv: -kv[1])), top=13), "% «πολύ σημαντικό» για την ψήφο")}'
+                   f'{card("E19", bars(res["E19"]["shares"], top=13), "Τα 3 θέματα που επηρεάζουν περισσότερο (% αναφοράς)")}</div>{AIN}'))
+    t20 = ''.join(f'<tr><td>{html.escape(it)}</td>' + ''.join(f'<td>{html.escape(k)} {v:.0f}%</td>' for k, v in list(d.items())[:3]) + '</tr>' for it, d in ((it, dict(sorted(dd.items(), key=lambda kv: -kv[1]))) for it, dd in res['E20']['items'].items()))
+    ag = gsum('E21', {'Συμφωνώ απόλυτα', 'Μάλλον συμφωνώ'}); dg = gsum('E21', {'Διαφωνώ απόλυτα', 'Μάλλον διαφωνώ'})
+    t21 = ''.join(f'<tr><td>{html.escape(it)}</td><td>{ag[it]:.0f}%</td><td>{dg[it]:.0f}%</td></tr>' for it in ag)
+    slides.append(('Κρίση AI: κόμματα ανά θέμα και αξίες (Ε20, Ε21)', f'<div class="cols">{card("E20", f"<table class=t><tr><th>Θέμα</th><th>1ο</th><th>2ο</th><th>3ο</th></tr>{t20}</table>", "Ποιο κόμμα εμπιστεύεται περισσότερο ανά θέμα")}'
+                   f'{card("E21", f"<table class=t><tr><th>Άποψη</th><th>Συμφωνεί</th><th>Διαφωνεί</th></tr>{t21}</table>", "Συμφωνία με απόψεις")}</div>{AIN}'))
+    slides.append(('Κρίση AI: ταυτότητα, πόλωση, θεσμοί (Ε23, Ε24, Ε25)', f'<div class="cols3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">{card("E23", bars(res["E23"]["shares"]), "Ταυτότητα")}'
+                   f'{card("E24", bars(res["E24"]["shares"]), "Άνεση με κοντινό πρόσωπο άλλου κόμματος")}{card("E25", bars(dict(sorted(gmean("E25").items(), key=lambda kv: -kv[1])), maxv=10).replace("%", ""), "Εμπιστοσύνη σε θεσμούς (μέση τιμή 0–10)")}</div>{AIN}'))
+    act = gsum('E27', {'Καθημερινά', 'Αρκετές φορές την εβδομάδα'}); com = gsum('E29', {'Πολύ άνετα', 'Αρκετά άνετα'})
+    slides.append(('Κρίση AI: ψηφιακή πολιτική συμπεριφορά (Ε27–Ε30)', f'<div class="cols">{card("E27", bars(act), "% τουλάχιστον αρκετές φορές την εβδομάδα")}{card("E29", bars(com), "% άνετα να αποκαλύψει την ψήφο του")}</div>'
+                   f'<div class="cols" style="margin-top:10px">{card("E28", bars(res["E28"]["shares"]), "Δήλωσε δημόσια κόμμα στα social media")}{card("E30", bars(res["E30"]["shares"], top=6), "Λόγοι αποφυγής δημόσιας έκφρασης (κορυφαίοι 6)")}</div>{AIN}'))
+slides.append(('Μεθοδολογία και περιορισμοί', '<ul class="lim">' + ('<li><b>Έκδοση 2:</b> απαντήσεις από πραγματικούς δότες του CIS (3584: 45.074 · 3582: 5.025) με ίδιο προφίλ και ψήφο 2023 βαθμονομημένη στο επίσημο αποτέλεσμα</li>' if V2 else '') + ('<li><b>17 ερωτήσεις χωρίς ισπανική πηγή:</b> κρίση AI persona (κατηγορία A) — όχι μέτρηση, μόνο για υποθέσεις</li>' if V3 else '') + '<li>Πληθυσμός: GLOPOP-S Ισπανίας (17 ΑΚ· χωρίς Ceuta/Melilla), ποσοστώσεις εκλογέων INE 2026, raking φύλο × ηλικία Eurostat 2025</li>'
                '<li>Πρόβλεψη 1: μέσος όρος 25 δημοσκοπήσεων (προκαταχωρισμένος κανόνας) — η ακρίβειά της είναι η ακρίβεια των δημοσκοπήσεων. Πρόβλεψη 2: άθροισμα των συνθετικών προσώπων με απαντήσεις πραγματικών δοτών του CIS</li>'
                '<li>Το CIS δεν σταθμίζει με ανάκληση ψήφου (PSOE 39,8% έναντι 31,7% πραγματικού στους ψηφοφόρους του 2023) → οι κομματικά φορτισμένες ερωτήσεις είναι S</li>'
                f'<li>{cnt["NA"]} από 30 ερωτήσεις μη εκτιμήσιμες: δεν υπάρχει ισπανική πηγή με ισοδύναμη ερώτηση· δεν επινοήθηκαν απαντήσεις</li>'
@@ -240,7 +278,7 @@ CSS = '''@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0;
 .cover{margin-top:140px}.cover .big{font-size:26px;color:#123d63}.warn{display:inline-block;border:2px solid #a3361f;color:#a3361f;font-weight:700;padding:8px 14px;margin-top:18px}
 .small{font-size:11.5px;color:#5a6573}.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{border:1px solid #e3e7ec;border-radius:10px;padding:14px 18px;background:#fafbfc;font-size:14px}.card.bad{background:#fbf6f4}.card h3{margin:0 0 10px;font-size:17px;color:#123d63}.card h4{margin:0 0 6px;font-size:13px}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:9px;margin:2px 0 6px;background:#e8eef5;color:#123d63}.badge.bS{background:#f3ece4;color:#7a4a12}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:9px;margin:2px 0 6px;background:#e8eef5;color:#123d63}.badge.bA{background:#efe7f6;color:#5b2a86}.badge.bS{background:#f3ece4;color:#7a4a12}
 .bars .row{display:flex;align-items:center;margin:3px 0;font-size:11.5px}.bars .lab{width:44%;padding-right:8px}.bars .track{flex:1;display:flex;align-items:center}.bars .bar{height:12px;background:#2f6ea5;border-radius:0 3px 3px 0}.bars .val{margin-left:6px}
 .t{border-collapse:collapse;width:100%;font-size:11.5px}.t th,.t td{border-bottom:1px solid #e3e7ec;padding:4px 6px;text-align:left;vertical-align:top}
 .kpis{display:flex;gap:14px;margin-bottom:12px}.kpi{flex:1;border:1px solid #e3e7ec;border-radius:10px;padding:8px 12px;font-size:12px}.kpi b{font-size:26px;color:#123d63;display:block}
