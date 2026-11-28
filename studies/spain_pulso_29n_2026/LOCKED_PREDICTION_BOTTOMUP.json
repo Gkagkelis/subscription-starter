@@ -1,0 +1,49 @@
+{
+ "title": "PULSO ELECTORAL 29N — ΔΕΥΤΕΡΗ κλειδωμένη πρόβλεψη «από κάτω προς τα πάνω» (ΣΥΝΘΕΤΙΚΗ ΜΕΛΕΤΗ — ΟΧΙ ΔΗΜΟΣΚΟΠΗΣΗ ΠΕΔΙΟΥ)",
+ "locked_at_utc": "2026-11-28T14:36:06+00:00",
+ "method": "Κάθε συνθετικό πρόσωπο (20.000, GLOPOP-S Ισπανίας) απαντά όπως οι πραγματικοί ερωτώμενοι του CIS 3584 (45.074 συνεντεύξεις) με το ίδιο προφίλ: ΑΚ, φύλο, ηλικία, εκπαίδευση, ψήφος 2023 βαθμονομημένη στο επίσημο αποτέλεσμα. Καμία χρήση δημοσκοπήσεων.",
+ "vote_share_pct_valid": {
+  "PSOE": 30.0,
+  "PP (με UPN στη Ναβάρα)": 26.4,
+  "Vox": 21.7,
+  "Frente Amplio (Sumar)": 6.1,
+  "ERC": 3.2,
+  "SALF": 2.1,
+  "Podemos": 1.8,
+  "EH Bildu": 1.7,
+  "Adelante Andalucía": 1.1,
+  "Junts": 0.8,
+  "BNG": 0.8,
+  "PNV": 0.6,
+  "Compromís–Front Valencià": 0.6,
+  "Coalición Canaria": 0.3,
+  "Λοιπά και λευκά": 2.8
+ },
+ "seats": {
+  "PSOE": 127,
+  "PP (με UPN στη Ναβάρα)": 106,
+  "Vox": 80,
+  "Frente Amplio (Sumar)": 7,
+  "ERC": 14,
+  "SALF": 0,
+  "Podemos": 0,
+  "EH Bildu": 8,
+  "Adelante Andalucía": 0,
+  "Junts": 2,
+  "BNG": 2,
+  "PNV": 2,
+  "Compromís–Front Valencià": 1,
+  "Coalición Canaria": 1
+ },
+ "blocs": {
+  "PP+Vox": 186,
+  "majority": 176
+ },
+ "donor_match_levels": {
+  "2": 7704,
+  "3": 8752,
+  "4": 23337,
+  "5": 106738
+ },
+ "first_prediction_reference": "LOCKED_PREDICTION.json (μέσος όρος δημοσκοπήσεων) — αμετάβλητη"
+}

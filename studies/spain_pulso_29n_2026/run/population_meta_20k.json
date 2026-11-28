@@ -1,0 +1,113 @@
+{
+ "n": 20000,
+ "seed": 20261130,
+ "allocation": {
+  "Andalucía": 3646,
+  "Aragón": 556,
+  "Asturias": 466,
+  "Illes Balears": 462,
+  "Canarias": 935,
+  "Cantabria": 264,
+  "Castilla y León": 1071,
+  "Castilla-La Mancha": 887,
+  "Cataluña": 3115,
+  "Comunitat Valenciana": 2078,
+  "Extremadura": 480,
+  "Galicia": 1238,
+  "Madrid": 2812,
+  "Región de Murcia": 614,
+  "Navarra": 279,
+  "País Vasco": 964,
+  "La Rioja": 133
+ },
+ "integrity": {
+  "Galicia": {
+   "glopop_rows": 2522946,
+   "adults_15plus": 2230800,
+   "sampled": 1238
+  },
+  "Asturias": {
+   "glopop_rows": 1025042,
+   "adults_15plus": 911807,
+   "sampled": 466
+  },
+  "Cantabria": {
+   "glopop_rows": 554050,
+   "adults_15plus": 483937,
+   "sampled": 264
+  },
+  "País Vasco": {
+   "glopop_rows": 2062114,
+   "adults_15plus": 1776744,
+   "sampled": 964
+  },
+  "Navarra": {
+   "glopop_rows": 626498,
+   "adults_15plus": 532750,
+   "sampled": 279
+  },
+  "La Rioja": {
+   "glopop_rows": 321459,
+   "adults_15plus": 278262,
+   "sampled": 133
+  },
+  "Aragón": {
+   "glopop_rows": 1328525,
+   "adults_15plus": 1146109,
+   "sampled": 556
+  },
+  "Madrid": {
+   "glopop_rows": 6732184,
+   "adults_15plus": 5736524,
+   "sampled": 2812
+  },
+  "Castilla y León": {
+   "glopop_rows": 2387586,
+   "adults_15plus": 2092374,
+   "sampled": 1071
+  },
+  "Castilla-La Mancha": {
+   "glopop_rows": 2053602,
+   "adults_15plus": 1747524,
+   "sampled": 887
+  },
+  "Extremadura": {
+   "glopop_rows": 1036476,
+   "adults_15plus": 898278,
+   "sampled": 480
+  },
+  "Cataluña": {
+   "glopop_rows": 7657632,
+   "adults_15plus": 6487273,
+   "sampled": 3115
+  },
+  "Comunitat Valenciana": {
+   "glopop_rows": 4908437,
+   "adults_15plus": 4201592,
+   "sampled": 2078
+  },
+  "Illes Balears": {
+   "glopop_rows": 1097589,
+   "adults_15plus": 935464,
+   "sampled": 462
+  },
+  "Andalucía": {
+   "glopop_rows": 8017381,
+   "adults_15plus": 6752155,
+   "sampled": 3646
+  },
+  "Región de Murcia": {
+   "glopop_rows": 1472404,
+   "adults_15plus": 1233597,
+   "sampled": 614
+  },
+  "Canarias": {
+   "glopop_rows": 2021054,
+   "adults_15plus": 1747083,
+   "sampled": 935
+  }
+ },
+ "weight_min": 0.7739652225434617,
+ "weight_max": 1.1616762903485442,
+ "excluded": "Ceuta, Melilla (όχι στο GLOPOP-S v5)"
+}

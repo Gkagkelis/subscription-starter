@@ -44,7 +44,7 @@ def read_columns(path):
     return n, out
 
 
-def main(n_total=1000, seed=20261129):
+def main(n_total=1000, seed=20261129, out_name='population_frame.csv', meta_name='population_meta.json'):
     rng = np.random.default_rng(seed)
     # ποσοστώσεις ανά ΑΚ = εκλογικό σώμα 2023 (επίσημα αποτελέσματα, sources/polls/results_2023_by_ccaa.csv)
     quotas = json.load(open(os.path.join(ROOT, 'run', 'ccaa_electorate.json'), encoding='utf-8'))
@@ -88,7 +88,7 @@ def main(n_total=1000, seed=20261129):
     w = w / w.mean()
     for r, ww in zip(rows, w):
         r['weight'] = round(float(ww), 4)
-    out = os.path.join(ROOT, 'run', 'population_frame.csv')
+    out = os.path.join(ROOT, 'run', out_name)
     with open(out, 'w', newline='', encoding='utf-8') as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         wr.writeheader()
@@ -96,9 +96,12 @@ def main(n_total=1000, seed=20261129):
     json.dump({'n': len(rows), 'seed': seed, 'allocation': alloc, 'integrity': integrity,
                'weight_min': float(w.min()), 'weight_max': float(w.max()),
                'excluded': 'Ceuta, Melilla (όχι στο GLOPOP-S v5)'},
-              open(os.path.join(ROOT, 'run', 'population_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+              open(os.path.join(ROOT, 'run', meta_name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('ok', len(rows), 'weights', round(w.min(), 2), round(w.max(), 2))
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) > 1:
+        main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], sys.argv[4])
+    else:
+        main()

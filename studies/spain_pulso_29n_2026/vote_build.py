@@ -61,9 +61,8 @@ def poll_average():
                 polls=[dict(pollster=r['pollster'], commissioner=r['commissioner'], end=r['fieldwork_end'], n=r['sample_size'], url=r['source_url']) for r in used])
 
 
-def main():
-    pa = poll_average()
-    tgt = pa['avg']
+def project(tgt, out_csv='province_projection.csv'):
+    """Περιφερειακή δομή + έδρες για δεδομένα εθνικά μερίδια (tgt). Επιστρέφει (m, seats, prov)."""
     prov = list(csv.DictReader(open(os.path.join(S, 'seats', 'results_2023_by_province.csv'), encoding='utf-8')))
     seats26 = {r['province']: int(r['seats_2026']) for r in csv.DictReader(open(os.path.join(S, 'seats', 'seats_2026_by_province.csv'), encoding='utf-8'))}
     eu = {r['ccaa']: r for r in csv.DictReader(open(os.path.join(S, 'polls', 'eu2024_by_ccaa.csv'), encoding='utf-8'))}
@@ -97,9 +96,16 @@ def main():
             seats[p] += s
         out_rows.append({'province': r['province'], 'ccaa': r['ccaa'], 'seats_2026': seats26[r['province']],
                          **{f'pct_{p}': round(100 * v[p] / sum(v.values()), 2) for p in P}, **{f'seats_{p}': alloc.get(p, 0) for p in P if p != 'OTH'}})
-    with open(os.path.join(ROOT, 'run', 'province_projection.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'run', out_csv), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(out_rows[0].keys()))
         w.writeheader(); w.writerows(out_rows)
+    return m, seats, prov
+
+
+def main():
+    pa = poll_average()
+    tgt = pa['avg']
+    m, seats, prov = project(tgt)
     pa['seats'] = dict(seats)
     pa['seats_total'] = sum(seats.values())
     json.dump(pa, open(os.path.join(ROOT, 'run', 'poll_average.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
