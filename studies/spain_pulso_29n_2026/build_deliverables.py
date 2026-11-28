@@ -272,6 +272,34 @@ slides.append(('Μεθοδολογία και περιορισμοί', '<ul clas
                '<li>Δεν δημοσιεύεται ως δημοσκόπηση· απαγόρευση δημοσίευσης 24–28/11 (LOREG)</li></ul><p class="small">Πλήρης μεθοδολογία: internal_package/METHODOLOGY.md · δεδομένα: run/ · πηγές: sources/</p>'))
 slides.append(('Μετά τις εκλογές: πώς θα κριθεί', '<div class="card"><ul class="lim"><li>Μέσο απόλυτο σφάλμα στα εθνικά μερίδια, ανά κόμμα και συνολικά</li><li>Σφάλμα εδρών ανά κόμμα και στο άθροισμα PP + Vox (πλειοψηφία ή όχι)</li>'
                '<li>Σύγκριση με δύο απλές βάσεις: (α) αποτελέσματα 2023, (β) εκτίμηση CIS (PSOE 34,4 · PP 24,7 · Vox 15,6)</li><li>Η πρόβλεψη είναι κλειδωμένη με SHA-256 και commit στο GitHub πριν από τις εκλογές· δεν αλλάζει</li></ul></div>'))
+if V3:  # καθαρό PDF μόνο της τελευταίας έρευνας (από κάτω προς τα πάνω + AI persona)
+    sh2, se2 = LK2['vote_share_pct_valid'], LK2['seats']
+    rows2 = ''.join(f'<tr><td>{k}</td><td><b>{v}%</b></td><td><b>{se2.get(k, "—")}</b></td></tr>' for k, v in sh2.items())
+    NEW = {
+        'PULSO ELECTORAL 29N': '<div class="cover"><div class="big">Πανισπανική έρευνα πολιτικών και κοινωνικών στάσεων — εκλογές 29ης Νοεμβρίου 2026</div>'
+            '<p>1.000 συνθετικά πρόσωπα 18+ · κάθε πρόσωπο απαντά όπως πραγματικοί Ισπανοί με το ίδιο προφίλ · Viewscope Research &amp; Intelligence Studio</p>'
+            f'<div class="warn">{LABEL}</div><p class="small">Κλειδωμένη πρόβλεψη: {LK2["locked_at_utc"]} UTC · SHA-256 {H2[:16]}… · Δεν δημοσιεύεται πριν κλείσουν οι κάλπες.</p></div>',
+        'Τι είναι — και τι δεν είναι': '<div class="cols"><div class="card"><h3>Πώς έγινε</h3><ul>'
+            '<li>1.000 συνθετικά πρόσωπα από τον ισπανικό πληθυσμό (GLOPOP-S, INE, Eurostat)</li>'
+            '<li>Κάθε πρόσωπο παίρνει τις απαντήσεις πραγματικών ερωτώμενων του CIS με το ίδιο προφίλ: περιοχή, φύλο, ηλικία, εκπαίδευση, ψήφος 2023</li>'
+            '<li>Η ψήφος 2023 ρυθμίζεται στο πραγματικό αποτέλεσμα, ώστε να διορθώνεται η απόκλιση του δείγματος του CIS</li>'
+            '<li>Όπου δεν υπάρχει πραγματική απάντηση, απαντά το ίδιο πρόσωπο μέσω AI (κρίση AI persona)</li><li>Το εθνικό αποτέλεσμα είναι το άθροισμα των προσώπων — καμία δημοσκόπηση</li></ul></div>'
+            '<div class="card bad"><h3>Δεν είναι</h3><ul><li>Δημοσκόπηση — δεν ρωτήθηκε κανένας άνθρωπος σε αυτή τη μελέτη</li>'
+            '<li>Μέτρηση στις ερωτήσεις AI persona (κατηγορία A): εκεί είναι κρίση του AI για κάθε προφίλ</li><li>Για δημοσίευση πριν κλείσουν οι κάλπες</li></ul></div></div>',
+        'Κλειδωμένη πρόβλεψη: ψήφος και έδρες': f'<div class="cols"><div><table class="t"><tr><th>Κόμμα</th><th>Ψήφος (% έγκυρων)</th><th>Έδρες</th></tr>{rows2}</table></div>'
+            f'<div><div class="kpis"><div class="kpi"><b>{LK2["blocs"]["PP+Vox"]}</b>PP + Vox (πλειοψηφία 176)</div><div class="kpi"><b>{se2.get("PSOE", 0)}</b>έδρες PSOE</div></div>'
+            f'{bars({k: v for k, v in sh2.items() if v >= 1}, top=10)}<p class="small">Το αποτέλεσμα προκύπτει από 20.000 συνθετικά πρόσωπα που απαντούν όπως οι πραγματικοί ερωτώμενοι του CIS 3584 (45.074) με το ίδιο προφίλ. Έδρες: D\'Hondt ανά επαρχία, όριο 3%.</p>'
+            f'<p class="small">Κλειδώθηκε {LK2["locked_at_utc"]} UTC · SHA-256 {H2}</p></div></div>',
+        'Μεθοδολογία και περιορισμοί': '<ul class="lim"><li>Πληθυσμός: GLOPOP-S Ισπανίας (17 ΑΚ· χωρίς Ceuta/Melilla), ποσοστώσεις εκλογέων INE 2026, φύλο × ηλικία Eurostat 2025</li>'
+            '<li>Απαντήσεις: πραγματικοί ερωτώμενοι του CIS με το ίδιο προφίλ — προεκλογική 3584 (45.074) και βαρόμετρο Οκτωβρίου 3582 (5.025)· ψήφος 2023 ρυθμισμένη στο πραγματικό αποτέλεσμα</li>'
+            f'<li>{cnt["E"]} ερωτήσεις E (ίδια ερώτηση, πραγματικοί ερωτώμενοι) · {cnt["S"]} S (προσαρμογή κλίμακας) · {cnt["A"]} A (κρίση AI persona — όχι μέτρηση)</li>'
+            '<li>Παραμένει η μεροληψία επιλογής του CIS (όσοι δέχονται να απαντήσουν μπορεί να διαφέρουν) — δεν διορθώνεται πλήρως</li>'
+            '<li>Οι απαντήσεις A αναπαράγουν «κοινή λογική» και στερεότυπα του AI· χρήσιμες για υποθέσεις, όχι για ποσοστά</li>'
+            '<li>Δεν δημοσιεύεται ως δημοσκόπηση· απαγόρευση δημοσίευσης 24–28/11 (LOREG)</li></ul><p class="small">Πλήρης μεθοδολογία: internal_package/METHODOLOGY_v3.md · δεδομένα: run/respondents_v3_1000.csv</p>',
+        'Μετά τις εκλογές: πώς θα κριθεί': '<div class="card"><ul class="lim"><li>Σφάλμα στα εθνικά μερίδια, ανά κόμμα και συνολικά</li><li>Σφάλμα εδρών ανά κόμμα και στο άθροισμα PP + Vox (πλειοψηφία ή όχι)</li>'
+            '<li>Σύγκριση με απλές βάσεις: αποτελέσματα 2023 και εκτίμηση του CIS (PSOE 34,4 · PP 24,7 · Vox 15,6)</li><li>Η πρόβλεψη είναι κλειδωμένη με SHA-256 και commit στο GitHub πριν από τις εκλογές· δεν αλλάζει</li></ul></div>'}
+    slides = [(t, NEW.get(t, b)) for t, b in slides if t != 'Δύο κλειδωμένες προβλέψεις']
+    slides = [('Πρόβλεψη: ψήφος και έδρες' if t == 'Κλειδωμένη πρόβλεψη: ψήφος και έδρες' else ('Έδρες ανά Αυτόνομη Κοινότητα' if t.startswith('Έδρες ανά Αυτόνομη') else t), b) for t, b in slides]
 CSS = '''@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"DejaVu Sans",Arial,sans-serif;color:#1d2733;background:#fff}
 .s{width:1280px;height:720px;position:relative;padding:52px 60px 64px;page-break-after:always;overflow:hidden}.s h1{font-size:28px;margin:0 0 18px;color:#123d63}
 .lbl{position:absolute;top:16px;right:60px;font-size:11px;font-weight:700;color:#a3361f;letter-spacing:.5px}.ft{position:absolute;bottom:20px;left:60px;right:60px;font-size:11px;color:#6b7684;display:flex;justify-content:space-between;border-top:1px solid #e3e7ec;padding-top:8px}
