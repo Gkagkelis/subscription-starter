@@ -32,6 +32,8 @@ def draw(rng, dist):
 
 def inv_cdf(dist, u):
     keys = sorted(dist, key=lambda k: float(k))
+    tot = sum(float(v) for v in dist.values())
+    dist = {k: float(v) / tot for k, v in dist.items()}
     c = 0.0
     for k in keys:
         c += dist[k]
