@@ -7,17 +7,22 @@ D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.j
 sys.path.insert(0, os.path.join(D, 'questionnaire'))
 from questions import Q, DEMOGRAPHICS  # noqa: E402
 LABEL = 'ΣΥΝΘΕΤΙΚΗ ΜΕΛΕΤΗ — ΟΧΙ ΔΗΜΟΣΚΟΠΗΣΗ ΠΕΔΙΟΥ'
-ev = json.load(open(os.path.join(D, 'run', 'evidence.json'), encoding='utf-8'))
+V2 = os.environ.get('VARIANT') == 'v2'
+SFX = '_v2' if V2 else ''
+ev = json.load(open(os.path.join(D, 'run', 'evidence_v2.json' if V2 else 'evidence.json'), encoding='utf-8'))
+LK2 = json.load(open(os.path.join(D, 'LOCKED_PREDICTION_BOTTOMUP.json'), encoding='utf-8'))
+H2 = open(os.path.join(D, 'LOCKED_PREDICTION_BOTTOMUP.sha256')).read().split()[0]
 LK = json.load(open(os.path.join(D, 'LOCKED_PREDICTION.json'), encoding='utf-8'))
 H = open(os.path.join(D, 'LOCKED_PREDICTION.sha256')).read().split()[0]
 PM = json.load(open(os.path.join(D, 'run', 'population_meta.json'), encoding='utf-8'))
-R = list(csv.DictReader(open(os.path.join(D, 'run', 'respondents_1000.csv'), encoding='utf-8')))
+R = list(csv.DictReader(open(os.path.join(D, 'run', 'respondents_v2_1000.csv' if V2 else 'respondents_1000.csv'), encoding='utf-8')))
 CLS = {'E': 'E · εμπειρική (ισπανική πηγή)', 'S': 'S · συνθετική (αντιστοίχιση/παραδοχή)', 'NA': 'Μη εκτιμήσιμο'}
 EV_E7 = dict(cls='S', source='Μέσος όρος 25 δημοσκοπήσεων 17–23/11 (μερίδια κομμάτων) + CIS 3587 P10R (λευκό, άκυρο, αποχή, αναποφάσιστοι, άρνηση) + περιφερειακή δομή 2023/2024',
              note='Συνδυασμός πηγών και περιφερειακό μοντέλο → S. Η εθνική κεντρική εκτίμηση είναι η κλειδωμένη πρόβλεψη.')
 EV_E11 = dict(cls='E', source='Επίσημα αποτελέσματα 23/7/2023 ανά Αυτόνομη Κοινότητα (BOE-A-2023-18907), συμμετοχή επί εκλογέων κατοίκων',
               note='Πραγματικό αποτέλεσμα, όχι δηλωμένη ανάκληση (οι έρευνες έχουν γνωστή απόκλιση ανάκλησης). 18–24: «χωρίς δικαίωμα» 3/7 (παραδοχή).')
-ev['E7'], ev['E11'] = EV_E7, EV_E11
+if not V2:
+    ev['E7'], ev['E11'] = EV_E7, EV_E11
 MACRO = {'Andalucía': 'Νότος', 'Región de Murcia': 'Νότος', 'Extremadura': 'Νότος', 'Canarias': 'Νησιά', 'Illes Balears': 'Νησιά', 'Madrid': 'Μαδρίτη',
          'Cataluña': 'Καταλονία', 'Comunitat Valenciana': 'Ανατολή (Βαλένθια, Αραγονία)', 'Aragón': 'Ανατολή (Βαλένθια, Αραγονία)',
          'País Vasco': 'Βορράς', 'Navarra': 'Βορράς', 'Galicia': 'Βορράς', 'Asturias': 'Βορράς', 'Cantabria': 'Βορράς', 'La Rioja': 'Κέντρο',
@@ -28,6 +33,8 @@ DIMS = {'Ηλικία': lambda r: r['age_band'], 'Φύλο': lambda r: 'Άνδρ
         'Ψήφος 2023': lambda r: REC(r['E11']), 'Πρόθεση ψήφου': lambda r: VOTE(r['E7'])}
 # ποιες διαστάσεις επηρεάζουν πραγματικά τον μηχανισμό ανά ερώτηση (οι υπόλοιπες διαφορές είναι θόρυβος, όχι εύρημα)
 MODELLED = {'E7': {'Περιοχή', 'Ψήφος 2023'}, 'E11': {'Περιοχή', 'Ηλικία'}, 'E22': {'Πρόθεση ψήφου'}}
+if V2:  # κάθε απάντηση προέρχεται από πραγματικό δότη με το ίδιο προφίλ → όλες οι διαστάσεις έχουν βάση (εκτός Ε1)
+    MODELLED = {q['id']: set(DIMS) for q in Q if q['id'] != 'E1'}
 
 
 def wshare(rows, key, multi=False):
@@ -47,7 +54,7 @@ def wshare(rows, key, multi=False):
 def order_like(q, d):
     opts = q.get('options')
     if q['type'] in ('scale', 'grid_scale'):
-        return dict(sorted(d.items(), key=lambda kv: int(kv[0])))
+        return dict(sorted(d.items(), key=lambda kv: (not kv[0].isdigit(), int(kv[0]) if kv[0].isdigit() else 0)))
     if opts and q['type'] != 'open':
         return {o: d.get(o, 0.0) for o in opts if o in d} | {k: v for k, v in d.items() if k not in opts}
     return d
@@ -90,9 +97,9 @@ for x in results:
                 continue
             for o, p in wshare(rows, x['id']).items():
                 xt.append([x['id'], x['cls'], dn, gname, n, o, p, note])
-with open(os.path.join(D, 'run', 'crosstabs.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+with open(os.path.join(D, 'run', 'crosstabs' + SFX + '.csv'), 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f); w.writerow(['ερώτηση', 'κατηγορία', 'διάσταση', 'ομάδα', 'n (αστάθμιστο)', 'επιλογή', '% (σταθμισμένο)', 'σημείωση']); w.writerows(xt)
-with open(os.path.join(D, 'run', 'results_by_question.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+with open(os.path.join(D, 'run', 'results_by_question' + SFX + '.csv'), 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f); w.writerow(['ερώτηση', 'ενότητα', 'κατηγορία', 'στοιχείο', 'επιλογή', '% (σταθμισμένο)', 'πηγή', 'σημείωση'])
     for x in results:
         if x['cls'] == 'NA':
@@ -104,7 +111,7 @@ with open(os.path.join(D, 'run', 'results_by_question.csv'), 'w', newline='', en
                 w.writerow([x['id'], x['block'], 'μη εκτιμήσιμο', it, '', '', '', 'χωρίς πηγή για το πρόσωπο/στοιχείο'])
         else:
             for o, p in x['shares'].items(): w.writerow([x['id'], x['block'], x['cls'], '', o, p, x['source'], x['note']])
-json.dump(dict(label=LABEL, n=len(R), class_counts=dict(cnt), results=results), open(os.path.join(D, 'run', 'results.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(dict(label=LABEL, n=len(R), class_counts=dict(cnt), results=results), open(os.path.join(D, 'run', 'results' + SFX + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ---------------- ερωτηματολόγιο
 L = ['# PULSO ELECTORAL 29N — Πανισπανική έρευνα πολιτικών και κοινωνικών στάσεων', '', LABEL, '',
@@ -150,8 +157,16 @@ M = [f'# Μεθοδολογία — PULSO ELECTORAL 29N (Ισπανία)', '', L
      '5. Οι προεκλογικές έρευνες υπερεκτιμούν συμμετοχή (CIS: 83% «σίγουρα θα ψηφίσω»).', '', '## Πηγές', ''] + [f'- {s}' for s in srcs] + \
     ['- Αποτελέσματα 2023 ανά επαρχία: BOE-A-2023-18907 · Ευρωεκλογές 2024: BOE-A-2024-13092 · Έδρες 2026: BOE-A-2026-20742 (RD 806/2026) · Εκλογείς: INE 9/10/2026',
      '- Δημοσκοπήσεις: βλ. LOCKED_PREDICTION.json → polls_used (25 δημοσκοπήσεις με URL)']
+if V2:
+    M += ['', '## Έκδοση 2 — από κάτω προς τα πάνω (υπερισχύει για τις απαντήσεις αυτής της έκδοσης)', '',
+          '- Κάθε συνθετικό πρόσωπο έχει ομάδα ψήφου 2023 βαθμονομημένη στο επίσημο αποτέλεσμα ανά ΑΚ (raking πάνω στα κελιά του CIS).',
+          '- Δότης 1: πραγματικός ερωτώμενος του CIS 3584 (ατομικά δεδομένα, 45.074) με ίδια ΑΚ, ψήφο 2023, ηλικία, φύλο, εκπαίδευση (σταδιακή χαλάρωση αν < 10). Δίνει Ε6, Ε7, Ε9, Ε10, Ε11, Ε12, Ε13, Ε22, Ε26.',
+          '- Δότης 2: πραγματικός ερωτώμενος του CIS 3582 (βαρόμετρο Οκτ. 2026, 5.025) με το ίδιο προφίλ. Δίνει Ε2, Ε16, Ε17 και τη βαθμολογία της Yolanda Díaz. Τα ατομικά δεδομένα του 3587 (Νοέμβριος) δεν έχουν δημοσιευθεί ακόμη.',
+          '- Ε1 (Eurobarometer) δεν έχει ατομικά δεδομένα → κληρώνεται ανεξάρτητα από το προφίλ.',
+          '- Οι διαφορές ανά ηλικία, φύλο, περιοχή και ψήφο είναι πλέον διαφορές πραγματικών ερωτώμενων του CIS (εκτός Ε1)· παραμένει η μεροληψία επιλογής του δείγματος του CIS που δεν διορθώνεται από τη βαθμονόμηση.',
+          '- Δεύτερη κλειδωμένη πρόβλεψη: LOCKED_PREDICTION_BOTTOMUP.json (SHA-256 ' + H2 + ').']
 os.makedirs(os.path.join(D, 'internal_package'), exist_ok=True)
-open(os.path.join(D, 'internal_package', 'METHODOLOGY.md'), 'w', encoding='utf-8').write('\n'.join(M) + '\n')
+open(os.path.join(D, 'internal_package', f'METHODOLOGY{SFX}.md'), 'w', encoding='utf-8').write('\n'.join(M) + '\n')
 
 # ---------------- HTML/PDF
 def bars(d, top=12, maxv=None):
@@ -163,7 +178,7 @@ res = {x['id']: x for x in results}
 sh = LK['vote_share_pct_valid']; se = LK['seats']
 slides = []
 slides.append(('PULSO ELECTORAL 29N', '<div class="cover"><div class="big">Πανισπανική έρευνα πολιτικών και κοινωνικών στάσεων — εκλογές 29ης Νοεμβρίου 2026</div>'
-               f'<p>Συνθετική αναπαραγωγή · 1.000 συνθετικά πρόσωπα 18+ · Viewscope Research &amp; Intelligence Studio</p><div class="warn">{LABEL}</div>'
+               f'<p>Συνθετική αναπαραγωγή · 1.000 συνθετικά πρόσωπα 18+ · Viewscope Research &amp; Intelligence Studio</p>' + ('<p><b>Έκδοση 2:</b> κάθε συνθετικό πρόσωπο απαντά όπως πραγματικοί Ισπανοί με το ίδιο προφίλ (ατομικά δεδομένα CIS)</p>' if V2 else '') + f'<div class="warn">{LABEL}</div>'
                f'<p class="small">Κλειδωμένη πρόβλεψη: {LK["locked_at_utc"]} UTC · SHA-256 {H[:16]}… · Δεν δημοσιεύεται πριν κλείσουν οι κάλπες.</p></div>'))
 slides.append(('Τι είναι — και τι δεν είναι', '<div class="cols"><div class="card"><h3>Είναι</h3><ul><li>Το ερωτηματολόγιο των 30 ερωτήσεων, εκτελεσμένο σε 1.000 συνθετικά πρόσωπα από τον ισπανικό πληθυσμό του GLOPOP-S</li>'
                '<li>Απαντήσεις μόνο όπου υπάρχει ισπανική πηγή (CIS, Eurobarometer, δημοσκοπήσεις, επίσημα αποτελέσματα)</li><li>Μια πρόβλεψη ψήφου και εδρών κλειδωμένη πριν από τις εκλογές, για σύγκριση με το αποτέλεσμα</li></ul></div>'
@@ -173,19 +188,26 @@ rows = ''.join(f'<tr><td>{k}</td><td><b>{v}%</b></td><td>{"–".join(str(x) for 
 slides.append(('Κλειδωμένη πρόβλεψη: ψήφος και έδρες', f'<div class="cols"><div><table class="t"><tr><th>Κόμμα</th><th>Ψήφος (% έγκυρων)</th><th>Εύρος δημοσκοπήσεων</th><th>Έδρες</th></tr>{rows}</table></div>'
                f'<div><div class="kpis"><div class="kpi"><b>{LK["blocs"]["PP+Vox"]}</b>PP + Vox (πλειοψηφία 176)</div><div class="kpi"><b>{LK["turnout_pct_resident_electors"]}%</b>συμμετοχή (κάτοικοι)</div></div>'
                f'{bars({k: v for k, v in sh.items() if v >= 1}, top=10)}<p class="small">{html.escape(LK["method"])}</p><p class="small">Κλειδώθηκε {LK["locked_at_utc"]} UTC · SHA-256 {H}</p></div></div>'))
+names_cmp = list(LK2['vote_share_pct_valid'])
+crow = ''.join(f"<tr><td>{k}</td><td>{sh.get(k, '—')}%</td><td>{se.get(k, '—')}</td><td><b>{LK2['vote_share_pct_valid'][k]}%</b></td><td><b>{LK2['seats'].get(k, '—')}</b></td></tr>" for k in names_cmp)
+slides.append(('Δύο κλειδωμένες προβλέψεις', f'<div class="cols"><div><table class="t"><tr><th>Κόμμα</th><th>1: δημοσκοπήσεις</th><th>Έδρες</th><th>2: από τα πρόσωπα</th><th>Έδρες</th></tr>{crow}</table></div>'
+               f'<div><div class="kpis"><div class="kpi"><b>{LK["blocs"]["PP+Vox"]}</b>PP + Vox · πρόβλεψη 1</div><div class="kpi"><b>{LK2["blocs"]["PP+Vox"]}</b>PP + Vox · πρόβλεψη 2</div></div>'
+               '<div class="card"><h4>Πρόβλεψη 1 — μέσος όρος δημοσκοπήσεων</h4><p class="small">Τα εθνικά μερίδια = μέσος όρος 25 δημοσκοπήσεων (17–23/11). Τα πρόσωπα ακολουθούν αυτά τα ποσοστά.</p>'
+               '<h4>Πρόβλεψη 2 — από κάτω προς τα πάνω</h4><p class="small">Κάθε συνθετικό πρόσωπο απαντά όπως πραγματικοί ερωτώμενοι του CIS (45.074) με το ίδιο προφίλ· η ψήφος 2023 βαθμονομείται στο επίσημο αποτέλεσμα· το εθνικό αποτέλεσμα είναι το άθροισμα. Καμία δημοσκόπηση.</p>'
+               f'<p class="small">Κλειδώθηκαν {LK["locked_at_utc"]} και {LK2["locked_at_utc"]} UTC · SHA-256 {H[:12]}… / {H2[:12]}…</p></div></div></div>'))
 slides.append(('Κάλυψη ανά ερώτηση', f'<div class="kpis"><div class="kpi"><b>{cnt["E"]}</b>E · εμπειρική</div><div class="kpi"><b>{cnt["S"]}</b>S · συνθετική</div><div class="kpi"><b>{cnt["NA"]}</b>μη εκτιμήσιμες</div><div class="kpi"><b>30</b>ερωτήσεις</div></div>'
                '<table class="t"><tr><th>Ερ.</th><th>Κατηγορία</th><th>Πηγή</th></tr>' + ''.join(f'<tr><td>{x["id"]}</td><td>{CLS[x["cls"]]}</td><td>{html.escape((x["source"] or x["note"])[:150])}</td></tr>' for x in results if x['cls'] != 'NA') +
                f'</table><p class="small">Μη εκτιμήσιμες: {", ".join(x["id"] for x in results if x["cls"] == "NA")}</p>'))
 slides.append(('Κλίμα: κατεύθυνση χώρας και οικονομία', f'<div class="cols"><div class="card"><h4>Ε1 · {html.escape(res["E1"]["text"])}</h4>{badge(res["E1"]["cls"])}{bars(res["E1"]["shares"])}<p class="small">{html.escape(res["E1"]["source"])}</p></div>'
                f'<div class="card"><h4>Ε2 · {html.escape(res["E2"]["text"])}</h4>{badge(res["E2"]["cls"])}{bars(res["E2"]["shares"])}<p class="small">{html.escape(res["E2"]["note"])}</p></div></div>'))
-slides.append(('Πρόθεση ψήφου στο συνθετικό δείγμα (Ε6, Ε7)', f'<div class="cols"><div class="card"><h4>Ε7 · πρόθεση ψήφου (όλο το δείγμα)</h4>{badge("S")}{bars(res["E7"]["shares"], top=14)}</div>'
+slides.append(('Πρόθεση ψήφου στο συνθετικό δείγμα (Ε6, Ε7)', f'<div class="cols"><div class="card"><h4>Ε7 · πρόθεση ψήφου (όλο το δείγμα)</h4>{badge(res["E7"]["cls"])}{bars(res["E7"]["shares"], top=14)}</div>'
                f'<div class="card"><h4>Ε6 · πιθανότητα ψήφου 0–10 (μέση τιμή {res["E6"]["mean"]})</h4>{badge(res["E6"]["cls"])}{bars(dict(list(res["E6"]["shares"].items())[::-1]), top=11)}'
                '<p class="small">Το δείγμα αναπαράγει το προφίλ ερευνών του CIS: χαμηλή δηλωμένη αποχή, υψηλή αναποφασιστικότητα. Η κεντρική πρόβλεψη (προηγούμενη διαφάνεια) υπολογίζεται επί των έγκυρων.</p></div></div>'))
 lt = ''.join(f'<tr><td>{k}</td>' + ''.join(f'<td>{d.get(o, 0):.0f}%</td>' for o in ['Πολύ θετική', 'Αρκετά θετική', 'Ουδέτερη', 'Αρκετά αρνητική', 'Πολύ αρνητική', 'Δεν γνωρίζω το πρόσωπο']) + '</tr>' for k, d in res['E12']['items'].items())
 slides.append(('Πολιτικά πρόσωπα (Ε12, Ε13)', f'<div class="cols"><div class="card"><h4>Ε12 · γνώμη για πολιτικά πρόσωπα</h4>{badge("S")}<table class="t"><tr><th></th><th>Πολύ θετ.</th><th>Αρκ. θετ.</th><th>Ουδ.</th><th>Αρκ. αρν.</th><th>Πολύ αρν.</th><th>Δεν γνωρ.</th></tr>{lt}</table>'
-               f'<p class="small">{html.escape(res["E12"]["note"])}</p></div><div class="card"><h4>Ε13 · προτίμηση πρωθυπουργού</h4>{badge("S")}{bars(res["E13"]["shares"])}<p class="small">{html.escape(res["E13"]["note"])}</p></div></div>'))
-slides.append(('Η ατζέντα: τα προβλήματα (Ε16, Ε17)', f'<div class="cols"><div class="card"><h4>Ε16 · σημαντικότερο πρόβλημα της Ισπανίας</h4>{badge("E")}{bars(res["E16"]["shares"], top=10)}</div>'
-               f'<div class="card"><h4>Ε17 · σημαντικότερο προσωπικό πρόβλημα</h4>{badge("E")}{bars(res["E17"]["shares"], top=10)}</div></div><p class="small">{html.escape(res["E16"]["source"])}</p>'))
+               f'<p class="small">{html.escape(res["E12"]["note"])}</p></div><div class="card"><h4>Ε13 · προτίμηση πρωθυπουργού</h4>{badge(res["E13"]["cls"])}{bars(res["E13"]["shares"])}<p class="small">{html.escape(res["E13"]["note"])}</p></div></div>'))
+slides.append(('Η ατζέντα: τα προβλήματα (Ε16, Ε17)', f'<div class="cols"><div class="card"><h4>Ε16 · σημαντικότερο πρόβλημα της Ισπανίας</h4>{badge(res["E16"]["cls"])}{bars(res["E16"]["shares"], top=10)}</div>'
+               f'<div class="card"><h4>Ε17 · σημαντικότερο προσωπικό πρόβλημα</h4>{badge(res["E17"]["cls"])}{bars(res["E17"]["shares"], top=10)}</div></div><p class="small">{html.escape(res["E16"]["source"])}</p>'))
 ide = {}
 for g in ['PSOE', 'Partido Popular (PP)', 'Vox', 'Sumar']:
     v = [(int(r['E22']), float(r['weight'])) for r in R if r['E7'] == g and r['E22'].isdigit()]
@@ -194,7 +216,7 @@ slides.append(('Ιδεολογία και ενημέρωση (Ε22, Ε26)', f'<d
                f'<p class="small">Μέση θέση ανά πρόθεση: ' + ' · '.join(f'{k} {v}' for k, v in ide.items()) + f'. {html.escape(res["E22"]["note"])}</p></div>'
                f'<div class="card"><h4>Ε26 · πηγές ενημέρωσης (% αναφοράς)</h4>{badge("S")}{bars(res["E26"]["shares"], top=12)}<p class="small">{html.escape(res["E26"]["note"])}</p></div></div>'))
 # περιφέρειες: πρόθεση ψήφου (μοντέλο 2023/2024 + raking)
-pp = list(csv.DictReader(open(os.path.join(D, 'run', 'province_projection.csv'), encoding='utf-8')))
+pp = list(csv.DictReader(open(os.path.join(D, 'run', 'province_projection_bottomup.csv' if V2 else 'province_projection.csv'), encoding='utf-8')))
 reg = defaultdict(lambda: defaultdict(int))
 for r in pp:
     for k in r:
@@ -202,13 +224,13 @@ for r in pp:
             reg[r['ccaa']][k[6:]] += int(r[k])
 NM = {'PP': 'PP', 'PSOE': 'PSOE', 'Vox': 'Vox', 'FA': 'FA', 'ERC': 'ERC', 'Junts': 'Junts', 'Bildu': 'Bildu', 'PNV': 'PNV', 'BNG': 'BNG', 'AA': 'AA', 'FV': 'Compr.', 'CC': 'CC'}
 rt = ''.join(f'<tr><td>{c}</td>' + ''.join(f'<td>{reg[c].get(k, 0) or ""}</td>' for k in NM) + f'<td><b>{sum(reg[c].values())}</b></td></tr>' for c in sorted(reg, key=lambda c: -sum(reg[c].values())))
-slides.append(('Έδρες ανά Αυτόνομη Κοινότητα (μοντέλο)', f'<table class="t"><tr><th>ΑΚ</th>' + ''.join(f'<th>{v}</th>' for v in NM.values()) + f'<th>Σύνολο</th></tr>{rt}</table>'
+slides.append(('Έδρες ανά Αυτόνομη Κοινότητα — ' + ('πρόβλεψη 2' if V2 else 'πρόβλεψη 1'), f'<table class="t"><tr><th>ΑΚ</th>' + ''.join(f'<th>{v}</th>' for v in NM.values()) + f'<th>Σύνολο</th></tr>{rt}</table>'
                '<p class="small">D\'Hondt ανά επαρχία, όριο 3%. Περιφερειακά μερίδια από αποτελέσματα 2023/Ευρωεκλογές 2024 με raking στον εθνικό μέσο όρο — όχι περιφερειακές μετρήσεις.</p>'))
-slides.append(('Μεθοδολογία και περιορισμοί', '<ul class="lim"><li>Πληθυσμός: GLOPOP-S Ισπανίας (17 ΑΚ· χωρίς Ceuta/Melilla), ποσοστώσεις εκλογέων INE 2026, raking φύλο × ηλικία Eurostat 2025</li>'
-               '<li>Η πρόβλεψη ψήφου είναι ο μέσος όρος 25 δημοσκοπήσεων κατά προκαταχωρισμένο κανόνα — η ακρίβειά της είναι η ακρίβεια των δημοσκοπήσεων</li>'
+slides.append(('Μεθοδολογία και περιορισμοί', '<ul class="lim">' + ('<li><b>Έκδοση 2:</b> απαντήσεις από πραγματικούς δότες του CIS (3584: 45.074 · 3582: 5.025) με ίδιο προφίλ και ψήφο 2023 βαθμονομημένη στο επίσημο αποτέλεσμα</li>' if V2 else '') + '<li>Πληθυσμός: GLOPOP-S Ισπανίας (17 ΑΚ· χωρίς Ceuta/Melilla), ποσοστώσεις εκλογέων INE 2026, raking φύλο × ηλικία Eurostat 2025</li>'
+               '<li>Πρόβλεψη 1: μέσος όρος 25 δημοσκοπήσεων (προκαταχωρισμένος κανόνας) — η ακρίβειά της είναι η ακρίβεια των δημοσκοπήσεων. Πρόβλεψη 2: άθροισμα των συνθετικών προσώπων με απαντήσεις πραγματικών δοτών του CIS</li>'
                '<li>Το CIS δεν σταθμίζει με ανάκληση ψήφου (PSOE 39,8% έναντι 31,7% πραγματικού στους ψηφοφόρους του 2023) → οι κομματικά φορτισμένες ερωτήσεις είναι S</li>'
                f'<li>{cnt["NA"]} από 30 ερωτήσεις μη εκτιμήσιμες: δεν υπάρχει ισπανική πηγή με ισοδύναμη ερώτηση· δεν επινοήθηκαν απαντήσεις</li>'
-               '<li>Διαφορές ηλικίας/φύλου στο δείγμα = θόρυβος (ο μηχανισμός δεν τις χρησιμοποιεί)· έγκυρη δομή μόνο: περιοχή, ψήφος 2023, ιδεολογία | πρόθεση</li>'
+               + ('<li>Διαφορές ηλικίας/φύλου/περιοχής/ψήφου = διαφορές πραγματικών ερωτώμενων του CIS με το ίδιο προφίλ (εκτός Ε1)· παραμένει η μεροληψία επιλογής του CIS</li>' if V2 else '<li>Διαφορές ηλικίας/φύλου στο δείγμα = θόρυβος (ο μηχανισμός δεν τις χρησιμοποιεί)· έγκυρη δομή μόνο: περιοχή, ψήφος 2023, ιδεολογία | πρόθεση</li>') +
                '<li>Δεν δημοσιεύεται ως δημοσκόπηση· απαγόρευση δημοσίευσης 24–28/11 (LOREG)</li></ul><p class="small">Πλήρης μεθοδολογία: internal_package/METHODOLOGY.md · δεδομένα: run/ · πηγές: sources/</p>'))
 slides.append(('Μετά τις εκλογές: πώς θα κριθεί', '<div class="card"><ul class="lim"><li>Μέσο απόλυτο σφάλμα στα εθνικά μερίδια, ανά κόμμα και συνολικά</li><li>Σφάλμα εδρών ανά κόμμα και στο άθροισμα PP + Vox (πλειοψηφία ή όχι)</li>'
                '<li>Σύγκριση με δύο απλές βάσεις: (α) αποτελέσματα 2023, (β) εκτίμηση CIS (PSOE 34,4 · PP 24,7 · Vox 15,6)</li><li>Η πρόβλεψη είναι κλειδωμένη με SHA-256 και commit στο GitHub πριν από τις εκλογές· δεν αλλάζει</li></ul></div>'))
@@ -226,8 +248,8 @@ CSS = '''@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0;
 doc = f'<!doctype html><html lang="el"><head><meta charset="utf-8"><title>PULSO ELECTORAL 29N — συνθετική μελέτη</title><style>{CSS}</style></head><body>' + ''.join(
     f'<section class="s"><div class="lbl">{LABEL}</div><h1>{html.escape(t)}</h1>{b}<div class="ft"><span>Viewscope · PULSO ELECTORAL 29N · Ισπανία · 11/2026</span><span>{i + 1}/{len(slides)}</span></div></section>' for i, (t, b) in enumerate(slides)) + '</body></html>'
 cd = os.path.join(D, 'client_deliverables'); os.makedirs(cd, exist_ok=True)
-hp = os.path.join(cd, 'pulso_29n_2026.html'); open(hp, 'w', encoding='utf-8').write(doc)
-subprocess.run(['node', os.path.join(ROOT, 'scripts', 'synthetic-lab', 'structured', 'render_slides_pdf.cjs'), hp, os.path.join(cd, 'pulso_29n_2026.pdf')], check=True, cwd=ROOT)
+hp = os.path.join(cd, f'pulso_29n_2026{SFX}.html'); open(hp, 'w', encoding='utf-8').write(doc)
+subprocess.run(['node', os.path.join(ROOT, 'scripts', 'synthetic-lab', 'structured', 'render_slides_pdf.cjs'), hp, os.path.join(cd, f'pulso_29n_2026{SFX}.pdf')], check=True, cwd=ROOT)
 
 # ---------------- PPTX
 from pptx import Presentation
@@ -281,9 +303,9 @@ chart(s, res['E13']['shares'], 7.8, 1.3, 5.2, 4.8); txt(s, ['Ε12: CIS 1–10 �
 s = sl('Η ατζέντα: τα προβλήματα (Ε16, Ε17)'); chart(s, res['E16']['shares'], 0.4, 1.3, 6.2, 5.2, top=10); chart(s, res['E17']['shares'], 6.8, 1.3, 6.2, 5.2, top=10)
 s = sl('Ιδεολογία (Ε22) και ενημέρωση (Ε26)'); chart(s, res['E22']['shares'], 0.4, 1.3, 6.0, 4.8, top=11); chart(s, res['E26']['shares'], 6.8, 1.3, 6.2, 4.8, top=12)
 txt(s, ['Μέση θέση ανά πρόθεση: ' + ' · '.join(f'{k} {v}' for k, v in ide.items())], y=6.2, h=0.6, size=12)
-s = sl('Έδρες ανά Αυτόνομη Κοινότητα (μοντέλο)'); table(s, ['ΑΚ'] + list(NM.values()) + ['Σ'], [[c] + [reg[c].get(k, 0) or '' for k in NM] + [sum(reg[c].values())] for c in sorted(reg, key=lambda c: -sum(reg[c].values()))], 0.5, 1.15, 12.3, [2.3] + [0.75] * 12 + [0.9], size=8, rh=0.27)
+s = sl('Έδρες ανά Αυτόνομη Κοινότητα — ' + ('πρόβλεψη 2' if V2 else 'πρόβλεψη 1')); table(s, ['ΑΚ'] + list(NM.values()) + ['Σ'], [[c] + [reg[c].get(k, 0) or '' for k in NM] + [sum(reg[c].values())] for c in sorted(reg, key=lambda c: -sum(reg[c].values()))], 0.5, 1.15, 12.3, [2.3] + [0.75] * 12 + [0.9], size=8, rh=0.27)
 s = sl('Μεθοδολογία και περιορισμοί'); txt(s, ['Πληθυσμός: GLOPOP-S Ισπανίας (χωρίς Ceuta/Melilla), ποσοστώσεις INE 2026, raking Eurostat 2025', 'Η πρόβλεψη ψήφου = μέσος όρος 25 δημοσκοπήσεων κατά προκαταχωρισμένο κανόνα',
                                               'CIS χωρίς στάθμιση ανάκλησης → κομματικά φορτισμένες ερωτήσεις S', f'{cnt["NA"]} από 30 ερωτήσεις μη εκτιμήσιμες — καμία επινοημένη απάντηση',
                                               'Διαφορές ηλικίας/φύλου = θόρυβος· έγκυρη δομή: περιοχή, ψήφος 2023, ιδεολογία | πρόθεση', 'Δεν δημοσιεύεται ως δημοσκόπηση (LOREG· απαγόρευση 24–28/11)'], size=16)
-P.save(os.path.join(cd, 'pulso_29n_2026.pptx'))
+P.save(os.path.join(cd, f'pulso_29n_2026{SFX}.pptx'))
 print('ok', len(slides), 'διαφάνειες PDF ·', len(P.slides), 'PPTX ·', dict(cnt))

@@ -1,0 +1,1374 @@
+DATA LIST FILE= 'DA3582'
+/ESTUDIO 1-4 ENTREV 5-9 REGISTRO 10-15 CUES 16-19 TIPO_TEL 20 CCAA 21-22 PROV 23-24 
+ MUN 25-27 TAMUNI 28 CAPITAL 29 SEXO 30 EDAD 31-33 NACIONALIDAD 34 ADQUINAC 35 PAISNAC 36 
+ PAISNAC2 37-39 P1 40 P2 41 P3 42 P4 43 P4A 44 VIVIENDA_1 45 VIVIENDA_2 46 VIVIENDA_3 47 
+ VIVIENDA_4 48 VIVIENDA_5 49 VIVIENDA_6 50 VIVIENDA_7 51 VIVIENDA_8 52 VIVIENDA_9 53 
+ VIVIENDA_10 54 VIVIENDA_11 55 P6A 56 P6B 57 P7 58 P8 59 P9 60 P10 61-62 ECOPER 63 
+ ECOESP 64 PESPANNA1 65-67 PESPANNA2 68-70 PESPANNA3 71-73 PPERSONAL1 74-76 
+ PPERSONAL2 77-79 PPERSONAL3 80-82 PREFPTE 83-84 PROBVOTO 85-86 INTENCIONG 87-90 
+ INTENCIONGALTER 91-94 SIMPATIA 95-98 LIDERESCONOCE_1 99 LIDERESCONOCE_2 100 
+ LIDERESCONOCE_3 101 LIDERESCONOCE_4 102 VALORALIDERES_1 103-104 VALORALIDERES_2 105-106 
+ VALORALIDERES_3 107-108 VALORALIDERES_4 109-110 CONFIANZAPTE 111 CONFIANZAOPOSIC 112 
+ CONOMINIS_1 113 CONOMINIS_2 114 CONOMINIS_3 115 CONOMINIS_4 116 CONOMINIS_5 117 
+ CONOMINIS_6 118 CONOMINIS_7 119 CONOMINIS_8 120 CONOMINIS_9 121 CONOMINIS_10 122 
+ CONOMINIS_11 123 CONOMINIS_12 124 CONOMINIS_13 125 CONOMINIS_14 126 CONOMINIS_15 127 
+ CONOMINIS_16 128 CONOMINIS_17 129 CONOMINIS_18 130 CONOMINIS_19 131 CONOMINIS_20 132 
+ CONOMINIS_21 133 CONOMINIS_22 134 VALMINIS_1 135-136 VALMINIS_2 137-138 
+ VALMINIS_3 139-140 VALMINIS_4 141-142 VALMINIS_5 143-144 VALMINIS_6 145-146 
+ VALMINIS_7 147-148 VALMINIS_8 149-150 VALMINIS_9 151-152 VALMINIS_10 153-154 
+ VALMINIS_11 155-156 VALMINIS_12 157-158 VALMINIS_13 159-160 VALMINIS_14 161-162 
+ VALMINIS_15 163-164 VALMINIS_16 165-166 VALMINIS_17 167-168 VALMINIS_18 169-170 
+ VALMINIS_19 171-172 VALMINIS_20 173-174 VALMINIS_21 175-176 VALMINIS_22 177-178 
+ PARTICIPACIONG 179 RECUVOTOG 180-183 VOTOIGUAL 184 CERCANIA 185-188 CERCANIAR2 189-192 
+ FIDEVOTO 193 MVOTO 194 INTENCIONA 195-198 ESCIDEOL 199-200 ESCUELA 201 
+ NIVELESTENTREV 202-203 RELIGION 204 PRACTICARELIG6 205 ECIVIL 206 SITLAB 207 RELALAB 208 
+ CNO11 209-210 INGRESHOG 211 CLASESOCIAL 212-213 SINCERIDAD 214 V2_1 215 V2_2 216 V2_3 217 
+ V3 218 IA_I501 219-224 IA_I502 225-230 IA_I503 231-236 IA_I504 237-242 IA_I505 243-248 
+ IA_I506 249-254 IA_I507 255-260 IA_I508 261-266 IA_I509 267-272 IA_I510 273-278 
+ IA_I511 279-284 IA_I512 285-290 IA_I513 291-296 IA_I514 297-302 IA_I515 303-308 
+ IA_I516 309-314 IA_I517 315-320 IA_I518 321-326 IA_I519 327-332 IA_I520 333-338 
+ IA_I521 339-344 IA_I522 345-350 IA_I523 351-356 IA_I524 357-362 IA_I525 363-368 
+ IA_I526 369-374 IA_I528 375-380 IA_I529 381-386 IA_I530 387-392 IA_I531 393-398 
+ IA_I532 399-404 IA_I533 405-410 IA_I534 411-416 IA_I535 417-422 IA_I536 423-428 
+ IA_I537 429-434 IA_I538 435-440 IA_I539 441-446 IA_I540 447-452 IA_I541 453-458 
+ IA_I542 459-464 IA_I543 465-470 IA_OBS1 471-478 IA_OBS2 479-486 IA_E1_DIA 487-488 
+ IA_E1_MES 489-490 IA_E1_ANYO 491-492 IA_E2 493 IA_E3 494-496 IA_E4 497 IA_VALIDA 498 
+ IA_APLAZADA 499 IA_MODIFICADA 500 IA_SUPERVISADA 501 IA_C2 502 IA_C2A 503 IA_C2B_26 504 
+ IA_C2B_27 505 IA_C2B_28 506 IA_C2B_29 507 IA_C2B_30 508 IA_C2B_31 509 IA_C2B_32 510 
+ IA_C2B_33 511 IA_C2B_34 512 IA_C2B_35 513 IA_C2B_36 514 IA_C2B_37 515 IA_C2B_38 516 
+ IA_C2B_39 517 IA_C2B_40 518 IA_C2B_41 519 IA_C2B_42 520 IA_C2B_43 521 IA_C2B_44 522 
+ IA_C2B_45 523 IA_C3 524 IA_C4 525-529 PREFPTER 530-531 PREFPTER2 532-533 
+ INTENCIONGR 534-537 INTENCIONGALTERR 538-541 SIMPATIAR 542-545 VOTOSIMG 546-549 
+ VOTOSIMGR 550-553 RECUVOTOGR 554-557 RECUERDO 558-561 CERCANIAR 562-565 
+ INTENCIONAR 566-569 ESTUDIOS 570 CNO11R 571-572 CLASESUB 573 PESO 574-581(5) 
+ PESOCCAA 582-589(5) .
+
+VARIABLE LABELS
+ESTUDIO 'Código del estudio'
+/ENTREV 'Entrevistador/a'
+/REGISTRO 'Número de registro'
+/CUES 'Cuestionario'
+/TIPO_TEL 'Tipo de teléfono'
+/CCAA 'Comunidad autónoma'
+/PROV 'Provincia'
+/MUN 'Municipio'
+/TAMUNI 'Tamaño de municipio'
+/CAPITAL 'Capital'
+/SEXO 'Sexo de la persona entrevistada'
+/EDAD 'Edad de la persona entrevistada'
+/NACIONALIDAD 'Nacionalidad de la persona entrevistada'
+/ADQUINAC 'Momento de la adquisición de la nacionalidad española'
+/PAISNAC 'Lugar de nacimiento (país)'
+/PAISNAC2 'Lugar de nacimiento de los nacidos fuera de España (país)'
+/P1 'Conocimiento del caso del desahucio de Maricarmen'
+/P2 'Grado de importancia del desahucio de Maricarmen'
+/P3 'Mayor importancia del cumplimiento de la ley o la protección de personas vulnerables en una situación de desahucio'
+/P4 'Conocimiento de la aprobación el 29 de septiembre de 2026 de dos decretos sobre vivienda'
+/P4A 'Valoración de los dos decretos sobre vivienda aprobados el 29 de septiembre de 2026'
+/VIVIENDA_1 'Prohibición de los desahucios para hogares vulnerables hasta 2030'
+/VIVIENDA_2 'Prórroga automática de hasta dos años de los contratos de alquiler que finalicen antes del 31 de diciembre de 2028'
+/VIVIENDA_3 'Endurecimiento de las condiciones de los alquileres de temporada y por habitaciones'
+/VIVIENDA_4 'Prohibición temporal de compra de viviendas por determinados fondos buitre o grandes inversores especulativos hasta 2028'
+/VIVIENDA_5 'Mayores recargos en el IBI a viviendas vacías y viviendas turísticas'
+/VIVIENDA_6 'Rebajas de impuestos a propietarios/as que bajen o congelen el alquiler'
+/VIVIENDA_7 'Rebajas de impuestos a los/as inquilinos/as'
+/VIVIENDA_8 'Impuesto generalizado del 10% a los pisos turísticos'
+/VIVIENDA_9 'La prórroga automática de los alquileres y que estos sean indefinidos'
+/VIVIENDA_10 'Línea de crédito de 50.000 euros del ICO sin intereses ni comisiones para la compra de la primera vivienda'
+/VIVIENDA_11 'IVA rebajado al 4% en la construcción de vivienda protegida'
+/P6A 'Nivel de Administración con mayores competencias en tema de vivienda'
+/P6B 'Nivel de Administración que debería tener mayores competencias en vivienda'
+/P7 'Prioridad de vivienda como derecho o como bien de mercado'
+/P8 'Grado de preocupación por el cambio climático'
+/P9 'Grado de preocupación por la invasión de Rusia a Ucrania'
+/P10 'Grado de preocupación por el conflicto en Oriente Próximo'
+/ECOPER 'Valoración de la situación económica personal actual'
+/ECOESP 'Valoración de la situación económica general de España'
+/PESPANNA1 'Primer problema'
+/PESPANNA2 'Segundo problema'
+/PESPANNA3 'Tercer problema'
+/PPERSONAL1 'Primer problema'
+/PPERSONAL2 'Segundo problema'
+/PPERSONAL3 'Tercer problema'
+/PREFPTE 'Preferencia personal como presidente del Gobierno central [recodificada]'
+/PROBVOTO 'Escala de probabilidad (0-10) de ir a votar en elecciones generales'
+/INTENCIONG 'Intención de voto en unas supuestas elecciones generales'
+/INTENCIONGALTER 'Intención de voto alternativo en unas supuestas elecciones generales'
+/SIMPATIA 'Partido político por el que siente más simpatía en elecciones generales (con filtro)'
+/LIDERESCONOCE_1 'Pedro Sánchez'
+/LIDERESCONOCE_2 'Alberto Núñez Feijóo'
+/LIDERESCONOCE_3 'Yolanda Díaz'
+/LIDERESCONOCE_4 'Santiago Abascal'
+/VALORALIDERES_1 'Pedro Sánchez'
+/VALORALIDERES_2 'Alberto Núñez Feijóo'
+/VALORALIDERES_3 'Yolanda Díaz'
+/VALORALIDERES_4 'Santiago Abascal'
+/CONFIANZAPTE 'Grado de confianza en el presidente del Gobierno central: Pedro Sánchez'
+/CONFIANZAOPOSIC 'Grado de confianza en el líder del principal partido de la oposición (PP): Alberto Núñez Feijóo'
+/CONOMINIS_1 'Sara Aagesen'
+/CONOMINIS_2 'José Manuel Albares'
+/CONOMINIS_3 'Félix Bolaños'
+/CONOMINIS_4 'Pablo Bustinduy'
+/CONOMINIS_5 'Carlos Cuerpo'
+/CONOMINIS_6 'Yolanda Díaz'
+/CONOMINIS_7 'Arcadi España'
+/CONOMINIS_8 'Mónica García'
+/CONOMINIS_9 'Fernando Grande-Marlaska'
+/CONOMINIS_10 'Jordi Hereu'
+/CONOMINIS_11 'Óscar López'
+/CONOMINIS_12 'Diana Morant'
+/CONOMINIS_13 'Luis Planas'
+/CONOMINIS_14 'Óscar Puente'
+/CONOMINIS_15 'Ana Redondo'
+/CONOMINIS_16 'Sira Rego'
+/CONOMINIS_17 'Margarita Robles'
+/CONOMINIS_18 'Isabel Rodríguez'
+/CONOMINIS_19 'Elma Saiz'
+/CONOMINIS_20 'Milagros Tolón'
+/CONOMINIS_21 'Ángel Víctor Torres'
+/CONOMINIS_22 'Ernest Urtasun'
+/VALMINIS_1 'Sara Aagesen'
+/VALMINIS_2 'José Manuel Albares'
+/VALMINIS_3 'Félix Bolaños'
+/VALMINIS_4 'Pablo Bustinduy'
+/VALMINIS_5 'Carlos Cuerpo'
+/VALMINIS_6 'Yolanda Díaz'
+/VALMINIS_7 'Arcadi España'
+/VALMINIS_8 'Mónica García'
+/VALMINIS_9 'Fernando Grande-Marlaska'
+/VALMINIS_10 'Jordi Hereu'
+/VALMINIS_11 'Óscar López'
+/VALMINIS_12 'Diana Morant'
+/VALMINIS_13 'Luis Planas'
+/VALMINIS_14 'Óscar Puente'
+/VALMINIS_15 'Ana Redondo'
+/VALMINIS_16 'Sira Rego'
+/VALMINIS_17 'Margarita Robles'
+/VALMINIS_18 'Isabel Rodríguez'
+/VALMINIS_19 'Elma Saiz'
+/VALMINIS_20 'Milagros Tolón'
+/VALMINIS_21 'Ángel Víctor Torres'
+/VALMINIS_22 'Ernest Urtasun'
+/PARTICIPACIONG 'Participación electoral en las elecciones generales de 2023'
+/RECUVOTOG 'Recuerdo de voto en las elecciones generales de 2023 de los votantes'
+/VOTOIGUAL 'Consistencia del voto respecto a las elecciones generales de 2023'
+/CERCANIA 'Partido político que considera más cercano a sus ideas'
+/CERCANIAR2 'Partido político que considera más cercano a sus ideas entre quienes mencionan un partido concreto [recodificada]'
+/FIDEVOTO 'Fidelidad de voto'
+/MVOTO 'Momento de la decisión del voto'
+/INTENCIONA 'Intención de voto en unas supuestas elecciones autonómicas'
+/ESCIDEOL 'Escala (1-10) de autoubicación ideológica'
+/ESCUELA 'Escolarización de la persona entrevistada'
+/NIVELESTENTREV 'Nivel de estudios alcanzado por la persona entrevistada'
+/RELIGION 'Religiosidad de la persona entrevistada'
+/PRACTICARELIG6 'Frecuencia de asistencia a oficios religiosos'
+/ECIVIL 'Estado civil de la persona entrevistada'
+/SITLAB 'Situación laboral de la persona entrevistada'
+/RELALAB 'Situación profesional de la persona entrevistada'
+/CNO11 'Ocupación de la persona entrevistada'
+/INGRESHOG 'Nivel de ingresos netos del hogar'
+/CLASESOCIAL 'Clase social subjetiva de la persona entrevistada'
+/SINCERIDAD 'Grado de sinceridad de la persona entrevistada según el/la entrevistador/a'
+/V2_1 'Ha expresado deseo de abandonar la entrevista antes de finalizarla'
+/V2_2 'Se ha sentido incómoda por el tema de la entrevista'
+/V2_3 'Ha tenido prisa por acabar la entrevista'
+/V3 'Detección de terceras personas en el transcurso de la entrevista'
+/IA_I501 'Dificultad de acceso al edificio, casa, urbanización, etc.'
+/IA_I502 'Viviendas en las que no hay nadie'
+/IA_I503 'Viviendas en las que se niegan a recibir ninguna explicación'
+/IA_I504 'Negativas de hombres a realizar la entrevista'
+/IA_I505 'Negativas de mujeres a realizar la entrevista'
+/IA_I506 'Contactos fallidos por no cumplir cuotas'
+/IA_I507 'Contactos fallidos por no ser una vivienda (oficinas, consultas médicas, etc.)'
+/IA_I508 'Viviendas de población extranjera'
+/IA_I509 '01.  No quiere colaborar'
+/IA_I510 '02.  Falta de tiempo. Está muy ocupado/a'
+/IA_I511 '03.  Falta de interés por hacer una encuesta'
+/IA_I512 '04.  Desconfianza hacia las encuestas'
+/IA_I513 '05.  Desconfianza hacia el CIS'
+/IA_I514 '06.  Rehúsa porque su pareja/familia/hogar no quiere'
+/IA_I515 '07.  Lo considera una pérdida de tiempo'
+/IA_I516 '08.  No sabe lo suficiente/nada del tema, demasiado difícil'
+/IA_I517 '09.  El tema no le interesa'
+/IA_I518 '10.  Resulta demasiada larga'
+/IA_I519 '11.  No le gusta el ordenador'
+/IA_I520 '96. Otras'
+/IA_I521 '99. No contesta'
+/IA_I522 '00. Error al iniciar'
+/IA_I523 'Teléfono apagado/fuera de cobertura'
+/IA_I524 'Negativas a realizar la entrevista'
+/IA_I525 'Interrupción llamada'
+/IA_I526 'Dificultad con el idioma'
+/IA_I528 'Contacto fallido por no ser una vivienda/persona'
+/IA_I529 'Contacto fallido por no ser elegible'
+/IA_I530 'Incapacidad para responder/ininteligible'
+/IA_I531 'Otras'
+/IA_I532 'No le gusta dar información por teléfono'
+/IA_I533 'No tiene la garantía de la privaciad de sus datos'
+/IA_I534 'Difitultad con el idioma'
+/IA_I535 'Incapacidad para responder/ininteligible'
+/IA_I536 'No elegible'
+/IA_I537 'Rechazo por falta de tiempo o de interés en la encuesta'
+/IA_I538 'Rechazo por desconfianza hacia las encuestas'
+/IA_I539 'Rechazo por desconfianza hacia el CIS'
+/IA_I540 'Rechazo por desconfiar de la llamada o por mantener la privacidad'
+/IA_I541 'Rechaza ser encuestado/a en el idioma del cuestionario'
+/IA_I542 'Rechazo por otras razones o sin dar explicaciones'
+/IA_I543 'Otras incidencias'
+/IA_OBS1 'Pregunta incómoda'
+/IA_OBS2 'Pregunta explicada'
+/IA_E1_DIA 'Día de realización'
+/IA_E1_MES 'Mes de realización'
+/IA_E1_ANYO 'Año de realización'
+/IA_E2 'Día de la semana que se realiza la entrevista'
+/IA_E3 'Duración de la entrevista en minutos'
+/IA_E4 'Hora de realización'
+/IA_VALIDA 'Entrevista válida'
+/IA_APLAZADA 'Entrevista con aplazamientos'
+/IA_MODIFICADA 'Entrevista modificada'
+/IA_SUPERVISADA 'Entrevista supervisada'
+/IA_C2 'Valoración de la supervisión'
+/IA_C2A 'Resultado supervisión'
+/IA_C2B_26 'No hay grabación'
+/IA_C2B_27 'No realizada a la persona de la que se recogen los datos'
+/IA_C2B_28 'No verifica o graba correctamente el sexo'
+/IA_C2B_29 'No verifica o graba correctamente la edad'
+/IA_C2B_30 'No verifica correctamente los valores de cuota distintos a sexo y edad'
+/IA_C2B_31 'No respeta las normas de selección'
+/IA_C2B_32 'No se realiza en un teléfono personal /domicilio'
+/IA_C2B_33 'No lee el protocolo de inicio o fin de la encuesta'
+/IA_C2B_34 'No lee literalmente el protocolo de protección de datos'
+/IA_C2B_35 'No formula todas las preguntas'
+/IA_C2B_36 'Entrevista interrumpida y autocompletada'
+/IA_C2B_37 'No aplica el cuestionario en el idioma en que fue diseñado'
+/IA_C2B_38 'No lee literalmente las preguntas y/o las opciones de respuesta'
+/IA_C2B_39 'No aplica el cuestionario sin inducir la respuesta'
+/IA_C2B_40 'No aplica la instrucción NO LEER en las opciones de respuesta donde se indica'
+/IA_C2B_41 'No codifica correctamente las respuestas'
+/IA_C2B_42 'No aplica correctamente las preguntas abiertas'
+/IA_C2B_43 'No aplica correctamente las preguntas de respuesta múltiple'
+/IA_C2B_44 'No recoge correctamente las respuestas que no requieren codificación'
+/IA_C2B_45 'No recoge fielmente las respuestas espontáneas'
+/IA_C3 'Resultado final'
+/IA_C4 'Supervisor'
+/PREFPTER 'Preferencia personal como presidente del Gobierno central [recodificada]'
+/PREFPTER2 'Preferencia personal como presidente del Gobierno entre quienes mencionan un/a líder concreto/a [recodificada]'
+/INTENCIONGR 'Intención de voto en unas supuestas elecciones generales [recodificada]'
+/INTENCIONGALTERR 'Intención de voto alternativo en unas supuestas elecciones generales [recodificada]'
+/SIMPATIAR 'Partido político por el que siente más simpatía en elecciones generales (con filtro) [recodificada]'
+/VOTOSIMG 'Voto+simpatía en supuestas elecciones generales'
+/VOTOSIMGR 'Voto+simpatía en supuestas elecciones generales entre quienes mencionan un partido concreto [recodificada]'
+/RECUVOTOGR 'Recuerdo de voto en las elecciones generales de 2023 de los votantes [recodificada]'
+/RECUERDO 'Participación + Recuerdo de voto en las elecciones generales de 2023'
+/CERCANIAR 'Partido político que considera más cercano a sus ideas [recodificada]'
+/INTENCIONAR 'Intención de voto en unas supuestas elecciones autonómicas [recodificada]'
+/ESTUDIOS 'Estudios de la persona entrevistada'
+/CNO11R 'Población activa e inactiva'
+/CLASESUB 'Identificación subjetiva de clase'
+/PESO 'Ponderación con ajuste por Estudios'
+/PESOCCAA 'Ponderación autonómica sin ajuste por Estudios'
+.
+
+VALUE LABELS
+ESTUDIO
+/ENTREV
+0 'Anonimizado'
+/TIPO_TEL
+1 'Fijo' 2 'Móvil'
+/CCAA
+1 'Andalucía' 2 'Aragón' 3 'Asturias (Principado de)' 4 'Balears (Illes)' 5 'Canarias'
+6 'Cantabria' 7 'Castilla-La Mancha' 8 'Castilla y León' 9 'Cataluña'
+10 'Comunitat Valenciana' 11 'Extremadura' 12 'Galicia' 13 'Madrid (Comunidad de)'
+14 'Murcia (Región de)' 15 'Navarra (Comunidad Foral de)' 16 'País Vasco' 17 'Rioja (La)'
+18 'Ceuta (Ciudad Autónoma de)' 19 'Melilla (Ciudad Autónoma de)'
+/PROV
+1 'Araba/Álava' 2 'Albacete' 3 'Alicante/Alacant' 4 'Almería' 33 'Asturias' 5 'Ávila'
+6 'Badajoz' 7 'Balears (Illes)' 8 'Barcelona' 9 'Burgos' 10 'Cáceres' 11 'Cádiz'
+39 'Cantabria' 12 'Castellón/Castelló' 13 'Ciudad Real' 14 'Córdoba' 15 'Coruña (A)'
+16 'Cuenca' 17 'Girona' 18 'Granada' 19 'Guadalajara' 20 'Gipuzkoa' 21 'Huelva'
+22 'Huesca' 23 'Jaén' 24 'León' 25 'Lleida' 27 'Lugo' 28 'Madrid' 29 'Málaga' 30 'Murcia'
+31 'Navarra' 32 'Ourense' 34 'Palencia' 35 'Palmas (Las)' 36 'Pontevedra' 26 'Rioja (La)'
+37 'Salamanca' 38 'Santa Cruz de Tenerife' 40 'Segovia' 41 'Sevilla' 42 'Soria'
+43 'Tarragona' 44 'Teruel' 45 'Toledo' 46 'Valencia/València' 47 'Valladolid' 48 'Bizkaia'
+49 'Zamora' 50 'Zaragoza' 51 'Ceuta' 52 'Melilla'
+/MUN
+0 'Mun.<=100.000 hab. no capitales de CA o provincia' 1 'Ceuta / Melilla' 3 'Albacete'
+4 'Algeciras' 5 'Alcalá de Henares' 6 'Alcobendas' 7 'Alcorcón' 12 'Cádiz'
+13 'Almería / Barakaldo' 14 'Alicante/Alacant' 15 'Badalona / Badajoz'
+16 'Cartagena / Palmas de Gran Canaria (Las)' 19 'Ávila / Barcelona'
+20 'Bilbao / Jerez de la Frontera' 21 'Córdoba' 23 'La Laguna' 24 'Gijón' 26 'Telde'
+28 'Lugo' 30 'Coruña (A) / Murcia' 34 'Ciudad Real' 37 'Cáceres'
+38 'Pontevedra / Santa Cruz de Tenerife / Dos Hermanas'
+40 'Castellón de la Plana/Castelló de la Plana / Palma de Mallorca' 41 'Huelva'
+44 'Oviedo' 50 'Jaén' 54 'Ourense' 57 'Vigo' 58 'Fuenlabrada'
+59 'Burgos / Vitoria-Gasteiz' 65 'Elche/Elx / Getafe' 67 'Málaga'
+69 'Donostia/San Sebastián / Marbella' 74 'Leganés' 75 'Santander'
+78 'Cuenca / Santiago de Compostela' 79 'Girona / Madrid / Roquetas de Mar' 83 'Mérida'
+87 'Granada' 89 'León / Logroño' 91 'Sevilla' 92 'Móstoles'
+101 'Hospitalet de Llobregat (L'')' 106 'Parla' 120 'Lleida / Palencia' 121 'Mataró'
+123 'Reus / Rivas-Vaciamadrid' 125 'Huesca' 130 'Guadalajara' 133 'Torrevieja'
+148 'Tarragona / Torrejón de Ardoz' 168 'Toledo' 173 'Soria' 186 'Valladolid'
+187 'Sabadell' 194 'Segovia' 201 'Pamplona/Iruña' 216 'Teruel'
+245 'Santa Coloma de Gramenet' 250 'València' 274 'Salamanca' 275 'Zamora' 279 'Terrassa'
+297 'Zaragoza'
+/TAMUNI
+1 'Menos o igual a 2.000 habitantes' 2 '2.001 a 10.000 habitantes'
+3 '10.001 a 50.000 habitantes' 4 '50.001 a 100.000 habitantes'
+5 '100.001 a 400.000 habitantes' 6 '400.001 a 1.000.000 habitantes'
+7 'Más de 1.000.000 habitantes'
+/CAPITAL
+1 'Capital de CC.AA.' 2 'Capital de provincia' 3 'Otros municipios'
+/SEXO
+1 'Hombre' 2 'Mujer'
+/EDAD
+999 'N.C.'
+/NACIONALIDAD
+1 'La nacionalidad española' 2 'La nacionalidad española y otra' 3 'Otra nacionalidad'
+/ADQUINAC
+1 'Desde que nació' 2 'La ha adquirido con posterioridad' 9 'N.C.'
+/PAISNAC
+1 'En España' 2 'En otro país' 9 'N.C.'
+/PAISNAC2
+101 'Albania' 102 'Austria' 103 'Bélgica' 104 'Bulgaria' 106 'Chipre' 107 'Dinamarca'
+109 'Finlandia' 110 'Francia' 111 'Grecia' 112 'Hungría' 113 'Irlanda' 114 'Islandia'
+115 'Italia' 116 'Liechtenstein' 117 'Luxemburgo' 118 'Malta' 119 'Mónaco' 120 'Noruega'
+121 'Países Bajos' 122 'Polonia' 123 'Portugal' 124 'Andorra' 125 'Reino Unido'
+126 'Alemania' 128 'Rumanía' 129 'San Marino' 130 'Santa Sede' 131 'Suecia' 132 'Suiza'
+135 'Ucrania' 136 'Letonia' 137 'Moldavia' 138 'Bielorrusia' 139 'Georgia' 141 'Estonia'
+142 'Lituania' 143 'República Checa' 144 'República Eslovaca' 145 'Bosnia Herzegovina'
+146 'Croacia' 147 'Eslovenia' 148 'Armenia' 154 'Rusia' 156 'Macedonia' 157 'Serbia'
+158 'Montenegro' 199 'Otros territorios de Europa' 201 'Burkina Faso' 202 'Angola'
+203 'Argelia' 204 'Benín' 205 'Botsuana' 206 'Burundi' 207 'Cabo Verde' 208 'Camerún'
+209 'Comoras' 210 'Rep. del Congo' 211 'Costa de Marfil' 212 'Yibuti' 213 'Egipto'
+214 'Etiopía' 215 'Gabón' 216 'Gambia' 217 'Ghana' 218 'Guinea' 219 'Guinea Bissau'
+220 'Guinea Ecuatorial' 221 'Kenia' 222 'Lesoto' 223 'Liberia' 224 'Libia'
+225 'Madagascar' 226 'Malaui' 227 'Mali' 228 'Marruecos' 229 'Mauricio' 230 'Mauritania'
+231 'Mozambique' 232 'Namibia' 233 'Níger' 234 'Nigeria' 235 'Rep. Centroafricana'
+236 'Sudáfrica' 237 'Ruanda' 238 'Santo Tomé y Príncipe' 239 'Senegal' 240 'Seychelles'
+241 'Sierra Leona' 242 'Somalia' 243 'Sudán' 244 'Suazilandia' 245 'Tanzania' 246 'Chad'
+247 'Togo' 248 'Túnez' 249 'Uganda' 250 'Rep. Democrática del Congo' 251 'Zambia'
+252 'Zimbabue' 253 'Eritrea' 299 'Otros territorios de África' 301 'Canadá'
+302 'Estados Unidos de América' 303 'México' 310 'Antigua y Barbuda' 311 'Bahamas'
+312 'Barbados' 313 'Belice' 314 'Costa Rica' 315 'Cuba' 316 'Dominica' 317 'El Salvador'
+318 'Granada' 319 'Guatemala' 320 'Haití' 321 'Honduras' 322 'Jamaica' 323 'Nicaragua'
+324 'Panamá' 325 'San Vicente y las Granadinas' 326 'República Dominicana'
+327 'Trinidad y Tobago' 328 'Santa Lucía' 329 'San Cristóbal y Nieves' 340 'Argentina'
+341 'Bolivia' 342 'Brasil' 343 'Colombia' 344 'Chile' 345 'Ecuador' 346 'Guyana'
+347 'Paraguay' 348 'Perú' 349 'Surinam' 350 'Uruguay' 351 'Venezuela'
+399 'Otros territorios de América' 401 'Afganistán' 402 'Arabia Saudita' 403 'Bahréin'
+404 'Bangladés' 405 'Myanmar' 407 'China' 408 'Emiratos Árabes Unidos' 409 'Filipinas'
+410 'India' 411 'Indonesia' 412 'Irak' 413 'Irán' 414 'Israel' 415 'Japón' 416 'Jordania'
+417 'Camboya' 418 'Kuwait' 419 'Laos' 420 'Líbano' 421 'Malasia' 422 'Maldivas'
+423 'Mongolia' 424 'Nepal' 425 'Omán' 426 'Pakistán' 427 'Qatar' 430 'Corea'
+431 'Corea del Norte (Rep. Popular Democrática)' 432 'Singapur' 433 'Siria'
+434 'Sri Lanka' 435 'Tailandia' 436 'Turquía' 437 'Vietnam' 439 'Brunéi'
+440 'Islas Marshall' 441 'Yemen' 442 'Azerbaiyán' 443 'Kazajistán' 444 'Kirguistán'
+445 'Tayikistán' 446 'Turkmenistán' 447 'Uzbekistán' 499 'Otros territorios de Asia'
+501 'Australia' 502 'Fiyi' 504 'Nueva Zelanda' 505 'Papúa Nueva Guinea'
+506 'Islas Salomón' 507 'Samoa' 508 'Tonga' 509 'Vanuatu' 511 'Micronesia' 512 'Tuvalu'
+513 'Islas Cook' 515 'Nauru' 516 'Palaos' 517 'Timor Oriental' 555 'Apátridas'
+599 'Otros territorios de Oceanía' 999 'N.C.' 0 'N.P.'
+/P1
+1 'Sí, con bastante detalle' 2 'Sí, pero solo de forma general'
+3 'Me suena, pero sé muy poco' 4 'No lo conozco' 8 'N.S.' 9 'N.C.'
+/P2
+1 'Mucha' 2 'Bastante' 3 '(NO LEER) Regular' 4 'Poca' 5 'Ninguna' 8 'N.S.' 9 'N.C.'
+0 'N.P.'
+/P3
+1 'El cumplimiento de la ley y los contratos' 2 'La protección de personas vulnerables'
+3 '(NO LEER) Ambos por igual' 7 '(NO LEER) Ninguno de los anteriores' 8 'N.S.' 9 'N.C.'
+0 'N.P.'
+/P4
+1 'Sí' 2 'No' 8 'N.S.' 9 'N.C.'
+/P4A
+1 'Muy positivamente' 2 'Bastante positivamente'
+3 '(NO LEER) Ni positiva ni negativamente' 4 'Bastante negativamente'
+5 'Muy negativamente' 8 'N.S.' 9 'N.C.' 0 'N.P.'
+/VIVIENDA_1
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_2
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_3
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_4
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_5
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_6
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_7
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_8
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_9
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_10
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/VIVIENDA_11
+1 'A favor' 2 'En contra' 3 '(NO LEER) Ni a favor ni en contra' 8 'N.S.' 9 'N.C.'
+/P6A
+1 'El Estado' 2 'Las CC.AA.' 3 'Los ayuntamientos' 4 '(NO LEER) Todas por igual' 8 'N.S.'
+9 'N.C.'
+/P6B
+1 'El Estado' 2 'Las CC.AA.' 3 'Los ayuntamientos' 4 '(NO LEER) Todas por igual'
+7 '(NO LEER) Ninguna' 8 'N.S.' 9 'N.C.'
+/P7
+1 'El derecho a la vivienda como un derecho constitucional'
+2 'La vivienda como bien de mercado' 3 '(NO LEER) Las dos por igual' 8 'N.S.' 9 'N.C.'
+/P8
+1 'Mucho' 2 'Bastante' 3 '(NO LEER) Regular' 4 'Poco' 5 'Nada' 8 'N.S.' 9 'N.C.'
+/P9
+1 'Muy preocupado/a' 2 'Bastante preocupado/a' 3 'Algo preocupado/a' 4 'Poco preocupado/a'
+5 'Nada preocupado/a' 6 '(NO LEER) No tiene criterio' 7 '(NO LEER) Le es indiferente'
+8 'N.S.' 9 'N.C.'
+/P10
+1 'Muy preocupado/a' 2 'Bastante preocupado/a' 3 'Algo preocupado/a' 4 'Poco preocupado/a'
+5 'Nada preocupado/a' 6 '(NO LEER) No tiene criterio' 7 '(NO LEER) Le es indiferente'
+10 '(NO LEER) No tiene información, no sabe de qué guerra se trata' 98 'N.S.' 99 'N.C.'
+/ECOPER
+1 'Muy buena' 2 'Buena' 3 '(NO LEER) Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/ECOESP
+1 'Muy buena' 2 'Buena' 3 '(NO LEER) Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/PESPANNA1
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA'
+5 'Las infraestructuras' 6 'La sanidad' 7 'La vivienda'
+8 'La crisis económica, los problemas de índole económica'
+9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude'
+12 'Las pensiones' 13 'El mal comportamiento de los/as políticos/as'
+14 'Las guerras en general' 15 'La Administración de Justicia'
+16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia de género'
+20 'Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as jóvenes'
+21 'La crisis de valores' 22 'La educación' 23 'El medio ambiente'
+24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos'
+27 'Los problemas relacionados con la mujer' 28 'El terrorismo internacional'
+29 'Las preocupaciones y situaciones personales' 30 'Los estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'La Reforma Laboral'
+33 'La falta de recursos para los servicios públicos. Los recortes' 34 'Los bancos'
+35 'La subida de los impuestos' 36 'Los desahucios' 37 'El fraude fiscal'
+38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones' 41 'La Ley del aborto'
+42 'La subida de tarifas energéticas, crisis energética' 43 'El Ébola'
+44 'Los/as refugiados/as' 45 'La independencia de Cataluña'
+46 'La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política'
+47 'La emigración' 48 'Los problemas relacionados con los/as autónomos/as'
+49 'El modelo productivo español. La falta de inversión en industrias e I+D'
+50 'Lo que hacen los partidos políticos' 51 'Los problemas políticos en general'
+52 'Los extremismos'
+53 'Los peligros para la salud: COVID-19. El coronavirus. Falta de recursos suficientes para hacer frente a la pandemia'
+54 'Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro'
+55 'Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)'
+56 'La falta de confianza en los/las políticos/as y las instituciones'
+57 'La España vaciada, la despoblación'
+58 'Las desigualdades, incluida la de género, diferencias de clases, la pobreza'
+59 'Tener que estar enclaustrado/a en casa' 60 'Avituallamiento de víveres en el hogar'
+61 'Limitaciones en las relaciones sociales, familiares, amigos/as'
+62 'Consecuencias sobre el empleo derivados de la pandemia'
+63 'Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)'
+64 'Falta de movilidad, libertad' 65 'Aumento de la crispación social, revueltas sociales'
+66 'Los cambios de hábitos en mi vida cotidiana (no hacer vida normal, etc.)'
+67 'Falta claridad en las informaciones y medidas relacionadas con la COVID-19'
+68 'Uso de mascarillas y otras medidas de higiene'
+69 'Los problemas sobre la gestión de la vacunación, lentitud, retraso'
+70 'El funcionamiento de la democracia'
+71 'Crisis con Marruecos. Fronteras de Ceuta y Melilla'
+72 'Aumento de odio, violencia y agresiones homófobas'
+73 'Catástrofes naturales: crisis de la DANA'
+74 'Desabastecimiento, falta de materias primas y suministros'
+75 'Guerra de Ucrania y Rusia'
+76 'Política exterior y relaciones internacionales. Papel de España en el marco internacional'
+77 'Papel de los medios de comunicación y redes: desinformación, manipulación informativa, difusión de bulos'
+78 'Preocupación sobre la salud propia, de familiares y/o allegados/as'
+79 'La bajada de impuestos a los/as más ricos/as' 80 'El cambio climático'
+81 'La ocupación de viviendas' 82 'Los problemas relacionados con el agua, la sequía'
+83 'Uso, regulación y seguridad en tecnologías para los/as menores, adolescentes y jóvenes'
+84 'Los incendios' 90 'La gestión del Gobierno autonómico'
+91 'La relación del Gobierno central con la comunidad autónoma'
+93 'Abandono institucional de la comunidad autónoma'
+95 'Modelo de financiación de la comunidad autónoma'
+301 'La ciberseguridad: uso, delitos y regulación de nuevas tecnologías'
+451 'Ley de Amnistía' 491 'Los problemas derivados del turismo. Masificación'
+996 'Otras respuestas' 997 'Ninguno' 998 'N.S.' 999 'N.C.'
+/PESPANNA2
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA'
+5 'Las infraestructuras' 6 'La sanidad' 7 'La vivienda'
+8 'La crisis económica, los problemas de índole económica'
+9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude'
+12 'Las pensiones' 13 'El mal comportamiento de los/as políticos/as'
+14 'Las guerras en general' 15 'La Administración de Justicia'
+16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia de género'
+20 'Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as jóvenes'
+21 'La crisis de valores' 22 'La educación' 23 'El medio ambiente'
+24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos'
+27 'Los problemas relacionados con la mujer' 28 'El terrorismo internacional'
+29 'Las preocupaciones y situaciones personales' 30 'Los estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'La Reforma Laboral'
+33 'La falta de recursos para los servicios públicos. Los recortes' 34 'Los bancos'
+35 'La subida de los impuestos' 36 'Los desahucios' 37 'El fraude fiscal'
+38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones' 41 'La Ley del aborto'
+42 'La subida de tarifas energéticas, crisis energética' 43 'El Ébola'
+44 'Los/as refugiados/as' 45 'La independencia de Cataluña'
+46 'La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política'
+47 'La emigración' 48 'Los problemas relacionados con los/as autónomos/as'
+49 'El modelo productivo español. La falta de inversión en industrias e I+D'
+50 'Lo que hacen los partidos políticos' 51 'Los problemas políticos en general'
+52 'Los extremismos'
+53 'Los peligros para la salud: COVID-19. El coronavirus. Falta de recursos suficientes para hacer frente a la pandemia'
+54 'Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro'
+55 'Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)'
+56 'La falta de confianza en los/las políticos/as y las instituciones'
+57 'La España vaciada, la despoblación'
+58 'Las desigualdades, incluida la de género, diferencias de clases, la pobreza'
+59 'Tener que estar enclaustrado/a en casa' 60 'Avituallamiento de víveres en el hogar'
+61 'Limitaciones en las relaciones sociales, familiares, amigos/as'
+62 'Consecuencias sobre el empleo derivados de la pandemia'
+63 'Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)'
+64 'Falta de movilidad, libertad' 65 'Aumento de la crispación social, revueltas sociales'
+66 'Los cambios de hábitos en mi vida cotidiana (no hacer vida normal, etc.)'
+67 'Falta claridad en las informaciones y medidas relacionadas con la COVID-19'
+68 'Uso de mascarillas y otras medidas de higiene'
+69 'Los problemas sobre la gestión de la vacunación, lentitud, retraso'
+70 'El funcionamiento de la democracia'
+71 'Crisis con Marruecos. Fronteras de Ceuta y Melilla'
+72 'Aumento de odio, violencia y agresiones homófobas'
+73 'Catástrofes naturales: crisis de la DANA'
+74 'Desabastecimiento, falta de materias primas y suministros'
+75 'Guerra de Ucrania y Rusia'
+76 'Política exterior y relaciones internacionales. Papel de España en el marco internacional'
+77 'Papel de los medios de comunicación y redes: desinformación, manipulación informativa, difusión de bulos'
+78 'Preocupación sobre la salud propia, de familiares y/o allegados/as'
+79 'La bajada de impuestos a los/as más ricos/as' 80 'El cambio climático'
+81 'La ocupación de viviendas' 82 'Los problemas relacionados con el agua, la sequía'
+83 'Uso, regulación y seguridad en tecnologías para los/as menores, adolescentes y jóvenes'
+84 'Los incendios' 90 'La gestión del Gobierno autonómico'
+91 'La relación del Gobierno central con la comunidad autónoma'
+93 'Abandono institucional de la comunidad autónoma'
+95 'Modelo de financiación de la comunidad autónoma'
+301 'La ciberseguridad: uso, delitos y regulación de nuevas tecnologías'
+451 'Ley de Amnistía' 491 'Los problemas derivados del turismo. Masificación'
+996 'Otras respuestas' 997 'Ninguno' 998 'N.S.' 999 'N.C.'
+/PESPANNA3
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA'
+5 'Las infraestructuras' 6 'La sanidad' 7 'La vivienda'
+8 'La crisis económica, los problemas de índole económica'
+9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude'
+12 'Las pensiones' 13 'El mal comportamiento de los/as políticos/as'
+14 'Las guerras en general' 15 'La Administración de Justicia'
+16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia de género'
+20 'Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as jóvenes'
+21 'La crisis de valores' 22 'La educación' 23 'El medio ambiente'
+24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos'
+27 'Los problemas relacionados con la mujer' 28 'El terrorismo internacional'
+29 'Las preocupaciones y situaciones personales' 30 'Los estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'La Reforma Laboral'
+33 'La falta de recursos para los servicios públicos. Los recortes' 34 'Los bancos'
+35 'La subida de los impuestos' 36 'Los desahucios' 37 'El fraude fiscal'
+38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones' 41 'La Ley del aborto'
+42 'La subida de tarifas energéticas, crisis energética' 43 'El Ébola'
+44 'Los/as refugiados/as' 45 'La independencia de Cataluña'
+46 'La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política'
+47 'La emigración' 48 'Los problemas relacionados con los/as autónomos/as'
+49 'El modelo productivo español. La falta de inversión en industrias e I+D'
+50 'Lo que hacen los partidos políticos' 51 'Los problemas políticos en general'
+52 'Los extremismos'
+53 'Los peligros para la salud: COVID-19. El coronavirus. Falta de recursos suficientes para hacer frente a la pandemia'
+54 'Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro'
+55 'Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)'
+56 'La falta de confianza en los/las políticos/as y las instituciones'
+57 'La España vaciada, la despoblación'
+58 'Las desigualdades, incluida la de género, diferencias de clases, la pobreza'
+59 'Tener que estar enclaustrado/a en casa' 60 'Avituallamiento de víveres en el hogar'
+61 'Limitaciones en las relaciones sociales, familiares, amigos/as'
+62 'Consecuencias sobre el empleo derivados de la pandemia'
+63 'Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)'
+64 'Falta de movilidad, libertad' 65 'Aumento de la crispación social, revueltas sociales'
+66 'Los cambios de hábitos en mi vida cotidiana (no hacer vida normal, etc.)'
+67 'Falta claridad en las informaciones y medidas relacionadas con la COVID-19'
+68 'Uso de mascarillas y otras medidas de higiene'
+69 'Los problemas sobre la gestión de la vacunación, lentitud, retraso'
+70 'El funcionamiento de la democracia'
+71 'Crisis con Marruecos. Fronteras de Ceuta y Melilla'
+72 'Aumento de odio, violencia y agresiones homófobas'
+73 'Catástrofes naturales: crisis de la DANA'
+74 'Desabastecimiento, falta de materias primas y suministros'
+75 'Guerra de Ucrania y Rusia'
+76 'Política exterior y relaciones internacionales. Papel de España en el marco internacional'
+77 'Papel de los medios de comunicación y redes: desinformación, manipulación informativa, difusión de bulos'
+78 'Preocupación sobre la salud propia, de familiares y/o allegados/as'
+79 'La bajada de impuestos a los/as más ricos/as' 80 'El cambio climático'
+81 'La ocupación de viviendas' 82 'Los problemas relacionados con el agua, la sequía'
+83 'Uso, regulación y seguridad en tecnologías para los/as menores, adolescentes y jóvenes'
+84 'Los incendios' 90 'La gestión del Gobierno autonómico'
+91 'La relación del Gobierno central con la comunidad autónoma'
+93 'Abandono institucional de la comunidad autónoma'
+95 'Modelo de financiación de la comunidad autónoma'
+301 'La ciberseguridad: uso, delitos y regulación de nuevas tecnologías'
+451 'Ley de Amnistía' 491 'Los problemas derivados del turismo. Masificación'
+996 'Otras respuestas' 997 'Ninguno' 998 'N.S.' 999 'N.C.'
+/PPERSONAL1
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA'
+5 'Las infraestructuras' 6 'La sanidad' 7 'La vivienda'
+8 'La crisis económica, los problemas de índole económica'
+9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude'
+12 'Las pensiones' 13 'El mal comportamiento de los/as políticos/as'
+14 'Las guerras en general' 15 'La Administración de Justicia'
+16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia de género'
+20 'Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as jóvenes'
+21 'La crisis de valores' 22 'La educación' 23 'El medio ambiente'
+24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos'
+27 'Los problemas relacionados con la mujer' 28 'El terrorismo internacional'
+29 'Las preocupaciones y situaciones personales' 30 'Los estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'La Reforma Laboral'
+33 'La falta de recursos para los servicios públicos. Los recortes' 34 'Los bancos'
+35 'La subida de los impuestos' 36 'Los desahucios' 37 'El fraude fiscal'
+38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones' 41 'La Ley del aborto'
+42 'La subida de tarifas energéticas, crisis energética' 43 'El Ébola'
+44 'Los/as refugiados/as' 45 'La independencia de Cataluña'
+46 'La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política'
+47 'La emigración' 48 'Los problemas relacionados con los/as autónomos/as'
+49 'El modelo productivo español. La falta de inversión en industrias e I+D'
+50 'Lo que hacen los partidos políticos' 51 'Los problemas políticos en general'
+52 'Los extremismos'
+53 'Los peligros para la salud: COVID-19. El coronavirus. Falta de recursos suficientes para hacer frente a la pandemia'
+54 'Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro'
+55 'Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)'
+56 'La falta de confianza en los/las políticos/as y las instituciones'
+57 'La España vaciada, la despoblación'
+58 'Las desigualdades, incluida la de género, diferencias de clases, la pobreza'
+59 'Tener que estar enclaustrado/a en casa' 60 'Avituallamiento de víveres en el hogar'
+61 'Limitaciones en las relaciones sociales, familiares, amigos/as'
+62 'Consecuencias sobre el empleo derivados de la pandemia'
+63 'Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)'
+64 'Falta de movilidad, libertad' 65 'Aumento de la crispación social, revueltas sociales'
+66 'Los cambios de hábitos en mi vida cotidiana (no hacer vida normal, etc.)'
+67 'Falta claridad en las informaciones y medidas relacionadas con la COVID-19'
+68 'Uso de mascarillas y otras medidas de higiene'
+69 'Los problemas sobre la gestión de la vacunación, lentitud, retraso'
+70 'El funcionamiento de la democracia'
+71 'Crisis con Marruecos. Fronteras de Ceuta y Melilla'
+72 'Aumento de odio, violencia y agresiones homófobas'
+73 'Catástrofes naturales: crisis de la DANA'
+74 'Desabastecimiento, falta de materias primas y suministros'
+75 'Guerra de Ucrania y Rusia'
+76 'Política exterior y relaciones internacionales. Papel de España en el marco internacional'
+77 'Papel de los medios de comunicación y redes: desinformación, manipulación informativa, difusión de bulos'
+78 'Preocupación sobre la salud propia, de familiares y/o allegados/as'
+79 'La bajada de impuestos a los/as más ricos/as' 80 'El cambio climático'
+81 'La ocupación de viviendas' 82 'Los problemas relacionados con el agua, la sequía'
+83 'Uso, regulación y seguridad en tecnologías para los/as menores, adolescentes y jóvenes'
+84 'Los incendios' 90 'La gestión del Gobierno autonómico'
+91 'La relación del Gobierno central con la comunidad autónoma'
+93 'Abandono institucional de la comunidad autónoma'
+95 'Modelo de financiación de la comunidad autónoma'
+301 'La ciberseguridad: uso, delitos y regulación de nuevas tecnologías'
+451 'Ley de Amnistía' 491 'Los problemas derivados del turismo. Masificación'
+996 'Otras respuestas' 997 'Ninguno' 998 'N.S.' 999 'N.C.'
+/PPERSONAL2
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA'
+5 'Las infraestructuras' 6 'La sanidad' 7 'La vivienda'
+8 'La crisis económica, los problemas de índole económica'
+9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude'
+12 'Las pensiones' 13 'El mal comportamiento de los/as políticos/as'
+14 'Las guerras en general' 15 'La Administración de Justicia'
+16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia de género'
+20 'Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as jóvenes'
+21 'La crisis de valores' 22 'La educación' 23 'El medio ambiente'
+24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos'
+27 'Los problemas relacionados con la mujer' 28 'El terrorismo internacional'
+29 'Las preocupaciones y situaciones personales' 30 'Los estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'La Reforma Laboral'
+33 'La falta de recursos para los servicios públicos. Los recortes' 34 'Los bancos'
+35 'La subida de los impuestos' 36 'Los desahucios' 37 'El fraude fiscal'
+38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones' 41 'La Ley del aborto'
+42 'La subida de tarifas energéticas, crisis energética' 43 'El Ébola'
+44 'Los/as refugiados/as' 45 'La independencia de Cataluña'
+46 'La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política'
+47 'La emigración' 48 'Los problemas relacionados con los/as autónomos/as'
+49 'El modelo productivo español. La falta de inversión en industrias e I+D'
+50 'Lo que hacen los partidos políticos' 51 'Los problemas políticos en general'
+52 'Los extremismos'
+53 'Los peligros para la salud: COVID-19. El coronavirus. Falta de recursos suficientes para hacer frente a la pandemia'
+54 'Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro'
+55 'Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)'
+56 'La falta de confianza en los/las políticos/as y las instituciones'
+57 'La España vaciada, la despoblación'
+58 'Las desigualdades, incluida la de género, diferencias de clases, la pobreza'
+59 'Tener que estar enclaustrado/a en casa' 60 'Avituallamiento de víveres en el hogar'
+61 'Limitaciones en las relaciones sociales, familiares, amigos/as'
+62 'Consecuencias sobre el empleo derivados de la pandemia'
+63 'Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)'
+64 'Falta de movilidad, libertad' 65 'Aumento de la crispación social, revueltas sociales'
+66 'Los cambios de hábitos en mi vida cotidiana (no hacer vida normal, etc.)'
+67 'Falta claridad en las informaciones y medidas relacionadas con la COVID-19'
+68 'Uso de mascarillas y otras medidas de higiene'
+69 'Los problemas sobre la gestión de la vacunación, lentitud, retraso'
+70 'El funcionamiento de la democracia'
+71 'Crisis con Marruecos. Fronteras de Ceuta y Melilla'
+72 'Aumento de odio, violencia y agresiones homófobas'
+73 'Catástrofes naturales: crisis de la DANA'
+74 'Desabastecimiento, falta de materias primas y suministros'
+75 'Guerra de Ucrania y Rusia'
+76 'Política exterior y relaciones internacionales. Papel de España en el marco internacional'
+77 'Papel de los medios de comunicación y redes: desinformación, manipulación informativa, difusión de bulos'
+78 'Preocupación sobre la salud propia, de familiares y/o allegados/as'
+79 'La bajada de impuestos a los/as más ricos/as' 80 'El cambio climático'
+81 'La ocupación de viviendas' 82 'Los problemas relacionados con el agua, la sequía'
+83 'Uso, regulación y seguridad en tecnologías para los/as menores, adolescentes y jóvenes'
+84 'Los incendios' 90 'La gestión del Gobierno autonómico'
+91 'La relación del Gobierno central con la comunidad autónoma'
+93 'Abandono institucional de la comunidad autónoma'
+95 'Modelo de financiación de la comunidad autónoma'
+301 'La ciberseguridad: uso, delitos y regulación de nuevas tecnologías'
+451 'Ley de Amnistía' 491 'Los problemas derivados del turismo. Masificación'
+996 'Otras respuestas' 997 'Ninguno' 998 'N.S.' 999 'N.C.'
+/PPERSONAL3
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA'
+5 'Las infraestructuras' 6 'La sanidad' 7 'La vivienda'
+8 'La crisis económica, los problemas de índole económica'
+9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude'
+12 'Las pensiones' 13 'El mal comportamiento de los/as políticos/as'
+14 'Las guerras en general' 15 'La Administración de Justicia'
+16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia de género'
+20 'Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as jóvenes'
+21 'La crisis de valores' 22 'La educación' 23 'El medio ambiente'
+24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos'
+27 'Los problemas relacionados con la mujer' 28 'El terrorismo internacional'
+29 'Las preocupaciones y situaciones personales' 30 'Los estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'La Reforma Laboral'
+33 'La falta de recursos para los servicios públicos. Los recortes' 34 'Los bancos'
+35 'La subida de los impuestos' 36 'Los desahucios' 37 'El fraude fiscal'
+38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones' 41 'La Ley del aborto'
+42 'La subida de tarifas energéticas, crisis energética' 43 'El Ébola'
+44 'Los/as refugiados/as' 45 'La independencia de Cataluña'
+46 'La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política'
+47 'La emigración' 48 'Los problemas relacionados con los/as autónomos/as'
+49 'El modelo productivo español. La falta de inversión en industrias e I+D'
+50 'Lo que hacen los partidos políticos' 51 'Los problemas políticos en general'
+52 'Los extremismos'
+53 'Los peligros para la salud: COVID-19. El coronavirus. Falta de recursos suficientes para hacer frente a la pandemia'
+54 'Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro'
+55 'Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)'
+56 'La falta de confianza en los/las políticos/as y las instituciones'
+57 'La España vaciada, la despoblación'
+58 'Las desigualdades, incluida la de género, diferencias de clases, la pobreza'
+59 'Tener que estar enclaustrado/a en casa' 60 'Avituallamiento de víveres en el hogar'
+61 'Limitaciones en las relaciones sociales, familiares, amigos/as'
+62 'Consecuencias sobre el empleo derivados de la pandemia'
+63 'Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)'
+64 'Falta de movilidad, libertad' 65 'Aumento de la crispación social, revueltas sociales'
+66 'Los cambios de hábitos en mi vida cotidiana (no hacer vida normal, etc.)'
+67 'Falta claridad en las informaciones y medidas relacionadas con la COVID-19'
+68 'Uso de mascarillas y otras medidas de higiene'
+69 'Los problemas sobre la gestión de la vacunación, lentitud, retraso'
+70 'El funcionamiento de la democracia'
+71 'Crisis con Marruecos. Fronteras de Ceuta y Melilla'
+72 'Aumento de odio, violencia y agresiones homófobas'
+73 'Catástrofes naturales: crisis de la DANA'
+74 'Desabastecimiento, falta de materias primas y suministros'
+75 'Guerra de Ucrania y Rusia'
+76 'Política exterior y relaciones internacionales. Papel de España en el marco internacional'
+77 'Papel de los medios de comunicación y redes: desinformación, manipulación informativa, difusión de bulos'
+78 'Preocupación sobre la salud propia, de familiares y/o allegados/as'
+79 'La bajada de impuestos a los/as más ricos/as' 80 'El cambio climático'
+81 'La ocupación de viviendas' 82 'Los problemas relacionados con el agua, la sequía'
+83 'Uso, regulación y seguridad en tecnologías para los/as menores, adolescentes y jóvenes'
+84 'Los incendios' 90 'La gestión del Gobierno autonómico'
+91 'La relación del Gobierno central con la comunidad autónoma'
+93 'Abandono institucional de la comunidad autónoma'
+95 'Modelo de financiación de la comunidad autónoma'
+301 'La ciberseguridad: uso, delitos y regulación de nuevas tecnologías'
+451 'Ley de Amnistía' 491 'Los problemas derivados del turismo. Masificación'
+996 'Otras respuestas' 997 'Ninguno' 998 'N.S.' 999 'N.C.'
+/PREFPTE
+1 'Pedro Sánchez' 2 'Alberto Núñez Feijóo' 3 'Santiago Abascal' 4 'Yolanda Díaz'
+5 'Alberto Garzón' 6 'Inés Arrimadas' 7 'Íñigo Errejón' 8 'Isabel Díaz Ayuso'
+9 'Irene Montero' 10 'Ione Belarra' 11 'Pablo Iglesias' 12 'Alvise Pérez'
+13 'Gabriel Rufián' 14 'Juan Manuel Moreno Bonilla' 15 'Emiliano García-Page' 96 'Otro/a'
+97 'Ninguno/a de ellos/as' 98 'N.S.' 99 'N.C.'
+/PROBVOTO
+0 '0 Con toda seguridad no iría a votar' 10 '10 Con toda seguridad, iría a votar'
+98 'N.S.' 99 'N.C.'
+/INTENCIONG
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 8 'Podemos' 9 'IU'
+10 'Los Verdes' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+15 'Partido Libertario' 17 'Partido Feminista de España' 18 'UPyD' 21 'Sumar'
+27 'Frente Obrero' 28 'Se Acabó la Fiesta' 29 'Coalición de izquierdas' 30 'Frente Amplio'
+101 'Adelante Andalucía' 203 'CHA' 503 'CCa' 506 'Drago Canarias Verdes' 601 'PRC'
+801 'UPL' 802 'Soria Ya' 808 'España Vaciada' 901 'ERC' 902 'Junts' 904 'CUP' 907 'CDC'
+912 'Comuns Sumar' 915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG' 1301 'Más Madrid'
+1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu' 1701 'Partido Riojano'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'No votaría'
+9998 'No sabe todavía' 9999 'N.C.'
+/INTENCIONGALTER
+1 'PSOE' 2 'PP' 3 'VOX' 5 'Ciudadanos' 6 'PACMA' 8 'Podemos' 9 'IU' 10 'Los Verdes'
+12 'Falange Española de las JONS' 13 'Escaños en Blanco' 16 'Recortes Cero' 19 'PCPE'
+21 'Sumar' 25 'Por un Mundo más Justo (M+J)' 27 'Frente Obrero' 28 'Se Acabó la Fiesta'
+29 'Coalición de izquierdas' 30 'Frente Amplio' 101 'Adelante Andalucía' 201 'PAR'
+202 'Teruel Existe' 203 'CHA' 401 'MÉS (PSM-Entesa)' 502 'Nueva Canarias' 503 'CCa'
+601 'PRC' 803 'Por Ávila' 901 'ERC' 902 'Junts' 904 'CUP' 912 'Comuns Sumar'
+915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG' 1301 'Más Madrid' 1501 'UPN'
+1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu' 1604 'Elkarrekin Podemos'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo'
+9993 '(NO LEER) No votaría a ningún otro partido (cita el mismo partido)'
+9997 'No votaría' 9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/SIMPATIA
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País'
+8 'Podemos' 9 'IU' 12 'Falange Española de las JONS' 15 'Partido Libertario' 21 'Sumar'
+27 'Frente Obrero' 28 'Se Acabó la Fiesta' 29 'Coalición de izquierdas' 30 'Frente Amplio'
+101 'Adelante Andalucía' 103 'Por Andalucía' 202 'Teruel Existe' 203 'CHA'
+401 'MÉS (PSM-Entesa)' 503 'CCa' 601 'PRC' 802 'Soria Ya' 901 'ERC' 902 'Junts'
+903 'En Comú Podem' 904 'CUP' 915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG'
+1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+8995 'Otro partido' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/LIDERESCONOCE_1
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_2
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_3
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_4
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/VALORALIDERES_1
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALORALIDERES_2
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALORALIDERES_3
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALORALIDERES_4
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/CONFIANZAPTE
+1 'Mucha confianza' 2 'Bastante confianza' 3 'Poca confianza' 4 'Ninguna confianza'
+8 'N.S.' 9 'N.C.' 0 'N.P.'
+/CONFIANZAOPOSIC
+1 'Mucha confianza' 2 'Bastante confianza' 3 'Poca confianza' 4 'Ninguna confianza'
+8 'N.S.' 9 'N.C.' 0 'N.P.'
+/CONOMINIS_1
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_2
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_3
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_4
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_5
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_6
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_7
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_8
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_9
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_10
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_11
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_12
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_13
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_14
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_15
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_16
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_17
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_18
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_19
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_20
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_21
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/CONOMINIS_22
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/VALMINIS_1
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_2
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_3
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_4
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_5
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_6
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_7
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_8
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_9
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_10
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_11
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_12
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_13
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_14
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_15
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_16
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_17
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_18
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_19
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_20
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_21
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/VALMINIS_22
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/PARTICIPACIONG
+1 'Votó' 2 'No votó' 3 'No tenía edad para votar' 4 'No tenía derecho a voto' 8 'N.R.'
+9 'N.C.'
+/RECUVOTOG
+1 'PSOE' 2 'PP' 3 'VOX' 6 'PACMA' 21 'Sumar' 503 'CCa' 901 'ERC' 902 'Junts' 1201 'BNG'
+1501 'UPN' 1601 'EAJ-PNV' 1602 'EH Bildu' 8995 'Otros partidos' 8996 'En blanco'
+9977 'Voto nulo' 9998 'N.R.' 9999 'N.C.' 0 'N.P.'
+/VOTOIGUAL
+1 'Sí' 2 'No' 3 '(NO LEER) No votó en 2023' 8 'N.S.' 9 'N.C.' 0 'N.P.'
+/CERCANIA
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País'
+8 'Podemos' 9 'IU' 10 'Los Verdes' 11 'EQUO' 12 'Falange Española de las JONS'
+13 'Escaños en Blanco' 15 'Partido Libertario' 18 'UPyD' 19 'PCPE' 21 'Sumar'
+27 'Frente Obrero' 28 'Se Acabó la Fiesta' 29 'Coalición de izquierdas' 30 'Frente Amplio'
+101 'Adelante Andalucía' 103 'Por Andalucía' 203 'CHA' 401 'MÉS (PSM-Entesa)'
+502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+506 'Drago Canarias Verdes' 601 'PRC' 802 'Soria Ya' 901 'ERC' 902 'Junts'
+903 'En Comú Podem' 904 'CUP' 912 'Comuns Sumar' 915 'Aliança Catalana' 1001 'Compromís'
+1201 'BNG' 1202 'En Común-Unidas Podemos' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai'
+1601 'EAJ-PNV' 1602 'EH Bildu' 8995 'Otro partido' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.'
+/CERCANIAR2
+1 'PSOE' 2 'PP' 3 'VOX' 5 'Ciudadanos' 6 'PACMA' 8 'Podemos' 9 'IU' 21 'Sumar'
+27 'Frente Obrero' 28 'Se Acabó la Fiesta' 101 'Adelante Andalucía' 901 'ERC' 902 'Junts'
+915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG' 1601 'EAJ-PNV' 1602 'EH Bildu'
+8995 'Otro partido' 0 'N.P.'
+/FIDEVOTO
+1 'Votan siempre por el mismo partido' 2 'Por lo general suele votar por el mismo partido'
+3 'Según lo que más le convenza en ese momento votan por un partido u otro o no votan'
+4 '(NO LEER) Votan en blanco o nulo' 5 '(NO LEER) No suelen votar'
+6 '(NO LEER) Es la primera vez que votan' 8 'N.S.' 9 'N.C.'
+/MVOTO
+1 'Lo decide mucho antes del inicio de la campaña electoral'
+2 'Lo decide al comienzo de la campaña electoral'
+3 'Lo decide durante la última semana de la campaña electoral'
+4 'Lo decide durante la jornada de reflexión, la víspera de las elecciones'
+5 'Lo decide el mismo día de las elecciones'
+6 '(NO LEER) Aún no ha votado en ningunas elecciones' 8 'N.S.' 9 'N.C.'
+/INTENCIONA
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 8 'Podemos' 9 'IU'
+10 'Los Verdes' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+15 'Partido Libertario' 19 'PCPE' 21 'Sumar' 27 'Frente Obrero' 28 'Se Acabó la Fiesta'
+29 'Coalición de izquierdas' 30 'Frente Amplio' 101 'Adelante Andalucía'
+102 'Jaén Merece Más' 103 'Por Andalucía' 201 'PAR' 202 'Teruel Existe' 203 'CHA'
+301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 502 'Nueva Canarias' 503 'CCa'
+504 'PNC (Partido Nacionalista Canario)' 506 'Drago Canarias Verdes' 601 'PRC' 801 'UPL'
+802 'Soria Ya' 803 'Por Ávila' 814 'Valladolid Toma la Palabra'
+817 'Ahora Decide-España Vaciada' 901 'ERC' 902 'Junts' 904 'CUP' 912 'Comuns Sumar'
+915 'Aliança Catalana' 916 'Alhora' 1001 'Compromís' 1102 'JUNTOS-LEVANTA' 1201 'BNG'
+1212 'Democracia Ourensana' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV'
+1602 'EH Bildu' 1701 'Partido Riojano' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'No votaría' 9998 'No sabe todavía' 9999 'N.C.'
+/ESCIDEOL
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/ESCUELA
+1 'No, es analfabeto/a' 2 'No, pero sabe leer y escribir' 3 'Sí, ha ido a la escuela'
+9 'N.C.'
+/NIVELESTENTREV
+1 'Menos de 5 años de escolarización o primaria incompleta '
+2 'Educación Primaria (Educación Primaria de LOGSE, 5º curso de EGB, enseñanza primaria antigua) '
+3 'FP Básica (FPB). Cualificación profesional grado inicial (FP grado inicial). PCPI (Programas de Cualificación Profesiona'+'l Inicial, que no precisan de titulación académica de la primera etapa de secundaria para su realización). Programas de '+'Garantía Social '
+4 'Educación secundaria (ESO, EGB. Graduado Escolar. Certificado de Escolaridad, Bachillerato Elemental) '
+5 'FP de Grado Medio (ciclo/módulo formativo de FP (grado medio), de Artes Plásticas y Diseño, Música y Danza, enseñanzas d'+'eportivas, FP I, Bachiller Laboral Elemental. Oficialía Industrial; Bachillerato Comercial) '
+6 'Bachillerato (Bachillerato LOGSE, BUP, Bachillerato Superior (6º), Bachillerato Universitario (7º), incluidos COU y PREU'+') '
+7 'FP de Grado Superior (ciclo/módulo formativo de FP (grado superior) de Artes Plásticas, Diseño, Música y Danza, Deporte,'+' FP II, Bachillerato Laboral Superior, Maestría industrial, perito/a mercantil; Secretariado de 2º grado; Grado Medio co'+'nservatorio) '
+8 'Arquitectura/Ingeniería Técnica (aparejador/a; peritos/as) '
+9 'Diplomatura (ATENCIÓN: sólo diplomaturas oficiales, no codificar aquí los tres primeros años de una licenciatura o grado'+' con mayor duración) '
+10 'Grado (estudios de grado, enseñanzas artísticas equivalentes (desde 2006)) '
+11 'Licenciatura (titulaciones con equivalencia oficial: 2º ciclo INEF; Danza y Arte Dramático (desde 1992); Grado Superior '+'de Música) '
+12 'Arquitectura/Ingeniería'
+13 'Máster oficial universitario (especialidades médicas o equivalente) ' 14 'Doctorado'
+15 'Títulos propios de posgrado (máster no oficial, etc.) ' 16 'Otros estudios '
+98 'N.S./N.R. ' 99 'N.C.' 0 'N.P.'
+/RELIGION
+1 'Católico/a practicante' 2 'Católico/a no practicante' 3 'Creyente de otra religión'
+4 'Agnóstico/a' 5 'Indiferente, no creyente' 6 'Ateo/a' 9 'N.C.'
+/PRACTICARELIG6
+1 'Nunca' 2 'Casi nunca' 3 'Varias veces al año' 4 'Dos o tres veces al mes'
+5 'Todos los domingos y festivos' 6 'Varias veces a la semana' 9 'N.C.' 0 'N.P.'
+/ECIVIL
+1 'Casado/a' 2 'Soltero/a' 3 'Viudo/a' 4 'Separado/a' 5 'Divorciado/a' 9 'N.C.'
+/SITLAB
+1 'Trabaja' 2 'Jubilado/a o pensionista (anteriormente ha trabajado)'
+3 'Pensionista (anteriormente no ha trabajado)' 4 'En paro y ha trabajado antes'
+5 'En paro y busca su primer empleo' 6 'Estudiante' 7 'Trabajo doméstico no remunerado'
+8 'Otra situación' 9 'N.C.'
+/RELALAB
+1 'Asalariado/a por cuenta ajena' 2 'Empresario/a o profesional con asalariados/as'
+3 'Profesional o trabajador/a autónomo/a (sin asalariados/as)'
+4 'Ayuda familiar (sin remuneración reglamentada en la empresa o negocio de un/a familiar)'
+5 'Miembro de una cooperativa' 6 'Otra situación' 9 'N.C.' 0 'N.P.'
+/CNO11
+1 'Directores/as y gerentes' 2 'Profesionales, científicos/as e intelectuales'
+3 'Técnicos/as y profesionales de nivel medio' 4 'Personal de apoyo administrativo'
+5 'Trabajadores/as de los servicios y vendedores/as de comercios y mercados'
+6 'Agricultores/as y trabajadores/as cualificados/as agropecuarios, forestales y pesqueros/as'
+7 'Oficiales/as, operarios/as, artesanos/as y trabajadores/as de artes mecánicas y de otros oficios'
+8 'Operadores/as de instalaciones y máquinas y ensambladores/as'
+9 'Ocupaciones elementales' 10 'Ocupaciones militares y cuerpos policiales' 11 'Otra/o'
+99 'N.C.' 0 'N.P.'
+/INGRESHOG
+1 'Más de 5.000 €' 2 'De 3.901 a 5.000 €' 3 'De 2.701 a 3.900 €' 4 'De 1.801 a 2.700 €'
+5 'De 1.100 a 1.800 €' 6 'Menos de 1.100 €' 8 'N.S.' 9 'N.C.'
+/CLASESOCIAL
+1 'Clase alta ' 2 'Clase media-alta ' 3 'Clase media-media ' 4 'Clase media-baja '
+5 'Clase trabajadora/obrera ' 12 'Clase baja ' 6 'Clase pobre ' 7 'Infraclase'
+8 'Proletariado' 9 'A los/as de abajo ' 10 'Excluidos/as' 11 'A la gente común '
+96 'Otras' 97 'No cree en las clases ' 98 'No sabe, duda ' 99 'N.C.'
+/SINCERIDAD
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.'
+/V2_1
+1 'Sí' 2 'No' 8 'N.S.'
+/V2_2
+1 'Sí' 2 'No' 8 'N.S.'
+/V2_3
+1 'Sí' 2 'No' 8 'N.S.'
+/V3
+1 'Sí' 2 'No' 8 'N.S.'
+/IA_I501
+0 'No procede'
+/IA_I502
+0 'No procede'
+/IA_I503
+0 'No procede'
+/IA_I504
+0 'No procede'
+/IA_I505
+0 'No procede'
+/IA_I506
+0 'No procede'
+/IA_I507
+0 'No procede'
+/IA_I508
+0 'No procede'
+/IA_I509
+0 'No procede'
+/IA_I510
+0 'No procede'
+/IA_I511
+0 'No' 1 'Sí'
+/IA_I512
+0 'No' 1 'Sí'
+/IA_I513
+0 'No' 1 'Sí'
+/IA_I514
+0 'No' 1 'Sí'
+/IA_I515
+0 'No' 1 'Sí'
+/IA_I516
+0 'No' 1 'Sí'
+/IA_I517
+0 'No' 1 'Sí'
+/IA_I518
+0 'No' 1 'Sí'
+/IA_I519
+0 'No' 1 'Sí'
+/IA_I520
+0 'No' 1 'Sí'
+/IA_I521
+0 'No' 1 'Sí'
+/IA_I522
+0 'No procede'
+/IA_I523
+0 'No procede'
+/IA_I524
+0 'No procede'
+/IA_I525
+0 'No procede'
+/IA_I526
+0 'No procede'
+/IA_I528
+0 'No procede'
+/IA_I529
+0 'No procede'
+/IA_I530
+0 'No procede'
+/IA_I531
+0 'No procede'
+/IA_I532
+0 'No' 1 'Sí'
+/IA_I533
+0 'No' 1 'Sí'
+/IA_I534
+0 'No'
+/IA_I535
+0 'No'
+/IA_I536
+0 'No'
+/IA_I537
+0 'No'
+/IA_I538
+0 'No'
+/IA_I539
+0 'No'
+/IA_I540
+0 'No'
+/IA_I541
+0 'No'
+/IA_I542
+0 'No'
+/IA_I543
+0 'No'
+/IA_OBS1
+0 'No' 1 'Sí'
+/IA_OBS2
+0 'No' 1 'Sí'
+/IA_E1_DIA
+99 'N.C.'
+/IA_E1_MES
+1 'Enero  ' 2 'Febrero  ' 3 'Marzo  ' 4 'Abril  ' 5 'Mayo  ' 6 'Junio  ' 7 'Julio  '
+8 'Agosto  ' 9 'Septiembre  ' 10 'Octubre  ' 11 'Noviembre    ' 12 'Diciembre  ' 99 'N.C.'
+/IA_E1_ANYO
+26 '2026'
+/IA_E2
+1 'Lunes' 2 'Martes' 3 'Miércoles' 4 'Jueves' 5 'Viernes' 6 'Sábado' 7 'Domingo'
+9 'No consta'
+/IA_E4
+1 'Mañana (9-12)' 2 'Mediodía (12-16)' 3 'Tarde (16-20)' 4 'Noche (20-22)' 5 'Otra (22-9)'
+/IA_VALIDA
+0 'No' 1 'Sí'
+/IA_APLAZADA
+0 'No' 1 'Sí'
+/IA_MODIFICADA
+0 'No' 1 'Sí'
+/IA_SUPERVISADA
+0 'No' 1 'Sí'
+/IA_C2
+1 'Entrevista no supervisada' 2 'Supervisión telefónica' 3 'Supervisión personal'
+4 'Supervisión telefónica y personal' 5 'Supervisión directa'
+6 'Supervisión de audio (monitorización)'
+/IA_C2A
+1 'Entrevista correcta' 2 'Entrevista incorrecta' 3 'No se ha establecido contacto'
+/IA_C2B_26
+1 'No hay grabación' 0 'No'
+/IA_C2B_27
+1 'No realizada a la persona de la que se recogen los datos' 0 'No'
+/IA_C2B_28
+1 'No verifica o graba correctamente el sexo' 0 'No'
+/IA_C2B_29
+1 'No verifica o graba correctamente la edad' 0 'No'
+/IA_C2B_30
+1 'No verifica correctamente los valores de cuota distintos a sexo y edad' 0 'No'
+/IA_C2B_31
+1 'No respeta las normas de selección' 0 'No'
+/IA_C2B_32
+1 'No se realiza en un teléfono personal /domicilio' 0 'No'
+/IA_C2B_33
+1 'No lee el protocolo de inicio o fin de la encuesta' 0 'No'
+/IA_C2B_34
+1 'No lee literalmente el protocolo de protección de datos' 0 'No'
+/IA_C2B_35
+1 'No formula todas las preguntas' 0 'No'
+/IA_C2B_36
+1 'Entrevista interrumpida y autocompletada' 0 'No'
+/IA_C2B_37
+1 'No aplica el cuestionario en el idioma en que fue diseñado' 0 'No'
+/IA_C2B_38
+1 'No lee literalmente las preguntas y/o las opciones de respuesta' 0 'No'
+/IA_C2B_39
+1 'No aplica el cuestionario sin inducir la respuesta' 0 'No'
+/IA_C2B_40
+1 'No aplica la instrucción NO LEER en las opciones de respuesta donde se indica' 0 'No'
+/IA_C2B_41
+1 'No codifica correctamente las respuestas' 0 'No'
+/IA_C2B_42
+1 'No aplica correctamente las preguntas abiertas' 0 'No'
+/IA_C2B_43
+1 'No aplica correctamente las preguntas de respuesta múltiple' 0 'No'
+/IA_C2B_44
+1 'No recoge correctamente las respuestas que no requieren codificación' 0 'No'
+/IA_C2B_45
+1 'No recoge fielmente las respuestas espontáneas' 0 'No'
+/IA_C3
+1 'Entrevista válida' 2 'Entrevista anulada'
+/IA_C4
+0 'Anonimizado'
+/PREFPTER
+1 'Pedro Sánchez' 2 'Alberto Núñez Feijóo' 3 'Santiago Abascal' 4 'Yolanda Díaz'
+5 'Alberto Garzón' 6 'Inés Arrimadas' 7 'Íñigo Errejón' 8 'Isabel Díaz Ayuso'
+9 'Irene Montero' 10 'Ione Belarra' 11 'Pablo Iglesias' 12 'Alvise Pérez'
+13 'Gabriel Rufián' 14 'Juan Manuel Moreno Bonilla' 15 'Emiliano García-Page' 96 'Otro/a'
+97 'Ninguno/a de ellos/as' 98 'N.S.' 99 'N.C.'
+/PREFPTER2
+1 'Pedro Sánchez' 2 'Alberto Núñez Feijóo' 3 'Santiago Abascal' 4 'Yolanda Díaz'
+5 'Alberto Garzón' 6 'Inés Arrimadas' 7 'Íñigo Errejón' 8 'Isabel Díaz Ayuso'
+9 'Irene Montero' 10 'Ione Belarra' 11 'Pablo Iglesias' 12 'Alvise Pérez'
+13 'Gabriel Rufián' 14 'Juan Manuel Moreno Bonilla' 15 'Emiliano García-Page' 96 'Otro/a'
+97 'Ninguno/a de ellos/as' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/INTENCIONGR
+1 'PSOE' 2 'PP' 3 'VOX' 6 'PACMA' 8 'Podemos' 21 'Sumar' 28 'Se Acabó la Fiesta'
+29 'Coalición de izquierdas' 101 'Adelante Andalucía' 503 'CCa' 901 'ERC' 902 'Junts'
+1201 'BNG' 1501 'UPN' 1601 'EAJ-PNV' 1602 'EH Bildu' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'No votaría' 9998 'No sabe todavía' 9999 'N.C.'
+/INTENCIONGALTERR
+1 'PSOE' 2 'PP' 3 'VOX' 6 'PACMA' 8 'Podemos' 21 'Sumar' 27 'Frente Obrero'
+28 'Se Acabó la Fiesta' 29 'Coalición de izquierdas' 101 'Adelante Andalucía' 503 'CCa'
+901 'ERC' 902 'Junts' 1201 'BNG' 1501 'UPN' 1601 'EAJ-PNV' 1602 'EH Bildu'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo'
+9993 '(NO LEER) No votaría a ningún otro partido (cita el mismo partido)'
+9997 'No votaría' 9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/SIMPATIAR
+1 'PSOE' 2 'PP' 3 'VOX' 5 'Ciudadanos' 6 'PACMA' 8 'Podemos' 9 'IU' 21 'Sumar'
+28 'Se Acabó la Fiesta' 101 'Adelante Andalucía' 503 'CCa' 901 'ERC' 902 'Junts'
+915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG' 8995 'Otro partido' 9997 'Ninguno'
+9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/VOTOSIMG
+1 'PSOE' 2 'PP' 3 'VOX' 21 'Sumar' 8 'Podemos' 901 'ERC' 902 'Junts' 1602 'EH Bildu'
+1601 'EAJ-PNV' 1201 'BNG' 503 'CCa' 1501 'UPN' 28 'Se Acabó la Fiesta' 6 'PACMA'
+29 'Coalición de izquierdas' 30 'Frente Amplio' 101 'Adelante Andalucía'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Ninguno' 9998 'N.S.'
+9999 'N.C.'
+/VOTOSIMGR
+1 'PSOE' 2 'PP' 3 'VOX' 21 'Sumar' 30 'Frente Amplio' 8 'Podemos' 901 'ERC' 902 'Junts'
+1602 'EH Bildu' 1601 'EAJ-PNV' 1201 'BNG' 503 'CCa' 1501 'UPN' 28 'Se Acabó la Fiesta'
+6 'PACMA' 101 'Adelante Andalucía' 29 'Coalición de izquierdas' 8995 'Otro partido'
+0 'N.P.'
+/RECUVOTOGR
+2 'PP' 1 'PSOE' 3 'VOX' 21 'Sumar' 901 'ERC' 902 'Junts' 1602 'EH Bildu' 1601 'EAJ-PNV'
+1201 'BNG' 503 'CCa' 1501 'UPN' 6 'PACMA' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9998 'N.R.' 9999 'N.C.' 0 'N.P.'
+/RECUERDO
+2 'PP' 1 'PSOE' 3 'VOX' 21 'Sumar' 901 'ERC' 902 'Junts' 1602 'EH Bildu' 1601 'EAJ-PNV'
+1201 'BNG' 503 'CCa' 1501 'UPN' 6 'PACMA' 8995 'Otro partido' 8996 'En blanco' 9977 'Nulo'
+9997 'No votó' 9995 'No tenía edad' 9996 'No tenía derecho a voto' 9998 'N.R.' 9999 'N.C.'
+/CERCANIAR
+1 'PSOE' 2 'PP' 3 'VOX' 5 'Ciudadanos' 6 'PACMA' 8 'Podemos' 9 'IU' 21 'Sumar'
+27 'Frente Obrero' 28 'Se Acabó la Fiesta' 101 'Adelante Andalucía' 901 'ERC' 902 'Junts'
+915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG' 1601 'EAJ-PNV' 1602 'EH Bildu'
+8995 'Otro partido' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.'
+/INTENCIONAR
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 6 'PACMA' 8 'Podemos' 9 'IU' 21 'Sumar'
+28 'Se Acabó la Fiesta' 101 'Adelante Andalucía' 203 'CHA' 503 'CCa' 901 'ERC' 902 'Junts'
+904 'CUP' 912 'Comuns Sumar' 915 'Aliança Catalana' 1001 'Compromís' 1201 'BNG'
+1301 'Más Madrid' 1501 'UPN' 1601 'EAJ-PNV' 1602 'EH Bildu' 8995 'Otro partido'
+8996 'En blanco' 9977 'Voto nulo' 9997 'No votaría' 9998 'No sabe todavía' 9999 'N.C.'
+/ESTUDIOS
+1 'Sin estudios' 2 'Primaria' 3 'Secundaria 1ª etapa' 4 'Secundaria 2ª etapa' 5 'F.P.'
+6 'Superiores' 7 'Otros' 9 'N.C.'
+/CNO11R
+1 'Directores/as y gerentes' 2 'Profesionales, científicos/as e intelectuales'
+3 'Técnicos/as y profesionales de nivel medio' 4 'Personal de apoyo administrativo'
+5 'Trabajadores/as de los servicios y vendedores/as de comercios y mercados'
+6 'Agricultores/as y trabajadores/as agropecuarios/as, forestales y pesqueros/as'
+7 'Oficiales/as, operarios/as y artesanos/as'
+8 'Operadores/as de instalaciones y máquinas y ensambladores/as'
+9 'Ocupaciones elementales' 10 'Ocupaciones militares y cuerpos policiales'
+11 'Otra ocupación' 12 'Jubilado o pensionista (anteriormente ha trabajado)'
+13 'Estudiante' 14 'Trabajo doméstico no remunerado' 15 'Otra situación inactiva'
+16 'Parados/as' 99 'N.C.'
+/CLASESUB
+1 'Clase alta y media alta' 2 'Clase media-media' 3 'Clase media-baja'
+4 'Clase trabajadora/obrera/proletariado' 5 'Clase baja/pobre' 6 'Otras' 8 'N.S.' 9 'N.C.'
+/PESO
+0,09170 '0,0917' 0,09700 '0,097' 0,11870 '0,1187' 0,13830 '0,1383' 0,14640 '0,1464'
+0,17780 '0,1778' 0,21410 '0,2141' 0,22410 '0,2241' 0,23770 '0,2377' 0,23840 '0,2384'
+0,31800 '0,318' 0,32050 '0,3205' 0,32990 '0,3299' 0,33660 '0,3366' 0,33780 '0,3378'
+0,35410 '0,3541' 0,35460 '0,3546' 0,37510 '0,3751' 0,38380 '0,3838' 0,39780 '0,3978'
+0,40160 '0,4016' 0,40410 '0,4041' 0,41280 '0,4128' 0,43220 '0,4322' 0,43330 '0,4333'
+0,43540 '0,4354' 0,44330 '0,4433' 0,44460 '0,4446' 0,45370 '0,4537' 0,45670 '0,4567'
+0,45770 '0,4577' 0,46250 '0,4625' 0,46630 '0,4663' 0,48310 '0,4831' 0,48480 '0,4848'
+0,48480 '0,4848' 0,48530 '0,4853' 0,48720 '0,4872' 0,48840 '0,4884' 0,48860 '0,4886'
+0,49580 '0,4958' 0,49960 '0,4996' 0,50130 '0,5013' 0,50670 '0,5067' 0,52290 '0,5229'
+0,52290 '0,5229' 0,52450 '0,5245' 0,52670 '0,5267' 0,52770 '0,5277' 0,53340 '0,5334'
+0,53440 '0,5344' 0,54310 '0,5431' 0,54330 '0,5433' 0,54780 '0,5478' 0,54950 '0,5495'
+0,55290 '0,5529' 0,55380 '0,5538' 0,55600 '0,556' 0,55880 '0,5588' 0,55960 '0,5596'
+0,55960 '0,5596' 0,57350 '0,5735' 0,58140 '0,5814' 0,58420 '0,5842' 0,58460 '0,5846'
+0,59080 '0,5908' 0,59320 '0,5932' 0,59690 '0,5969' 0,60120 '0,6012' 0,60670 '0,6067'
+0,61100 '0,611' 0,61910 '0,6191' 0,62660 '0,6266' 0,63150 '0,6315' 0,64960 '0,6496'
+0,65170 '0,6517' 0,65360 '0,6536' 0,65530 '0,6553' 0,65700 '0,657' 0,65990 '0,6599'
+0,66300 '0,663' 0,66940 '0,6694' 0,67320 '0,6732' 0,68440 '0,6844' 0,68970 '0,6897'
+0,69000 '0,69' 0,70810 '0,7081' 0,71240 '0,7124' 0,71990 '0,7199' 0,73100 '0,731'
+0,73620 '0,7362' 0,73720 '0,7372' 0,73920 '0,7392' 0,74100 '0,741' 0,74400 '0,744'
+0,75370 '0,7537' 0,75620 '0,7562' 0,75820 '0,7582' 0,76180 '0,7618' 0,76830 '0,7683'
+0,77710 '0,7771' 0,78420 '0,7842' 0,79780 '0,7978' 0,80120 '0,8012' 0,81670 '0,8167'
+0,82420 '0,8242' 0,82730 '0,8273' 0,83030 '0,8303' 0,83090 '0,8309' 0,83700 '0,837'
+0,84620 '0,8462' 0,84810 '0,8481' 0,85140 '0,8514' 0,87000 '0,87' 0,89280 '0,8928'
+0,89930 '0,8993' 0,92330 '0,9233' 0,94300 '0,943' 0,95690 '0,9569' 1,02400 '1,024'
+1,05240 '1,0524' 1,05390 '1,0539' 1,07660 '1,0766' 1,20610 '1,2061' 1,21260 '1,2126'
+1,22740 '1,2274' 1,22920 '1,2292' 1,23060 '1,2306' 1,23680 '1,2368' 1,24870 '1,2487'
+1,26550 '1,2655' 1,28750 '1,2875' 1,37320 '1,3732' 1,39970 '1,3997' 1,44420 '1,4442'
+1,44840 '1,4484' 1,45990 '1,4599' 1,47800 '1,478' 1,49340 '1,4934' 1,51750 '1,5175'
+1,52760 '1,5276' 1,56550 '1,5655' 1,64790 '1,6479' 1,70440 '1,7044' 1,72410 '1,7241'
+1,79210 '1,7921' 1,81480 '1,8148' 1,84320 '1,8432' 1,84510 '1,8451' 1,86630 '1,8663'
+1,89510 '1,8951' 1,94600 '1,946' 1,98090 '1,9809' 2,00000 '2,0' 2,04340 '2,0434'
+2,07640 '2,0764' 2,14010 '2,1401' 2,15470 '2,1547' 2,25280 '2,2528' 2,33550 '2,3355'
+2,37760 '2,3776' 2,41290 '2,4129' 2,48630 '2,4863' 2,50480 '2,5048' 2,58020 '2,5802'
+2,58910 '2,5891' 2,59500 '2,595' 2,73230 '2,7323' 2,77380 '2,7738' 2,78910 '2,7891'
+2,81990 '2,8199' 2,92640 '2,9264' 2,99040 '2,9904' 3,02570 '3,0257' 3,02690 '3,0269'
+3,03990 '3,0399' 3,04650 '3,0465' 3,28590 '3,2859' 3,29170 '3,2917' 3,37330 '3,3733'
+3,38570 '3,3857' 3,69180 '3,6918' 3,70710 '3,7071' 3,98310 '3,9831' 3,99910 '3,9991'
+4,31300 '4,313' 4,39380 '4,3938' 4,42200 '4,422' 4,62960 '4,6296' 4,82520 '4,8252'
+4,92320 '4,9232' 5,19370 '5,1937' 5,22630 '5,2263' 5,25940 '5,2594' 5,86790 '5,8679'
+6,35690 '6,3569' 7,00140 '7,0014' 7,03530 '7,0353' 7,24360 '7,2436' 9,32700 '9,327'
+11,00040 '11,0004'
+/PESOCCAA
+0,62400 '0,624' 0,70130 '0,7013' 0,72280 '0,7228' 0,72900 '0,729' 0,72970 '0,7297'
+0,73760 '0,7376' 0,75950 '0,7595' 0,76750 '0,7675' 0,76970 '0,7697' 0,77180 '0,7718'
+0,77590 '0,7759' 0,77600 '0,776' 0,77870 '0,7787' 0,79180 '0,7918' 0,79900 '0,799'
+0,80370 '0,8037' 0,81030 '0,8103' 0,81530 '0,8153' 0,82130 '0,8213' 0,82190 '0,8219'
+0,82270 '0,8227' 0,83390 '0,8339' 0,83560 '0,8356' 0,83830 '0,8383' 0,84000 '0,84'
+0,85230 '0,8523' 0,85620 '0,8562' 0,86200 '0,862' 0,86210 '0,8621' 0,87410 '0,8741'
+0,89430 '0,8943' 0,90290 '0,9029' 0,92060 '0,9206' 0,92240 '0,9224' 0,92720 '0,9272'
+0,94310 '0,9431' 0,94880 '0,9488' 0,95100 '0,951' 0,96570 '0,9657' 0,96920 '0,9692'
+0,97190 '0,9719' 0,99590 '0,9959' 1,01020 '1,0102' 1,01570 '1,0157' 1,02520 '1,0252'
+1,02980 '1,0298' 1,04280 '1,0428' 1,04480 '1,0448' 1,04780 '1,0478' 1,04940 '1,0494'
+1,05360 '1,0536' 1,06880 '1,0688' 1,07030 '1,0703' 1,08670 '1,0867' 1,12680 '1,1268'
+1,14550 '1,1455' 1,14680 '1,1468' 1,16120 '1,1612' 1,16130 '1,1613' 1,24160 '1,2416'
+1,25710 '1,2571' 1,27520 '1,2752' 1,40950 '1,4095' 1,44870 '1,4487' 1,47960 '1,4796'
+1,58440 '1,5844' 1,62250 '1,6225' 1,77790 '1,7779' 1,81730 '1,8173' 1,91730 '1,9173'
+2,04950 '2,0495' 2,08960 '2,0896' 2,25250 '2,2525' 2,30770 '2,3077' 2,31300 '2,313'
+.
+EXECUTE.
+
+MISSING VALUES
+PAISNAC2 (0) P2 (0) P3 (0) P4A (0) INTENCIONGALTER (0) SIMPATIA (0) VALORALIDERES_1 (0)
+VALORALIDERES_2 (0) VALORALIDERES_3 (0) VALORALIDERES_4 (0) CONFIANZAPTE (0)
+CONFIANZAOPOSIC (0) VALMINIS_1 (0) VALMINIS_2 (0) VALMINIS_3 (0) VALMINIS_4 (0)
+VALMINIS_5 (0) VALMINIS_6 (0) VALMINIS_7 (0) VALMINIS_8 (0) VALMINIS_9 (0) VALMINIS_10 (0)
+VALMINIS_11 (0) VALMINIS_12 (0) VALMINIS_13 (0) VALMINIS_14 (0) VALMINIS_15 (0)
+VALMINIS_16 (0) VALMINIS_17 (0) VALMINIS_18 (0) VALMINIS_19 (0) VALMINIS_20 (0)
+VALMINIS_21 (0) VALMINIS_22 (0) RECUVOTOG (0) VOTOIGUAL (0) CERCANIAR2 (0)
+NIVELESTENTREV (0) PRACTICARELIG6 (0) RELALAB (0) CNO11 (0) PREFPTER2 (0)
+INTENCIONGALTERR (0) SIMPATIAR (0) VOTOSIMGR (0) RECUVOTOGR (0).
+EXECUTE.
+WEIGHT BY PESO.
+FREQUENCIES VARIABLES ALL.
