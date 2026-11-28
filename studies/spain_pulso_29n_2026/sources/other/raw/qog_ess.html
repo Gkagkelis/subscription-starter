@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Literally copy pasted from: https://getbootstrap.com/docs/5.0/getting-started/introduction/ -->
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Fork Awesome https://forkaweso.me/Fork-Awesome/get-started/ -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/fork-awesome@1.1.7/css/fork-awesome.min.css"
+      integrity="sha256-gsmEoJAws/Kd3CjuOQzLie5Q3yshhvmo7YNtBG7aaEY="
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/css/new_features.css" />
+    <link rel="stylesheet" href="/static/css/index.css" />
+
+    <!-- Selectize -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.1/css/selectize.default.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <title>QoG Data</title>
+
+    <style>
+      #download-list-link {
+        position: relative;
+      }
+
+      #download-list-indicator {
+        display: none;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background-color: rgba(139, 30, 30, 0.12);
+        color: #8b1e1e;
+        font-size: 0.7rem;
+        font-weight: 600;
+        line-height: 18px;
+        text-align: center;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+    </style>
+
+    <!-- Matomo -->
+    <script>
+      var _paq = (window._paq = window._paq || []);
+      /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+      _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
+      _paq.push(["setCookieDomain", "*.datafinder.qog.gu.se"]);
+      _paq.push(["setDomains", ["*.datafinder.qog.gu.se"]]);
+      _paq.push(["trackPageView"]);
+      _paq.push(["enableLinkTracking"]);
+      (function () {
+        var u = "//matomo-qog.apps.k8s.gu.se/";
+        _paq.push(["setTrackerUrl", u + "matomo.php"]);
+        _paq.push(["setSiteId", "2"]);
+        var d = document,
+          g = d.createElement("script"),
+          s = d.getElementsByTagName("script")[0];
+        g.async = true;
+        g.src = u + "matomo.js";
+        s.parentNode.insertBefore(g, s);
+      })();
+    </script>
+    <!-- End Matomo Code -->
+  </head>
+  <body>
+    <div class="bs-component">
+      <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="/"
+          ><img
+            src="/static/graphs/qog_logo_blue.svg"
+            alt="QoG logo"
+            width="35%"
+            style="margin-top: 20px; margin-left: 35px"
+        /></a>
+        <button
+          class="navbar-toggler"
+          style="border-color: #142638; border-style: none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarColor03"
+          aria-controls="navbarColor03"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span
+            class="navbar-toggler-icon"
+            style="
+              background-image: url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'30\' height=\'30\' viewBox=\'0 0 30 30\'%3e%3cpath stroke=\'%23000\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' stroke-width=\'2\' d=\'M4 7h22M4 15h22M4 23h22\'/%3e%3c/svg%3e');
+            "
+          ></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarColor03">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/category/qog"
+                >Categories<span class="sr-only">(current)</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/compilation/bascs"
+                >Compilations<span class="sr-only"></span
+              ></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/datasources/all">Data Sources</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/datasets/all">Datasets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/variables/all">Variables</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                onclick="return downloadVars()"
+                href="/downloads"
+                id="download-list-link"
+              >
+                Download list
+                <span
+                  id="download-list-indicator"
+                  aria-hidden="true"
+                ></span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+      
+
+<link rel="stylesheet" href="../../static/css/categories.css" />
+
+<style>
+  .selected-download-card {
+    border: 1px solid rgba(25, 135, 84, 0.35) !important;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.12) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .dataset-meta-card {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    padding: 1rem;
+    height: 100%;
+  }
+
+  .citation-box {
+    background-color: #f8f9fa;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+</style>
+
+<div class="container py-4">
+
+  <div class="row category-section p-3 my-3 bg-white rounded shadow-sm">
+
+    <!-- Header -->
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-4">
+      <div>
+        <h4 class="catmaintitle mb-1">European Social Survey - Wave 1-11</h4>
+        <p class="text-muted mb-0">
+          Data source:
+          <a class="dataset-datasources text-decoration-none" href="/datasource/ess">
+            European Social Survey
+          </a>
+        </p>
+      </div>
+
+      <div class="mt-3 mt-lg-0">
+        <a
+          href="https://www.europeansocialsurvey.org/"
+          target="_blank"
+          class="btn btn-outline-secondary btn-sm"
+        >
+          Visit original dataset
+        </a>
+      </div>
+    </div>
+
+    <!-- Description banner -->
+    <div
+      class="cat-result-title p-3 mb-4 rounded"
+      style="background-color:#007d76; color:#ffffff"
+    >
+      <p class="mb-0">
+        <p>The European Social Survey (ESS) is an academically-driven multi-country survey, which has been administered in over 30 countries to date. Its three aims are: first - to monitor and interpret changing public attitudes and values within Europe and to investigate how they interact with Europe's changing institutions; second - to advance and consolidate improved methods of cross-national survey measurement in Europe and beyond; and third - to develop a series of European social indicators, including attitudinal indicators.</p>
+<p>This dataset includes two types of variables: 1) percentage of respondents choosing a particular response option, and 2) average response per country, weighted using design weights (dweight), as recommended by the ESS.</p>
+      </p>
+    </div>
+
+    <!-- Metadata -->
+    <div class="container mb-4">
+      <div class="row g-3">
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="dataset-meta-card">
+            <div class="small text-muted mb-1">Dataset type</div>
+            <div>Time-Series</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="dataset-meta-card">
+            <div class="small text-muted mb-1">Dataset level</div>
+            <div>Individual</div>
+          </div>
+        </div>
+
+        
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="dataset-meta-card">
+            <div class="small text-muted mb-1">Last updated by source</div>
+            <div>2024-06-20</div>
+          </div>
+        </div>
+        
+
+        
+
+      </div>
+    </div>
+
+    <!-- Citation -->
+    
+    <div class="container mb-4">
+      <div class="row">
+        <div class="col-12">
+          <h4 class="mb-3">Citation</h4>
+          <p class="text-muted mb-3">
+            When using this dataset, please cite as:
+          </p>
+
+          <div class="citation-box mb-3" id="bibread">
+            <p hidden>
+<span class="citation" data-cites="ess1">(ESS Round 11: European Social
+Survey European Research Infrastructure (ESS ERIC), 2024)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess10">(ESS Round 2: European Social
+Survey Round 2 Data, 2004)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess11">(ESS Round 1: European Social
+Survey Round 1 Data, 2002)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess2">(ESS Round 10: European Social
+Survey Round 10 Data, 2020)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess3">(ESS Round 9: European Social
+Survey Round 9 Data, 2018)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess4">(ESS Round 8: European Social
+Survey Round 8 Data, 2016)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess5">(ESS Round 7: European Social
+Survey Round 7 Data, 2014)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess6">(ESS Round 6: European Social
+Survey Round 6 Data, 2012)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess7">(ESS Round 5: European Social
+Survey Round 5 Data, 2010)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess8">(ESS Round 4: European Social
+Survey Round 4 Data, 2008)</span><br>
+</p>
+<p hidden>
+<span class="citation" data-cites="ess9">(ESS Round 3: European Social
+Survey Round 3 Data, 2006)</span><br>
+</p>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-entry-spacing="3" data-line-spacing="2" role="doc-bibliography">
+<div id="ref-ess11" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 1: European Social Survey Round 1
+Data. (2002). <em>Data file edition 6.6</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS1-2002">https://doi.org/10.21338/NSD-ESS1-2002</a></div>
+</div>
+<div id="ref-ess2" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 10: European Social Survey Round 10
+Data. (2020). <em>Data file edition 3.0</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS10-2020">https://doi.org/10.21338/NSD-ESS10-2020</a></div>
+</div>
+<div id="ref-ess1" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 11: European Social Survey European
+Research Infrastructure (ESS ERIC). (2024). <em>ESS11 - integrated file,
+edition 2.0 [data set]</em>. Sikt - Norwegian Agency for Shared Services
+in Education; Research. <a
+href="https://doi.org/10.21338/ess11e02_0">https://doi.org/10.21338/ess11e02_0</a></div>
+</div>
+<div id="ref-ess10" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 2: European Social Survey Round 2
+Data. (2004). <em>Data file edition 3.6</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS2-2004.">https://doi.org/10.21338/NSD-ESS2-2004.</a></div>
+</div>
+<div id="ref-ess9" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 3: European Social Survey Round 3
+Data. (2006). <em>Data file edition 3.7</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS3-2006">https://doi.org/10.21338/NSD-ESS3-2006</a></div>
+</div>
+<div id="ref-ess8" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 4: European Social Survey Round 4
+Data. (2008). <em>Data file edition 4.5</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS4-2008">https://doi.org/10.21338/NSD-ESS4-2008</a></div>
+</div>
+<div id="ref-ess7" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 5: European Social Survey Round 5
+Data. (2010). <em>Data file edition 3.4</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS5-2010">https://doi.org/10.21338/NSD-ESS5-2010</a></div>
+</div>
+<div id="ref-ess6" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 6: European Social Survey Round 6
+Data. (2012). <em>Data file edition 2.4</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS6-2012">https://doi.org/10.21338/NSD-ESS6-2012</a></div>
+</div>
+<div id="ref-ess5" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 7: European Social Survey Round 7
+Data. (2014). <em>Data file edition 2.2</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS7-2014">https://doi.org/10.21338/NSD-ESS7-2014</a></div>
+</div>
+<div id="ref-ess4" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 8: European Social Survey Round 8
+Data. (2016). <em>Data file edition 2.2</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS8-2016">https://doi.org/10.21338/NSD-ESS8-2016</a></div>
+</div>
+<div id="ref-ess3" class="csl-entry" role="doc-biblioentry">
+<div class="csl-block">• ESS Round 9: European Social Survey Round 9
+Data. (2018). <em>Data file edition 3.1</em>. Sikt - Norwegian Agency
+for Shared Services in Education; Research, Norway – Data Archive;
+distributor of ESS data for ESS ERIC. <a
+href="https://doi.org/10.21338/NSD-ESS9-2018">https://doi.org/10.21338/NSD-ESS9-2018</a></div>
+</div>
+</div>
+
+          </div>
+
+          <pre id="bib" style="position:absolute; left:-999em;" aria-hidden="true">@techreport{ess1,
+ author = {{ESS Round 11: European Social Survey European Research Infrastructure (ESS ERIC)}},
+ doi = {10.21338/ess11e02_0},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research},
+ last_updated = {2025-11-27},
+ title = {ESS11 - integrated file, edition 2.0 [Data set]},
+ url = {http://www.europeansocialsurvey.org/},
+ year = {2025}
+}
+
+@techreport{ess10,
+ author = {{ESS Round 2: European Social Survey Round 2 Data}},
+ doi = {10.21338/NSD-ESS2-2004.},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 3.6},
+ year = {2004}
+}
+
+@techreport{ess11,
+ author = {{ESS Round 1: European Social Survey Round 1 Data}},
+ doi = {10.21338/NSD-ESS1-2002},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 6.6},
+ year = {2002}
+}
+
+@techreport{ess2,
+ author = {{ESS Round 10: European Social Survey Round 10 Data}},
+ doi = {10.21338/NSD-ESS10-2020},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 3.0},
+ url = {http://www.europeansocialsurvey.org/},
+ year = {2020}
+}
+
+@techreport{ess3,
+ author = {{ESS Round 9: European Social Survey Round 9 Data}},
+ doi = {10.21338/NSD-ESS9-2018},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 3.1},
+ year = {2018}
+}
+
+@techreport{ess4,
+ author = {{ESS Round 8: European Social Survey Round 8 Data}},
+ doi = {10.21338/NSD-ESS8-2016},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 2.2},
+ year = {2016}
+}
+
+@techreport{ess5,
+ author = {{ESS Round 7: European Social Survey Round 7 Data}},
+ doi = {10.21338/NSD-ESS7-2014},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 2.2},
+ year = {2014}
+}
+
+@techreport{ess6,
+ author = {{ESS Round 6: European Social Survey Round 6 Data}},
+ doi = {10.21338/NSD-ESS6-2012},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 2.4},
+ year = {2012}
+}
+
+@techreport{ess7,
+ author = {{ESS Round 5: European Social Survey Round 5 Data}},
+ doi = {10.21338/NSD-ESS5-2010},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 3.4},
+ year = {2010}
+}
+
+@techreport{ess8,
+ author = {{ESS Round 4: European Social Survey Round 4 Data}},
+ doi = {10.21338/NSD-ESS4-2008},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 4.5},
+ year = {2008}
+}
+
+@techreport{ess9,
+ author = {{ESS Round 3: European Social Survey Round 3 Data}},
+ doi = {10.21338/NSD-ESS3-2006},
+ institution = {Sikt - Norwegian Agency for Shared Services in Education and Research, Norway – Data Archive and distributor of ESS data for ESS ERIC},
+ last_updated = {2025-01-10},
+ title = {Data file edition 3.7},
+ year = {2006}
+}
+</pre>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm btn-clipboard"
+              data-clipboard-action="copy"
+              data-clipboard-target="#bibread"
+            >
+              Copy citation
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm btn-clipboard"
+              data-clipboard-action="copy"
+              data-clipboard-target="#bib"
+            >
+              Copy BibTeX
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- Variables header -->
+    <div class="container mb-3">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center">
+        <div>
+          <h4 class="mb-1">Variables in this dataset</h4>
+          <p class="text-muted mb-0">
+            Browse variables and select them for download.
+          </p>
+        </div>
+
+        <div class="mt-3 mt-lg-0">
+          <button
+            type="button"
+            class="btn btn-cat-dwnl"
+            onclick="return downloadVars()"
+          >
+            <i class="fa fa-download"></i> Download selected
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Variables cards -->
+<div class="container mt-2">
+  <div class="row">
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_banhhap_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_banhhap_m">
+                Climate policy support: bans (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_banhhap_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D30-32: &#34;To what extent are you in favour or against the following policies in [country] to reduce climate change? A law banning the sale of the least energy-efficient household appli
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_banhhap_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_ccnthum_p">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_ccnthum_p">
+                Belief that climate change is natural (%)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_ccnthum_p</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Percent of replies &#34;(1) Entirely by natural processes&#34; and &#34;(2) Mainly by natural processes&#34; to D22: &#34;Do you think that climate change is caused by natural processes, human activity, or both?&#34;. (1) En
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_ccnthum_p"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_ccrdprs_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_ccrdprs_m">
+                Personal responsibility  to reduce climate change (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_ccrdprs_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D23: &#34;To what extent do you feel a personal responsibility to try to reduce climate change?&#34;. (00) Not at all - (10) A great deal. Answers (77) Refusal and (88) Don&#39;t know are deleted
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_ccrdprs_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_clmchng_p">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_clmchng_p">
+                Climate change denial (%)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_clmchng_p</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Percent of replies &#34;(3) Probably not changing&#34; and &#34;(4) Definitely not changing&#34; to D19: &#34;You may have heard the idea that the world&#39;s climate is changing due to increases in temperature over the past
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_clmchng_p"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_clmthgt_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_clmthgt_m">
+                Thinking about climate change (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_clmthgt_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D20 and D21: &#34;How much have you thought about climate change before today?&#34;. (1) Not at all, (2) Very little, (3) Some, (4) A lot, (5) A great deal. Answers (7) Refusal and (8) Don&#39;t 
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_clmthgt_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_gvsrdcc_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_gvsrdcc_m">
+                Belief in climate action: governments (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_gvsrdcc_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D28: &#34;And how likely do you think it is that governments in enough countries will take action that reduces climate change?&#34;. (00) Not likely at all - (10) Extremely likely. Answers (7
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_gvsrdcc_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_happy">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_happy"
+            id="var-ess_happy"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_happy">
+                Subjective Happiness
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_happy</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Taking all things together, how happy would you say you are? 
+0. Extremely Unhappy 
+ 1. 
+ 2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9.  
+10. Extremely Happy
+            
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_happy"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_happy"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_happy')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_happy')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_health">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_health"
+            id="var-ess_health"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_health">
+                Subjective Health
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_health</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            How is your health in general? Would you say it is: 
+1. Very Good 
+2. Good 
+3. Fair 
+4. Bad 
+5. Very Bad
+            
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_health"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_health"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_health')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_health')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_impenv_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_impenv_m">
+                Important to care for the environment (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_impenv_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to CARD 76: &#34;Now I will briefly describe some people. Please listen to each description and tell me how much each person is or is not like you. Use this card for your answer; 
+
+She/he 
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_impenv_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_inctxff_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_inctxff_m">
+                Climate policy support: taxes (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_inctxff_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D30-32: &#34;To what extent are you in favour or against the following policies in [country] to reduce climate change? Increasing taxes on fossil fuels, such as oil, gas and coal&#34;.(1) Str
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_inctxff_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_lklmten_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_lklmten_m">
+                Belief in climate action: individuals (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_lklmten_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D27: &#34;How likely do you think it is that large numbers of people will actually limit their energy use to try to reduce climate change?&#34;. (00) Not likely at all - (10) Extremely likely
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_lklmten_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_relig">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_relig"
+            id="var-ess_relig"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_relig">
+                Religiosity
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_relig</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Regardless of whether you belong to a particular religion, how religious would you say you are? 
+0. Not at all Religious 
+  1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9.  
+10. Very Religious
+            
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_relig"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_relig"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_relig')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_relig')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_sbsrnen_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_sbsrnen_m">
+                Climate policy support: subsidies (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_sbsrnen_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D30-32: &#34;To what extent are you in favour or against the following policies in [country] to reduce climate change? Using public money to subsidise renewable energy such as wind and so
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_sbsrnen_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_trlegal">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_trlegal"
+            id="var-ess_trlegal"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_trlegal">
+                Trust in Legal System
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_trlegal</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. The Legal Sys
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_trlegal"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_trlegal"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_trlegal')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_trlegal')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_trparl">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_trparl"
+            id="var-ess_trparl"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_trparl">
+                Trust in Parliament
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_trparl</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. The Parliamen
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_trparl"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_trparl"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_trparl')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_trparl')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_trpart">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_trpart"
+            id="var-ess_trpart"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_trpart">
+                Trust in Political Parties
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_trpart</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. The Political
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_trpart"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_trpart"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_trpart')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_trpart')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_trpeople">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_trpeople"
+            id="var-ess_trpeople"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_trpeople">
+                Trust in Other People
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_trpeople</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Generally speaking, would you say that most people can be trusted, or that you can&#39;t be too careful in dealing with people? Please tell me on a score of 0 to 10, where 0 means you can&#39;t be too careful
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_trpeople"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_trpeople"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_trpeople')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_trpeople')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_trpolice">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_trpolice"
+            id="var-ess_trpolice"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_trpolice">
+                Trust in Police
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_trpolice</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. The Police.
+            
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_trpolice"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_trpolice"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_trpolice')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_trpolice')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_trpolit">
+
+        <div class="card-body d-flex flex-column">
+
+          
+          <input
+            type="checkbox"
+            class="var-download-selection"
+            value="ess_trpolit"
+            id="var-ess_trpolit"
+            style="display:none;"
+          />
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_trpolit">
+                Trust in Politicians
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_trpolit</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. The Politicia
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_trpolit"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+            <button
+              type="button"
+              id="btn-ess_trpolit"
+              class="btn btn-outline-success btn-sm add-download-btn"
+              onclick="toggleVariable('ess_trpolit')"
+            >
+              Add to list
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              onclick="return downloadVars('ess_trpolit')"
+            >
+              Download
+            </button>
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+
+      <div class="card h-100 shadow-sm border-0 variable-card" id="card-ess_wrclmch_m">
+
+        <div class="card-body d-flex flex-column">
+
+          
+
+          <!-- Title -->
+          <div class="mb-2">
+            <h5 class="card-title mb-1">
+              <a class="card-var text-decoration-none"
+                 href="/variable/ess_wrclmch_m">
+                Worry about climate change (mean)
+              </a>
+            </h5>
+
+            <div class="small text-muted">
+              QoG code: <code style="color:#333333;">ess_wrclmch_m</code>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text text-muted mb-3">
+            Average reply to D24: &#34;How worried are you about climate change?&#34;. (1) Not at all worried, (2) Not very worried, (3) Somewhat worried, (4) Very worried, (5) Extremely worried. Answers (7) Refusal and 
+            ...
+          </p>
+
+          <!-- Buttons (YOUR EXACT LOGIC) -->
+          <div class="mt-auto d-flex flex-wrap gap-2">
+
+            <a href="/variable/ess_wrclmch_m"
+               class="btn btn-primary btn-sm">
+              View variable
+            </a>
+
+            
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+
+  </div>
+</div>
+
+    <div class="py-5"></div>
+
+  </div>
+
+  <button
+  type="button"
+  class="btn btn-danger btn-floating btn-lg"
+  id="btn-back-to-top"
+  style="
+    position: sticky;
+    bottom: 70px;
+    left: 100%;
+    margin: 10px;
+    background-color: #cde5e5;
+    border: none;
+    border-radius: 50%;
+  "
+>
+  <i class="fas fa-arrow-up" style="color: #333333"></i>
+</button>
+
+<script>
+  let mybutton = document.getElementById("btn-back-to-top");
+
+  window.onscroll = function () {
+    scrollFunction();
+  };
+
+  function scrollFunction() {
+    if (
+      document.body.scrollTop > 350 ||
+      document.documentElement.scrollTop > 350
+    ) {
+      mybutton.style.display = "block";
+    } else {
+      mybutton.style.display = "none";
+    }
+  }
+
+  mybutton.addEventListener("click", backToTop);
+
+  function backToTop() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }
+</script>
+
+</div>
+
+<script>
+  function updateButton(code) {
+    const checkbox = document.getElementById("var-" + code);
+    const button = document.getElementById("btn-" + code);
+    const card = document.getElementById("card-" + code);
+
+    if (!checkbox || !button) return;
+
+    if (checkbox.checked) {
+      button.textContent = "Already in download list";
+      button.classList.remove("btn-outline-success");
+      button.classList.add("btn-success");
+      if (card) {
+        card.classList.add("selected-download-card");
+      }
+    } else {
+      button.textContent = "Add to download list";
+      button.classList.remove("btn-success");
+      button.classList.add("btn-outline-success");
+      if (card) {
+        card.classList.remove("selected-download-card");
+      }
+    }
+  }
+
+  function toggleVariable(code) {
+    const checkbox = document.getElementById("var-" + code);
+    if (!checkbox) return false;
+
+    checkbox.checked = !checkbox.checked;
+    checkbox.dispatchEvent(new Event("change"));
+    updateButton(code);
+
+    return false;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const selected = getSelectedForDownload() || [];
+
+    selected.forEach(function (code) {
+      const checkbox = document.getElementById("var-" + code);
+      if (checkbox) {
+        checkbox.checked = true;
+      }
+    });
+
+    const allButtons = document.querySelectorAll(".add-download-btn");
+    allButtons.forEach(function (button) {
+      const code = button.id.replace("btn-", "");
+      updateButton(code);
+    });
+  });
+</script>
+
+ 
+    <div class="pb-5"></div>
+    <footer class="fixed-bottom">
+      <!-- Copyright -->
+      <div style="font-weight: 400" class="text-center p-3 footer-trans">
+        © 2026
+        <a
+          style="text-decoration: none"
+          class="text-dark"
+          href="https://www.gu.se/en/quality-government"
+          >The Quality of Government Institute</a
+        >
+      </div>
+      <!-- Copyright -->
+    </footer>
+    <!-- Footer -->
+    
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.1/js/standalone/selectize.min.js"></script>
+
+    <script>
+      new ClipboardJS(".btn");
+    </script>
+
+    
+
+    <script>
+      function toggleMe() {
+        var x = document.getElementById("adv_search1");
+        if (x.style.display === "none") {
+          x.style.display = "block";
+        } else {
+          x.style.display = "none";
+        }
+      }
+
+      $(document).ready(function () {
+        $("#select-country").selectize();
+      });
+    </script>
+
+    
+    <script>
+      function updateDownloadListIndicator() {
+        var selected = getSelectedForDownload();
+        var indicator = document.getElementById("download-list-indicator");
+
+        if (!indicator) return;
+
+        if (selected.length > 0) {
+          indicator.style.display = "inline-block";
+          indicator.textContent = selected.length;
+        } else {
+          indicator.style.display = "none";
+          indicator.textContent = "";
+        }
+      }
+
+      function setVariableSelection(varcode, state) {
+        var selected = getSelectedForDownload();
+        var index = selected.indexOf(varcode);
+        // 1. want: selected, have: not selected --> do something
+        if (state && index < 0) {
+          // Add it at the end (select it)
+          selected[selected.length] = varcode;
+        }
+        // 2. want: selected, have: selected --> do nothing
+        // (state && index >= 0)
+        // 3. want: not selected, have: not selected --> do nothing
+        // (!state && index < 0)
+        // 4. want: not selected, have: selected --> do something
+        if (!state && index >= 0) {
+          // Remove the varcode (deselect it)
+          // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice
+          selected.splice(index, 1);
+        }
+        window.localStorage.setItem("shoppingCart", selected.join(","));
+        console.log("Selected items", selected);
+        updateDownloadListIndicator();
+      }
+
+      function readButtons() {
+        var radiobuttons = document.getElementsByName("rb");
+
+        for (i = 0; i < radiobuttons.length; i++) {
+          if (radiobuttons[i].checked) {
+            var dataType = radiobuttons[i].value;
+          }
+        }
+
+        //console.log(dataType);
+        return dataType;
+      }
+
+      function getSelectedForDownload() {
+        var value = window.localStorage.getItem("shoppingCart") || "";
+        console.log("Read items", value);
+        return value.split(",").filter(function (x) {
+          return x;
+        });
+      }
+
+      function downloadVars(chosenVars, destination, datatype) {
+        if (chosenVars) {
+          chosenVars = chosenVars.split(",");
+          window.localStorage.setItem("shoppingCart", chosenVars);
+          updateDownloadListIndicator();
+        } else {
+          chosenVars = getSelectedForDownload();
+        }
+
+        if (!destination) {
+          destination = "/downloads";
+        }
+
+        var queryStr = chosenVars.join(",");
+
+        if (datatype) {
+          var dataType = readButtons();
+          var newLocation =
+            destination + "?download=" + queryStr + "&type=" + dataType;
+        } else {
+          var newLocation = destination + "?download=" + queryStr;
+        }
+
+        //console.log("Previous location", window.location);
+        //console.log("Heading to", newLocation);
+        window.location = newLocation;
+        //console.log("Next location", window.location);
+        return false;
+      }
+
+      function downloadCodebook(cb) {
+        var newLocation = "/codebook_generator/" + cb;
+        window.location = newLocation;
+        return false;
+      }
+      function downloadFULLbibtexfile() {
+        var newLocation = "/fullbib_generator";
+        window.location = newLocation;
+        return false;
+      }
+
+      function downloadLabels() {
+        var newLocation = "/fulllabels_generator";
+        window.location = newLocation;
+        return false;
+      }
+
+      function downloadPDF() {
+        return downloadVars(false, "/pdf_generator");
+      }
+
+      function downloadBibtex() {
+        return downloadVars(false, "/bib_generator");
+      }
+
+      function downloadData() {
+        return downloadVars(false, "/data_generator", "datatype");
+      }
+
+      function isVariableSelected(varcode) {
+        return getSelectedForDownload().indexOf(varcode) >= 0;
+      }
+
+      function unselectAll() {
+        window.localStorage.setItem("shoppingCart", "");
+        updateDownloadListIndicator();
+        return downloadVars();
+      }
+
+      function filterMe() {
+        const myLocation = window.location.href;
+        const params = new URLSearchParams(window.location.search);
+        if (document.getElementById("onlydownload").checked) {
+          // add GET
+          params.set("available", "yes");
+          //console.log("I'm checked: ", newLocation);
+        } else {
+          // remove GET
+          params.delete("available");
+          //console.log("I'm unchecked: ", newLocation);
+        }
+        window.location.search = params.toString();
+      }
+
+      function paginatorUrl(page) {
+        const params = new URLSearchParams(window.location.search);
+        params.set("page", page);
+        window.location.search = params.toString();
+      }
+
+      $(function () {
+        $(".left").tooltip();
+      });
+
+      $(document).ready(function () {
+        var selected = getSelectedForDownload();
+        selected.forEach(function (varcode) {
+          var candidate = $(
+            "input[type=checkbox][value=" + varcode + "].var-download-selection"
+          )[0];
+          if (candidate) candidate.checked = true;
+        });
+        var checkboxes = $("input[type=checkbox].var-download-selection");
+        // Re-apply selections
+
+        checkboxes.change(function () {
+          var varcode = this.value;
+          var state = this.checked;
+          setVariableSelection(varcode, state);
+        });
+
+        updateDownloadListIndicator();
+      });
+
+      function compilationCar(id, date, type) {
+        let fdate = new Date(date);
+        let month = fdate
+          .toLocaleString("default", { month: "short" })
+          .toLowerCase();
+        let year = fdate.getFullYear().toString().slice(-2);
+
+        var lastIndex = id.length - 2;
+
+        if (id == "ei") {
+          if (type == "pdf") {
+            var url = `https://www.qogdata.pol.gu.se/data/codebook_${id}_${month}${year}.${type}`;
+          } else {
+            var url = `https://www.qogdata.pol.gu.se/data/qog_${id}_${month}${year}.${type}`;
+          }
+        } else {
+          if (type == "pdf") {
+            var modID = id.slice(0, lastIndex);
+            var url = `https://www.qogdata.pol.gu.se/data/codebook_${modID}_${month}${year}.${type}`;
+          } else {
+            var modID = id.slice(0, lastIndex) + "_" + id.slice(lastIndex);
+            var url = `https://www.qogdata.pol.gu.se/data/qog_${modID}_${month}${year}.${type}`;
+          }
+        }
+
+        location.href = url;
+        //console.log(url);
+      }
+    </script>
+
+     
+  </body>
+</html>

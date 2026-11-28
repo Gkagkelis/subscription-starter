@@ -1,0 +1,1054 @@
+ENCUESTA SOBRE TENDENCIAS SOCIALES
+(V)
+Estudio nº 3535
+Diciembre 2025
+ENCUESTA SOBRE TENDENCIAS SOCIALES
+(V)
+
+DISTRIBUCIONES MARGINALES
+
+Estudio nº 3535
+Diciembre 2025
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                 Diciembre 2025
+
+NOTAS:
+A. Los/as entrevistadores/as no ofrecen las opciones de respuesta "NO LEER", pero las registran cuando son
+mencionadas espontáneamente por las personas entrevistadas.
+B. Las categorías de respuesta que muestran porcentaje 0,0 han recibido al menos una mención en la encuesta pero,
+debido a la presentación de resultados con 1 solo decimal y al redondeo, no llega a visualizarse el valor real. Si las
+categorías no han sido respondidas por ninguna persona entrevistada, en los resultados se indica con un guion ‘-‘.
+C. En las preguntas P14R y P15R los ítems cuyas menciones no alcanzan el 0,2% de las respuestas se han incluido en la
+categoría “Otro”.
+D. En la pregunta C2R se han incorporado los partidos con representación parlamentaria nacional y los partidos cuyas
+menciones alcanzan el 0,3%. El resto han sido incluidos en la categoría "Otro partido".
+E. En la pregunta C2R la opción "Sumar" incluye las menciones a Movimiento Sumar, Izquierda Unida (Esquerda Unida,
+ICV (Iniciativa per Catalunya-Verds)), Compromís, Más País, Catalunya en Comú, CHA, Més per Mallorca, Més per
+Menorca, Drago Verdes Canarias, Más Madrid, Por Andalucía y Verdes-Equo; en Aragón la opción “Existe” recoge las
+menciones a Teruel Existe y España Vaciada; en la provincia de Burgos las menciones a España Vaciada se incluyen en
+“Partido Castellano-Tierra Comunera”; y en Soria la opción “Soria Ya” incluye las menciones a Soria Ya y España Vaciada.
+A principios de diciembre de 2023 Podemos se escinde de la coalición Sumar, por ello se presentan sus resultados
+desglosados junto con las menciones a Unidas Podemos y En Común-Unidas Podemos. La variable VOTO+SIMPATÍA
+(C3a) sigue el mismo criterio.
+F. En la pregunta C3R aquellos partidos cuyas menciones no alcanzan el 0,3% han sido incluidos en la categoría "Otro
+partido".
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                       Diciembre 2025
+Pregunta 0A1
+Sexo:
+    Hombre                           48,4
+    Mujer                            51,6
+    (N)                           (4.031)
+
+Pregunta 0A2
+¿Qué edad tiene Ud.?
+    De 18 a 24 años                   8,3
+    De 25 a 34 años                  12,1
+    De 35 a 44 años                  16,4
+    De 45 a 54 años                  19,7
+    De 55 a 64 años                  17,5
+    De 65 a 74 años                  12,9
+    75 y más años                    13,1
+    (N)                           (4.031)
+
+Pregunta 0a
+En primer lugar quisiera preguntarle si tiene Ud....
+    La nacionalidad española                   95,2
+    La nacionalidad española y otra             4,8
+    (N)                                     (4.031)
+
+Pregunta 0b
+¿Y tiene Ud. la nacionalidad española desde que nació o la ha adquirido con posterioridad?
+    Desde que nació                             94,2
+    La ha adquirido con posterioridad            5,8
+    N.C.                                         0,0
+    (N)                                      (4.031)
+
+Pregunta 0c
+¿En qué país ha nacido Ud.?
+    En España                        93,3
+    En otro país                      6,7
+    N.C.                                -
+    (N)                           (4.031)
+
+
+
+
+                                                                                                     Pág 1
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                           Diciembre 2025
+
+                                     SOLO A QUIENES HAN NACIDO FUERA DE ESPAÑA
+                                                      (2 en P0c)
+                                                       (N=269)
+
+Pregunta 0d
+¿Cuál?
+   Marruecos                      10,6
+   Ecuador                         9,6
+   Perú                            8,6
+   Cuba                            7,1
+   Brasil                          7,0
+   Venezuela                       5,8
+   Argentina                       5,2
+   Colombia                        5,0
+   Paraguay                        4,9
+   Alemania                        4,8
+   Bolivia                         4,4
+   Francia                         4,1
+   Uruguay                         3,3
+   Suiza                           2,6
+   Chile                           2,1
+   Rusia                           1,4
+   Italia                          1,3
+   Honduras                        1,2
+   India                           1,1
+   México                          1,0
+   China                           0,9
+   El Salvador                     0,8
+   Países Bajos                    0,7
+   Argelia                         0,7
+   Rumanía                         0,7
+   Costa Rica                      0,7
+   República Dominicana            0,5
+   Estados Unidos de América       0,4
+   Ucrania                         0,4
+   Portugal                        0,4
+   Senegal                         0,3
+   Israel                          0,3
+   Reino Unido                     0,3
+   Polonia                         0,3
+   Túnez                           0,2
+   Guinea                          0,2
+   Guatemala                       0,2
+   Moldavia                        0,2
+   Nicaragua                       0,2
+   Otros territorios de África     0,2
+   Guinea Ecuatorial               0,2
+   Filipinas                       0,1
+   Irlanda                         0,1
+   N.C.                            0,2
+   (N)                           (269)
+
+
+
+
+                                                                                         Pág 2
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                      Diciembre 2025
+Pregunta 1
+En términos generales, ¿es Ud. una persona a la que le interesan mucho las cuestiones políticas, le interesan bastante,
+regular, poco o no le interesan nada?
+   Mucho                             19,9
+   Bastante                          37,7
+   Regular                           21,5
+   Poco                               9,8
+   Nada                              10,8
+   N.S.                               0,1
+   N.C.                               0,2
+   (N)                            (4.031)
+
+Pregunta 2
+Con cuál de las siguientes frases que le voy a leer está Ud. más de acuerdo.
+   Hay que favorecer la igualdad y la solidaridad entre las personas                        56,5
+   Hay que dejar que cada cual llegue a lo más alto que pueda con su esfuerzo y             36,3
+   trabajo
+   (NO LEER) Un equilibrio entre los dos aspectos                                             6,1
+   (NO LEER) Está en duda                                                                     0,3
+   N.S.                                                                                       0,1
+   N.C.                                                                                       0,7
+   (N)                                                                                    (4.031)
+
+Pregunta 3
+Hay quienes piensan que el Estado no debe intervenir en la vida económica, dejándolo todo en manos de la iniciativa
+privada. Por el contrario, hay quienes consideran que el Estado sí debe intervenir en la economía. ¿Con cuál de estas
+posturas está Ud. más de acuerdo?
+   El Estado no debe intervenir en la vida económica                     24,3
+   El Estado sí debe intervenir en la economía                           68,6
+   (NO LEER) Depende de las condiciones económicas                        1,9
+   (NO LEER) Está en duda                                                 2,6
+   N.S.                                                                   1,2
+   N.C.                                                                   1,3
+   (N)                                                                (4.031)
+
+
+                   SOLO A QUIENES PIENSAN QUE EL ESTADO DEBE INTERVENIR EN LA ECONOMÍA, O LO SUBORDINAN A LAS
+                                                    CONDICIONES ECONÓMICAS
+                                                           (2 o 3 en P3)
+                                                             (N=2.842)
+
+Pregunta 3a
+¿Y cómo le parece a Ud. que debe intervenir el Estado?
+   El Estado debe dirigir y planificar toda la actividad económica                          17,9
+   El Estado debe intervenir solo en determinados sectores de interés público y fijando     79,1
+   orientaciones generales
+   (NO LEER) Está en duda                                                                     0,8
+   El Estado debe intervenir lo mínimo, y solo en determinados casos                          0,0
+   (NO LEER) Otras posturas                                                                   0,6
+   N.S.                                                                                       1,3
+   N.C.                                                                                       0,3
+   (N)                                                                                    (2.842)
+
+
+
+
+                                                                                                                    Pág 3
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                                                            Diciembre 2025
+Pregunta 4
+En general, ¿podría valorar de 1 a 10 la confianza que Ud. tiene en estos momentos en cada una de estas organizaciones
+políticas e instituciones, entendiendo que el 1 representa 'la mínima confianza' y el 10 'la máxima confianza'?
+                          1 Mínima confianza       2          3       4         5       6          7         8           9         10 Máxima confianza      N.S.   N.C.              (N)
+En los partidos                    34,6                7,9     10,0       9,9    16,0       7,3        6,2       2,9         1,6              1,8              1,0    0,9           (4.031)
+políticos
+En los sindicatos                   35,4               6,3      7,8       8,7    13,8       8,5        7,3       5,9         1,3              2,5                 1,9         0,7   (4.031)
+En el Gobierno de                   41,1               4,9      6,2       6,2    10,8       7,9        7,1       7,1         2,9              5,4                 0,1         0,3   (4.031)
+España
+En el Parlamento                    28,7               7,0      8,8       9,2    17,3       8,8        8,0       5,7         2,5              2,7                 1,1         0,4   (4.031)
+español
+En los medios de                    21,1               7,3     11,4       9,3    18,5   11,9           7,3       7,0         2,4              3,1                 0,2         0,4   (4.031)
+comunicación (prensa,
+radio, televisiones)
+En la Justicia                      17,2               6,0      9,2       8,3    17,5   10,4       12,2       10,8        3,5                 4,4                 0,2         0,2   (4.031)
+En la Constitución de                9,6               3,2      4,0       5,4    11,6    9,5       12,8       17,4       10,0                14,1                 2,0         0,4   (4.031)
+1978
+En el Tribunal                      19,1               6,0      4,9       6,7    17,6       9,8    11,1       11,9           4,4              5,6                 2,6         0,4   (4.031)
+Constitucional
+En las organizaciones               16,2               6,1      8,2       9,7    23,2   13,2       10,8          6,7         1,7              2,0                 1,8         0,3   (4.031)
+empresariales
+
+                                                Desviac
+                                Media              ión     (N)
+                                                 típica
+En los partidos                     3,49             2,43 (3.955)
+políticos
+En los sindicatos                   3,70            2,63 (3.928)
+En el Gobierno de                   3,84            2,97 (4.015)
+España
+En el Parlamento                    4,01            2,61 (3.974)
+español
+En los medios de                    4,34            2,53 (4.008)
+comunicación (prensa,
+radio, televisiones)
+En la Justicia                      4,90            2,65 (4.016)
+En la Constitución de               6,40            2,76 (3.934)
+1978
+En el Tribunal                      5,02            2,79 (3.912)
+Constitucional
+En las organizaciones               4,62            2,34 (3.945)
+empresariales
+
+Pregunta 5
+Y hace cinco años, en general, ¿tenía Ud. más, igual o menos confianza que ahora en...?
+                                                                                                                                   (NO LEER) N.S.,
+                                                               Más que ahora     Menos que ahora         Igual que ahora                                 N.C.           (N)
+                                                                                                                                        duda
+En los partidos políticos                                             52,8                   7,1                  39,2                     0,7              0,2         (4.031)
+En los sindicatos                                                     19,8                  10,1                  68,0                     1,5              0,6         (4.031)
+En el Gobierno de España                                              37,8                  13,2                  48,0                     0,7              0,3         (4.031)
+En el Parlamento español                                              30,5                   9,3                  58,4                     1,5              0,4         (4.031)
+En los medios de comunicación (prensa, radio, televisiones)           35,6                   9,5                  53,9                     0,6              0,5         (4.031)
+En la Justicia                                                        34,1                   9,3                  56,1                     0,1              0,4         (4.031)
+En la Constitución de 1978                                            17,6                   4,2                  76,1                     1,7              0,4         (4.031)
+En el Tribunal Constitucional                                         25,7                   8,1                  63,2                     2,2              0,9         (4.031)
+En las organizaciones empresariales                                   14,1                   9,0                  74,4                     1,6              0,8         (4.031)
+
+
+
+
+                                                                                                                                                                                    Pág 4
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                                       Diciembre 2025
+Pregunta 6
+Y según sus impresiones, y tal como van las cosas, ¿piensa que dentro de cinco años Ud. tendrá más, igual o menos o
+confianza que ahora en...?
+                                                                                                                  (NO LEER) N.S.,
+                                                              Más que ahora   Menos que ahora   Igual que ahora                     N.C.       (N)
+                                                                                                                       duda
+En los partidos políticos                                           16,2             48,9              27,8               6,2          0,9    (4.031)
+En los sindicatos                                                   12,6             33,9              49,5               3,0          1,0    (4.031)
+En el Gobierno de España                                            19,8             37,4              32,4               9,1          1,3    (4.031)
+En el Parlamento español                                            17,1             29,1              46,8               6,0          1,1    (4.031)
+En los medios de comunicación (prensa, radio, televisiones)         17,7             29,5              48,9               3,0          0,9    (4.031)
+En la Justicia                                                      21,9             24,5              49,9               3,1          0,6    (4.031)
+En la Constitución de 1978                                          11,5             15,1              69,7               2,9          0,8    (4.031)
+En el Tribunal Constitucional                                       15,1             22,2              57,7               4,1          0,9    (4.031)
+En las organizaciones empresariales                                 13,7             25,5              56,8               3,3          0,7    (4.031)
+
+Pregunta 7
+En los últimos dos años ¿qué o quién ha influido más en sus opiniones políticas, como votar o no votar, manifestar una u
+otra opinión, etc.? ¿Y en segundo lugar? (MULTIRRESPUESTA).
+                                                                                                   Primer lugar           Segundo lugar                 TOTAL
+      Las redes sociales, Internet                                                                       16,7                    13,7                       30,4
+      La televisión                                                                                      13,3                    15,5                       28,8
+      Un/a candidato/a, las actuaciones de los/as candidatos/as                                          15,6                     8,0                       23,6
+      Alguna persona concreta (de sus familiares, amigos/as, conocidos/as...)                            10,9                    10,8                       21,7
+      La radio                                                                                            9,0                    10,2                       19,2
+      Los periódicos                                                                                      6,6                     9,8                       16,4
+      (NO LEER) Su propia ideología (propias creencias, propia opinión, propio criterio...)               7,0                     1,7                        8,8
+      (NO LEER) Su propia experiencia (estudios, formación, trabajo, observación...)                      4,0                     2,3                        6,2
+      (NO LEER) La situación política, económica y social del país                                        2,4                     1,4                        3,8
+      El Gobierno (actuación, composición, etc.)                                                          1,4                     0,5                        1,8
+      Los medios de comunicación en general                                                               0,6                     1,1                        1,7
+      Los partidos políticos                                                                              0,8                     0,5                        1,3
+      Todo                                                                                                1,0                     0,0                        1,0
+      La clase política (actitud, comportamiento, etc.)                                                   0,4                     0,5                        1,0
+      Las revistas                                                                                        0,4                     0,5                        0,9
+      Los programas electorales                                                                           0,3                     0,2                        0,5
+      (NO LEER) Otra respuesta                                                                            0,5                     1,0                        1,5
+      (NO LEER) Ninguna, nada                                                                             7,8                     6,9                        7,8
+      N.S.                                                                                                0,8                     1,1                        0,8
+      N.C.                                                                                                0,6                    14,2                        0,6
+      (N)                                                                                             (4.031)                 (4.031)                    (4.031)
+
+Pregunta 8
+Como Ud. sabe, hay mucha gente que está hablando del futuro y de los cambios sociales y económicos que se van a
+producir. ¿Cree Ud. que, de aquí a diez años, en general, habrá muchos cambios, bastantes, pocos o ningún o casi
+ningún cambio?
+      Muchos cambios                                                32,2
+      Bastantes cambios                                             36,8
+      (NO LEER) Regular, ni muchos ni pocos                          1,2
+      Pocos cambios                                                 19,3
+      Ningún o casi ningún cambio                                    8,1
+      N.S., duda                                                     1,9
+      N.C.                                                           0,4
+      (N)                                                        (4.031)
+
+
+
+
+                                                                                                                                                          Pág 5
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                      Diciembre 2025
+
+                  SOLO A QUIENES CREEN QUE DE AQUÍ A DIEZ AÑOS HABRÁ, EN GENERAL, CAMBIOS SOCIALES Y ECONÓMICOS
+                                                           (1, 2, 3 o 4 en P8)
+                                                                (N=3.608)
+
+Pregunta 9
+Y, en general, ¿cree Ud. que estos cambios en su conjunto van a ser muy positivos, positivos, negativos, muy negativos o
+indiferentes?
+     Muy positivos                                                      3,1
+     Positivos                                                         36,5
+     Negativos                                                         30,7
+     Muy negativos                                                     10,2
+     Indiferentes                                                      14,3
+     (NO LEER) En parte positivos y en parte negativos                  2,0
+     N.S., duda                                                         3,1
+     N.C.                                                               0,2
+     (N)                                                            (3.608)
+
+Pregunta 10
+Por lo que Ud. sabe, ¿cree Ud. que dentro de diez años la influencia mundial de la Unión Europea será mayor, igual o
+menor que ahora? ¿Y la de Estados Unidos? ¿Y la de Japón? ¿Y la de Rusia? ¿Y la de China? ¿Y la de los países
+árabes? ¿Y la de los países latinoamericanos?
+                            Mayor que ahora       Igual que ahora     Menor que ahora   N.S.     N.C.          (N)
+Unión Europea                      30,4                   28,5               38,8          1,9      0,3       (4.031)
+Estados Unidos                     41,0                   26,1               28,5          3,8      0,6       (4.031)
+Japón                              37,4                   43,8               12,3          6,1      0,4       (4.031)
+Rusia                              31,8                   32,8               30,5          4,0      0,9       (4.031)
+China                              77,2                   14,7                5,9          1,9      0,2       (4.031)
+Países árabes                      38,0                   39,3               18,2          4,1      0,5       (4.031)
+Países latinoamericanos            18,2                   46,2               32,7          2,5      0,4       (4.031)
+
+Pregunta 11
+En algunas empresas se están utilizando robots industriales y sistemas automáticos de trabajo ¿cree Ud. que en los
+próximos diez años el número de robots y sistemas automáticos en las empresas aumentará mucho, bastante, algo, poco,
+nada o casi nada?
+     Aumentarán mucho                                42,0
+     Aumentarán bastante                             40,3
+     Aumentarán algo                                 11,9
+     Aumentarán poco                                  2,8
+     No aumentarán nada o casi nada                   2,5
+     N.S., duda                                       0,4
+     N.C.                                             0,1
+     (N)                                          (4.031)
+
+
+
+
+                                                                                                                        Pág 6
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                                               Diciembre 2025
+Pregunta 12
+¿Y cree Ud. que dentro de 10 años, la utilización de robots y sistemas automáticos de trabajo van a aumentar el paro, van
+a crear más puestos de trabajo o cree que no tendrán influencia en el empleo?
+      Dará lugar a un aumento del paro                                                                       55,1
+      Dará lugar a la creación de más puestos de trabajo                                                     12,0
+      Cree que todo seguirá prácticamente igual, que no influirá en el empleo                                25,8
+      (NO LEER) Está en duda                                                                                  0,4
+      (NO LEER) Se destruirá empleo y también se crearán nuevos puestos de trabajo                            4,5
+      Cambiará el modelo productivo, el tipo de trabajo                                                       0,6
+      (NO LEER) Otras respuestas                                                                              0,6
+      N.S.                                                                                                    0,9
+      N.C.                                                                                                    0,1
+      (N)                                                                                                 (4.031)
+
+Pregunta 13
+De las siguientes innovaciones o adelantos tecnológicos que le voy a mencionar, ¿le parece a Ud. que van a desarrollarse
+mucho, bastante, regular, poco, nada o casi nada en los próximos diez años?
+                                                                                                                          Nada o casi   (NO LEER)
+                                                                                 Mucho    Bastante   Regular   Poco                                     N.C.      (N)
+                                                                                                                             nada       N.S., duda
+Los robots industriales y los sistemas automáticos de trabajo                      54,8       34,6       6,0        2,4          1,5           0,3         0,3   (4.031)
+La biotecnología (por ejemplo, alimentos transgénicos)                             40,7       35,5      10,6        7,2          3,3           2,3         0,3   (4.031)
+Las nuevas fuentes de energía (solar, eólica)                                      33,7       39,4      16,0        7,9          2,0           0,9         0,2   (4.031)
+La microelectrónica, los ordenadores                                               52,4       38,1       5,7        2,2          0,6           0,7         0,3   (4.031)
+La ingeniería genética                                                             43,9       37,9      10,5        4,3          1,3           1,5         0,6   (4.031)
+Las nuevas tecnologías del ocio y del esparcimiento (por ejemplo, los              39,6       38,2      13,7        4,9          1,7           0,9         0,9   (4.031)
+videojuegos)
+Las nuevas tecnologías del hogar (por ejemplo, robots domésticos polivalentes,     29,0       38,4      19,6        9,0          2,7          0,7          0,6   (4.031)
+como el Optimus)
+Los transportes (por ejemplo, los vehículos eléctricos...)                         27,3       36,1      23,4        9,8          2,5          0,7          0,2   (4.031)
+La inteligencia artificial                                                         62,4       28,6       4,8        1,4          1,8          0,8          0,2   (4.031)
+
+
+
+
+                                                                                                                                                                 Pág 7
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                  Diciembre 2025
+Pregunta 14R
+¿Cuál le parece a Ud. que es el objeto (artefacto, aparato, máquina) que identifica y simboliza en mayor grado la época
+actual en primer lugar?, ¿y en segundo lugar? (RESPUESTA ESPONTÁNEA). (MULTIRRESPUESTA).
+(RECODIFICADA).
+                                                                                         Primer lugar   Segundo lugar          TOTAL
+   El teléfono móvil, el smartphone                                                           40,3             8,7               49,0
+   El ordenador, el portátil                                                                  13,1            19,4               32,5
+   La tecnología en general, las aplicaciones tecnológicas, la inteligencia artificial        12,8             4,8               17,6
+   El coche, la automoción, el coche eléctrico                                                  5,3           12,1               17,4
+   El robot, la robótica, la domótica en general                                                5,9            7,1               12,9
+   Internet, wifi, rúter, fibra, conectividad                                                   3,1            3,8                6,9
+   La televisión y la smart TV                                                                  1,5            4,8                6,3
+   Los electrodomésticos: lavadora, secadora, frigorífico y lavaplatos                          1,9            0,5                2,4
+   La maquinaria y la tecnología médica, la biotecnología                                       0,9            1,3                2,2
+   Las energías renovables, los paneles solares, los generadores eólicos                        0,4            1,7                2,1
+   Los drones                                                                                   0,5            1,0                1,5
+   Otros electrodomésticos (freidora, microondas)                                               0,2            1,3                1,5
+   La máquina fabril, la maquinaria industrial y agrícola                                       0,7            0,8                1,5
+   El armamento, material bélico                                                                0,8            0,7                1,4
+   Otros objetos de uso doméstico (la mascarilla, la fregona, la rueda, etc.)                   0,6            0,8                1,4
+   Las videoconsolas y los videojuegos                                                          0,4            1,0                1,4
+   El avión                                                                                     0,7            0,7                1,4
+   El dinero, las tarjetas, los cajeros, los nuevos medios de pago                              0,2            1,0                1,2
+   La tablet                                                                                    0,1            1,0                1,0
+   Los medios de transporte en general                                                          0,1            0,8                1,0
+   Los satélites espaciales, las naves, los viajes espaciales, la tecnología espacial           0,2            0,6                0,8
+   Los microchips, la microtecnología                                                           0,4            0,3                0,8
+   Las redes sociales                                                                           0,3            0,4                0,7
+   Los medios de comunicación, las telecomunicaciones, las plataformas audiovisuales,           0,3            0,4                0,7
+   de compras o entretenimiento
+   El software y la informática                                                                 0,4             0,2                0,7
+   La electrónica                                                                               0,2             0,5                0,6
+   Los trenes de alta velocidad                                                                 0,1             0,4                0,5
+   Las baterías                                                                                 0,1             0,4                0,5
+   Los relojes inteligentes                                                                     0,0             0,4                0,4
+   Las energías no renovables y sus derivados                                                   0,1             0,2                0,3
+   El robot aspirador y el robot de cocina                                                      0,1             0,2                0,3
+   El patinete y la bicicleta eléctricos                                                        0,0             0,3                0,3
+   El metaverso, realidad virtual                                                               0,0             0,2                0,3
+   Otro                                                                                         0,4             1,4                1,8
+   Ninguno                                                                                      0,2             1,8                0,2
+   N.S.                                                                                         7,4             9,2                7,4
+   N.C.                                                                                         0,4             9,8                0,4
+   (N)                                                                                      (4.031)         (4.031)            (4.031)
+
+
+
+
+                                                                                                                                Pág 8
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                                  Diciembre 2025
+Pregunta 15R
+¿Cuáles cree Ud. que serán los dos principales problemas del mundo dentro de diez años? (RESPUESTA
+ESPONTÁNEA). (MULTIRRESPUESTA). (RECODIFICADA).
+                                                                                                Primera respuesta   Segunda respuesta   TOTAL
+   Las guerras                                                                                           12,6                11,5          24,2
+   El hambre, la falta de alimentos, la escasez, el desabastecimiento                                    10,2                 8,7          19,0
+   La pobreza, desigualdades y problemas sociales                                                         9,7                 7,6          17,3
+   El paro, la falta de trabajo, la precarización, la mecanización (sustitución por máquinas)             7,6                 6,6          14,2
+   El cambio climático, el calentamiento global                                                           6,4                 4,1          10,5
+   La crisis económica                                                                                    5,1                 4,8           9,9
+   Las tecnologías (dependencia, adaptación, mal uso)                                                     5,0                 3,6           8,6
+   La crisis política, los/as políticos/as                                                                3,5                 3,1           6,5
+   La inmigración, los movimientos migratorios y las crisis migratorias                                   3,0                 3,4           6,5
+   La crisis de valores, el consumismo, la incomunicación, la intolerancia                                3,1                 3,2           6,3
+   La vivienda                                                                                            2,6                 3,2           5,7
+   La superpoblación                                                                                      3,9                 1,6           5,5
+   El agua, las sequías, la desertificación                                                               3,4                 2,0           5,4
+   La energía (encarecimiento, escasez, dependencia)                                                      2,2                 1,4           3,6
+   Las carencias del Estado de bienestar (la sanidad, la educación, los servicios sociales)               0,7                 2,9           3,6
+   La falta de recursos naturales, la escasez de materias primas                                          1,6                 1,9           3,6
+   Las tensiones internacionales, los conflictos económicos, el poder de China                            1,6                 1,9           3,5
+   La radicalización ideológica, extremismos políticos y regímenes totalitarios                           1,9                 1,6           3,5
+   Las desigualdades entre países y continentes                                                           2,2                 1,3           3,4
+   La contaminación y los residuos (no nucleares)                                                         1,6                 1,7           3,3
+   Las epidemias, los problemas de salud, el cáncer                                                       0,5                 2,3           2,8
+   El envejecimiento de la población                                                                      1,2                 0,7           2,0
+   La falta de solidaridad, el individualismo                                                             1,2                 0,8           1,9
+   La crisis religiosa                                                                                    0,8                 0,6           1,4
+   El poder, luchas y abusos de poder                                                                     0,6                 0,8           1,4
+   La falta de libertad, de derechos y libertades                                                         0,5                 0,7           1,3
+   La delincuencia y la inseguridad ciudadana, la falta de protección de datos y el control               0,5                 0,7           1,2
+   tecnológico
+   Los problemas de información, la desinformación, las noticias falsas, los bulos                        0,3                 0,8            1,2
+   La globalización                                                                                       0,6                 0,3            1,0
+   La deshumanización                                                                                     0,4                 0,5            0,9
+   Las enfermedades mentales                                                                              0,6                 0,4            0,9
+   El racismo                                                                                             0,1                 0,7            0,8
+   La corrupción                                                                                          0,4                 0,3            0,8
+   La violencia                                                                                           0,3                 0,4            0,8
+   Las enfermedades víricas                                                                               0,0                 0,7            0,7
+   Los problemas relativos a la juventud (oportunidades, educación)                                       0,2                 0,5            0,7
+   La destrucción de la naturaleza y de la biodiversidad, la deforestación                                0,2                 0,4            0,6
+   Los transportes                                                                                        0,2                 0,4            0,6
+   El armamento nuclear, las armas, la carrera armamentista                                               0,3                 0,3            0,6
+   Los desastres naturales                                                                                0,2                 0,3            0,5
+   Las diferencias poblacionales, la despoblación                                                         0,0                 0,4            0,4
+   Incertidumbre hacia el futuro                                                                          0,2                 0,1            0,3
+   El funcionamiento de la democracia                                                                     0,1                 0,1            0,3
+   Las guerras tecnológicas, los ataques cibernéticos y biológicos                                        0,0                 0,1            0,2
+   La discriminación y las desigualdades de género y la violencia de género                               0,1                 0,1            0,2
+   (NO LEER) Otro                                                                                         0,3                 0,5            0,8
+   Ninguno                                                                                                0,1                 1,2            0,1
+   N.S.                                                                                                   1,9                 3,0            1,9
+   N.C.                                                                                                   0,1                 5,7            0,1
+   (N)                                                                                                (4.031)             (4.031)        (4.031)
+
+
+
+
+                                                                                                                                                   Pág 9
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                                Diciembre 2025
+Pregunta 16
+Por otra parte, a unos diez años vista, ¿cree Ud. que en nuestro país habrá más personas con creencias religiosas que
+ahora, menos que ahora o igual que ahora...?
+                                                Más que ahora    Menos que ahora   Igual que ahora    N.S.   N.C.       (N)
+Personas con creencias religiosas                     25,5              46,7               26,4          0,8    0,6    (4.031)
+Interés en las cosas materiales (propiedades)         61,0               8,0               30,0          0,6    0,4    (4.031)
+Interés por el propio éxito                           54,9               8,0               35,7          0,9    0,5    (4.031)
+Libertad sexual                                       50,5              12,6               35,5          1,2    0,2    (4.031)
+Violencia                                             61,6              16,2               21,4          0,8    0,0    (4.031)
+Mujeres en puestos de responsabilidad                 71,6               4,7               23,2          0,4    0,1    (4.031)
+Integración de las personas con discapacidad          63,9               6,1               29,2          0,5    0,3    (4.031)
+
+Pregunta 17
+Y siguiendo con otros temas, dentro de diez años en España, ¿cree Ud. que habrá más relación con la familia o lazos
+familiares que ahora, menos que ahora o igual que ahora...?
+                                                     Más que ahora   Menos que ahora    Igual que ahora   N.S.   N.C.        (N)
+Relación con la familia o lazos familiares                   7,5            54,9                37,4         0,2    0,0     (4.031)
+Separaciones y divorcios                                   64,4              4,8                30,0         0,6    0,2     (4.031)
+Nacimientos, natalidad                                     10,4             68,5                20,3         0,8    0,1     (4.031)
+Soledad o aislamiento                                      79,4              6,1                14,1         0,3    0,1     (4.031)
+Cuidados familiares a los/as mayores                       16,8             56,9                25,3         0,7    0,4     (4.031)
+Tiempo libre para el ocio                                  32,6             31,8                35,1         0,2    0,2     (4.031)
+Personas realizadas o que disfruten con su trabajo         16,4             45,1                37,6         0,8    0,2     (4.031)
+Interés por la salud y el cuidado personal                 71,5              4,0                24,2         0,3    0,1     (4.031)
+
+Pregunta 18
+Y también en nuestro país, dentro de diez años, ¿cree Ud. que habrá más paro o falta de trabajo que ahora, menos que
+ahora o igual que ahora...?
+                                     Más que ahora      Menos que ahora   Igual que ahora    N.S.   N.C.      (N)
+Paro o falta de trabajo                    45,3                15,8               36,6          2,1    0,2   (4.031)
+Diferencias sociales y económicas          70,4                 8,3               20,4          0,9      -   (4.031)
+Consumo de drogas                          44,7                15,9               38,3          1,0    0,1   (4.031)
+SIDA y otras enfermedades víricas          28,6                35,7               34,2          1,3    0,2   (4.031)
+Delincuencia                               52,7                12,0               34,7          0,5    0,0   (4.031)
+Protección social del Estado               25,2                35,0               37,0          2,3    0,5   (4.031)
+Igualdad de oportunidades                  25,1                34,5               39,2          1,0    0,3   (4.031)
+
+Pregunta 19
+Y para terminar con estas preguntas sobre España, dentro de diez años, ¿cree Ud. que habrá más deterioro del medio
+ambiente que ahora, menos que ahora o igual que ahora...?
+                                           Más que ahora     Menos que ahora   Igual que ahora    N.S.   N.C.      (N)
+Deterioro del medio ambiente                     54,2               17,3               27,4          0,8    0,3   (4.031)
+Muertes por cáncer                               45,7               31,5               21,5          1,3    0,1   (4.031)
+Robots que sustituyen a trabajadores/as          83,7                3,7               11,6          0,5    0,5   (4.031)
+Racismo y xenofobia                              48,6               21,0               28,9          1,3    0,1   (4.031)
+Personas teletrabajando en casa                  76,6                4,7               18,0          0,7    0,0   (4.031)
+Epidemias graves como la de COVID-19             38,2               24,4               35,1          2,0    0,3   (4.031)
+Desastres naturales                              67,3                5,6               26,0          1,0    0,1   (4.031)
+
+
+
+
+                                                                                                                                             Pág 10
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                                      Diciembre 2025
+Pregunta 20
+Pasando a hablar de cuestiones mundiales, dentro de diez años, ¿cree Ud. que las desigualdades entre los países pobres
+y los países ricos, en general, serán mayores, menores o iguales que ahora? ¿Y cree que habrá más, menos o igual
+número de guerras y conflictos internacionales que ahora? ¿Y cree que habrá más, menos o igual número de personas
+que emigrarán desde los países pobres hacia los países ricos que ahora? ¿Cree Ud. que dentro de diez años la ONU
+tendrá un papel internacional más activo y eficaz, menos, o igual que ahora?
+                                                        Mayores/más que ahora   Menores/menos que ahora   Igual que ahora   N.S.   N.C.         (N)
+Desigualdades entre países pobres y ricos                         64,4                      7,3                   27,5         0,8    0,0      (4.031)
+Guerras y conflictos internacionales                              49,8                     10,7                   38,6         0,8    0,0      (4.031)
+Personas que emigren de los países pobres a los ricos             69,2                      7,3                   22,6         0,8    0,1      (4.031)
+Eficacia de la ONU (Organización de Naciones Unidas)              15,5                     36,6                   46,3         1,3    0,3      (4.031)
+
+Pregunta 21
+De los siguientes grupos de personas que le voy a leer, ¿me puede decir con cuál se identifica Ud. más en primer lugar,
+es decir, con cuál piensa Ud. que tiene más intereses comunes? ¿Y en segundo lugar? (MULTIRRESPUESTA).
+                                                                                  Primer lugar            Segundo lugar             TOTAL
+     Con las de la misma edad y generación                                              25,5                     17,3                   42,8
+     Con las que tienen sus mismas aficiones, gustos, modas                             14,9                     13,7                   28,6
+     Con las que tienen su misma profesión y trabajo                                    10,3                     12,7                   23,0
+     Con las que tienen sus mismas ideas políticas                                      13,2                      9,5                   22,8
+     Con las de la misma clase social                                                    6,2                      7,7                   14,0
+     Con las de la misma región o nacionalidad                                           5,0                      8,1                   13,2
+     Con las del mismo municipio                                                         5,3                      7,7                   13,0
+     Con las del mismo género                                                            5,7                      6,0                   11,7
+     Con las que tienen sus mismas ideas religiosas                                      4,1                      3,5                    7,5
+     (NO LEER) Con todos/as                                                              3,7                      0,6                    4,3
+     Con su entorno (amigos/as, familia,...)                                             0,7                      0,4                    1,1
+     Con la buena gente, respetuosa, sencilla, dialogante                                0,5                      0,0                    0,6
+     Con las que tienen los mismos principios, valores, ideas de vida                    0,2                      0,3                    0,5
+     Con el mismo nivel cultural, intelectual                                            0,1                      0,1                    0,2
+     Con las que tiene alguna diferencia (sexo, edad, municipio,...)                     0,1                      0,1                    0,1
+     (NO LEER) Otras                                                                     0,2                      0,1                    0,3
+     (NO LEER) Con ningún grupo en concreto                                              2,8                      3,4                    2,8
+     N.S.                                                                                1,2                      1,9                    1,2
+     N.C.                                                                                0,3                      6,8                    0,3
+     (N)                                                                             (4.031)                  (4.031)                (4.031)
+
+
+
+
+                                                                                                                                                         Pág 11
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                   Diciembre 2025
+Pregunta C1
+Cambiando de tema, me gustaría que me dijera cuál es la probabilidad de que Ud. vaya a votar si mañana se celebrasen
+elecciones generales al Parlamento español. Para contestar utilice una escala de 0 a 10 en la que el 0 significa 'con toda
+seguridad no iría a votar' y 10 'con toda seguridad, iría a votar'.
+   0 Con toda seguridad no iría a votar          10,1
+   1                                              1,3
+   2                                              1,0
+   3                                              1,8
+   4                                              1,0
+   5                                              4,9
+   6                                              1,4
+   7                                              2,1
+   8                                              3,8
+   9                                              5,4
+   10 Con toda seguridad, iría a votar           67,0
+   N.S.                                           0,1
+   N.C.                                           0,2
+   (N)                                        (4.031)
+   Media                                         8,11
+   Desviación típica                             3,37
+   (N)                                        (4.019)
+
+Pregunta C2R
+Y en unas próximas elecciones al Parlamento español, ¿a qué partido votaría Ud.? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+   PSOE                                23,2
+   PP                                  13,0
+   VOX                                 11,3
+   Sumar                                5,5
+   Podemos                              2,6
+   ERC                                  1,6
+   Se Acabó la Fiesta                   0,9
+   BNG                                  0,7
+   PACMA                                0,7
+   Junts                                0,6
+   EH Bildu                             0,5
+   EAJ-PNV                              0,4
+   CCa                                  0,2
+   UPN                                  0,0
+   Otro partido                         4,1
+   En blanco                            4,2
+   Voto nulo                            1,3
+   No votaría                           7,6
+   No sabe todavía                     16,6
+   N.C.                                 5,0
+   (N)                              (4.031)
+
+
+
+
+                                                                                                                  Pág 12
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                                 Diciembre 2025
+
+                        SOLO A QUIENES NO VOTARÍAN A NINGÚN PARTIDO EN LAS PRÓXIMAS ELECCIONES GENERALES
+                                (Contestan 'Voto nulo', 'En blanco', 'No votaría', 'No sabe todavía' o 'N.C.' en C2)
+                                                                    (N=1.399)
+
+Pregunta C3R
+Sin ningún compromiso por su parte, ¿me podría decir por qué partido siente Ud. más simpatía? (RESPUESTA
+ESPONTÁNEA). (RECODIFICADA).
+   PSOE                            13,2
+   PP                               5,5
+   VOX                              4,4
+   Sumar                            1,9
+   ERC                              1,3
+   IU                               1,2
+   Podemos                          1,2
+   PACMA                            0,9
+   EH Bildu                         0,7
+   Aliança Catalana                 0,6
+   CUP                              0,3
+   EAJ-PNV                          0,3
+   Ciudadanos                       0,3
+   Compromís                        0,3
+   Otro partido                     5,9
+   Ninguno                         47,6
+   N.S.                             7,1
+   N.C.                             7,5
+   (N)                          (1.399)
+
+Pregunta C3a
+VOTO+SIMPATÍA (ELECCIONES GENERALES).
+   PSOE                             27,1
+   PP                               14,4
+   VOX                              12,5
+   Sumar                             6,6
+   Podemos                           3,1
+   ERC                               1,8
+   PACMA                             1,0
+   Se Acabó la Fiesta                0,9
+   BNG                               0,8
+   Junts                             0,7
+   EH Bildu                          0,6
+   EAJ-PNV                           0,4
+   CCa                               0,2
+   UPN                               0,0
+   Otro partido                      6,0
+   En blanco                         4,2
+   Voto nulo                         1,3
+   Ninguno                          13,3
+   N.S.                              2,4
+   N.C.                              2,5
+   (N)                           (4.031)
+
+
+
+
+                                                                                                                              Pág 13
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                              Diciembre 2025
+Pregunta C4
+¿Me podría decir si en las últimas elecciones generales celebradas el 23 de julio de 2023 Ud....?
+    Votó                                    81,6
+    No votó                                 14,5
+    No tenía edad para votar                 2,9
+    No tenía derecho a voto                  0,6
+    N.R.                                     0,4
+    N.C.                                     0,1
+    (N)                                  (4.031)
+
+
+                                    SOLO A QUIENES VOTARON EN LAS ELECCIONES GENERALES DE 2023
+                                                             (1 en C4)
+                                                             (N=3.290)
+
+Pregunta C4aR
+¿Y podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+    PP                            18,8
+    PSOE                          36,8
+    VOX                            9,2
+    Sumar                         13,3
+    ERC                            2,0
+    Junts                          1,5
+    EH Bildu                       0,7
+    EAJ-PNV                        0,9
+    BNG                            1,0
+    CCa                            0,3
+    UPN                            0,0
+    PACMA                          0,7
+    Otro partido                   2,1
+    En blanco                      2,1
+    Voto nulo                      1,1
+    N.R.                           2,7
+    N.C.                           6,9
+    (N)                        (3.290)
+
+
+
+
+                                                                                                           Pág 14
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                      Diciembre 2025
+Pregunta C4aa
+RECUERDO DE PARTICIPACIÓN + RECUERDO DE VOTO EN ELECCIONES GENERALES DE 2023.
+    PP                                 15,4
+    PSOE                               30,0
+    VOX                                 7,5
+    Sumar                              10,8
+    ERC                                 1,7
+    Junts                               1,2
+    EH Bildu                            0,6
+    EAJ-PNV                             0,7
+    BNG                                 0,8
+    CCa                                 0,2
+    UPN                                 0,0
+    PACMA                               0,6
+    Otro partido                        1,7
+    En blanco                           1,7
+    Nulo                                0,9
+    No votó                            14,5
+    No tenía edad                       2,9
+    No tenía derecho a voto             0,6
+    N.R.                                2,5
+    N.C.                                5,7
+    (N)                             (4.031)
+
+Pregunta C5
+En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una
+escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 'lo más a la derecha', ¿dónde se colocaría Ud.?
+    1 Izquierda                                      14,5
+    2                                                 6,5
+    3                                                12,7
+    4                                                 8,8
+    5                                                23,2
+    6                                                 8,4
+    7                                                 6,9
+    8                                                 5,9
+    9                                                 1,8
+    10 Derecha                                        7,3
+    N.S.                                              1,0
+    N.C.                                              2,9
+    (N)                                           (4.031)
+    Media                                            4,71
+    Desviación típica                                2,59
+    (N)                                           (3.872)
+
+Pregunta C6
+¿Ha ido Ud. a la escuela o cursado algún tipo de estudios?
+    No, es analfabeto/a                     0,3
+    No, pero sabe leer y escribir           2,7
+    Sí, ha ido a la escuela                97,0
+    N.C.                                      -
+    (N)                                 (4.031)
+
+
+
+
+                                                                                                                     Pág 15
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                       Diciembre 2025
+
+                                                       SOLO A QUIENES HAN IDO A LA ESCUELA
+                                                                    (3 en C6)
+                                                                    (N=3.910)
+
+Pregunta C6a
+¿Cuáles son los estudios de más alto nivel oficial que Ud. ha terminado obteniendo la titulación correspondiente?
+   Menos de 5 años de escolarización o primaria incompleta                                            2,3
+   Educación Primaria (Educación Primaria de LOGSE, 5º curso de EGB, enseñanza                        9,0
+   primaria antigua)
+   FP Básica (FPB). Cualificación profesional grado inicial (FP grado inicial). PCPI                  0,6
+   (Programas de Cualificación Profesional Inicial, que no precisan de titulación
+   académica de la primera etapa de secundaria para su realización). Programas de
+   Garantía Social
+   Educación secundaria (ESO, EGB. Graduado Escolar. Certificado de Escolaridad,                     29,3
+   Bachillerato Elemental)
+   FP de Grado Medio (ciclo/módulo formativo de FP (grado medio), de Artes Plásticas                  6,9
+   y Diseño, Música y Danza, enseñanzas deportivas, FP I, Bachiller Laboral Elemental.
+   Oficialía Industrial; Bachillerato Comercial)
+   Bachillerato (Bachillerato LOGSE, BUP, Bachillerato Superior (6º), Bachillerato                   16,1
+   Universitario (7º), incluidos COU y PREU)
+   FP de Grado Superior (ciclo/módulo formativo de FP (grado superior) de Artes                       7,7
+   Plásticas, Diseño, Música y Danza, Deporte, FP II, Bachillerato Laboral Superior,
+   Maestría industrial, perito/a mercantil; Secretariado de 2º grado; Grado Medio
+   conservatorio)
+   Arquitectura/Ingeniería Técnica (aparejador/a; peritos/as)                                         1,1
+   Diplomatura (ATENCIÓN: sólo diplomaturas oficiales, no codificar aquí los tres                     3,5
+   primeros años de una licenciatura o grado con mayor duración)
+   Grado (estudios de grado, enseñanzas artísticas equivalentes (desde 2006))                         4,9
+   Licenciatura (titulaciones con equivalencia oficial: 2º ciclo INEF; Danza y Arte                   7,5
+   Dramático (desde 1992); Grado Superior de Música)
+   Arquitectura/Ingeniería                                                                             1,5
+   Máster oficial universitario (especialidades médicas o equivalente)                                 6,3
+   Doctorado                                                                                           2,0
+   Títulos propios de posgrado (máster no oficial, etc.)                                               1,1
+   N.S./N.R.                                                                                           0,3
+   (N)                                                                                             (3.910)
+
+Pregunta C6aa
+ESTUDIOS.
+   Sin estudios                         5,2
+   Primaria                             8,7
+   Secundaria 1ª etapa                 28,4
+   Secundaria 2ª etapa                 15,6
+   F.P.                                14,7
+   Superiores                          27,1
+   N.C.                                 0,3
+   (N)                              (4.031)
+
+Pregunta C7
+¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión,
+agnóstico/a, indiferente o no creyente, o ateo/a?
+   Católico/a practicante                                                                   15,2
+   Católico/a no practicante                                                                36,9
+   Creyente de otra religión                                                                 3,5
+   Agnóstico/a (no niegan la existencia de Dios pero tampoco la descartan)                  13,3
+   Indiferente, no creyente                                                                 12,1
+   Ateo/a (niegan la existencia de Dios)                                                    17,6
+   N.C.                                                                                      1,3
+   (N)                                                                                   (4.031)
+
+                                                                                                                    Pág 16
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                      Diciembre 2025
+
+                  SOLO A QUIENES SE DEFINEN EN MATERIA RELIGIOSA COMO CATÓLICOS/AS O CREYENTES DE OTRA RELIGIÓN
+                                                           (1, 2 o 3 en C7)
+                                                              (N=2.244)
+
+Pregunta C7a
+¿Con qué frecuencia asiste Ud. a misa u otros oficios religiosos, sin contar las ocasiones relacionadas con ceremonias de
+tipo social, por ejemplo, bodas, comuniones o funerales?
+   Nunca                                         26,8
+   Casi nunca                                    24,0
+   Varias veces al año                           24,0
+   Dos o tres veces al mes                        8,4
+   Todos los domingos y festivos                 11,4
+   Varias veces a la semana                       4,7
+   N.C.                                           0,8
+   (N)                                        (2.244)
+
+Pregunta C8
+¿Cuál es su estado civil?
+   Casado/a                           47,7
+   Soltero/a                          33,5
+   Viudo/a                             7,0
+   Separado/a                          2,3
+   Divorciado/a                        9,2
+   N.C.                                0,2
+   (N)                             (4.031)
+
+Pregunta C9
+¿En qué situación laboral se encuentra Ud. actualmente?
+   Trabaja                                                            53,7
+   Jubilado/a o pensionista (anteriormente ha trabajado)              23,4
+   Pensionista (anteriormente no ha trabajado)                         2,8
+   En paro y ha trabajado antes                                        8,9
+   En paro y busca su primer empleo                                    0,7
+   Estudiante                                                          4,4
+   Trabajo doméstico no remunerado                                     4,1
+   Otra situación                                                      1,8
+   N.C.                                                                0,1
+   (N)                                                             (4.031)
+
+
+                                                        SOLO A QUIENES TRABAJAN ACTUALMENTE
+                                                                       (1 en C9)
+                                                                       (N=2.164)
+
+Pregunta C9a
+¿Ud. trabaja como...?
+   Asalariado/a por cuenta ajena                                                         80,1
+   Empresario/a o profesional con asalariados/as                                          5,8
+   Profesional o trabajador/a autónomo/a (sin asalariados/as)                            12,8
+   Ayuda familiar (sin remuneración reglamentada en la empresa o negocio de un/a          0,0
+   familiar)
+   Miembro de una cooperativa                                                              0,6
+   Otra situación                                                                          0,2
+   N.C.                                                                                    0,6
+   (N)                                                                                 (2.164)
+
+
+
+                                                                                                                   Pág 17
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                                                   Diciembre 2025
+
+                                                      SOLO A QUIENES TRABAJAN ACTUALMENTE
+                                                                     (1 en C9)
+                                                                     (N=2.164)
+
+Pregunta C9b
+¿Me puede decir cuál es su ocupación actual? (RESPUESTA ESPONTÁNEA).
+   Directores/as y gerentes                                                                        6,9
+   Profesionales, científicos/as e intelectuales                                                  25,5
+   Técnicos/as y profesionales de nivel medio                                                     15,7
+   Personal de apoyo administrativo                                                                7,0
+   Trabajadores/as de los servicios y vendedores/as de comercios y mercados                       17,5
+   Agricultores/as y trabajadores/as cualificados/as agropecuarios, forestales y                   2,4
+   pesqueros/as
+   Oficiales/as, operarios/as, artesanos/as y trabajadores/as de artes mecánicas y de              8,9
+   otros oficios
+   Operadores/as de instalaciones y máquinas y ensambladores/as                                 5,0
+   Ocupaciones elementales                                                                      8,0
+   Ocupaciones militares y cuerpos policiales                                                   1,6
+   Otra/o                                                                                       0,3
+   N.C.                                                                                         1,1
+   (N)                                                                                      (2.164)
+
+Pregunta C9ba
+POBLACIÓN ACTIVA E INACTIVA.
+   Directores/as y gerentes                                                                 3,7
+   Profesionales, científicos/as e intelectuales                                           13,7
+   Técnicos/as y profesionales de nivel medio                                               8,4
+   Personal de apoyo administrativo                                                         3,8
+   Trabajadores/as de los servicios y vendedores/as de comercios y mercados                 9,4
+   Agricultores/as y trabajadores/as agropecuarios/as, forestales y pesqueros/as            1,3
+   Oficiales/as, operarios/as y artesanos/as                                                4,8
+   Operadores/as de instalaciones y máquinas y ensambladores/as                             2,7
+   Ocupaciones elementales                                                                  4,3
+   Ocupaciones militares y cuerpos policiales                                               0,9
+   Otra ocupación                                                                           0,2
+   Jubilado o pensionista (anteriormente ha trabajado)                                     23,4
+   Estudiante                                                                               4,4
+   Trabajo doméstico no remunerado                                                          4,1
+   Otra situación inactiva                                                                  4,7
+   Parados/as                                                                               9,6
+   N.C.                                                                                     0,7
+   (N)                                                                                  (4.031)
+
+Pregunta C10
+Actualmente, entre todos/as los/as miembros del hogar (incluido Ud.) y por todos los conceptos, ¿de cuántos ingresos al
+mes disponen en su hogar, después de la deducción de impuestos (o sea, ingresos netos)? No le pido la cantidad exacta,
+sino que me diga en qué tramos de la escala que voy a leerle están los ingresos de su hogar.
+   Más de 5.000 €                       7,9
+   De 3.901 a 5.000 €                  12,9
+   De 2.701 a 3.900 €                  19,9
+   De 1.801 a 2.700 €                  22,2
+   De 1.100 a 1.800 €                  22,4
+   Menos de 1.100 €                    11,2
+   N.S.                                 1,4
+   N.C.                                 2,2
+   (N)                              (4.031)
+
+                                                                                                                Pág 18
+CIS
+Estudio nº3535. ENCUESTA SOBRE TENDENCIAS SOCIALES (V)                 Diciembre 2025
+Pregunta C11
+¿A qué clase social diría Ud. que pertenece? (RESPUESTA ESPONTÁNEA).
+   Clase alta                                  0,5
+   Clase media-alta                            3,1
+   Clase media-media                          39,3
+   Clase media-baja                           13,2
+   Clase trabajadora/obrera                   15,3
+   Clase baja                                 14,1
+   Clase pobre                                 5,0
+   Proletariado                                0,4
+   A los/as de abajo                           0,0
+   A la gente común                            1,9
+   Otras                                       3,1
+   No cree en las clases                       0,8
+   No sabe, duda                               2,6
+   N.C.                                        0,7
+   (N)                                     (4.031)
+
+Pregunta C11a
+IDENTIFICACIÓN SUBJETIVA DE CLASE.
+   Clase alta y media alta                               3,6
+   Clase media-media                                    39,3
+   Clase media-baja                                     13,2
+   Clase trabajadora/obrera/proletariado                15,7
+   Clase baja/pobre                                     19,1
+   Otras                                                 5,8
+   N.S.                                                  2,6
+   N.C.                                                  0,7
+   (N)                                               (4.031)
+
+
+
+
+                                                                              Pág 19
+
