@@ -1,0 +1,2386 @@
+{{Short description|Electoral constituency in Spain}}
+{{For|the [[Senate of Spain|Senate]] constituency|Asturias (Senate constituency)}}
+{{Infobox constituency
+| name           = Asturias
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(Asturias).png
+| image_size     = 400px
+| caption        = Location of Asturias within [[Spain]]
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Asturias]]
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Principality of Asturias]]
+| population     = {{increase|size=10px}} 1,008,028 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{decrease|size=10px}} 959,023 (2023)
+| towns          = [[Gijón]], [[Oviedo]], [[Avilés]], [[Siero]], [[Langreo]], [[Mieres]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 10 (1977–1986)<br/>9 (1986–2004)<br/>8 (2004–2019)<br/>7 (2019–present)
+| members        = {{unbulleted list
+ | {{Color box|{{party color|People's Party (Spain)}}|border=darkgray}} [[People's Party (Spain)|PP]] (3)
+ | {{Color box|{{party color|Spanish Socialist Workers' Party}}|border=darkgray}} [[Spanish Socialist Workers' Party|PSOE]] (2)
+ | {{Color box|{{party color|Sumar (electoral alliance)}}|border=darkgray}} [[Sumar (electoral alliance)|Sumar]] (1)
+ | {{Color box|{{party color|Vox (political party)}}|border=darkgray}} [[Vox (political party)|Vox]] (1)
+}}
+}}
+
+'''Asturias'''—'''Oviedo''' until 1986—is one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond to those of the [[Asturias|homonymous province]]) currently elects eight [[Deputy (legislator)|deputies]]. The [[electoral system]] uses the [[D'Hondt method]] and [[Closed list|closed-list]] [[proportional voting]], with a minimum threshold of three percent.
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=7.5em}}
+{{legend|{{party color|Communist Party of Spain}}|[[Communist Party of Spain|PCE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|United Left (Spain)}}|[[United Left (Spain)|IU]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Unidas Podemos}}|[[Unidas Podemos|U.Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Podemos (Spanish political party)}}|[[Podemos (Spanish political party)|Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Sumar (electoral alliance)}}|[[Sumar (electoral alliance)|Sumar]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Spanish Socialist Workers' Party}}|[[Spanish Socialist Workers' Party|PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic and Social Centre (Spain)}}|[[Democratic and Social Centre (Spain)|CDS]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Citizens (Spanish political party)}}|[[Citizens (Spanish political party)|Cs]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Coalition (Spain)}}|[[People's Coalition (Spain)|CP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic Coalition (Spain)}}|[[Democratic Coalition (Spain)|CD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Alliance (Spain)}}|[[People's Alliance (Spain)|AP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Asturias Forum}}|[[Asturias Forum|FAC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Vox (political party)}}|[[Vox (political party)|Vox]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:12.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Communist Party of Spain}}; width:10.00%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:40.00%; color:white;"| 4
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:40.00%; color:white;"| 4
+| style="background:{{party color|People's Alliance (Spain)}}; width:10.00%; color:white;"| 1
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:12.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Communist Party of Spain}}; width:10.00%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:40.00%; color:white;"| 4
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:40.00%; color:white;"| 4
+| style="background:{{party color|Democratic Coalition (Spain)}}; width:10.00%; color:white;"| 1
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:12.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Communist Party of Spain}}; width:10.00%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:60.00%; color:white;"| 6
+| style="background:{{party color|People's Alliance (Spain)}}; width:30.00%; color:white;"| 3
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:11.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:55.56%; color:white;"| 5
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|People's Coalition (Spain)}}; width:22.22%; color:white;"| 2
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:11.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:44.44%; color:white;"| 4
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:33.33%; color:white;"| 3
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:11.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:44.44%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:44.44%; color:white;"| 4
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:11.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:44.44%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:44.44%; color:white;"| 4
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:11.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:11.11%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:55.56%; color:white;"| 5
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 4
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 4
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Plural Left (Spain, 2011)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Asturias Forum}}; width:12.50%; color:white;"| 1
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Podemos (Spanish political party)}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidos Podemos}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|Citizens (Spanish political party)}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Vox (political party)}}; width:14.29%; color:white;"| 1
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Vox (political party)}}; width:14.29%; color:white;"| 1
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Sumar (electoral alliance)}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|Vox (political party)}}; width:14.29%; color:white;"| 1
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Broad Front (Spain)}}"|
+| align="left"| [[Broad Front (Spain)|Broad Front for Asturias]] (FA)<sup>1</sup>
+|  ||  || ''[[n/a]]''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party, 2022)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos)<sup>1</sup>
+|  ||  || ''n/a''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (M+J)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|State of Spain Unionist Party}}"|
+| align="left"| State of Spain Unionist Party (PUEDE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Se Acabó La Fiesta}}"|
+| align="left"| [[Se Acabó La Fiesta|The Party is Over]] (SALF)
+|  ||  || ''New''
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 979,077 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> Within the [[Sumar (electoral alliance)|Unite]] alliance in the 2023 election.}}}}
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 212,816 || 35.65 || style="color:green;"| +12.43
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 205,049 || 34.34 || style="color:green;"| +1.07
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 88,630 || 14.85 || style="color:red;"| –3.37
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 74,571 || 12.49 || style="color:red;"| –3.37
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 3,167 || 0.53 || style="color:red;"| –0.26
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Empty Spain}}"|
+| align="left"| [[Empty Spain|Asturias Exists–Empty Spain]] (Asturias Existe EV)
+| 2,314 || 0.39 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 1,598 || 0.27 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,176 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 773 || 0.13 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 590 || 0.10 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|State of Spain Unionist Party}}"|
+| align="left"| State of Spain Unionist Party (PUEDE)
+| 269 || 0.05 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,079 || 1.02 || style="color:red;"| –0.24
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 597,032 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 597,032 || 98.98 || style="color:red;"| –0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,151 || 1.02 || style="color:green;"| +0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 603,183 || 62.90 || style="color:green;"| +4.78
+|-
+| align="left" colspan="2"| Abstentions
+| 355,840 || 37.10 || style="color:red;"| –4.78
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 959,023 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 186,211 || 33.27 || style="color:green;"| +0.14
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]]–[[Asturias Forum|Forum]] (PP–Foro)
+| 129,945 || 23.22 || style="color:green;"| +5.32
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of Asturias|IX]])
+| 89,301 || 15.95 || style="color:red;"| –1.19
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 88,788 || 15.86 || style="color:green;"| +4.37
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 37,374 || 6.68 || style="color:red;"| –10.03
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Más País}}"|
+| align="left"| [[Más País|More Country]]–[[Equo]] (Más País–Equo)
+| 12,732 || 2.27 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 4,412 || 0.79 || style="color:red;"| –0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (Andecha)
+| 887 || 0.16 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 843 || 0.15 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 732 || 0.13 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 626 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 487 || 0.09 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 366 || 0.07 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 7,041 || 1.26 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 559,745 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 559,745 || 99.03 || style="color:green;"| +0.13
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,486 || 0.97 || style="color:red;"| –0.13
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 565,231 || 58.12 || style="color:red;"| –6.90
+|-
+| align="left" colspan="2"| Abstentions
+| 407,349 || 41.88 || style="color:green;"| +6.90
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 972,580 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 207,586 || 33.13 || style="color:green;"| +8.26
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]]–[[Asturias Forum|Forum]] (PP–Foro)
+| 112,180 || 17.90 || style="color:red;"| –17.35
+| '''1''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of Asturias|IX]]–[[Equo]])
+| 107,426 || 17.14 || style="color:red;"| –6.71
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 104,688 || 16.71 || style="color:green;"| +4.11
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 72,018 || 11.49 || style="color:green;"| +11.25
+| '''1''' || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 6,670 || 1.06 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Actúa}}"|
+| align="left"| [[Actúa|Act]] (PACT)
+| 4,554 || 0.73 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 1,359 || 0.22 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,133 || 0.18 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (Andecha Astur)
+| 932 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 777 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 480 || 0.08 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,858 || 1.09 || style="color:green;"| +0.19
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 626,661 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 626,661 || 98.90 || style="color:red;"| –0.14
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,940 || 1.10 || style="color:green;"| +0.14
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 633,601 || 65.02 || style="color:green;"| +3.93
+|-
+| align="left" colspan="2"| Abstentions
+| 340,890 || 34.98 || style="color:red;"| –3.93
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 974,491 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]]–[[Asturias Forum|Forum]] (PP–Foro)
+| 209,632 || 35.25 || style="color:green;"| +5.14
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 147,920 || 24.87 || style="color:green;"| +1.58
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Unidos Podemos}}"|
+| align="left"| [[Unidos Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]]–[[Equo]]–[[Asturian Left|IAS]]–[[Building the Left–Socialist Alternative|CLI–AS]])<sup>1</sup>
+| 141,845 || 23.85 || style="color:red;"| –5.94
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 74,961 || 12.60 || style="color:red;"| –0.96
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 6,398 || 1.08 || style="color:green;"| +0.35
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 2,517 || 0.42 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 1,442 || 0.24 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 1,391 || 0.23 || style="color:red;"| –0.39
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,383 || 0.23 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,086 || 0.18 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 414 || 0.07 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|State of Spain Unionist Party}}"|
+| align="left"| State of Spain Unionist Party (PUEDE)
+| 336 || 0.06 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 5,374 || 0.90 || ±0.00
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 594,699 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 594,699 || 99.04 || style="color:red;"| –0.13
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,764 || 0.96 || style="color:green;"| +0.13
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 600,463 || 61.09 || style="color:red;"| –2.68
+|-
+| align="left" colspan="2"| Abstentions
+| 382,374 || 38.91 || style="color:green;"| +2.68
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 982,837 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Unidos Podemos|United We Can]] results are compared to the combined totals of [[Podemos (Spanish political party)|We Can]] and [[United Left (Spain)|United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]]–[[Asturian Left]] in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]]–[[Asturias Forum|Forum]] (PP–Foro)<sup>1</sup>
+| 187,568 || 30.11 || style="color:red;"| –19.97
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 145,113 || 23.29 || style="color:red;"| –6.05
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos)
+| 132,984 || 21.35 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 84,464 || 13.56 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Popular Unity (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]]–[[Asturian Left]] (IU–UPeC–IAS)
+| 52,583 || 8.44 || style="color:red;"| –4.80
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 4,555 || 0.73 || style="color:green;"| +0.39
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 3,855 || 0.62 || style="color:red;"| –3.29
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 1,869 || 0.30 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 1,715 || 0.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,240 || 0.20 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,038 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 392 || 0.06 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 5,591 || 0.90 || style="color:red;"| –0.43
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 622,967 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 622,967 || 99.17 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,233 || 0.83 || style="color:red;"| –0.14
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 628,200 || 63.77 || style="color:red;"| –0.80
+|-
+| align="left" colspan="2"| Abstentions
+| 356,887 || 36.23 || style="color:green;"| +0.80
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 985,087 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]]–[[Asturias Forum|Forum]] results are compared to the combined totals of People's Party and Forum of Citizens in the 2011 election.}}}}
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 223,906 || 35.40 || style="color:red;"| –6.18
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 185,526 || 29.34 || style="color:red;"| –17.59
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Asturias Forum}}"|
+| align="left"| [[Asturias Forum|Forum of Citizens]] (FAC)
+| 92,828 || 14.68 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left of Asturias}}"|
+| align="left"| [[United Left of Asturias]]: [[Plural Left (Spain, 2011)|Plural Left]] (IU/IX)
+| 83,755 || 13.24 || style="color:green;"| +6.06
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 24,721 || 3.91 || style="color:green;"| +2.55
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Equo}}"|
+| align="left"| [[Equo]] (Equo)
+| 4,033 || 0.64 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 2,532 || 0.40 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 2,125 || 0.34 || style="color:green;"| +0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,202 || 0.19 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (Andecha)
+| 1,087 || 0.17 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Hartos.org}}"|
+| align="left"| Hartos.org (Hartos.org)
+| 867 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 383 || 0.06 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Constitutional and Democratic Party (Spain)}}"|
+| align="left"| Democratic and Constitutional Party (PDyC)
+| 304 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 284 || 0.04 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 282 || 0.04 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 209 || 0.03 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,392 || 1.33 || style="color:green;"| +0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 632,436 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 632,436 || 99.03 || style="color:red;"| –0.32
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,193 || 0.97 || style="color:green;"| +0.32
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 638,629 || 64.57 || style="color:red;"| –6.72
+|-
+| align="left" colspan="2"| Abstentions
+| 350,416 || 35.43 || style="color:green;"| +6.72
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 989,045 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 326,477 || 46.93 || style="color:green;"| +3.55
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 289,305 || 41.58 || style="color:red;"| –2.19
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Bloc for Asturias]]–[[Confederation of the Greens|The Greens]] (IU–BA–LV)
+| 49,936 || 7.18 || style="color:red;"| –1.24
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 9,485 || 1.36 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 1,906 || 0.27 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (AA)
+| 1,299 || 0.19 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 1,193 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 946 || 0.14 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unidá}}"|
+| align="left"| Unity (Unidá)
+| 848 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party (Spain)}}"|
+| align="left"| [[Social Democratic Party (Spain)|Social Democratic Party]] (PSD)
+| 778 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 617 || 0.09 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens-Party of the Citizenry]] (C's)
+| 575 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 549 || 0.08 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 529 || 0.08 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 446 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Engine and Sports Alternative}}"|
+| align="left"| Engine and Sports Alternative (AMD)
+| 369 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 262 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 250 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 237 || 0.03 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Asturian Democratic Convergence}}"|
+| align="left"| Asturian Democratic Convergence (CDAS)
+| 216 || 0.03 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 159 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 151 || 0.02 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|State of Spain Unionist Party}}"|
+| align="left"| State of Spain Unionist Party (PUEDE)
+| 117 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 98 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 90 || 0.01 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Front}}"|
+| align="left"| Spanish Front (Frente)
+| 75 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falangist Movement of Spain}}"|
+| align="left"| [[Falangist Movement of Spain]] (MFE)
+| 68 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Alliance (Spain)}}"|
+| align="left"| [[National Alliance (Spain)|National Alliance]] (AN)
+| 67 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 57 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,630 || 1.24 || style="color:red;"| –0.81
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 695,735 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 695,735 || 99.35 || style="color:red;"| –0.10
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,533 || 0.65 || style="color:green;"| +0.10
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 700,268 || 71.29 || style="color:red;"| –0.44
+|-
+| align="left" colspan="2"| Abstentions
+| 281,962 || 28.71 || style="color:green;"| +0.44
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 982,230 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 307,977 || 43.77 || style="color:red;"| –2.56
+| '''4''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 305,240 || 43.38 || style="color:green;"| +6.36
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Bloc for Asturias]] (IU–BA)
+| 59,253 || 8.42 || style="color:red;"| –1.84
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of Asturias]] (Verdes)
+| 5,013 || 0.71 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Partíu Asturianista}}"|
+| align="left"| [[Partíu Asturianista|Asturianist Party]] (PAS)
+| 4,292 || 0.61 || style="color:red;"| –0.29
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (AA)
+| 1,970 || 0.28 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 1,348 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Asturian Left}}"|
+| align="left"| [[Asturian Left]] (IAS)
+| 854 || 0.12 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 798 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Asturian Democratic Convergence–CDS]] (CDAS–CDS)
+| 582 || 0.08 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 415 || 0.06 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 377 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 254 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)<sup>1</sup>
+| 253 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Social Movement}}"|
+| align="left"| [[Republican Social Movement]] (MSR)
+| 216 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 181 || 0.03 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 179 || 0.03 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 14,453 || 2.05 || style="color:green;"| +0.37
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 703,655 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 703,655 || 99.45 || style="color:green;"| +0.11
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,902 || 0.55 || style="color:red;"| –0.11
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 707,557 || 71.73 || style="color:green;"| +4.74
+|-
+| align="left" colspan="2"| Abstentions
+| 278,795 || 28.27 || style="color:red;"| –4.74
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 986,352 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] results are compared to [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] totals in the 2000 election.}}}}
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 302,626 || 46.33 || style="color:green;"| +5.30
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[Democratic Party of the New Left|Progressives]] (PSOE–p)
+| 241,830 || 37.02 || style="color:red;"| –2.83
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 67,024 || 10.26 || style="color:red;"| –5.25
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Asturian Renewal Union}}"|
+| align="left"| [[Asturian Renewal Union]] (URAS)
+| 13,360 || 2.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Partíu Asturianista}}"|
+| align="left"| [[Partíu Asturianista|Asturianist Party]] (PAS)
+| 5,876 || 0.90 || style="color:red;"| –0.79
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of Asturias]] (Verdes)
+| 4,874 || 0.75 || style="color:green;"| +0.26
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (AA)
+| 2,036 || 0.31 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Asturian Left}}"|
+| align="left"| [[Asturian Left|Asturian Left Bloc]] (BIA)
+| 1,085 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Self-employed and Professionals}}"|
+| align="left"| Party of Self-employed and Professionals (AUTONOMO)
+| 1,036 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union–Democratic and Social Centre]] (UC–CDS)
+| 658 || 0.10 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000 Platform]] (ES2000)
+| 607 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 329 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 295 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 280 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] (FEI–FE 2000)
+| 173 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 160 || 0.02 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 10,985 || 1.68 || style="color:green;"| +0.74
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 653,234 || bgcolor="#E9E9E9" colspan="2"|
+| 9 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 653,234 || 99.34 || style="color:red;"| –0.18
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,319 || 0.66 || style="color:green;"| +0.18
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 657,553 || 66.99 || style="color:red;"| –8.92
+|-
+| align="left" colspan="2"| Abstentions
+| 323,951 || 33.01 || style="color:green;"| +8.92
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 981,504 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 297,079 || 41.03 || style="color:green;"| +3.66
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 288,558 || 39.85 || style="color:green;"| +0.53
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 112,339 || 15.51 || style="color:green;"| +0.07
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Partíu Asturianista}}"|
+| align="left"| [[Partíu Asturianista|Asturianist Party]] (PAS)
+| 12,213 || 1.69 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of Asturias]] (Verdes)
+| 3,575 || 0.49 || style="color:red;"| –0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union]] (UC)
+| 1,709 || 0.24 || style="color:red;"| –3.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 813 || 0.11 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Party (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] (PRT)<sup>1</sup>
+| 497 || 0.07 || style="color:red;"| –0.26
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Auténtica}}"|
+| align="left"| [[Falange Española Auténtica|Authentic Spanish Phalanx]] (FEA)
+| 487 || 0.07 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,805 || 0.94 || style="color:green;"| +0.03
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 724,075 || bgcolor="#E9E9E9" colspan="2"|
+| 9 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 724,075 || 99.52 || style="color:red;"| –0.07
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,492 || 0.48 || style="color:green;"| +0.07
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 727,567 || 75.91 || style="color:green;"| +0.48
+|-
+| align="left" colspan="2"| Abstentions
+| 230,845 || 24.09 || style="color:red;"| –0.48
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 958,412 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] results are compared to [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] totals in the 1993 election.}}}}
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 271,877 || 39.32 || style="color:red;"| –1.24
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 258,355 || 37.37 || style="color:green;"| +10.84
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 106,757 || 15.44 || style="color:red;"| –0.14
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 25,351 || 3.67 || style="color:red;"| –8.84
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Partíu Asturianista}}"|
+| align="left"| [[Partíu Asturianista|Asturianist Party]] (PAS)
+| 11,088 || 1.60 || style="color:green;"| +1.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Verdes)<sup>1</sup>
+| 4,532 || 0.66 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 2,249 || 0.33 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologists]] (LE)
+| 1,408 || 0.20 || style="color:red;"| –0.35
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]]–[[European Democratic Alliance]] (ARM–ADE)
+| 920 || 0.13 || style="color:red;"| –0.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (AA)
+| 787 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Independent Council of Asturias (Conceyu)
+| 528 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 355 || 0.05 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 261 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Leonese People's Union}}"|
+| align="left"| [[Leonese People's Union]] (UPL)
+| 243 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for a New Socialist Party}}"|
+| align="left"| [[Coalition for a New Socialist Party]] (CNPS)<sup>2</sup>
+| 186 || 0.03 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 178 || 0.03 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,306 || 0.91 || style="color:green;"| +0.30
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 691,381 || bgcolor="#E9E9E9" colspan="2"|
+| 9 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 691,381 || 99.59 || style="color:green;"| +0.38
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,862 || 0.41 || style="color:red;"| –0.38
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 694,243 || 75.43 || style="color:green;"| +6.53
+|-
+| align="left" colspan="2"| Abstentions
+| 226,147 || 24.57 || style="color:red;"| –6.53
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 920,390 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Confederation of the Greens|The Greens]] results are compared to [[Green List (Spain)|The Greens–Green List]] totals in the 1989 election.
+| <sup>2</sup> [[Coalition for a New Socialist Party]] results are compared to [[Alliance for the Republic (Spain)|Alliance for the Republic]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 248,584 || 40.56 || style="color:red;"| –5.43
+| '''4''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 162,590 || 26.53 || style="color:red;"| –0.69
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 95,494 || 15.58 || style="color:green;"| +6.37
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 76,643 || 12.51 || style="color:red;"| –0.65
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Green List (Spain)}}"|
+| align="left"| [[Green List (Spain)|The Greens–Green List]] (LV–LV)
+| 4,352 || 0.71 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Partíu Asturianista}}"|
+| align="left"| [[Partíu Asturianista|Asturianist Party]] (PAS)
+| 3,526 || 0.58 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 3,424 || 0.56 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologist Greens]] (LVE)
+| 3,340 || 0.55 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Asturian Nationalist Unity}}"|
+| align="left"| [[Asturian Nationalist Unity]] (UNA)
+| 3,218 || 0.53 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 2,861 || 0.47 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Party of Spain–Communist Unity}}"|
+| align="left"| [[Workers' Party of Spain–Communist Unity]] (PTE–UC)<sup>2</sup>
+| 1,854 || 0.30 || style="color:red;"| –1.28
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,604 || 0.26 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 751 || 0.12 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alliance for the Republic (Spain)}}"|
+| align="left"| [[Alliance for the Republic (Spain)|Alliance for the Republic]] (AxR)<sup>3</sup>
+| 469 || 0.08 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 406 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))<sup>4</sup>
+| 0 || 0.00 || style="color:red;"| –0.12
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,728 || 0.61 || style="color:green;"| +0.04
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 612,844 || bgcolor="#E9E9E9" colspan="2"|
+| 9 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 612,844 || 99.21 || style="color:green;"| +0.98
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,853 || 0.79 || style="color:red;"| –0.98
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 617,697 || 68.90 || style="color:green;"| +1.08
+|-
+| align="left" colspan="2"| Abstentions
+| 278,788 || 31.10 || style="color:red;"| –1.08
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 896,485 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.
+| <sup>2</sup> [[Workers' Party of Spain–Communist Unity]] results are compared to [[Communists' Unity Board]] totals in the 1986 election.
+| <sup>3</sup> [[Alliance for the Republic (Spain)|Alliance for the Republic]] results are compared to [[Internationalist Socialist Workers' Party]] totals in the 1986 election.
+| <sup>4</sup> [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] results are compared to [[Republican Popular Unity]] totals in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in Asturias
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 278,946 || 45.99 || style="color:red;"| –6.14
+| '''5''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 165,071 || 27.22 || style="color:red;"| –0.72
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 79,788 || 13.16 || style="color:green;"| +8.85
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)<sup>2</sup>
+| 55,881 || 9.21 || style="color:green;"| +1.07
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Communists' Unity Board}}"|
+| align="left"| [[Communists' Unity Board]] (MUC)
+| 9,607 || 1.58 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Reformist Party}}"|
+| align="left"| [[Democratic Reformist Party]] (PRD)
+| 5,105 || 0.84 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 3,688 || 0.61 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 1,821 || 0.30 || style="color:green;"| +0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 1,497 || 0.25 || style="color:green;"| +0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 889 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Popular Unity}}"|
+| align="left"| [[Republican Popular Unity]] (UPR)<sup>3</sup>
+| 744 || 0.12 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,477 || 0.57 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 606,514 || bgcolor="#E9E9E9" colspan="2"|
+| 9 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 606,514 || 98.23 || style="color:red;"| –0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 10,930 || 1.77 || style="color:green;"| +0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 617,444 || 67.82 || style="color:red;"| –9.78
+|-
+| align="left" colspan="2"| Abstentions
+| 293,003 || 32.18 || style="color:green;"| +9.78
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 910,447 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[People's Alliance–People's Democratic Party]] totals in the 1982 election.
+| <sup>2</sup> [[United Left (Spain)|United Left]] results are compared to [[Communist Party of Spain]] totals in the 1982 election.
+| <sup>3</sup> [[Republican Popular Unity]] results are compared to [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in Oviedo
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 339,575 || 52.13 || style="color:green;"| +14.85
+| '''6''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|People's Alliance–People's Democratic Party}}"|
+| align="left"| [[People's Alliance–People's Democratic Party]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]])<sup>1</sup>
+| 181,965 || 27.94 || style="color:green;"| +19.31
+| '''3''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 53,017 || 8.14 || style="color:red;"| –5.58
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 31,763 || 4.88 || style="color:red;"| –28.14
+| 0 || style="color:red;"| –4
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 28,048 || 4.31 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 3,570 || 0.55 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Democratic Party (Spain, 1982)}}"|
+| align="left"| [[Liberal Democratic Party (Spain, 1982)|Liberal Democratic Asturian Party]] (PADL)
+| 2,493 || 0.38 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>2</sup>
+| 2,056 || 0.32 || style="color:red;"| –1.76
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Communist Workers' Party}}"|
+| align="left"| [[Spanish Communist Workers' Party (1973)|Spanish Communist Workers' Party]] (PCOE)
+| 1,713 || 0.26 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unified Communist Party of Spain}}"|
+| align="left"| [[Unified Communist Party of Spain|Communist Unity Candidacy]] (CUC)<sup>3</sup>
+| 1,223 || 0.19 || style="color:red;"| –0.39
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Solidarity}}"|
+| align="left"| [[Spanish Solidarity]] (SE)
+| 897 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 712 || 0.11 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))
+| 567 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange}}"|
+| align="left"| Asturian Falange (FA)
+| 532 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist League–Internationalist Socialist Workers' Coalition]] (LC (COSI))
+| 448 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Asturian Left}}"|
+| align="left"| [[Asturian Left|Asturian Left Bloc]] (BIA)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Socialist Party]] (PS)<sup>4</sup>
+| 0 || 0.00 || style="color:red;"| –0.58
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,799 || 0.43 || style="color:green;"| +0.21
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 651,378 || bgcolor="#E9E9E9" colspan="2"|
+| 10 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 651,378 || 98.29 || style="color:red;"| –0.28
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 11,332 || 1.71 || style="color:green;"| +0.28
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 662,710 || 77.60 || style="color:green;"| +14.86
+|-
+| align="left" colspan="2"| Abstentions
+| 191,271 || 22.40 || style="color:red;"| –14.86
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 853,981 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Alliance–People's Democratic Party]] results are compared to [[Democratic Coalition (Spain)|Democratic Coalition]] totals in the 1979 election.
+| <sup>2</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.
+| <sup>3</sup> [[Unified Communist Party of Spain|Communist Unity Candidacy]] results are compared to [[Workers' Communist Party (Spain)|Workers' Communist Party]] totals in the 1979 election.
+| <sup>4</sup> [[Socialist Action Party (Spain)|Socialist Party]] results are compared to Spanish Socialist Workers' Party (historical) totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in Oviedo
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)<sup>1</sup>
+| 200,346 || 37.28 || style="color:red;"| –1.54
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 177,459 || 33.02 || style="color:green;"| +2.15
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 73,744 || 13.72 || style="color:green;"| +3.25
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Coalition (Spain)}}"|
+| align="left"| [[Democratic Coalition (Spain)|Democratic Coalition]] (CD)<sup>2</sup>
+| 46,365 || 8.63 || style="color:red;"| –4.90
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)<sup>3</sup>
+| 11,178 || 2.08 || style="color:green;"| +1.74
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]]–[[Organization of Communist Left]] (MC–OIC)<sup>4</sup>
+| 6,003 || 1.12 || style="color:red;"| –0.76
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Communist Party (Spain)}}"|
+| align="left"| [[Workers' Communist Party (Spain)|Workers' Communist Party]] (PCT)
+| 3,102 || 0.58 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Spanish Socialist Workers' Party (historical)]] (PSOEh)<sup>5</sup>
+| 3,101 || 0.58 || style="color:red;"| –0.45
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Asturian Nationalist Council}}"|
+| align="left"| [[Asturian Nationalist Council]] (CNA)
+| 3,049 || 0.57 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)<sup>6</sup>
+| 2,518 || 0.47 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 1,740 || 0.32 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 1,623 || 0.30 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Labour of Spain}}"|
+| align="left"| [[Party of Labour of Spain]] (PTE)
+| 1,489 || 0.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)<sup>7</sup>
+| 1,312 || 0.24 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Falangist Unity–Independent Spanish Phalanx]] (UF–FI–AT)
+| 1,188 || 0.22 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 1,149 || 0.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union for the Freedom of Speech (ULE)
+| 802 || 0.15 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,196 || 0.22 || style="color:green;"| +0.04
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 537,364 || bgcolor="#E9E9E9" colspan="2"|
+| 10 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 537,364 || 98.57 || style="color:red;"| –0.07
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,815 || 1.43 || style="color:green;"| +0.07
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 545,179 || 62.74 || style="color:red;"| –11.83
+|-
+| align="left" colspan="2"| Abstentions
+| 323,714 || 37.26 || style="color:green;"| +11.83
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 868,893 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Spanish Socialist Workers' Party]] results are compared to the combined totals of Spanish Socialist Workers' Party and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Democratic Coalition (Spain)|Democratic Coalition]] results are compared to [[People's Alliance (Spain)|People's Alliance]] totals in the 1977 election.
+| <sup>3</sup> [[National Union (Spain)|National Union]] results are compared to [[National Alliance July 18]] totals in the 1977 election.
+| <sup>4</sup> [[Communist Movement]]–[[Organization of Communist Left]] results are compared to Regionalist Unity totals in the 1977 election.
+| <sup>5</sup> [[Socialist Action Party (Spain)|Spanish Socialist Workers' Party (historical)]] results are compared to [[Democratic Socialist Alliance (Spain)|Democratic Socialist Alliance]] totals in the 1977 election.
+| <sup>6</sup> [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] results are compared to Workers' Electoral Group totals in the 1977 election.
+| <sup>7</sup> [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] results are compared to [[Front for Workers' Unity]] totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in Oviedo
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 182,850 || 31.74 || ''[[n/a]]''
+| '''4''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 177,843 || 30.87 || ''n/a''
+| '''4''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Alliance (Spain)}}"|
+| align="left"| [[People's Alliance (Spain)|People's Alliance]] (AP)
+| 77,932 || 13.53 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 60,297 || 10.47 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 40,807 || 7.08 || ''n/a''
+| 0 || ''n/a''
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Regionalist Unity}}"|
+| align="left"| Regionalist Unity (UR)
+| 10,821 || 1.88 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|National Alliance July 18}}"|
+| align="left"| [[National Alliance July 18]] (AN18)
+| 8,245 || 1.43 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Socialist Alliance (Spain)}}"|
+| align="left"| [[Democratic Socialist Alliance (Spain)|Democratic Socialist Alliance]] (ASDCI)
+| 5,947 || 1.03 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Christian Democracy Federation–Christian Democracy Team}}"|
+| align="left"| [[Federation of Christian Democracy]] ([[Democratic People's Federation|FPD]]–[[Democratic Left (Spain)|ID]])
+| 3,438 || 0.60 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Electoral Group]] (AET)
+| 2,781 || 0.48 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 2,615 || 0.45 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Front for Workers' Unity}}"|
+| align="left"| [[Front for Workers' Unity]] (FUT)
+| 1,512 || 0.26 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,012 || 0.18 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 576,100 || bgcolor="#E9E9E9" colspan="2"|
+| 10 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 576,100 || 98.64 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,961 || 1.36 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 584,061 || 74.57 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 199,145 || 25.43 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 783,206 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Congress of Deputies constituencies in Spain}}
+
+{{Coord|43|20|N|6|00|W|display=title}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Politics of Asturias]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]

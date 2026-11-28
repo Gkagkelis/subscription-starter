@@ -1,0 +1,99 @@
+   ESTIMACIÓN DE VOTO
+      Estudio nº 3587
+Barómetro de noviembre 2026
+CIS
+Estudio nº 3587 Barómetro de noviembre 2026                                                          ESTIMACIÓN DE VOTO
+
+
+
+
+                                                   NOTA METODOLÓGICA
+
+                              Ficha técnica estimación Barómetro de noviembre E3587
+
+El Centro de Investigaciones Sociológicas aplica desde hace años una metodología de estimación de apoyo electoral
+basada en la especificación de escenarios. Una medición por escenarios que no posee intención prospectiva y se
+encuentra referida al periodo de recolección de los datos. Desde inicios de 2019 1 se procede a una sistematización
+teórica y metodológica de los modelos dando lugar a una ampliación del número y diversidad de escenarios con la
+finalidad de ampliar el rango de configuraciones posibles. En una situación con una volatilidad elevada de aparición y
+desaparición de organizaciones políticas es conveniente conocer las probabilidades de realización empírica
+(estimación) de cada una de ellas en diferentes presupuestos. El resultado de dicha labor desarrolla teórica y
+empíricamente el “modelo bidimensional inercia-incertidumbre Alaminos-Tezanos” 2 que se utiliza como referencia de
+medición de apoyo electoral estructural (coyuntural) a partidos políticos.
+
+El CIS pone a disposición sus matrices de datos con los microdatos en abierto de todos los estudios que realiza. De
+esta manera, cualquiera puede aplicar sus propios modelos para el cálculo de estimaciones de voto, modelos que
+pueden dar lugar a estimaciones diferentes a las del CIS.
+
+Una información más detallada de los análisis efectuados para la estimación electoral de este estudio puede
+consultarse en el documento ‘Informe técnico de la estimación del Estudio 3587: Barómetro de noviembre 2026’. Puede
+accederse a él a través de este enlace https://www.cis.es/es/estudios/preguntas-frecuentes/informes-tecnicos
+
+                                                        Ficha técnica
+
+Datos: encuesta de opinión pública. Barómetro de noviembre ES3587
+Fuente: Centro de Investigaciones Sociológicas
+Objetivo: medición de la probabilidad de apoyo electoral a partidos políticos
+Temporalidad: sincrónica estructural
+Método: escenarios
+Modelo: modelo bidimensional inercia-incertidumbre Alaminos-Tezanos
+
+
+
+
+1
+  Departamento de Investigación (2019a). Nota metodológica de las elecciones de abril de 2019. Madrid: CIS.
+Departamento de Investigación (2019b). Nota metodológica de las elecciones de noviembre de 2019. Madrid: CIS.
+2
+  La lógica del modelo bidimensional inercia-incertidumbre Alaminos-Tezanos, así como la diferencia entre métodos de medición
+y métodos prospectivos se desarrolla más ampliamente en Alaminos, A (2022) El método de escenarios en la estimación de
+resultados electorales. Una aplicación al caso de Castilla y León. Revista Española de Investigaciones Sociológicas. Número 178.
+Páginas 173-182. Alaminos, A. y Alaminos-Fernández A.F. (2023) Modelo Bifactorial Inercia-Incertidumbre Alaminos-Tezanos.
+Aplicación al diagnóstico preelectoral y evaluación del impacto de campaña. Centro de Investigaciones Sociológicas. Cuadernos
+metodológicos, 63.
+CIS
+Estudio nº 3587 Barómetro de noviembre 2026                                           ESTIMACIÓN DE VOTO
+
+
+
+
+                                                          Barómetro CIS de noviembre 2026
+
+
+                                                  Voto                        Estimación
+                                               directo en      Margen        de voto CIS        Intervalo
+                                              la encuesta      teórico       (en % sobre      (en % sobre
+                                              (en % sobre      de error*        el voto          el voto
+                                                 censo)                         válido)          válido)
+PSOE                                             28,4             ±1,0            34,4         33,7 – 35,1
+PP                                               18,2             ±0,8            24,7         24,1 – 24,9
+VOX                                              11,6             ±0,7            15,6         15,2 – 16,0
+Frente Amplio                                     4,1             ±0,4            5,7           5,6 – 5,9
+ERC-Podemos **                                    2,1             ±0,3            2,7           2,6 – 2,8
+EH-Bildu                                          1,5             ±0,3            1,8           1,8 – 1,9
+Compromís: Front Valencià                         1,5             ±0,3            1,8           1,7 – 1,8
+Se Acabó la Fiesta                                1,3             ±0,2            1,8           1,7 – 1,8
+Adelante Andalucía                                1,4             ±0,3            1,7           1,7 – 1,8
+BNG                                               1,0             ±0,2            1,1           1,1 – 1,2
+Junts                                             0,8             ±0,2            1,0           1,0 – 1,0
+Podemos                                           0,5             ±0,2            0,8           0,8 – 0,8
+EAJ-PNV                                           0,5             ±0,2            0,7           0,7 – 0,7
+UPC (Unidad del Pueblo Canario)                   0,2             ±0,1            0,4           0,3 – 0,4
+Aramés-Front Ampli                                0,3             ±0,1            0,3           0,3 – 0,3
+CC-Municipalistas Primero Canarias                0,2             ±0,1            0,3           0,3 – 0,3
+Democracia 21                                     0,1             ±0,1            0,1           0,1 – 0,1
+Otros partidos                                    2,3             ±0,3            4,4           3,9 – 4,7
+En blanco                                         2,2             ±0,3            0,7                -
+Voto Nulo                                         0,9             ±0,2
+Abstención (“No votaría”)                         3,8             ±0,4
+No sabe                                          13,8             ±0,8
+No contesta                                       3,0             ±0,4
+(N)                                             (8.034)
+
+
+       Como consecuencia del efecto de redondeo del segundo decimal el sumatorio puede no ser exactamente 100.
+
+       * Intervalo de confianza (95%).
+       ** Aunque ERC y Podemos no concurren formalmente en coalición electoral, ambas formaciones
+       realizan una campaña conjunta en Cataluña
+

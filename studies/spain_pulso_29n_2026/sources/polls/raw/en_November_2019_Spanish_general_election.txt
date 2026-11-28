@@ -1,0 +1,2558 @@
+{{Short description|none}} <!-- "none" is preferred when the title is already sufficiently detailed; see [[WP:SDNONE]] -->
+{{for|other nationwide elections held in Spain in 2019|2019 Spanish elections}}
+{{Infobox election
+| election_name      = November 2019 Spanish general election
+| country            = Spain
+| type               = parliamentary
+| ongoing            = no
+| previous_election  = April 2019 Spanish general election
+| previous_year      = 2019 (Apr)
+| next_election      = 2023 Spanish general election
+| next_year          = 2023
+| outgoing_members   = 13th Cortes Generales
+| elected_members    = 14th Cortes Generales
+| seats_for_election = All 350 seats in the [[Congress of Deputies]] and 208 (of 265) seats in the [[Senate of Spain|Senate]]<br/>176 seats needed for a majority in the Congress of Deputies
+| opinion_polls      = Opinion polling for the November 2019 Spanish general election
+| registered         = 37,001,379 {{increase|size=10px}} 0.3%
+| turnout            = 24,507,715 (66.2%)<br/>{{decrease|size=10px}} 5.5 [[Percentage point|pp]]
+| election_date      = 10 November 2019
+
+<!-- PSOE -->
+| image1         = [[File:Pedro Sánchez 2020 (portrait).jpg|170x170px]]
+| leader1        = [[Pedro Sánchez]]
+| party1         = Spanish Socialist Workers' Party
+| leader_since1  = [[2017 PSOE federal party congress|18 June 2017]]
+| leaders_seat1  = [[Madrid (Congress of Deputies constituency)|Madrid]]
+| last_election1 = 123 seats, 28.7%
+| seats1         = 120
+| seat_change1   = {{decrease|size=10px}} 3
+| popular_vote1  = 6,792,199
+| percentage1    = 28.0%
+| swing1         = {{decrease|size=10px}} 0.7 [[Percentage point|pp]]
+
+<!-- PP -->
+| image2         = [[File:Pablo Casado 2019h (cropped).jpg|170x170px]]
+| leader2        = [[Pablo Casado]]
+| party2         = People's Party (Spain)
+| leader_since2  = [[2018 PP national party congress|21 July 2018]]
+| leaders_seat2  = [[Madrid (Congress of Deputies constituency)|Madrid]]
+| last_election2 = 66 seats, 16.7%
+| seats2         = 89
+| seat_change2   = {{increase|size=10px}} 23
+| popular_vote2  = 5,047,040
+| percentage2    = 20.8%
+| swing2         = {{increase|size=10px}} 4.1 [[Percentage point|pp]]
+
+<!-- Vox -->
+| image3         = [[File:Santiago Abascal 2018d (cropped).jpg|170x170px]]
+| leader3        = [[Santiago Abascal]]
+| party3         = Vox (political party)
+| leader_since3  = 20 September 2014
+| leaders_seat3  = [[Madrid (Congress of Deputies constituency)|Madrid]]
+| last_election3 = 24 seats, 10.3%
+| seats3         = 52
+| seat_change3   = {{increase|size=10px}} 28
+| popular_vote3  = 3,656,979
+| percentage3    = 15.1%
+| swing3         = {{increase|size=10px}} 4.8 [[Percentage point|pp]]
+
+<!-- Unidas Podemos -->
+| image4         = [[File:Pablo Iglesias 2020b (cropped).jpg|170x170px]]
+| leader4        = [[Pablo Iglesias Turrión|Pablo Iglesias]]
+| party4         = [[Unidas Podemos]]{{efn|Total figures include results for [[En Comú Podem]] and [[En Común]].}}
+| leader_since4  = [[2014 Podemos state party assembly|15 November 2014]]
+| leaders_seat4  = [[Madrid (Congress of Deputies constituency)|Madrid]]
+| last_election4 = 42 seats, 14.3%
+| seats4         = 35
+| seat_change4   = {{decrease|size=10px}} 7
+| popular_vote4  = 3,119,364
+| percentage4    = 12.9%
+| swing4         = {{decrease|size=10px}} 1.4 [[Percentage point|pp]]
+
+<!-- ERC–Sobiranistes -->
+| image5         = [[File:Gabriel Rufián 2019 (cropped).jpg|170x170px]]
+| leader5        = [[Gabriel Rufián]]{{efn|name="Junq&Jordi"|[[Oriol Junqueras]] and [[Jordi Sànchez (politician)|Jordi Sànchez]] were initially proclaimed as lead candidates for [[Republican Left of Catalonia|ERC]] and [[Together for Catalonia (2017)|JxCat]], respectively. On 14 October 2019, they were disqualified after being convicted by the [[Supreme Court (Spain)|Supreme Court]] following the [[trial of Catalonia independence leaders]]. As a result, [[Gabriel Rufián]] and [[Laura Borràs]] went on to lead the lists for their respective parties.}}
+| party5         = [[Republican Left of Catalonia–Sovereigntists|ERC–Sobiranistes]]
+| leader_since5  = 14 October 2019
+| leaders_seat5  = [[Barcelona (Congress of Deputies constituency)|Barcelona]]
+| last_election5 = 15 seats, 3.9%
+| seats5         = 13
+| seat_change5   = {{decrease|size=10px}} 2
+| popular_vote5  = 880,734
+| percentage5    = 3.6%
+| swing5         = {{decrease|size=10px}} 0.3 [[Percentage point|pp]]
+
+<!-- Cs -->
+| image6         = [[File:Albert Rivera 2019b (cropped).jpg|170x170px]]
+| leader6        = [[Albert Rivera]]
+| party6         = Citizens (Spanish political party)
+| leader_since6  = 9 July 2006
+| leaders_seat6  = [[Madrid (Congress of Deputies constituency)|Madrid]]
+| last_election6 = 57 seats, 15.9%
+| seats6         = 10
+| seat_change6   = {{decrease|size=10px}} 47
+| popular_vote6  = 1,650,318
+| percentage6    = 6.8%
+| swing6         = {{decrease|size=10px}} 9.1 [[Percentage point|pp]]
+
+<!-- map -->
+| map = {{Switcher
+| [[File:November 2019 Spanish general election - Vote Strength.svg|x315px|Map of Spain showcasing winning party's strength by constituency]]
+| Vote winner strength by constituency (Congress)
+| [[File:November 2019 Spanish general election - Vote Strength by Community.svg|x315px|Map of Spain showcasing winning party's strength by autonomous community]]
+| Vote winner strength by autonomous community (Congress)
+| [[File:November 2019 Spanish general election map.svg|x315px|Map of Spain showcasing seat distribution by Congress of Deputies constituency]]
+| Election results by constituency (Congress)
+}}
+
+<!-- bottom -->
+| title           = [[Prime Minister of Spain|Prime Minister]]
+| posttitle       = Prime Minister after election
+| before_election = [[Pedro Sánchez]] (acting)
+| before_party    = Spanish Socialist Workers' Party
+| after_election  = [[Pedro Sánchez]]
+| after_party     = Spanish Socialist Workers' Party
+}}
+A [[General elections in Spain|general election]] was held in [[Spain]] on 10 November 2019 to elect the members of the 14th {{lang|es|[[Cortes Generales]]|italic=no}} under the [[Spanish Constitution of 1978]]. All 350 seats in the [[Congress of Deputies]] were up for election, as well as 208 of 265 seats in the [[Senate of Spain|Senate]]. It was a [[Snap election|repeat election]] under the provisions of Article 99.5 of the Constitution,<ref>{{harvp|Constitution|1978|loc=art. 99}}.</ref> as a result of the failure in [[2019–2020 Spanish government formation|government formation negotiations]] following the [[April 2019 Spanish general election|previous general election]].<ref>{{cite news |last1=Díez |first1=Anabel |last2=Alberola |first2=Miquel |last3=Elordi Cué |first3=Carlos |date=17 September 2019 |title=La falta de acuerdo entre los partidos obliga a otras elecciones |url=https://elpais.com/politica/2019/09/17/actualidad/1568739398_032538.html |language=es |newspaper=[[El País]] |location=Madrid |access-date=14 March 2026}}</ref><ref>{{cite news |last=Jones |first=Sam |date=17 September 2019 |title=Country to hold 10 November election after talks to break deadlock fail |url=https://www.theguardian.com/world/2019/sep/17/spain-braces-for-another-election-as-deadline-looms |newspaper=[[The Guardian]] |location=Madrid |access-date=14 March 2026}}</ref>
+
+The April 2019 election had seen the [[Spanish Socialist Workers' Party]] (PSOE) becoming the only party that could realistically form a government. Overconfidence after the [[2019 Spanish elections|local, regional and European Parliament elections in May]], political differences, and disagreements over [[Ministry (government department)|ministerial posts]] with [[Pablo Iglesias Turrión|Pablo Iglesias]]'s [[Unidas Podemos]], thwarted [[Pedro Sánchez]]'s re-election bid as [[prime minister of Spain]] in July. With no further negotiations during the summer and into September, [[King Felipe VI]] declined to nominate any candidate for [[investiture]], leading to a fresh election on 10 November. The failure in negotiations prompted former [[Podemos (Spanish political party)|Podemos]]'s founder [[Íñigo Errejón]] to turn his regional [[Más Madrid]] party—which had debuted in the [[2019 Madrilenian regional election|Madrid regional election]]—into a national alliance ([[Más País]]),<ref>{{cite news |last=Martiarena |first=Asier |date=27 September 2019 |title=Errejón formaliza su candidatura al 10-N aclamado por la militancia de Más País |url=https://www.lavanguardia.com/local/madrid/20190925/47640031014/errejon-formaliza-candidatura-10-n-aclamado-militancia-mas-pais.html |language=es |newspaper=[[La Vanguardia]] |access-date=27 July 2026}}</ref><ref>{{cite news |last=Rodero |first=Pablo |date=26 September 2019 |title=El plan de Errejón para que Más País consiga grupo propio en el Congreso |url=https://www.20minutos.es/noticia/3777849/0/plan-errejon-mas-pais-consiga-grupo-propio-congreso-10-n/ |newspaper=[[20 minutos]] |language=es |access-date=14 March 2026}}</ref> comprising a number of regional parties and former Podemos and [[United Left (Spain)|United Left]] allies, such as [[Coalició Compromís]], [[Equo]] or [[Chunta Aragonesista]], while also being joined by a number of Podemos officials.<ref name="EP270919">{{cite news |last1=Marcos |first1=Ana |last2=Vadillo |first2=Virginia |date=27 September 2019 |title=Los dos diputados autonómicos de Podemos en Murcia se pasan al partido de Errejón |url=https://elpais.com/politica/2019/09/27/actualidad/1569565652_943494.html |language=es |newspaper=El País |location=Madrid / Murcia |access-date=14 March 2026}}</ref><ref name="EM270919">{{cite news |last=Piña |first=Raúl |date=27 September 2019 |title=Primera ruptura en Unidas Podemos: Equo decide aliarse con Más País de Íñigo Errejón |url=https://www.elmundo.es/espana/2019/09/27/5d8e1942fdddff29a78b4577.html |language=es |newspaper=[[El Mundo (Spain)|El Mundo]] |location=Madrid |access-date=14 March 2026}}</ref>
+
+The election campaign was overshadowed by the [[Spanish Supreme Court]]'s verdict in the [[trial of Catalonia independence leaders]], convicted of crimes of [[sedition]] and [[embezzlement]] for events related to the [[2017 Catalan independence referendum]] and the [[2017–2018 Catalan crisis]]. This prompted [[2019 Catalan protests|protests and riots in Catalonia]], including an assault on the [[Barcelona–El Prat Airport]] by the [[Democratic Tsunami]] and [[Committees for the Defense of the Republic]] groups, while the [[Catalan government]] under [[Quim Torra]] rejected violence but called for peaceful rallies in support of the convicted leaders. Later into October, Sánchez's government enforced the [[Exhumation and reburial of Francisco Franco|exhumation]] of late dictator [[Francisco Franco]]'s remains from the [[Valley of the Fallen]] mausoleum and their reburial at [[Mingorrubio Cemetery]].
+
+At 66.2%, [[voter turnout]] was the lowest since the [[Spanish transition to democracy]], beating the previous negative record set at the [[2016 Spanish general election|2016 repeat election]]. Results saw a partial recovery for the opposition [[People's Party (Spain)|People's Party]] (PP) under [[Pablo Casado]] and large gains for the far-right [[Vox (political party)|Vox]] party, both at the expense of [[Citizens (Spanish political party)|Citizens]] (Cs), which prompted party leader [[Albert Rivera]] to quit politics.<ref>{{cite news |last=R. Aguilar |first=Alberto |date=11 November 2019 |title=Ciudadanos pierde 47 escaños tras el 10-N y sufre el quinto mayor batacazo electoral de la historia de la democracia: estos son los otros cuatro |url=https://www.businessinsider.es/politica/cs-sufre-quinta-mayor-caida-electoral-historia-democratica-526815 |language=es |newspaper=[[Business Insider]] |access-date=14 March 2026}}</ref> Both PSOE and Unidas Podemos saw slight decreases in support, but were still able to outperform the combined strength of PP, Vox and Cs; consequently, both parties agreed to set aside their political feuds and successfully negotiated [[Second government of Pedro Sánchez|a government]] in the days following the election, to become the first [[coalition government|governing coalition]] in Spain since the [[Second Spanish Republic]].<ref>{{cite news |last=Gil Grande |first=Rocío |date=12 November 2019 |url=https://www.rtve.es/noticias/20191112/primer-gobierno-coalicion-marcaria-nuevo-hito-historia-espana/1990271.shtml |title=El primer Gobierno de coalición que marcaría un nuevo hito en la historia de España |language=es |publisher=[[RTVE]] |access-date=14 March 2026}}</ref><ref>{{cite news |last=Castro |first=Irene |date=10 January 2020 |url=https://www.eldiario.es/politica/sanchez-gobierno-psoe-unidas-podemos_1_1087034.html |title=Pedro Sánchez se rodea de perfiles técnicos frente al peso político de Unidas Podemos |language=es |newspaper=[[eldiario.es]] |access-date=14 March 2026}}</ref> The tenure of the newly formed government would be quickly overshadowed by the outbreak of the [[COVID-19 pandemic in Spain|COVID-19 pandemic]] in March 2020 and its [[COVID-19 lockdowns|political]] and [[COVID-19 recession|economic]] consequences.
+
+==Background==
+{{Further|2019–2020 Spanish government formation}}
+{{See also|Premiership of Pedro Sánchez}}
+The [[April 2019 Spanish general election|April 2019 general election]] resulted in a clear victory for the ruling [[Spanish Socialist Workers' Party]] (PSOE) under the acting [[prime minister of Spain]], [[Pedro Sánchez]], but also in a highly fragmented parliament, with the right divided between the [[People's Party (Spain)|People's Party]] (PP), [[Citizens (Spanish political party)|Citizens]] (Cs) and the [[far-right]] [[Vox (political party)|Vox]].<ref>{{cite news |last=Jones |first=Sam |date=29 April 2019 |url=https://www.theguardian.com/world/2019/apr/28/spain-election-socialists-to-win-most-seats-far-right-vox-resurgent |title=Spanish election: socialists win amid far-right gains for Vox party |newspaper=[[The Guardian]] |location=Madrid |access-date=27 March 2026}}</ref> With both a [[grand coalition]] with the PP and a 180 seat-agreement with Cs ruled out because of mutual vetoes, a deal between the PSOE and [[Pablo Iglesias Turrión|Pablo Iglesias]]'s left-wing [[Unidas Podemos]]—backed by smaller parties—appeared as the most viable outcome.<ref>{{cite news |last=Jones |first=Sam |date=29 April 2019 |url=https://www.theguardian.com/world/2019/apr/29/spain-socialist-psoe-victory-without-majority-podemos-peoples-party-far-right |title=Spain's socialist PSOE party mulls next move after victory without majority |newspaper=The Guardian |location=Madrid |access-date=25 September 2025}}</ref>
+
+[[File:2019-07-22, Sesión de investidura de Pedro Sánchez, Cámara del Congreso de los Diputados, Pool Moncloa-Borja Puig de la Bellacasa.jpg|thumb|left|alt=Pedro Sánchez giving a speech in the Congress of Deputies|Mutual mistrust between [[PSOE]] and [[Unidas Podemos]] and a clash over the future cabinet's composition resulted in a [[political deadlock]] that led to [[Pedro Sánchez]]'s [[investiture]] being defeated on 25 July 2019.]]
+Talks were delayed until after the [[2019 Spanish elections|May 2019 local, regional and European Parliament elections]], whose results largely confirmed the PSOE's general election gains.<ref>{{cite news |last1=Elordi Cué |first1=Carlos |author2=Hunter, Simon (translation) |date=27 May 2019 |url=https://english.elpais.com/elpais/2019/05/27/inenglish/1558934983_062536.html |title=Socialists win big in Sunday's elections but the right takes control of Madrid |newspaper=[[El País]] |location=Madrid |access-date=27 March 2026}}</ref> However, [[Podemos (Spanish political party)|Podemos]]'s poor performance allowed right-wing alliances between the PP, Cs and Vox to take or retain control of several key institutions, particularly the [[Madrid city council]] and the regional governments of [[Castile and León]], [[Community of Madrid|Madrid]] and [[Region of Murcia|Murcia]].<ref>{{cite news |last=Jones |first=Sam |date=15 June 2019 |url=https://www.theguardian.com/world/2019/jun/15/spanish-parties-far-right-vox-madrid |title=Spanish parties enlist support of far-right Vox to control Madrid |newspaper=The Guardian |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last=Mateo |first=Juan José |date=14 August 2019 |url=https://english.elpais.com/elpais/2019/08/14/inenglish/1565798579_859582.html |title=Madrid region gets its first government propped up by the far right |newspaper=El País |access-date=27 March 2026}}</ref> This encouraged the PSOE to push for a [[single-party government]] with [[confidence and supply]] support rather than the [[Coalition government|coalition]] demanded by Podemos.<ref>{{cite news |last1=Elordi Cué |first1=Carlos |last2=Alberola |first2=Miquel |author3=Kitson, Melissa; Urra, Susana (translation) |date=6 June 2019 |url=https://english.elpais.com/elpais/2019/06/06/inenglish/1559813278_485053.html |title=Spanish PM plays waiting game ahead of bid for a second term |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last=Torres |first=Diego |date=7 June 2019 |url=https://www.politico.eu/article/spain-pedro-sanchez-elections-coalition-negotiations-waiting-game/ |title=Spain's Sánchez waiting game |newspaper=[[Politico]] |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last1=Elordi Cué |first1=Carlos |last2=Alberola |first2=Miquel |last3=Díez |first3=Anabel |author4=Urra, Susana (translation) |date=7 June 2019 |url=https://english.elpais.com/elpais/2019/06/07/inenglish/1559891314_393684.html |title=After long wait, Spanish PM is ready for talks to form new government |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> At the same time, Cs was weakened by internal divisions over [[Albert Rivera]]'s decision to prioritize the PP—including Vox—and veto any PSOE-led government;<ref>{{cite news |last1=García de Blas |first1=Elsa |author2=Urra, Susana (translation) |date=25 June 2019 |url=https://english.elpais.com/elpais/2019/06/25/inenglish/1561447138_915457.html |title=Spain's Ciudadanos party faces internal crisis over shift to the right |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> this led to the departure of critics such as [[Manuel Valls]] (former [[French prime minister]] and party leader in [[Barcelona]], who gave support to [[Ada Colau]]'s election as [[Mayor of Barcelona|local mayor]] to prevent a [[Catalan independence movement|pro-Catalan independence]] administration)<ref>{{cite news |last=Anderson |first=Emma |date=17 June 2019 |url=https://www.politico.eu/article/spains-ciudadanos-manuel-valls/ |title=Spain's Ciudadanos breaks ties with Manuel Valls |newspaper=Politico |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last1=García de Blas |first1=Elsa |last2=Segura |first2=Cristian |author3=Kitson, Melissa (translation) |date=20 June 2019 |url=https://english.elpais.com/elpais/2019/06/20/inenglish/1561019292_995673.html |title=Manuel Valls: "With Vox you end up getting your hands dirty, and to some extent, your soul" |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> and [[Toni Roldán]] (the party's economics spokesman).<ref>{{cite news |last=Jones |first=Sam |date=24 June 2019 |url=https://www.theguardian.com/world/2019/jun/24/key-figure-in-spains-citizens-party-quits-over-far-right-alliance |title=Spain's Citizens party under pressure over far-right deals |newspaper=The Guardian |location=Madrid |access-date=27 March 2026}}</ref> Meanwhile, Podemos also faced a party crisis marked by growing ideological and personal tensions, seeing the split of co-founder [[Íñigo Errejón]] into the [[Más Madrid]] platform<ref>{{cite news |last1=Marcos |first1=Ana |last2=Rodríguez-Pina |first2=Gloria |last3=Mateo |first3=Juan José |author4=Urra, Susana (translation) |date=18 January 2019 |url=https://english.elpais.com/elpais/2019/01/18/inenglish/1547798597_841198.html |title=Podemos founders go their separate ways ahead of Madrid elections |newspaper=El País |location=Madrid |access-date=28 March 2026}}</ref><ref>{{cite news |last=Tremlett |first=Giles |date=19 February 2019 |url=https://www.theguardian.com/commentisfree/2019/feb/19/podemos-spanish-politics |title=Podemos was the dazzling new force in Spanish politics. What went wrong? |newspaper=The Guardian |access-date=28 March 2026}}</ref> and followed by further resignations among leading members.<ref>{{cite news |agency=Agence France-Presse |date=23 March 2019 |url=https://www.france24.com/en/20190323-spains-crisis-hit-podemos-launches-election-campaign |title=Spain's crisis-hit Podemos launches election campaign |publisher=[[France 24]] |access-date=28 March 2026}}</ref><ref>{{cite news |last1=Marcos |first1=Ana |last2=Vadillo |first2=Virginia |date=27 September 2019 |url=https://elpais.com/politica/2019/09/27/actualidad/1569565652_943494.html |title=Los dos diputados autonómicos de Podemos en Murcia se pasan al partido de Errejón |language=es |newspaper=El País |location=Madrid / Murcia |access-date=28 March 2026}}</ref>
+
+After receiving [[King Felipe VI]]'s nomination to attempt [[investiture]],<ref>{{cite news |agency=[[Agence France-Presse]] |date=6 June 2019 |url=https://www.theguardian.com/world/2019/jun/06/spanish-king-asks-socialists-to-form-new-government |title=Spanish king asks Socialists to form new government |newspaper=The Guardian |location=Madrid |access-date=27 March 2026}}</ref> a [[political deadlock]] ensued as Sánchez and Iglesias clashed over the government's composition.<ref>{{cite news |last1=Marcos |first1=Ana |last2=Elordi Cué |first2=Carlos |author3=Kitson, Melissa (translation) |date=11 June 2019 |url=https://english.elpais.com/elpais/2019/06/11/inenglish/1560259078_292095.html |title=Socialists, Unidas Podemos agree to negotiate "government of cooperation" |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> Podemos demanded [[Ministry (government department)|ministerial posts]], while the PSOE offered only secondary positions.<ref>{{cite news |last1=Elordi Cué |first1=Carlos |author2=Urra, Susana (translation) |date=19 June 2019 |url=https://english.elpais.com/elpais/2019/06/19/inenglish/1560928229_188136.html |title=In Spain, parties argue over the meaning of "cooperation government" |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> Both parties exchanged proposals in an attempt to pressure the other,<ref>{{cite news |last1=Elordi Cué |first1=Carlos |last2=Marcos |first2=Ana |last3=Marcos |first3=José |author4=Kitson, Melissa (translation) |date=27 June 2019 |url=https://english.elpais.com/elpais/2019/06/27/inenglish/1561623443_293514.html |title=Acting Spanish PM may head to investiture vote without support of Unidas Podemos |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last1=Díez |first1=Anabel |author2=Urra, Susana (translation) |date=15 July 2019 |url=https://english.elpais.com/elpais/2019/07/15/inenglish/1563184342_660104.html |title=Acting Spanish PM Pedro Sánchez says deal with Podemos is dead in water |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> until Iglesias eventually withdrew his demand to personally join the cabinet as it became clear that his presence—and disagreements over issues such as the [[Catalan crisis]]—was a major obstacle for Sánchez.<ref>{{cite news |agency=Agence France-Presse |date=19 July 2019 |url=https://www.france24.com/en/20190719-spain-socialists-far-left-party-podemos-government-deal |title=Spain's Socialists and far-left party Podemos step closer to government deal |publisher=France 24 |access-date=27 March 2026}}</ref><ref>{{cite news |last=Devereux |first=Charlie |date=20 July 2019 |url=https://www.bloomberg.com/news/articles/2019-07-20/sanchez-nears-power-in-spain-as-iglesias-s-podemos-backs-down |title=Sanchez Nears Power in Spain as Podemos' Iglesias Backs Down |publisher=[[Bloomberg News]] |access-date=27 March 2026}}</ref> Even so, deep mistrust between the two parties, negotiation leaks, continuous accusations, and disagreements over portfolios (especially [[Ministry of Equality (Spain)|equality]] and [[Ministry of Labour (Spain)|labour]]), prevented an agreement and led to a breakdown in talks.<ref>{{cite news |last1=Elordi Cué |first1=Carlos |author2=Urra, Susana (translation) |date=24 July 2019 |url=https://english.elpais.com/elpais/2019/07/24/inenglish/1563955112_759494.html |title=Fear of fresh election could produce last-minute governing deal in Spain |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last1=Elordi Cué |first1=Carlos |author2=Hunter, Simon (translation) |date=25 July 2019 |url=https://english.elpais.com/elpais/2019/07/25/inenglish/1564036980_485035.html |title=Caretaker government says talks with Podemos have "completely broken down" |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> Sánchez's investiture bid was defeated 155–124 on 25 July 2019, with PP and Cs voting against (neither willing to abstain), Podemos abstaining, and smaller parties refusing to commit without a clear deal.<ref>{{cite news |last=Burgen |first=Stephen |date=25 July 2019 |url=https://www.theguardian.com/world/2019/jul/25/spanish-caretaker-pm-fails-in-second-attempt-to-form-government |title=Spanish caretaker PM fails in second attempt to form government |newspaper=The Guardian |location=Barcelona |access-date=27 March 2026}}</ref><ref>{{cite news |date=25 July 2019 |url=https://www.bbc.com/news/world-europe-49099841 |title=Spain's Pedro Sánchez loses vote to form government |publisher=[[BBC News]] |access-date=27 March 2026}}</ref><ref>{{cite news |last1=Elordi Cué |first1=Carlos |author2=Hunter, Simon (translation) |date=26 July 2019 |url=https://english.elpais.com/elpais/2019/07/26/inenglish/1564127930_233324.html |title=Spain left wondering how a bid to form a government failed so badly |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref>
+
+The summer recess ended without progress, as Sánchez postponed further negotiations until September while the PSOE hardened its position and withdrew its previous offer to include Podemos in the government without Iglesias.<ref>{{cite news |agency=[[Reuters]] |date=9 August 2019 |url=https://www.euronews.com/2019/08/09/spains-sanchez-to-meet-with-podemos-others-to-seek-backing-for-government |title=Spain's Sanchez to meet with Podemos, others to seek backing for government |publisher=[[Euronews]] |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last1=González |first1=Miguel |last2=Martínez Ahrens |first2=Jan |last3=Díez |first3=Anabel |author4=Urra, Susana (translation) |date=29 July 2019 |url=https://english.elpais.com/elpais/2019/07/29/inenglish/1564384957_267040.html |title=In wake of failed investiture bid, Socialists rule out coalition government |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |last=Devereux |first=Charlie |date=30 August 2019 |url=https://www.bloomberg.com/news/articles/2019-08-30/spain-s-sanchez-withdraws-offer-to-let-podemos-into-a-coalition |title=Spain's Sanchez Withdraws Offer to Let Podemos Into a Coalition |publisher=Bloomberg News |access-date=27 March 2026}}</ref> Final proposals saw the PSOE offering a programme of 370 policy measures and key responsibilities in state institutions outside the cabinet,<ref>{{cite news |last1=Marcos |first1=José |last2=Marcos |first2=Ana |author3=Hunter, Simon (translation) |date=3 September 2019 |url=https://english.elpais.com/elpais/2019/09/03/inenglish/1567518646_547318.html |title=As deadline for new election looms, Spain's PM reaches out to Podemos |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> while Podemos proposed a one-year trial coalition.<ref>{{cite news |last1=Marcos |first1=Ana |last2=Elordi Cué |first2=Carlos |author3=Urra, Susana (translation) |date=13 September 2019 |url=https://english.elpais.com/elpais/2019/09/13/inenglish/1568368550_238353.html |title=Spain's acting PM rejects latest offer for a "trial coalition" with leftist Podemos |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> A last-minute move by Rivera—who [[Flip-flop (politics)|U-turn]]ed on his previous stance—offered Cs's abstention if it was joined by the PP and linked to certain conditions on [[taxation]], Catalonia and [[2019 Navarrese regional election|government formation in Navarre]], but the proposal failed to gain support.<ref>{{cite news |last1=Elordi Cué |first1=Carlos |author2=Urra, Susana (translation) |date=17 September 2019 |url=https://english.elpais.com/elpais/2019/09/17/inenglish/1568706218_519989.html |title=In Spain, time is running out for a last-ditch deal to avert a fresh election |newspaper=El País |location=Madrid |access-date=27 March 2026}}</ref> After further consultations by King Felipe VI produced no agreement, a [[snap election]] was called for 10 November 2019 amid mutual accusations among the parties.<ref>{{cite news |last=Jones |first=Sam |date=17 September 2019 |url=https://www.theguardian.com/world/2019/sep/17/spain-braces-for-another-election-as-deadline-looms |title=Spain likely to return to the polls in November after party talks fail |newspaper=The Guardian |location=Madrid |access-date=27 March 2026}}</ref><ref>{{cite news |date=17 September 2019 |url=https://www.bbc.com/news/world-europe-49736118 |title=Spain to hold fourth election in four years |publisher=BBC News |access-date=27 March 2026}}</ref>
+
+==Overview==
+Under the [[Spanish Constitution of 1978|1978 Constitution]], the Spanish {{lang|es|[[Cortes Generales]]|italic=no}} were conceived as an [[imperfect bicameral]] system.<ref>{{harvp|Constitution|1978|loc=art. 66}}.</ref><ref>{{cite web |url=https://app.congreso.es/consti/constitucion/indice/sinopsis/sinopsis.jsp?art=66&tipo=2 |title=Constitución española. Título III. De las Cortes Generales. Sinopsis artículo 66 |language=es |publisher=[[Congress of Deputies]] |access-date=11 October 2025 |postscript=,}} summarizing {{harvp|Constitution|1978|loc=art. 66}}.</ref> The [[Congress of Deputies]] held greater legislative power than the [[Senate of Spain|Senate]], having the ability to grant or withdraw confidence from a [[Prime Minister of Spain|prime minister]] and to override Senate [[veto]]es by an [[absolute majority]].<ref>{{harvp|Constitution|1978|loc=arts. 90 & 99}}.</ref> Nonetheless, the Senate retained a limited number of specific functions—such as [[ratifying]] international treaties, authorizing cooperation agreements between [[Autonomous communities of Spain|autonomous communities]], enforcing [[direct rule]], regulating interterritorial compensation funds, and taking part in [[constitutional amendment]]s and in the appointment of members to the [[Constitutional Court of Spain|Constitutional Court]] and the [[General Council of the Judiciary]]—which were not subject to override by Congress.<ref>{{harvp|Constitution|1978|loc=arts. 74, 94, 122, 145, 155, 158–159 & 166–167}}.</ref>
+
+===Date===
+The term of each chamber of the {{lang|es|Cortes Generales|italic=no}}—the Congress and the Senate—expired four years from the date of their previous election, unless they were [[Dissolution of parliament|dissolved]] earlier.<ref>{{harvp|Constitution|1978|loc=arts. 68–69}}.</ref> The election [[decree]] was required to be issued no later than 25 days before the scheduled expiration date of parliament and published on the following day in the [[Official State Gazette]] (BOE), with [[election day]] taking place 54 days after the decree's publication.<ref>{{harvp|LOREG|1985|loc=arts. 42 & 167}}.</ref> The [[April 2019 Spanish general election|previous election]] was held on 28 April 2019, which meant that the chambers' terms would have expired on 28 April 2023. The election decree was required to be published in the BOE no later than 4 April 2023, setting the latest possible date for election day on 28 May 2023.
+
+The prime minister had the prerogative to propose the [[Monarchy of Spain|monarch]] to dissolve both chambers at any given time—either jointly or separately—and call a [[snap election]], provided that no [[motion of no confidence]] was in process, no [[state of emergency]] was in force and that dissolution did not occur before one year after a previous one.<ref>{{harvp|Constitution|1978|loc=arts. 115–116}}.</ref> Additionally, both chambers were to be dissolved and a new election called if an [[investiture]] process failed to elect a prime minister within a two-month period from the first ballot.<ref>{{harvp|Constitution|1978|loc=art. 99}}.</ref> Barring this exception, there was no constitutional requirement for simultaneous elections to the Congress and the Senate.<ref>{{cite web |url=https://app.congreso.es/consti/constitucion/indice/sinopsis/sinopsis.jsp?art=115&tipo=2 |title=Constitución española. Título V. De las relaciones entre el Gobierno y las Cortes Generales. Sinopsis artículo 115 |language=es |publisher=[[Congress of Deputies]] |access-date=31 October 2025 |postscript=,}} summarizing {{harvp|Constitution|1978|loc=art. 115}}.</ref> Still, as of {{CURRENTYEAR}}, there has been no precedent of separate elections taking place under the 1978 Constitution.
+
+The {{lang|es|Cortes Generales|italic=no}} were officially dissolved on 24 September 2019 with the publication of the corresponding decree in the BOE, setting election day for 10 November and scheduling for both chambers to reconvene on 3 December.<ref name="RD55119Art5">{{harvp|Royal Decree 551/2019|2019|loc=arts. 1–2 & 5}}.</ref><ref>{{cite news |last1=Casqueiro |first1=Javier |last2=Alberola |first2=Miquel |date=24 September 2019 |title=El Rey firma la disolución de las Cortes y la convocatoria de elecciones el 10-N |url=https://elpais.com/politica/2019/09/23/actualidad/1569260362_423557.html |language=es |newspaper=El País |location=Madrid |access-date=6 August 2026}}</ref>
+
+===Electoral system===
+Voting for each chamber of the {{lang|es|Cortes Generales|italic=no}} was based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they had not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Additionally, [[Non-resident citizen voting|non-resident citizens]] were required to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref>
+
+The Congress of Deputies had a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 were elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which was assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats were allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method resulted in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref>
+
+As a result of the aforementioned allocation, each Congress multi-member constituency was entitled the following seats:<ref>{{harvp|Royal Decree 551/2019|2019|loc=art. 3 & annex}}.</ref>
+
+{| class="wikitable" style="text-align:left;"
+|-
+! width="50"| Seats
+! width="600"| Constituencies
+|-
+| align="center"| '''37'''
+| [[Madrid (Congress of Deputies constituency)|Madrid]]
+|-
+| align="center"| '''32'''
+| [[Barcelona (Congress of Deputies constituency)|Barcelona]]
+|-
+| align="center"| '''15'''
+| [[Valencia (Congress of Deputies constituency)|Valencia]]
+|-
+| align="center"| '''12'''
+| [[Alicante (Congress of Deputies constituency)|Alicante]], [[Seville (Congress of Deputies constituency)|Seville]]
+|-
+| align="center"| '''11'''
+| [[Málaga (Congress of Deputies constituency)|Málaga]]
+|-
+| align="center"| '''10'''
+| [[Murcia (Congress of Deputies constituency)|Murcia]]
+|-
+| align="center"| '''9'''
+| [[Cádiz (Congress of Deputies constituency)|Cádiz]]
+|-
+| align="center"| '''8'''
+| [[A Coruña (Congress of Deputies constituency)|A Coruña]], [[Balearic Islands (Congress of Deputies constituency)|Balearic Islands]], [[Biscay (Congress of Deputies constituency)|Biscay]], [[Las Palmas (Congress of Deputies constituency)|Las Palmas]]
+|-
+| align="center"| '''7'''
+| [[Asturias (Congress of Deputies constituency)|Asturias]], [[Granada (Congress of Deputies constituency)|Granada]], [[Pontevedra (Congress of Deputies constituency)|Pontevedra]], [[Santa Cruz de Tenerife (Congress of Deputies constituency)|Santa Cruz de Tenerife]], [[Zaragoza (Congress of Deputies constituency)|Zaragoza]]
+|-
+| align="center"| '''6'''
+| [[Almería (Congress of Deputies constituency)|Almería]], [[Badajoz (Congress of Deputies constituency)|Badajoz]], [[Córdoba (Congress of Deputies constituency)|Córdoba]], [[Gipuzkoa (Congress of Deputies constituency)|Gipuzkoa]], [[Girona (Congress of Deputies constituency)|Girona]], [[Tarragona (Congress of Deputies constituency)|Tarragona]], [[Toledo (Congress of Deputies constituency)|Toledo]]
+|-
+| align="center"| '''5'''
+| [[Cantabria (Congress of Deputies constituency)|Cantabria]], [[Castellón (Congress of Deputies constituency)|Castellón]], [[Ciudad Real (Congress of Deputies constituency)|Ciudad Real]], [[Huelva (Congress of Deputies constituency)|Huelva]], [[Jaén (Congress of Deputies constituency)|Jaén]], [[Navarre (Congress of Deputies constituency)|Navarre]], [[Valladolid (Congress of Deputies constituency)|Valladolid]]
+|-
+| align="center"| '''4'''
+| [[Álava (Congress of Deputies constituency)|Álava]], [[Albacete (Congress of Deputies constituency)|Albacete]], [[Burgos (Congress of Deputies constituency)|Burgos]], [[Cáceres (Congress of Deputies constituency)|Cáceres]], [[La Rioja (Congress of Deputies constituency)|La Rioja]], [[León (Congress of Deputies constituency)|León]], [[Lleida (Congress of Deputies constituency)|Lleida]], [[Lugo (Congress of Deputies constituency)|Lugo]], [[Ourense (Congress of Deputies constituency)|Ourense]], [[Salamanca (Congress of Deputies constituency)|Salamanca]]
+|-
+| align="center"| '''3'''
+| [[Ávila (Congress of Deputies constituency)|Ávila]], [[Cuenca (Congress of Deputies constituency)|Cuenca]], [[Guadalajara (Congress of Deputies constituency)|Guadalajara]], [[Huesca (Congress of Deputies constituency)|Huesca]], [[Palencia (Congress of Deputies constituency)|Palencia]], [[Segovia (Congress of Deputies constituency)|Segovia]], [[Teruel (Congress of Deputies constituency)|Teruel]], [[Zamora (Congress of Deputies constituency)|Zamora]]
+|-
+| align="center"| '''2'''
+| [[Soria (Congress of Deputies constituency)|Soria]]
+|}
+
+208 Senate seats were elected using [[Open list#Free lists or panachage|open-list]]{{efn|Parties could group candidates into lists, although each candidate was treated separately for the purpose of the voting procedure.}} [[partial block voting]]: voters in constituencies electing four seats could choose up to three candidates; in those with two or three seats, up to two; and in single-member districts, one. Each of the 47 peninsular provinces was allocated four seats, while in insular provinces—such as the [[Balearic Islands|Balearic]] and [[Canary Islands]]—the districts were the islands themselves, with the larger ones ([[Mallorca]], [[Gran Canaria]] and [[Tenerife]]) being allocated three seats each, and the smaller ones ([[Menorca]], [[Ibiza]]–[[Formentera]], [[Fuerteventura]], [[La Gomera]], [[El Hierro]], [[Lanzarote]] and [[La Palma]]) one each. Ceuta and Melilla elected two seats each. Additionally, autonomous communities could appoint at least one senator each and were entitled to one additional seat per million inhabitants.<ref>{{harvp|Constitution|1978|loc=art. 69}}; {{harvp|LOREG|1985|loc=arts. 162 & 165–166}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1083}}
+
+The law did not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term were filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|LOREG|1985|loc=arts. 46, 48, 164, 166 & 170–171}}.</ref>
+
+===Outgoing parliament===
+The tables below show the composition of the [[parliamentary group]]s in both chambers at the time of dissolution.<ref>{{cite web |last=Lozano |first=Carles |url=https://www.historiaelectoral.com/grups.html |title=Grupos Parlamentarios en el Congreso de los Diputados y el Senado |language=es |website=Historia Electoral.com |access-date=25 August 2025}}</ref><ref name="HESenate">{{cite web |last=Lozano |first=Carles |url=https://www.historiaelectoral.com/senado7.html |title=Composición del Senado 1977-{{year}} |language=es |website=Historia Electoral.com |access-date=25 August 2025}}</ref>
+
+{{col-begin|width=auto}}
+{{col-break}}
+{| class="wikitable" style="text-align:left;"
+|+ Parliamentary composition in September 2019<ref>{{cite web |url=https://www.congreso.es/web/guest/grupos/composicion-en-la-legislatura |title=Grupos parlamentarios |language=es |publisher=[[Congress of Deputies]] |access-date=7 December 2020}}</ref>
+|-
+! colspan="6"| Congress of Deputies
+|-
+! rowspan="2" colspan="2"| Groups
+! rowspan="2" colspan="2"| Parties
+! colspan="2"| Deputies
+|-
+! Seats
+! Total
+|-
+| width="1" rowspan="2" bgcolor="{{party color|Spanish Socialist Workers' Party}}"|
+| rowspan="2"| Socialist Parliamentary Group
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| [[Spanish Socialist Workers' Party|PSOE]]
+| 111
+| rowspan="2"| '''123'''
+|-
+| style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| [[Socialists' Party of Catalonia|PSC]]
+| 12
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| People's Parliamentary Group in the Congress
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| [[People's Party (Spain)|PP]]
+| 66
+| '''66'''
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| Citizens Parliamentary Group
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| [[Citizens (Spanish political party)|Cs]]
+| 57
+| '''57'''
+|-
+| rowspan="4" style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| rowspan="4"| United We Can–In Common We Can–Galicia in<br/>Common's Confederal Parliamentary Group
+| style="color:inherit;background:{{party color|Podemos (Spanish political party)}}"|
+| [[Podemos (Spanish political party)|Podemos]]
+| 32
+| rowspan="4"| '''42'''
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| [[United Left (Spain)|IU]]
+| 5
+|-
+| style="color:inherit;background:{{party color|Catalunya en Comú}}"|
+| [[Catalunya en Comú|CatComú]]
+| 4
+|-
+| style="color:inherit;background:{{party color|Equo}}"|
+| [[Equo]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| Vox Parliamentary Group
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| [[Vox (political party)|Vox]]
+| 24
+| '''24'''
+|-
+| rowspan="2" style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| rowspan="2"| Republican Parliamentary Group
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| [[Republican Left of Catalonia|ERC]]
+| 13
+| rowspan="2"| '''14'''
+|-
+| style="color:inherit;background:{{party color|Sobiranistes}}"|
+| [[Sobiranistes]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| Basque Parliamentary Group (EAJ/PNV)
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| [[Basque Nationalist Party|EAJ/PNV]]
+| 6
+| '''6'''
+|-
+| rowspan="7" bgcolor="gray"|
+| rowspan="7"| Mixed Parliamentary Group
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| [[Together for Catalonia (2017)|JxCat]]
+| 7
+| rowspan="7"| '''18'''
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| [[EH Bildu]]
+| 4
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| [[Canarian Coalition|CCa]]
+| 2
+|-
+| style="color:inherit;background:{{party color|Navarrese People's Union}}"|
+| [[Navarrese People's Union|UPN]]
+| 2
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| [[Republican Left of Catalonia|ERC]]
+| 1{{efn|[[Oriol Junqueras]] had his Congress of Deputies membership suspended, and as a result was forced into the Mixed Group.}}
+|-
+| style="color:inherit;background:{{party color|Coalició Compromís}}"|
+| [[Coalició Compromís|Compromís]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| [[Regionalist Party of Cantabria|PRC]]
+| 1
+|}
+{{col-break|gap=1em}}
+{| class="wikitable" style="text-align:left;"
+|+ Parliamentary composition in September 2019<ref>{{cite web |url=https://www.senado.es/web/composicionorganizacion/gruposparlamentarios/gruposparlamentariosdesde1977/index.html |title=Grupos Parlamentarios desde 1977 |language=es |publisher=[[Senate of Spain]] |access-date=8 July 2020}}</ref>
+|-
+! colspan="6"| Senate{{efn|3 seats were vacant, pending regional appointments as a result of the [[2019 Spanish regional elections]].}}
+|-
+! rowspan="2" colspan="2"| Groups
+! rowspan="2" colspan="2"| Parties
+! colspan="2"| Senators
+|-
+! Seats
+! Total
+|-
+| width="1" rowspan="2" bgcolor="{{party color|Spanish Socialist Workers' Party}}"|
+| rowspan="2"| Socialist Parliamentary Group
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| [[Spanish Socialist Workers' Party|PSOE]]
+| 136
+| rowspan="2"| '''139'''
+|-
+| style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| [[Socialists' Party of Catalonia|PSC]]
+| 3
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| People's Parliamentary Group in the Senate
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| [[People's Party (Spain)|PP]]
+| 69
+| '''69'''
+|-
+| rowspan="2" bgcolor="#DAC125"|
+| rowspan="2"| Republican Left–EH Bildu Parliamentary Group
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| [[Republican Left of Catalonia|ERC]]
+| 12
+| rowspan="2"| '''14'''
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| [[EH Bildu]]
+| 2
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| Citizens Parliamentary Group
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| [[Citizens (Spanish political party)|Cs]]
+| 13
+| '''13'''
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| Basque Parliamentary Group in the Senate<br/>(EAJ/PNV)
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| [[Basque Nationalist Party|EAJ/PNV]]
+| 9
+| '''9'''
+|-
+| rowspan="6" bgcolor="#713F92"|
+| rowspan="6"| Confederal Left Parliamentary Group<br/>(Forward Andalusia, More for Majorca,<br/>Commitment, More Madrid and<br/>Catalonia in Common–We Can)
+| style="color:inherit;background:{{party color|Adelante Andalucía (2018)}}"|
+| [[Adelante Andalucía (2018)|AA]]
+| 1
+| rowspan="6"| '''6'''
+|-
+| style="color:inherit;background:{{party color|Més per Mallorca}}"|
+| [[Més per Mallorca|Més]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Más Madrid}}"|
+| [[Más Madrid]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Coalició Compromís}}"|
+| [[Coalició Compromís|Compromís]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Catalunya en Comú}}"|
+| [[Catalunya en Comú|CatComú]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Grupo Común da Esquerda}}"|
+| [[Grupo Común da Esquerda|GCE]]
+| 1
+|-
+| rowspan="3" bgcolor="#809D56"|
+| rowspan="3"| Nationalist Parliamentary Group in the Senate<br/>Together for Catalonia–Canarian Coalition/<br/>Canarian Nationalist Party
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| [[Together for Catalonia (2017)|JxCat]]
+| 4
+| rowspan="3"| '''6'''
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| [[Basque Nationalist Party|EAJ/PNV]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| [[Canarian Coalition|CCa]]
+| 1
+|-
+| rowspan="6" bgcolor="gray"|
+| rowspan="6"| Mixed Parliamentary Group
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| [[Vox (political party)|Vox]]
+| 1
+| rowspan="6"| '''9'''
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| [[Republican Left of Catalonia|ERC]]
+| 1{{efn|[[Raül Romeva]] had his Senate membership suspended, and as a result was forced into the Mixed Group.}}
+|-
+| style="color:inherit;background:{{party color|Navarrese People's Union}}"|
+| [[Navarrese People's Union|UPN]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| [[Regionalist Party of Cantabria|PRC]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Aragonese Party}}"|
+| [[Aragonese Party|PAR]]
+| 1
+|-
+| style="color:inherit;background:{{party color|Gomera Socialist Group}}"|
+| [[Gomera Socialist Group|ASG]]
+| 1
+|}
+{{col-end}}
+
+==Candidates==
+===Nomination rules===
+Spanish citizens with the [[right to vote]] could [[Nomination rules|run for election]], provided that they had not been criminally [[imprisoned]] by a final sentence or [[convicted]]—whether final or not—of offences that involved loss of eligibility or disqualification from public office (such as [[rebellion]], [[terrorism]] or other [[crimes against the state]]). Additional causes of ineligibility applied to the following officials:<ref name="CEArt70LOREGArt6">{{harvp|Constitution|1978|loc=art. 70}}; {{harvp|LOREG|1985|loc=arts. 6 & 154}}.</ref>
+*Members of the [[Spanish royal family]] and their spouses;
+*Holders of a number of senior public or institutional posts, including the heads and members of higher courts and state institutions;{{efn|These comprised the [[Constitutional Court of Spain|Constitutional Court]], the [[General Council of the Judiciary]], the [[Supreme Court of Spain|Supreme Court]], the [[Spanish Council of State|Council of State]], the [[Court of Auditors (Spain)|Court of Auditors]] and the [[Economic and Social Council (Spain)|Economic and Social Council]].}} the [[Spanish Ombudsman|Ombudsman]]; the [[Spanish Attorney General|State's Attorney General]]; high-ranking officials of [[Spanish government departments|government departments]], the [[Office of the Prime Minister (Spain)|Office of the Prime Minister]] and other [[List of agencies in Spain|state agencies]]; [[Government Delegation (Spain)|government delegates in the autonomous communities]]; the [[chair of RTVE]]; the director of the Electoral Register Office; the [[Governor of the Bank of Spain|governor]] and deputy governor of the [[Bank of Spain]]; the heads of [[Official Credit Institute|official credit institutions]]; and members of [[electoral commission]]s and of the [[Nuclear Safety Council (Spain)|Nuclear Safety Council]];
+*Heads of [[List of diplomatic missions of Spain|diplomatic missions]] abroad;
+*[[Judiciary of Spain|Judges]] and [[Prosecution Ministry|public prosecutors]] in active service;
+*Members of the [[Spanish Armed Forces|Armed Forces]] and [[Law enforcement in Spain|law enforcement bodies]] in active service.
+
+Other ineligibility provisions also applied to a number of territorial officials in these categories within their [[Jurisdiction (area)|areas of jurisdiction]], as well as to employees of foreign states and members of regional governments.<ref name="CEArt70LOREGArt6"/>
+
+[[Incompatibility rule]]s included those of ineligibility, and also barred running in multiple constituencies or lists, holding office if the candidacy was later declared illegal (by a final ruling), and combining legislative roles (deputy, senator, and regional lawmaker) with each other or with:<ref>{{harvp|Constitution|1978|loc=art. 67}}; {{harvp|LOREG|1985|loc=arts. 6, 46 & 155–159}}.</ref>
+*A number of senior public or institutional posts, including the presidency of the [[National Commission on Markets and Competition]]; and leadership positions in RTVE, government offices, public authorities (such as [[port authorities]], hydrographic confederations, or [[Highways in Spain|highway concessionary companies]]), public entities and state-owned or publicly funded companies;
+*Any other paid [[Public sector|public]] or [[Private sector|private]] position, except [[University professor|university teaching]].
+
+===Parties and lists===
+{{See also|List of political parties in Spain}}
+The electoral law allowed for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance were required to inform the relevant electoral commission within 10 days of the election call, whereas groupings of electors needed to secure the signature of at least one percent of the electorate in the constituencies for which they sought election, disallowing electors from signing for more than one list. Concurrently, parties, federations or alliances that had not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election were required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Additionally, a balanced composition of men and women was required in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition.<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+A special, simplified process was provided for election re-runs, including a shortening of deadlines, electoral campaigning, the lifting of signature requirements if these had been already met for the immediately previous election and the possibility of maintaining lists and alliances without needing to go through pre-election procedures again.<ref name="LOREGDA7">{{harvp|LOREG|1985|loc=add. prov. 7}}.</ref>
+
+Below is a list of the main parties and alliances which contested the election:<ref>{{cite web |url=https://www.juntaelectoralcentral.es/cs/jec/elecciones/coalicionesJEC?fechaeleccion=2019-11-10&tipoeleccion=Elecciones%20Generales |title=Coaliciones electorales válidamente constituidas ante la Junta Electoral Central. Elecciones Generales del 10 de noviembre de 2019 |language=es |publisher=[[Junta Electoral Central|Central Electoral Commission]] |access-date=24 October 2026}}</ref><ref>{{cite web |url=https://www.juntaelectoralcentral.es/cs/jec/informacion/enlaces/GENERALES_2019Nov_CoalicionesJEP |title=Coaliciones electorales válidamente constituidas ante las Juntas Electorales Provinciales. Elecciones Generales del 10 de noviembre de 2019 |language=es |publisher=[[Junta Electoral Central|Central Electoral Commission]] |access-date=24 October 2026}}</ref>
+
+{| class="wikitable" style="line-height:1.35em; text-align:left;"
+|-
+! colspan="2" rowspan="3"| Candidacy
+! rowspan="3"| Parties and<br/>alliances
+! colspan="2" rowspan="3"| Leading candidate
+! rowspan="3"| Ideology
+! colspan="4"| Previous result
+! rowspan="3"| {{abbr|Gov.|Government}}
+! rowspan="3"| {{abbr|Ref.|References}}
+|-
+! colspan="2"| Congress
+! colspan="2"| Senate
+|-
+! Vote %
+! Seats
+! Vote %
+! Seats
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="center"| '''[[Spanish Socialist Workers' Party|PSOE]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Spanish Socialist Workers' Party]] (PSOE)
+| [[Socialists' Party of Catalonia]] (PSC)
+}}
+| [[File:Pedro Sánchez 2020 (portrait).jpg|50px]]
+| [[Pedro Sánchez]]
+| [[Social democracy]]
+| align="center"| 28.7%
+| {{big|'''123'''}}
+| align="center"| 29.3%
+| {{big|'''123'''}}
+| {{ya}}
+| <ref>{{cite news |last=Romero |first=Juanma |date=30 September 2019 |title=Sánchez acude al 10-N con casi las mismas listas de abril sin abrir hueco a Gabilondo |url=https://www.elconfidencial.com/elecciones-generales/2019-09-30/pedro-sanchez-10-n-listas-generales-congreso-senado_2262907/ |language=es |newspaper=[[El Confidencial]] |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="center"| '''[[People's Party (Spain)|PP]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[People's Party (Spain)|People's Party]] (PP)
+| [[Asturias Forum|Forum of Citizens]] (FAC)
+}}
+| [[File:Pablo Casado 2019h (cropped).jpg|50px]]
+| [[Pablo Casado]]
+| [[Conservatism]]<br/>[[Christian democracy]]
+| align="center"| 16.7%
+| {{big|'''66'''}}
+| align="center"| 19.2%
+| {{big|'''54'''}}
+| {{na}}
+| <ref>{{cite news |agency=[[EFE]] |date=27 September 2019 |title=PP y Foro Asturias concurrirán en coalición a las generales del 10N |url=https://www.lavanguardia.com/politica/20190927/47669676668/pp-y-foro-asturias-concurriran-en-coalicion-a-las-generales-del-10n.html |language=es |newspaper=La Vanguardia |location=Oviedo |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="center"| '''[[Citizens (Spanish political party)|Cs]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| [[Union, Progress and Democracy]] (UPyD)
+}}
+| [[File:Albert Rivera 2019b (cropped).jpg|50px]]
+| [[Albert Rivera]]
+| [[Liberalism]]
+| align="center"| 15.9%
+| {{big|'''57'''}}
+| align="center"| 14.9%
+| {{big|'''4'''}}
+| {{na}}
+| <ref>{{cite news |last=García de Blas |first=Elsa |date=7 October 2019 |title=Ciudadanos y UPyD irán juntos a las elecciones generales|url=https://elpais.com/politica/2019/10/07/actualidad/1570429352_303738.html |language=es |newspaper=El País |location=Madrid |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="center"| '''[[Unidas Podemos|Unidas<br/>Podemos]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Podemos (Spanish political party)|We Can]] (Podemos)
+| [[United Left (Spain)|United Left]] (IU)<br/>{{smaller|– [[Communist Party of Spain]] (PCE)<br/>– [[La Aurora Marxist Organization|The Dawn Marxist Organization]] (La Aurora (OM))<br/>– [[Republican Left (Spain, 1977)|Republican Left]] (IR)<br/>– [[Feminist Party of Spain]] (PFE)<br/>– [[Unitarian Candidacy of Workers]] (CUT)}}
+| [[Batzarre|Assembly]] (Batzarre)
+| [[Upper Aragon in Common]] (AltoAragón en Común)
+----
+| [[En Comú Podem|In Common We Can−Let's Win Change]] (ECP–Guanyem el Canvi)<br/>{{smaller|– [[Catalunya en Comú|Catalonia in Common]] (CatComú)<br/>– [[Podemos (Spanish political party)|We Can]] (Podem)}}
+| [[En Común|In Common–United We Can]] (Podemos–EU)<br/>{{smaller|– [[Podemos (Spanish political party)|We Can]] (Podemos)<br/>– [[United Left (Galicia)|United Left]] (EU)}}
+}}
+| [[File:Pablo Iglesias 2020b (cropped).jpg|50px]]
+| [[Pablo Iglesias Turrión|Pablo Iglesias]]
+| [[Left-wing populism]]<br/>[[Direct democracy]]<br/>[[Democratic socialism]]
+| align="center"| 14.3%
+| {{big|'''42'''}}
+| align="center"| 12.8%
+| {{big|'''0'''}}
+| {{na}}
+| <ref>{{cite news |date=26 September 2019 |title=IU ratifica que irá bajo la fórmula de Unidas Podemos al 10N porque defiende "la misma propuesta" que en el 28A |url=https://www.europapress.es/nacional/noticia-iu-ratifica-ira-formula-unidas-podemos-10n-porque-defiende-misma-propuesta-28a-20190926182456.html |language=es |publisher=[[Europa Press]] |location=Madrid |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="center"| '''[[Vox (political party)|Vox]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Vox (political party)|Vox]] (Vox)
+}}
+| [[File:Santiago Abascal 2018d (cropped).jpg|50px]]
+| [[Santiago Abascal]]
+| [[Right-wing populism]]<br/>[[Ultranationalism]]<br/>[[National conservatism]]
+| align="center"| 10.3%
+| {{big|'''24'''}}
+| align="center"| 8.4%
+| {{big|'''0'''}}
+| {{na}}
+| <ref>{{cite news |agency=EFE |date=7 October 2019 |title=Vox mantiene sus cabezas de lista para el 10N |url=https://www.levante-emv.com/espana/2019/10/07/vox-mantiene-cabezas-lista-10n-14023883.html |language=es |newspaper=[[Levante-EMV]] |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| align="center"| '''[[Republican Left of Catalonia–Sovereigntists|ERC–<br/>Sobiranistes]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Republican Left of Catalonia]] (ERC)
+| [[Sobiranistes|Sovereigntists]] (Sobiranistes)
+| [[Republican Left of the Valencian Country]] (ERPV)
+}}
+| [[File:Gabriel Rufián 2019 (cropped).jpg|50px]]
+| [[Gabriel Rufián]]{{efn|name="Junq&Jordi"}}
+| [[Catalan independence]]<br/>[[Left-wing nationalism]]<br/>[[Social democracy]]
+| align="center"| 3.9%
+| {{big|'''15'''}}
+| align="center"| 4.4%
+| {{big|'''11'''}}
+| {{na}}
+| <ref name="EC151019">{{cite news |agency=EFE |date=15 October 2019 |title=Junqueras y los otros condenados salen de las listas electorales para el 10-N |url=https://www.elconfidencial.com/espana/2019-10-15/junqueras-condenados-salen-lista-electorales_2283100/ |language=es |newspaper=El Confidencial |access-date=14 March 2026}}</ref><br/><ref>{{cite news |agency=EFE |date=28 September 2019 |title=ERC ratifica sus listas al 10N con Junqueras al Congreso y Romeva al Senado |url=https://www.expansion.com/economia/politica/elecciones-generales/2019/09/28/5d8f7403e5fdeaa1528b466e.html |language=es |newspaper=[[Expansión (Spanish newspaper)|Expansión]] |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| align="center"| '''[[Together for Catalonia (2017)|JxCat–Junts]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Catalan European Democratic Party]] (PDeCAT)
+| [[Together for Catalonia (2017)|Together for Catalonia]] (JxCat)<br/>{{smaller|– [[National Call for the Republic]] (CNxR)}}
+}}
+| [[File:Laura Borràs 2018 (cropped).jpg|50px]]
+| [[Laura Borràs]]{{efn|name="Junq&Jordi"}}
+| [[Catalan independence]]<br/>[[Liberalism]]
+| align="center"| 1.9%
+| {{big|'''7'''}}
+| align="center"| 2.1%
+| {{big|'''2'''}}
+| {{na}}
+| <ref name="EC151019"/><br/><ref>{{cite news |agency=EFE |date=5 October 2019 |title=Sànchez, Forn, Rull y Turull, ratificados como cabezas de lista de JxCat el 10-N |url=https://www.elnacional.cat/es/politica/sanchez-forn-rull-turull-ratificados-cabezas-lista-jxcat-10n_426905_102.html |language=es |newspaper=[[El Nacional (Catalonia)|El Nacional]] |location=Barcelona |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="center"| '''[[Basque Nationalist Party|EAJ/PNV]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Basque Nationalist Party]] (EAJ/PNV)
+}}
+| [[File:Aitor Esteban 2016 (cropped).jpg|50px]]
+| [[Aitor Esteban]]
+| [[Basque nationalism]]<br/>[[Christian democracy]]
+| align="center"| 1.5%
+| {{big|'''6'''}}
+| align="center"| 1.6%
+| {{big|'''9'''}}
+| {{na}}
+| <ref>{{cite news |agency=Europa Press |date=16 September 2019 |url=https://www.20minutos.es/noticia/3765620/0/direccion-pnv-propone-asamblea-nacional-ratificacion-candidaturas-28a-si-se-celebran-generales/ |title=La dirección del PNV propone a la Asamblea Nacional la ratificación de las candidaturas del 28A si se celebran generales |language=es |newspaper=20 minutos |access-date=25 October 2026}}</ref><br/><ref>{{cite news |agency=Europa Press |date=23 September 2019 |url=https://www.deia.eus/politica/2019/09/23/asamblea-nacional-pnv-ratifica-candidaturas-4755893.html |title=La Asamblea Nacional del PNV ratifica las candidaturas del 28A |language=es |newspaper=Deia |location=Bilbao |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="center"| '''[[EH Bildu]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[EH Bildu|Basque Country Gather]] (EH Bildu)<br/>{{smaller|– [[Sortu|Create]] (Sortu)<br/>– [[Eusko Alkartasuna|Basque Solidarity]] (EA)<br/>– [[Alternatiba (Basque political party)|Alternative]] (Alternatiba)}}
+}}
+| [[File:Mertxe Aizpurua 2019 (cropped).png|50px]]
+| [[Mertxe Aizpurua]]{{efn|[[EH Bildu]] did not field a single visible leader; instead, prominence was given to the lead candidate in each of the constituencies where it ran. [[Mertxe Aizpurua]] from [[Gipuzkoa (Congress of Deputies constituency)|Gipuzkoa]] was later selected as EH Bildu's spokesperson in Congress.}}
+| [[Basque independence]]<br/>[[Abertzale left]]<br/>[[Socialism]]
+| align="center"| 1.0%
+| {{big|'''4'''}}
+| align="center"| 0.9%
+| {{big|'''1'''}}
+| {{na}}
+| <ref>{{cite news |agency=Agencias |date=30 September 2019 |url=https://orain.eus/es/politica/2019/09/30/eh-bildu-propone-repetir-candidatos-elecciones-10-noviembre/ |title=La Mesa Política de EH Bildu propone repetir los candidatos al Congreso y el Senado |language=es |publisher=Orain |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition–New Canaries}}"|
+| align="center"| '''[[Canarian Coalition–New Canaries|CCa–<br/>PNC–NC]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Canarian Coalition]] (CCa)
+| [[New Canaries]] (NCa)
+| [[Canarian Nationalist Party]] (PNC)
+| [[Independent Herrenian Group]] (AHI)
+}}
+| [[File:Ana Oramas 2019 (cropped).jpg|50px]]
+| [[Ana Oramas]]
+| [[Regionalism (politics)|Regionalism]]<br/>[[Canarian nationalism]]<br/>[[Centrism]]
+| align="center"| <br/>0.7%<br/>{{efn|Results for [[Agreement of Nationalist Unity|CCa–PNC]] (0.5%, 2 deputies) and [[New Canaries|NCa]] (0.1%, 0 deputies) in the April 2019 Congress election.}}
+| {{big|'''2'''}}
+| align="center"| <br/>0.4%<br/>{{efn|Results for [[Agreement of Nationalist Unity|CCa–PNC]] (0.3%, 0 senators) and [[New Canaries|NCa]] (0.1%, 0 senators) in the April 2019 Senate election.}}
+| {{big|'''0'''}}
+| {{na}}
+| <ref>{{cite news |date=27 September 2019 |title=NC opta por ir con CC el 10N |url=https://diariodeavisos.elespanol.com/2019/09/nc-opta-por-ir-con-cc-el-10n/ |language=es |newspaper=Diario de Avisos |access-date=27 July 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Navarra Suma}}"|
+| align="center"| '''[[Navarra Suma|NA+]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Navarrese People's Union]] (UPN)
+| [[People's Party (Spain)|People's Party]] (PP)
+| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+}}
+| [[File:(Sergio Sayas) Populares de Madrid - 52642104830 (cropped).jpg|50px]]
+| [[Sergio Sayas]]
+| [[Regionalism (politics)|Regionalism]]<br/>[[Christian democracy]]<br/>[[Conservatism]]<br/>[[Liberalism]]
+| align="center"| 0.4%
+| {{big|'''2'''}}
+| align="center"| 0.5%
+| {{big|'''3'''}}
+| {{na}}
+| <ref>{{cite news |date=23 September 2019 |title=UPN volverá a concurrir con Navarra Suma a las elecciones del 10-N y cierra también sus candidatos en las listas |url=https://navarra.okdiario.com/articulo/politica/navarra-suma-consejo-politico-upn-elecciones-10-n/20190923224654289993.html |language=es |newspaper=Navarra.com |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| align="center"| '''[[Regionalist Party of Cantabria|PRC]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Regionalist Party of Cantabria]] (PRC)
+}}
+| [[File:José María Mazón (2018) (cropped).jpg|50px]]
+| [[José María Mazón]]
+| [[Regionalism (politics)|Regionalism]]<br/>[[Centrism]]
+| align="center"| 0.2%
+| {{big|'''1'''}}
+| align="center"| 0.2%
+| {{big|'''0'''}}
+| {{na}}
+| <ref>{{cite news |agency=EFE |date=19 September 2019 |title=Mazón volverá a encabezar lista del PRC al Congreso el 10-N |url=https://www.cope.es/actualidad/espana/noticias/mazon-volvera-encabezar-lista-del-prc-congreso-10-n-20190919_502063 |language=es |publisher=[[Cadena COPE]] |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Galician Nationalist Bloc}}"|
+| align="center"| '''[[Galician Nationalist Bloc|BNG]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Galician Nationalist Bloc]] (BNG)<br/>{{smaller|– [[Galician People's Union]] (UPG)<br/>– [[Galician Movement for Socialism]] (MGS)<br/>– [[Abrente–Galician Democratic Left]] (Abrente–EDG)<br/>– [[Galician Workers' Front]] (FOGA)}}
+}}
+| [[File:Néstor Rego 2016 (cropped).jpg|50px]]
+| [[Néstor Rego]]
+| [[Galician nationalism]]<br/>[[Left-wing nationalism]]<br/>[[Socialism]]
+| align="center"| 0.4%
+| {{big|'''0'''}}
+| align="center"| 0.5%
+| {{big|'''0'''}}
+| {{na}}
+| <ref>{{cite news |last=López |first=Raquel |date=15 March 2019 |title=El BNG presenta su lista al Congreso con el santiagués Néstor Rego a la cabeza |url=https://cadenaser.com/emisora/2019/03/15/radio_coruna/1552660929_849842.html |language=es |publisher=Cadena SER |access-date=25 October 2026}}</ref><br/><ref>{{cite news |last=Sampedro |first=Domingos |date=28 September 2019 |title=El BNG se conjura para recuperar la voz en Madrid que cree tener «na punta das mans» |url=https://www.lavozdegalicia.es/noticia/galicia/2019/09/28/bng-conjura-recuperar-voz-madrid-cree-tener-span-langglna-punta-das-mansspan/00031569670662517523640.htm |language=es |newspaper=[[La Voz de Galicia]] |location=Santiago de Compostela |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Gomera Socialist Group}}"|
+| align="center"| '''[[Gomera Socialist Group|ASG]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Gomera Socialist Group]] (ASG)
+}}
+| [[File:Portrait placeholder.svg|50px]]
+| [[Fabián Chinea]]
+| [[Regionalism (politics)|Insularism]]<br/>[[Social democracy]]
+| colspan="2" {{n/a|{{small|Did not contest}}}}
+| align="center"| 0.0%
+| {{big|'''1'''}}
+| {{na}}
+| <ref>{{cite news |agency=EFE |date=6 October 2019 |title=Fabián Chinea será el candidato de ASG al Senado |url=https://www.lavanguardia.com/politica/20191006/47838680320/fabian-chinea-sera-el-candidato-de-asg-al-senado.html |language=es |newspaper=La Vanguardia |location=Santa Cruz de Tenerife |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Más País}}"|
+| align="center"| '''[[Más País]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Más País|More Country]] (Más País)
+| [[Equo]] (Equo)
+| [[Chunta Aragonesista|Aragonese Union]] (CHA)
+----
+| [[Més Compromís|More Commitment]] (Més Compromís)<br/>{{smaller|– [[Coalició Compromís|Commitment Coalition]] (Compromís)<br/>– [[Más País|More Country]] (Más País)}}
+}}
+| [[File:Íñigo Errejón 2019 (cropped).jpg|50px]]
+| [[Íñigo Errejón]]
+| [[Green politics]]<br/>[[Direct democracy]]<br/>[[Alter-globalization]]
+| colspan="4" {{n/a|{{small|Did not contest}}}}{{efn|name="Compromís"|[[Coalició Compromís|Compromís]] (1 deputy and 0 senators) joined the [[Més Compromís]] alliance ahead of the November 2019 election.}}
+| {{na}}
+| <ref>{{cite news |last=Caballero |first=Fátima |date=25 September 2019 |title=Errejón ya tiene marca para presentarse a las elecciones: concurrirá el 10 de noviembre con Más País |url=https://www.eldiario.es/madrid/errejon-politica-nacional-concurrira-generales_1_1347692.html |language=es |newspaper=eldiario.es |access-date=14 March 2026}}</ref><br/><ref>{{cite news |last=Caballero |first=Fátima |date=25 September 2019 |title=Errejón anuncia que será candidato el 10N: “Cada voto nuestro estará al servicio de un gobierno progresista” |url=https://www.eldiario.es/politica/errejon-presentarse-elecciones-concurrira-pais_1_1342508.html |language=es |newspaper=eldiario.es |access-date=25 October 2026}}</ref><br/><ref name="EP300919">{{cite news |last=Lema |first=Marcos |date=30 September 2019 |title=Errejón inscribe coaliciones con Equo, la Chunta y Compromís en 16 provincias |url=https://elpais.com/politica/2019/09/30/actualidad/1569846192_094599.html |language=es |newspaper=El País |location=Madrid |access-date=25 October 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| align="center"| '''[[Popular Unity Candidacy|CUP–PR]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Popular Unity Candidacy]] (CUP)<br/>{{smaller|– [[Endavant|Forward–Socialist Organization of National Liberation]] (Endavant–OSAN)<br/>– [[Poble Lliure|Free People]] (PL–PPCC)<br/>– Internationalist Struggle (LI–CI)}}
+| Let's Reverse (Capgirem)
+| [[Pirates of Catalonia]] (Pirata.cat)
+}}
+| [[File:Mireia Vehí 2019 (cropped).jpg|50px]]
+| [[Mireia Vehí]]
+| [[Catalan independence]]<br/>[[Anti-capitalism]]<br/>[[Socialism]]
+| colspan="4" {{n/a|{{small|Did not contest}}}}
+| {{na}}
+| <ref>{{cite news |agency=EFE |date=28 September 2019 |title=Pirates de Catalunya aprueba concurrir al 10N en coalición con la CUP |url=https://www.lavanguardia.com/politica/20190928/47688005800/pirates-de-catalunya-aprueba-concurrir-al-10n-en-coalicion-con-la-cup.html |language=es |newspaper=La Vanguardia |location=Barcelona |access-date=27 July 2026}}</ref><br/><ref>{{cite news |last=Regué |first=Júlia |date=4 October 2019 |title=La exdiputada Mireia Vehí encabezará la lista de la CUP al Congreso |url=https://www.elperiodico.com/es/politica/20191004/mireia-vehi-cabeza-lista-cup-congreso-7666722 |language=es |newspaper=[[El Periódico de Catalunya]] |location=Barcelona |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Teruel Existe}}"|
+| align="center"| '''[[Teruel Existe|¡TE!]]'''
+| {{Collapsible list
+| title = List
+| bullets = on
+| [[Teruel Existe|Teruel Exists]] (¡TE!)
+}}
+| [[File:Tomás Guitarte 2019c (cropped).jpg|50px]]
+| [[Tomás Guitarte]]
+| [[Regionalism (politics)|Regionalism]]
+| colspan="4" {{n/a|{{small|Did not contest}}}}
+| {{na}}
+| <ref>{{cite news |last=Lema |first=Marcos |date=9 October 2019 |title=Teruel Existe reúne los avales y se presentará el 10-N: “Estamos en una situación límite” |url=https://elpais.com/politica/2019/10/08/actualidad/1570548323_680846.html |language=es |newspaper=El País |location=Madrid |access-date=25 October 2026}}</ref>
+|}
+Former Podemos founder [[Íñigo Errejón]] launched the [[Más País]] platform on 25 September, in an attempt to prevent dissatisfaction from centre-left voters—over the failure in the government formation process between the [[Spanish Socialist Workers' Party]] (PSOE) and [[Unidas Podemos]] (UP)—to translate into higher abstention rates.<ref>{{cite news |last1=Rodríguez-Pina |first1=Gloria |last2=Marcos |first2=Ana |date=22 September 2019 |title=El partido de Errejón decide presentarse el 10-N |url=https://elpais.com/ccaa/2019/09/22/madrid/1569148536_541306.html |language=es |newspaper=El País |location=Madrid |access-date=25 October 2026}}</ref><ref>{{cite news |last1=Marcos |first1=Ana |last2=León |first2=Paco |date=25 September 2019 |title=Errejón se presenta al 10-N y promete poner sus diputados al servicio de un gobierno progresista |url=https://elpais.com/politica/2019/09/24/actualidad/1569309327_524616.html |language=es |newspaper=El País |location=Madrid |access-date=25 October 2026}}</ref> The party avoided running in smaller constituencies, where it would be unlikely to win any seat but could contribute to other left-of-centre parties (mainly PSOE and UP) losing their own seats due to vote splitting.<ref>{{cite news |last=Martiarena |first=Asier |date=27 September 2019 |title=Errejón formaliza su candidatura al 10-N aclamado por la militancia de Más País |url=https://www.lavanguardia.com/local/madrid/20190925/47640031014/militancia-mas-madrid-elige-errejon-andidato-elecciones-generales.html |language=es |newspaper=La Vanguardia |access-date=25 October 2026}}</ref> Más País signed alliances with [[Equo]],<ref name="EM270919"/> [[Coalició Compromís]]<ref>{{cite news |last=Romero |first=Víctor |date=23 September 2019 |title=Compromís elige a Errejón para el 10-N: "La plataforma única no es posible" |url=https://www.elconfidencial.com/espana/comunidad-valenciana/2019-09-23/compromis-errejon-podemos-cooperacion-10-n_2249719/ |language=es |newspaper=El Confidencial |location=Valencia |access-date=27 July 2026}}</ref> and [[Chunta Aragonesista]].<ref name="EP300919"/><ref>{{cite news |last=Alonso |first=Jorge |date=24 September 2019 |title=CHA negocia una alianza con el partido de Errejón para las elecciones del 10N |url=https://www.heraldo.es/noticias/aragon/2019/09/24/cha-negocia-una-alianza-con-el-partido-de-errejon-para-las-elecciones-del-10n-1335404.html |language=es |newspaper=[[Heraldo de Aragón]] |access-date=14 March 2026}}</ref>
+
+==Campaign==
+===Timetable===
+The November 2019 Spanish general election was the first to apply the new electoral procedures introduced for election re-runs as a result of the experience of the [[2015–2016 Spanish government formation|2015–2016 political deadlock]] leading to the [[2016 Spanish general election|June 2016 election]]. This consisted of a special, simplified process, including a shortening of deadlines, electoral campaigning, the lifting of signature requirements if these had been already met for the immediately previous election and the possibility of maintaining lists and coalitions without needing to go through the same pre-election procedures again.<ref name="LOREGDA7"/> The key dates are listed below (all times are [[Central European Time|CET]]. The [[Canary Islands]] used [[Western European Time|WET]] ([[UTC+0]]) instead):<ref>{{cite web |url=https://www.juntaelectoralcentral.es/cs/jec/documentos/Generales_2019-R_Calendario2.pdf |title=Elecciones Generales 10 de noviembre de 2019. Calendario Electoral |language=es |publisher=[[Junta Electoral Central|Central Electoral Commission]] |access-date=24 January 2026}}</ref>
+
+*24 September: The election decree is issued with the countersign of the [[president of the Congress of Deputies]], ratified by the King; formal [[dissolution of parliament]] and start of [[Purdah (pre-election period)|prohibition period on the inauguration of public works, services or projects]].
+*25 September: Constitution of provincial and zone [[electoral commission]]s, with the same compositions as those in force for the previous election.
+*30 September: Division of constituencies into [[Polling station|polling sections and stations]]; deadline for parties and federations to report on their [[electoral alliance]]s.
+*7 October: Deadline for [[electoral register]] consultation for the purpose of possible corrections; deadline for parties, federations, alliances, and groupings of electors to present or maintain [[electoral list]]s.
+*9 October: Publication of submitted electoral lists in the [[Official State Gazette]] (BOE).
+*14 October: Official proclamation of validly submitted electoral lists.
+*15 October: Publication of proclaimed electoral lists in the BOE.
+*19 October: Deadline for [[Non-resident citizen voting|non-resident citizens]] (electors residing abroad (CERA) and citizens temporarily absent from Spain) to [[Voter registration|apply for voting]].
+*23 October: Deadline for the selection of polling station members by [[sortition]].
+*31 October: Deadline to apply for [[postal voting]].
+*1 November: Official start of [[electoral campaign]]ing.<ref name="RD55119Art4">{{harvp|Royal Decree 551/2019|2019|loc=art. 4}}.</ref>
+*5 November: Start of legal ban on electoral [[opinion polling]] publication; deadline for CERA citizens to vote by mail.
+*6 November: Deadline for postal and temporarily absent voting {{smaller|'''(extended to 8 November by the Central Electoral Commission)'''}}.
+*8 November: Last day of electoral campaigning;<ref name="RD55119Art4"/> deadline for CERA voting.
+*9 November: Official [[election silence]] ("reflection day").
+*'''10 November''': [[Election day]] (polling stations open at 9&nbsp;am and close at 8&nbsp;pm or once voters present in a queue at/outside the polling station at 8&nbsp;pm have cast their vote); provisional [[vote counting]].
+*13 November: Start of general vote counting, including CERA votes.
+*16 November: Deadline for the general vote counting.
+*25 November: Deadline for the proclamation of elected members.
+*5 December: Deadline for the reconvening of parliament (date determined by the election decree, which for the November 2019 election was set for 3 December).<ref name="RD55119Art5"/><ref>{{harvp|Constitution|1978|loc=art. 68}}.</ref>
+*4 January: Deadline for the publication of definitive election results in the BOE.
+
+===Party slogans===
+{| class="wikitable" style="text-align:left;"
+|-
+! style="text-align:left;" colspan="2"| Party or alliance
+! Original slogan
+! English translation
+! {{abbr|Ref.|References}}
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| [[Spanish Socialist Workers' Party|PSOE]]
+| « Ahora Gobierno. Ahora España »<br/>« Ahora sí »
+| "Government now. Spain now"<br/>"Yes now"
+| <ref>{{cite news |date=30 September 2019 |url=https://www.elperiodico.com/es/politica/20190930/campana-lema-psoe-elecciones-generales-10n-7658469 |title='Ahora Gobierno, ahora España', lema del PSOE para las elecciones del 10-N |language=es |newspaper=El Periódico de Catalunya |location=Madrid |access-date=14 March 2026}}</ref><br/><ref>{{cite news |last=Marcos |first=José |date=28 October 2019 |url=https://elpais.com/politica/2019/10/28/actualidad/1572246703_602634.html |title='Ahora sí', lema del PSOE para el 10-N |language=es |newspaper=El País |location=Madrid |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| [[People's Party (Spain)|PP]]
+| « Por todo lo que nos une »
+| "For everything that unites us"
+| <ref>{{cite news |last=Calleja |first=Mariano |date=7 October 2019 |url=https://www.abc.es/elecciones/elecciones-generales/abci-todo-lema-pp-frente-intento-sanchez-polarizar-espana-201910071305_noticia.html |title="Por todo lo que nos une", lema del PP frente al intento de Sánchez de polarizar España |language=es |newspaper=[[ABC (newspaper)|ABC]] |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| [[Citizens (Spanish political party)|Cs]]
+| « España en marcha »
+| "Spain underway"
+| <ref>{{cite news |last=García de Blas |first=Elsa |date=5 October 2019 |url=https://elpais.com/politica/2019/10/05/actualidad/1570268682_393221.html |title=Rivera levanta el veto al PSOE y se abre a pactar con Sánchez |language=es |newspaper=El País |location=Madrid |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| [[Unidas Podemos]]
+*[[En Comú Podem|ECP]]
+*[[En Común]]
+| {{underline|Main}}: « Un Gobierno contigo »<br/>{{underline|ECP}}: « Si vols solucions, vota solucions »<br/>{{underline|En Común}}: « Conta con nós »
+| {{underline|Main}}: "A Government with you"<br/>{{underline|ECP}}: "If you want solutions, vote solutions"<br/>{{underline|En Común}}: "Count with us"
+| <ref>{{cite news |agency=Europa Press |date=21 October 2019 |url=https://www.eldiario.es/politica/iglesias-anuncia-unidas-podemos-gobierno_1_1293008.html |title=Iglesias anuncia el lema de campaña de Unidas Podemos: 'Un Gobierno contigo' |language=es |newspaper=eldiario.es |location=Madrid |access-date=14 March 2026}}</ref><br/><ref>{{cite news |last=Velert |first=Jordi |date=30 October 2019 |url=https://www.naciodigital.cat/noticia/190101/si/vols/solucions/vota/solucions/lema/dels/comuns/al/10-n |title="Si vols solucions, vota solucions": el lema dels comuns per al 10-N |language=ca |newspaper=Nació Digital |location=Barcelona |access-date=14 March 2026 |archive-date=31 October 2019 |archive-url=https://web.archive.org/web/20191031145521/https://www.naciodigital.cat/noticia/190101/si/vols/solucions/vota/solucions/lema/dels/comuns/al/10-n |url-status=bot: unknown }}</ref><br/><ref>{{cite news |date=14 October 2019 |url=https://www.sermosgaliza.gal/articulo/politica/galicia-comun-encara-10n-co-lema-conta-nos/20191014165110085214.html |title=Galicia en Común encara o 10N co lema 'Conta con nós' |language=gl |newspaper=Sermos Galiza |access-date=14 March 2026 |archive-date=14 October 2019 |archive-url=https://web.archive.org/web/20191014174946/https://www.sermosgaliza.gal/articulo/politica/galicia-comun-encara-10n-co-lema-conta-nos/20191014165110085214.html |url-status=dead }}</ref>
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| [[Vox (political party)|Vox]]
+| « España siempre »
+| "Always Spain"
+| <ref>{{cite news |last=Carvajal |first=Álvaro |date=1 October 2019 |url=https://www.elmundo.es/espana/2019/10/01/5d933442fdddffad598b45e9.html |title=Vox rivaliza con el PSOE y responde a su lema de campaña con el eslogan "España siempre" |language=es |newspaper=El Mundo |location=Madrid |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| [[Republican Left of Catalonia–Sovereigntists|ERC–Sobiranistes]]
+| « Tornarem més forts »
+| "We shall return stronger"
+| <ref>{{cite news |agency=ACN |date=28 October 2019 |url=https://www.elpuntavui.cat/politica/article/17-politica/1687314-erc-avisa-que-amb-un-psoe-que-ho-fa-tot-impossible-i-no-dialoga-no-hi-ha-res-a-parlar.html |title=ERC avisa que amb un PSOE que ho fa "tot impossible" i no dialoga "no hi ha res a parlar" |language=ca |newspaper=[[El Punt Avui]] |location=Barcelona |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| [[Together for Catalonia (2017)|JxCat–Junts]]
+| « Per la independència, ni un vot enrere »
+| "For independence, not a vote back"
+| <ref>{{cite news |last=Orriols |first=Núria |date=29 October 2019 |url=https://www.ara.cat/politica/ni-laura-borras-representa-jxcat_1_2622115.html |title=Borràs afirma que JxCat "no regalarà cap vot" a Sánchez després del 10-N |language=ca |newspaper=[[Ara (newspaper)|Ara]] |location=Barcelona |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| [[Basque Nationalist Party|EAJ/PNV]]
+| « Hemen, EAJ-PNV »
+| "Here, EAJ/PNV"
+| <ref>{{cite news |date=29 October 2019 |url=https://www.europapress.es/nacional/noticia-pnv-compromete-aportar-estabilidad-institucional-estado-buscara-tener-capacidad-interlocucion-20191029141038.html |title=PNV se compromete a aportar estabilidad institucional al Estado y buscará tener capacidad de interlocución |language=es |publisher=Europa Press |location=Bilbao |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Euskal Herria Bildu}}"|
+| [[EH Bildu]]
+| « Erabaki Baietz! »
+| "Decide Yes!"
+| <ref>{{cite news |date=31 October 2019 |url=https://www.europapress.es/euskadi/noticia-otegi-dice-solo-suma-soberanistas-izquierdas-pondra-fin-herencia-dejo-dictadura-20191031215124.html |title=Otegi dice que solo la suma de soberanistas de izquierdas "pondrá fin a la herencia que dejó la dictadura" |language=es |publisher=Europa Press |location=San Sebastián |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition–New Canaries}}"|
+| [[Canarian Coalition–New Canaries|CCa–PNC–NC]]
+| « Hagamos más fuerte a Canarias »
+| "Let's make the Canaries stronger"
+| <ref>{{cite news |date=1 November 2019 |url=https://www.europapress.es/islas-canarias/noticia-oramas-pide-voto-nacionalista-hacer-mas-fuerte-canarias-20191101012209.html |title=Oramas pide el voto nacionalista para hacer "más fuerte a Canarias" |language=es |publisher=Europa Press |location=Santa Cruz de Tenerife |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Navarra Suma}}"|
+| [[Navarra Suma|NA+]]
+| « Navarra, clave en España »
+| "Navarra, key in Spain"
+| <ref>{{cite news |agency=EFE |date=30 October 2019 |url=https://www.diariodenavarra.es/noticias/navarra/2019/10/30/na-presenta-las-elecciones-defendiendo-que-navarra-clave-espana-669371-300.html |title=NA+ se presenta a las elecciones defendiendo que "Navarra es clave en España" |language=es |newspaper=[[Diario de Navarra]] |location=Pamplona |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Galician Nationalist Bloc}}"|
+| [[Galician Nationalist Bloc|BNG]]
+| « Facer valer Galiza con voz propia »
+| "Enforce Galicia with our own voice"
+| <ref>{{cite news |date=1 November 2019 |url=https://www.farodevigo.es/portada-o-morrazo/2019/11/01/o-morrazo-suma-campana-corta/2195559.html |title=O Morrazo se suma a la campaña más corta |language=es |newspaper=[[Faro de Vigo]] |location=Cangas / Moaña |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Más País}}"|
+| [[Más País]]
+*[[Més Compromís]]
+| {{underline|Main}}: « Desbloquear, avanzar, Más País »<br/>{{underline|Més Compromís}}: « Acordar, la política útil »
+| {{underline|Main}}: "Unblock, make progress, More Country"<br/>{{underline|Més Compromís}}: "Agreeing, the useful policy"
+| <ref>{{cite news |date=22 October 2019 |url=https://www.20minutos.es/videos/economia/4025136-mas-pais-presenta-su-lema-de-campana-para-las-generales/ |title=Más País presenta su lema de campaña para las generales |language=es |newspaper=20 minutos |access-date=14 March 2026}}</ref><br/><ref>{{cite news |date=28 October 2019 |url=https://www.20minutos.es/noticia/4032731/0/mes-compromis-se-reivindica-como-socio-util-para-obligar-al-psoe-a-que-haya-gobierno-de-izquierdas/ |title=Més Compromís se reivindica como "socio útil" para "obligar al PSOE a que haya gobierno de izquierdas" |language=es |newspaper=20 minutos |location=Valencia |access-date=14 March 2026}}</ref>
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| [[Popular Unity Candidacy|CUP–PR]]
+| « Ingovernables »
+| "Ungovernable"
+| <ref>{{cite news |agency=ACN |date=29 October 2019 |url=https://www.larepublica.cat/minut-a-minut/la-cup-presenta-el-lema-de-campanya-per-a-les-eleccions-del-10-n-ingovernables/ |title=La CUP presenta el lema de campanya per a les eleccions del 10-N: 'Ingovernables' |language=ca |newspaper=La República |location=Barcelona |access-date=14 March 2026}}</ref>
+|}
+
+===Events and issues===
+The pre-campaign period saw the rise of a new left-wing electoral platform, [[Más País]], founded by former [[Podemos (Spanish political party)|Podemos]] co-founder [[Íñigo Errejón]] around his [[Más Madrid]] platform, following the failure of the left to agree on a government following the April election.<ref>{{cite news |agency=[[Reuters]] |date=25 September 2019 |title=Spanish elections: popular leftwing politician forms new party |url=https://www.theguardian.com/world/2019/sep/25/spanish-elections-popular-leftwing-politician-forms-new-party-inigo-errejon |newspaper=The Guardian |location=Madrid |access-date=14 March 2026}}</ref> Más País was joined by several other parties, such as [[Coalició Compromís]], [[Chunta Aragonesista]] and [[Equo]], the latter of which voted for breaking up its coalition with [[Unidas Podemos]] in order to join Errejón's platform.<ref name="EM270919"/><ref>{{cite news |last=Vázquez |first=Cristina |date=25 September 2019 |title=Un 70% de la militancia de Compromís apoya ir con la formación de Errejón el 10-N |url=https://elpais.com/politica/2019/09/25/actualidad/1569413494_759850.html |language=es |newspaper=El País |location=Valencia |access-date=14 March 2026}}</ref><ref>{{cite news |agency=Agencias |last=Ortega |first=Javier |date=27 September 2019 |title=La Chunta Aragonesista irá con Errejón el 10-N en Zaragoza y no se presentará en Teruel |url=https://www.elmundo.es/espana/2019/09/27/5d8e6a1921efa078308b45d4.html |language=es |newspaper=El Mundo |location=Zaragoza |access-date=14 March 2026}}</ref> The leadership of [[Podemos Region of Murcia|Podemos in the Region of Murcia]] also went on to joint Más País.<ref name="EP270919"/> The platform went on to poll at 6% as soon as it was formed.<ref>{{cite news |agency=Reuters |date=27 September 2019 |url=https://www.euronews.com/2019/09/27/new-spanish-poll-points-to-election-stalemate |title=New Spanish poll points to election stalemate |publisher=[[Euronews]] |location=Madrid |access-date=14 March 2026}}</ref>
+
+On 24 September, the [[Spanish Supreme Court]] ruled in favor of the PSOE's plan to remove the remnants of [[Francisco Franco]] from the [[Valle de los Caídos]], a key policy of [[Pedro Sánchez]] during the previous legislature.<ref>{{cite news |last1=Pérez Maestro |first1=Laura |last2=John |first2=Tara |date=24 September 2019 |title=Franco's body can be exhumed, rules Spanish court |url=https://edition.cnn.com/2019/09/24/europe/spain-franco-exhumed-intl/index.html |publisher=[[CNN]] |location=Madrid |access-date=14 March 2026}}</ref> The [[Prior (ecclesiastical)|prior]] of the Valle de los Caídos' abbey, Santiago Cantera, initially announced his intention to disregard the Supreme Court's ruling and not authorize Franco's exhumation;<ref>{{cite news |last=Galaup |first=Laura |date=9 October 2019 |title=El prior del Valle de los Caídos desacata la sentencia del Supremo y no autoriza la exhumación de Franco |url=https://www.eldiario.es/sociedad/valle-de-los-caidos-exhumacion-franco_1_1324031.html |language=es |newspaper=eldiario.es |access-date=14 March 2026}}</ref> however, the Spanish government closed down the monument to the public on 11 October in order to prepare for the exhumation—finally scheduled for 22 October at latest, so for the removal to be over by 25 October—to uphold the Supreme Court's ruling.<ref>{{cite news |date=11 October 2019 |title=El Gobierno cierra el Valle de los Caídos hasta la exhumación de Franco |url=https://www.lavanguardia.com/politica/20191012/47915018480/gobierno-cierra-valle-caidos-hasta-exhumacion-francisco-franco-video-seo-ext.html |language=es |newspaper=La Vanguardia |access-date=14 March 2026}}</ref><ref>{{cite news |last=Romero |first=Juanma |date=11 October 2019 |title=El Gobierno desactiva al prior y estira la exhumación de Franco como arma del 10-N |url=https://www.elconfidencial.com/elecciones-generales/2019-10-11/gobierno-prior-valle-caidos-exhumacion-francisco-franco-10-n_2279832/ |language=es |newspaper=El Confidencial |access-date=14 March 2026}}</ref>
+
+On 13 October, the leaders of the [[Catalan independence movement]] involved in the [[2017–2018 Spanish constitutional crisis|events of October 2017]] were [[Trial of Catalonia independence leaders|sentenced]] by the Supreme Court for [[sedition]] and [[embezzlement]] to convictions ranging from 9 to 13 years in jail.<ref>{{cite news |last=Rincón |first=Reyes |date=14 October 2019 |title=Sentencia del 'procés': penas de 9 a 13 años para Junqueras y los otros líderes por sedición y malversación |url=https://elpais.com/politica/2019/10/14/actualidad/1571033446_440448.html |language=es |newspaper=El País |location=Madrid |access-date=14 March 2026}}</ref> The ruling unleashed a [[2019 Catalan protests|wave of violent protests]] throughout Catalonia, and particularly in Barcelona, throughout the ensuing days.<ref>{{cite news |last=Guerrero |first=David |date=15 October 2019 |title=Las protestas bloquean el aeropuerto de El Prat |url=https://www.lavanguardia.com/local/barcelona/20191015/47987214561/las-protestas-bloquean-el-aeropuerto-de-el-prat.html |language=es |newspaper=La Vanguardia |access-date=14 March 2026}}</ref><ref>{{cite news |date=15 October 2019 |title=Catalan protests: Fresh clashes after Spain jails separatist leaders |url=https://www.bbc.com/news/world-europe-50064106 |publisher=BBC News |access-date=14 March 2026}}</ref><ref>{{cite news |last1=Regué |first1=Júlia |last2=Sánchez |first2=Guillem |last3=Márquez |first3=Carlos |date=17 October 2019 |title=Grupos violentos trasladan su pulso a la sede de Interior en Barcelona |url=https://www.elperiodico.com/es/politica/20191017/grupos-violentos-mossos-interior-7686328 |language=es |newspaper=El Periódico de Catalunya |location=Barcelona |access-date=14 March 2026}}</ref>
+
+===Debates===
+{| class="wikitable" style="text-align:center;"
+|+ November 2019 Spanish general election debates
+|-
+! rowspan="3"| Date
+! rowspan="3"| Organizer(s)
+! rowspan="3"| Moderator(s)
+! colspan="10"| {{smaller|&nbsp;&nbsp;}} {{Colors|black|#90FF90|&nbsp;P&nbsp;}} {{smaller|Present{{efn|Denotes a main invitee attending the event.}} &nbsp;}} {{Colors|black|#D0F0C0|&nbsp;S&nbsp;}} {{smaller|Surrogate{{efn|Denotes a main invitee not attending the event, sending a surrogate in their place.}} &nbsp;}} {{Colors|black|#A2B2C2|&nbsp;NI&nbsp;}} {{smaller|Not invited&nbsp;}} {{Colors|black|#FFFF90|&nbsp;I&nbsp;}} {{smaller|Invited &nbsp;}} {{Colors|black|#FF9090|&nbsp;A&nbsp;}} {{smaller|Absent invitee&nbsp;}}
+|-
+! scope="col" style="width:5em;"| [[Spanish Socialist Workers' Party|PSOE]]
+! scope="col" style="width:5em;"| [[People's Party (Spain)|PP]]
+! scope="col" style="width:5em;"| [[Citizens (Spanish political party)|Cs]]
+! scope="col" style="width:5em;"| [[Unidas Podemos|UP]]
+! scope="col" style="width:5em;"| [[Vox (political party)|Vox]]
+! scope="col" style="width:5em;"| [[Republican Left of Catalonia|ERC]]
+! scope="col" style="width:5em;"| [[Together for Catalonia (2017)|JxCat]]
+! scope="col" style="width:5em;"| [[Basque Nationalist Party|PNV]]
+! rowspan="2" scope="col" style="width:5em;"| Audience
+! rowspan="2"| {{abbr|Ref.|References}}
+|-
+! style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}};"|
+! style="color:inherit;background:{{party color|People's Party (Spain)}};"|
+! style="color:inherit;background:{{party color|Citizens (Spanish political party)}};"|
+! style="color:inherit;background:{{party color|Unidas Podemos}};"|
+! style="color:inherit;background:{{party color|Vox (political party)}};"|
+! style="color:inherit;background:{{party color|Republican Left of Catalonia}};"|
+! style="color:inherit;background:{{party color|Together for Catalonia (2017)}};"|
+! style="color:inherit;background:{{party color|Basque Nationalist Party}};"|
+|-
+| style="white-space:nowrap; text-align:left;"| 1 November
+| style="white-space:nowrap; text-align:left;"| [[RTVE]]{{efn|Parliamentary spokespersons' debate.}}
+| style="white-space:nowrap; text-align:left;"| Xabier Fortes
+| {{Yes|'''P'''<br/>{{smaller|[[Adriana Lastra|Lastra]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Cayetana Álvarez de Toledo|A.&nbsp;de&nbsp;Toledo]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Inés Arrimadas|Arrimadas]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Irene Montero|I.&nbsp;Montero]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Iván Espinosa de los Monteros|Espinosa]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Gabriel Rufián|Rufián]]}}}}
+| style="background:#A2B2C2;"| '''NI'''
+| {{Yes|'''P'''<br/>{{smaller|[[Aitor Esteban|Esteban]]}}}}
+| 17.7%<br/>{{smaller|(2,468,000)}}
+| <ref>{{cite news |date=11 October 2019 |url=https://www.rtve.es/noticias/20191011/rtve-celebra-debate-a-siete-con-portavoces-parlamentarios-1-noviembre/1981327.shtml |title=RTVE celebra un debate a siete con los portavoces parlamentarios el 1 de noviembre |language=es |publisher=RTVE |access-date=14 March 2026}}</ref><br/><ref>{{cite news |date=2 November 2019 |url=https://www.eldiario.es/vertele/audiencias-tv/audiencias-viernes1noviembre_1_7429094.html |title=Esto empieza fuerte: viernes récord en TV con el primer debate (17.7% y 2.468.000) |language=es |newspaper=Vertele |access-date=14 March 2026}}</ref>
+|-
+| style="white-space:nowrap; text-align:left;"| 2 November
+| style="white-space:nowrap; text-align:left;"| [[laSexta]]<br/>''(La Sexta Noche)''
+| style="white-space:nowrap; text-align:left;"| Iñaki López
+| style="background:#D0F0C0;"| '''S'''<br/>{{smaller|[[Felipe Sicilia|Sicilia]]}}
+| style="background:#D0F0C0;"| '''S'''<br/>{{smaller|[[Cuca Gamarra|Gamarra]]}}
+| style="background:#D0F0C0;"| '''S'''<br/>{{smaller|Rodríguez}}
+| style="background:#D0F0C0;"| '''S'''<br/>{{smaller|[[Noelia Vera|Vera]]}}
+| style="background:#D0F0C0;"| '''S'''<br/>{{smaller|[[Javier Ortega Smith|O.&nbsp;Smith]]}}
+| {{Yes|'''P'''<br/>{{smaller|[[Gabriel Rufián|Rufián]]}}}}
+| style="background:#D0F0C0;"| '''S'''<br/>{{smaller|[[Laura Borràs|Borràs]]}}
+| {{Yes|'''P'''<br/>{{smaller|[[Aitor Esteban|Esteban]]}}}}
+| 8.5%<br/>{{smaller|(865,000)}}
+| <ref>{{cite news |last=Reyes |first=Jorge |date=2 November 2019 |url=https://www.elconfidencial.com/television/programas-tv/2019-11-02/lasexta-vox-inaki-lopez-ortega-smith-gabriel-rufian-laura-borras_2310863/ |title='La Sexta noche': Iñaki López reune a Ortega Smith, Rufián o Laura Borrás en el debate |language=es |newspaper=El Confidencial |access-date=14 March 2026}}</ref><br/><ref>{{cite news |date=3 November 2019 |url=https://www.eldiario.es/vertele/audiencias-tv/deluxe-siempre-concurrido-multitudinario-sabado_1_7429407.html |title=El mitin del 'Deluxe' (18.8%) acostumbra a ser lo más multitudinario del sábado noche |language=es |newspaper=Vertele |access-date=14 March 2026}}</ref>
+|-
+| style="white-space:nowrap; text-align:left;"| 4 November
+| style="white-space:nowrap; text-align:left;"| [[Academy of Television and Audiovisual Arts and Sciences (Spain)|ATV]]
+| style="white-space:nowrap; text-align:left;"| [[Ana Blanco]]<br/>[[Vicente Vallés]]
+| {{Yes|'''P'''<br/>{{smaller|[[Pedro Sánchez|Sánchez]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Pablo Casado|Casado]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Albert Rivera|Rivera]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Pablo Iglesias Turrión|Iglesias]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Santiago Abascal|Abascal]]}}}}
+| style="background:#A2B2C2;"| '''NI'''
+| style="background:#A2B2C2;"| '''NI'''
+| style="background:#A2B2C2;"| '''NI'''
+| 52.7%<br/>{{smaller|(8,621,000)}}
+| <ref>{{cite news |last=Romero |first=Juanma |date=27 October 2019 |url=https://www.elconfidencial.com/elecciones-generales/2019-10-27/debate-4-n-ana-blanco-vicente-valles-moderadores_2301468/ |title=Blanco y Vallés de moderadores, 700.000 € de coste: los últimos datos del debate del 4-N |language=es |newspaper=El Confidencial |access-date=14 March 2026}}</ref><br/><ref>{{cite news |last=Saiz |first=David |date=5 November 2019 |url=https://ecoteuve.eleconomista.es/ecoteuve/television/noticias/10179815/11/19/10n-el-debate-a-cinco-barre-con-8621000-espectadores-pero-pierde-audiencia-respecto-al-28a.html |title=10N. El debate a cinco barre con 8.621.000 espectadores pero pierde audiencia respecto al 28A |language=es |newspaper=[[El Economista (Spain)|El Economista]] |access-date=14 March 2026 |archive-date=5 November 2019 |archive-url=https://web.archive.org/web/20191105133243/https://ecoteuve.eleconomista.es/ecoteuve/television/noticias/10179815/11/19/10n-el-debate-a-cinco-barre-con-8621000-espectadores-pero-pierde-audiencia-respecto-al-28a.html |url-status=bot: unknown }}</ref>
+|-
+| style="white-space:nowrap; text-align:left;"| 7 November
+| style="white-space:nowrap; text-align:left;"| [[laSexta]]{{efn|"Women's debate".}}
+| style="white-space:nowrap; text-align:left;"| [[Ana Pastor García|Ana Pastor]]
+| {{Yes|'''P'''<br/>{{smaller|[[María Jesús Montero|M.&nbsp;Montero]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Ana Pastor Julián|Pastor]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Inés Arrimadas|Arrimadas]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Irene Montero|I.&nbsp;Montero]]}}}}
+| {{Yes|'''P'''<br/>{{smaller|[[Rocío Monasterio|Monasterio]]}}}}
+| style="background:#A2B2C2;"| '''NI'''
+| style="background:#A2B2C2;"| '''NI'''
+| style="background:#A2B2C2;"| '''NI'''
+| 19.2%<br/>{{smaller|(3,133,000)}}
+| <ref>{{cite news |date=8 October 2019 |url=https://www.lasexta.com/noticias/nacional/debate-lasexta-ultima-oportunidad-antes-elecciones-generales_201910085d9c6fe80cf2e3f0069e8b44.html |title=7N, el debate en laSexta: la última oportunidad antes de las elecciones generales |language=es |publisher=[[laSexta]] |location=Madrid |access-date=14 March 2026}}</ref><br/><ref>{{cite news |date=8 November 2019 |url=https://www.eldiario.es/vertele/audiencias-tv/audiencias-tv-jueves-7-noviembre-debate-electoral-atresmedia-ana-pastor_1_7429049.html |title=laSexta se dispara con El Debate 7N (19.2%), su emisión más vista de la temporada |language=es |newspaper=Vertele |access-date=14 March 2026}}</ref>
+|}
+
+'''Opinion polls'''
+{| class="wikitable" style="font-size:90%; text-align:center;"
+|+ Candidate viewed as "performing best" or "most convincing" in each debate
+|-
+! rowspan="2"| Debate
+! rowspan="2"| Polling firm/Commissioner
+! style="width:50px;" rowspan="2"| Sample
+! style="width:45px;"| [[Spanish Socialist Workers' Party|PSOE]]
+! style="width:45px;"| [[People's Party (Spain)|PP]]
+! style="width:45px;"| [[Citizens (Spanish political party)|Cs]]
+! style="width:45px;"| [[Unidas Podemos|UP]]
+! style="width:45px;"| [[Vox (political party)|Vox]]
+! style="width:45px;"| [[Republican Left of Catalonia|ERC]]
+! style="width:45px;"| [[Basque Nationalist Party|PNV]]
+! style="width:45px;" rowspan="2"| Tie
+! style="width:45px;" rowspan="2"| None
+! style="width:45px;" rowspan="2"| {{Qmark}}
+|-
+! style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}};"|
+! style="color:inherit;background:{{party color|People's Party (Spain)}};"|
+! style="color:inherit;background:{{party color|Citizens (Spanish political party)}};"|
+! style="color:inherit;background:{{party color|Unidas Podemos}};"|
+! style="color:inherit;background:{{party color|Vox (political party)}};"|
+! style="color:inherit;background:{{party color|Republican Left of Catalonia}};"|
+! style="color:inherit;background:{{party color|Basque Nationalist Party}};"|
+|-
+| align="left"| 1 November
+| align="left"| SocioMétrica/El Español<ref>{{cite news |date=2 November 2019 |title=Arrimadas ganó el debate con el 42% entre los abstencionistas mientras Lastra se hundió |url=https://www.elespanol.com/espana/20191102/arrimadas-gano-debate-abstencionistas-lastra-hundio/441456303_0.html |language=es |newspaper=[[El Español]] |access-date=4 February 2026}}</ref>
+| 2,965
+| 14.3
+| 17.6
+| {{Party shading/Cs}}| '''19.4'''
+| 16.6
+| 18.5
+| 6.0
+| 3.7
+| –
+| –
+| 3.9
+|-
+| rowspan="7" align="left"| 4 November
+| align="left"| ElectoPanel/Electomanía<ref>{{cite web |date=5 November 2019 |title=ElectoPanel (Debate 4N): Iglesias y Abascal empatados en cabeza. Sánchez, perdedor del debate |url=https://electomania.es/epdebate/ |language=es |publisher=Electomanía |access-date=27 July 2026 |archive-date=5 November 2019 |archive-url=https://web.archive.org/web/20191105001808/https://electomania.es/epdebate/ |url-status=bot: unknown }}</ref>
+|?
+| 9.7
+| 7.5
+| 14.8
+| {{Party shading/Unidas Podemos}}| '''34.3'''
+| 33.8
+| –
+| –
+| –
+| –
+| –
+|-
+| align="left"| Sigma Dos/Antena 3<ref>{{cite news |date=5 November 2019 |title=Pablo Iglesias gana el debate electoral según la encuesta exclusiva de Sigma Dos para Antena 3 Noticias |url=https://www.antena3.com/noticias/espana/pablo-iglesias-gana-debate-electoral-segun-encuesta-exclusiva-sigma-dos-antena-noticias_201911055dc0bf6e0cf2e8dc51949b9f.html |language=es |publisher=[[Antena 3 (Spanish TV channel)|Antena 3]] |access-date=4 February 2026}}</ref>
+| 4,000
+| 20.0
+| 21.5
+| 10.8
+| {{Party shading/Unidas Podemos}}| '''29.5'''
+| 18.2
+| –
+| –
+| –
+| –
+| –
+|-
+| align="left"| InvyMark/laSexta<ref>{{cite news |date=5 November 2019 |title=Pedro Sánchez, ganador del debate electoral del 4N |url=https://www.lasexta.com/noticias/nacional/elecciones-generales/pedro-sanchez-ganador-debate-electoral_201911055dc0c2790cf2cf75acbc54bd.html |language=es |publisher=laSexta |location=Madrid |access-date=4 February 2026}}</ref>
+|?
+| {{Party shading/PSOE}}| '''32.3'''
+| 17.4
+| 12.8
+| 15.5
+| 13.8
+| –
+| –
+| –
+| –
+| 8.2
+|-
+| align="left"| SocioMétrica/El Español<ref>{{cite news |last=Ramírez |first=Daniel |date=5 November 2019 |title=Pablo Casado ganó el debate al imponerse en cuatro de los cinco bloques |url=https://www.elespanol.com/espana/politica/20191105/pablo-casado-gano-debate-imponerse-bloques/442205826_0.html |language=es |newspaper=El Español |access-date=4 February 2026}}</ref>
+| 4,678
+| 20.0
+| {{Party shading/PP}}| '''26.3'''
+| 13.3
+| 15.0
+| 21.8
+| –
+| –
+| –
+| –
+| 3.6
+|-
+| align="left"| Ipsos/Henneo<ref>{{cite news |date=5 November 2019 |title=Encuesta IPSOS: El debate del lunes fue irrelevante para un 43% de los españoles y cambió el voto al 5% |url=https://www.20minutos.es/noticia/4043555/0/encuesta-ipsos-debate-electoral-10n/ |language=es |newspaper=20 minutos |access-date=4 February 2026}}</ref>
+|?
+| 24.0
+| 9.0
+| 6.0
+| {{Party shading/Unidas Podemos}}| '''32.0'''
+| 29.0
+| –
+| –
+| –
+| –
+| –
+|-
+| align="left"| NC Report/La Razón<ref>{{cite news |last=Bartolomé |first=Andrés |date=5 November 2019 |title=Pablo Casado ganó el debate al imponerse en cuatro de los cinco bloques |url=https://www.larazon.es/espana/solo-el-18-cambio-su-voto-tras-el-debate-OH25555083 |language=es |newspaper=[[La Razón (Madrid)|La Razón]] |access-date=4 February 2026}}</ref>
+|?
+| 22.8
+| {{Party shading/PP}}| '''25.1'''
+| 10.1
+| 24.3
+| 17.7
+| –
+| –
+| –
+| –
+| –
+|-
+| align="left"| CIS<ref>{{cite web |date=16 January 2020 |title=Barómetro de diciembre 2019. Postelectoral elecciones generales 2019 (Estudio nº 3269. Noviembre-diciembre 2019) |url=https://www.cis.es/documents/d/cis/es3269marmt_a |language=es |publisher=CIS |access-date=4 February 2026}}</ref>
+| 4,800
+| 15.3
+| 9.4
+| 4.2
+| {{Party shading/Unidas Podemos}}| '''23.3'''
+| 14.7
+| –
+| –
+| 3.4
+| 23.7
+| 6.1
+|}
+
+==Opinion polls==
+{{Main|Opinion polling for the November 2019 Spanish general election}}
+{{wide image|OpinionPollingSpainGeneralElectionNov2019.svg|750px|[[Local regression]] trend line of poll results from 28 April 2019 to 10 November 2019, with each line corresponding to a political party.}}
+
+==Voter turnout==
+The table below shows registered [[voter turnout]] during the election. Figures for election day do not include [[Non-resident citizen voting|non-resident citizens]], while final figures do.
+
+{| class="wikitable sortable" style="text-align:right;"
+|-
+! rowspan="3"| Region
+! colspan="9"| Time (Election day)
+! colspan="3" rowspan="2"| Final
+|-
+! colspan="3"| 14:00
+! colspan="3"| 18:00
+! colspan="3"| 20:00
+|-
+! 28A
+! 10N
+! +/–
+! 28A
+! 10N
+! +/–
+! 28A
+! 10N
+! +/–
+! 28A
+! 10N
+! +/–
+|-
+| align="left"| [[Andalusia]]
+| 38.94%
+| '''35.80%'''
+| style="background:#FFE8E8; color:red;"| −3.14
+| 57.23%
+| '''54.84%'''
+| style="background:#FFE8E8; color:red;"| −2.39
+| 73.30%
+| '''68.23%'''
+| style="background:#FFE8E8; color:red;"| −5.07
+| 70.78%
+| '''65.91%'''
+| style="background:#FFE8E8; color:red;"| −4.87
+|-
+| align="left"| [[Aragon]]
+| 44.65%
+| '''41.18%'''
+| style="background:#FFE8E8; color:red;"| −3.47
+| 62.30%
+| '''57.88%'''
+| style="background:#FFE8E8; color:red;"| −4.42
+| 77.62%
+| '''71.50%'''
+| style="background:#FFE8E8; color:red;"| −6.12
+| 75.20%
+| '''69.34%'''
+| style="background:#FFE8E8; color:red;"| −5.86
+|-
+| align="left"| [[Asturias]]
+| 40.15%
+| '''34.42%'''
+| style="background:#FFE8E8; color:red;"| −5.73
+| 58.67%
+| '''53.50%'''
+| style="background:#FFE8E8; color:red;"| −5.17
+| 73.35%
+| '''65.47%'''
+| style="background:#FFE8E8; color:red;"| −7.88
+| 65.02%
+| '''58.12%'''
+| style="background:#FFE8E8; color:red;"| −6.90
+|-
+| align="left"| [[Balearic Islands]]
+| 38.10%
+| '''30.95%'''
+| style="background:#FFE8E8; color:red;"| −7.15
+| 54.42%
+| '''47.40%'''
+| style="background:#FFE8E8; color:red;"| −7.02
+| 67.56%
+| '''58.71%'''
+| style="background:#FFE8E8; color:red;"| −8.85
+| 65.37%
+| '''56.81%'''
+| style="background:#FFE8E8; color:red;"| −8.56
+|-
+| align="left"| [[Basque Country (autonomous community)|Basque Country]]
+| 41.75%
+| '''40.18%'''
+| style="background:#FFE8E8; color:red;"| −1.57
+| 60.05%
+| '''57.60%'''
+| style="background:#FFE8E8; color:red;"| −2.45
+| 74.52%
+| '''68.93%'''
+| style="background:#FFE8E8; color:red;"| −5.59
+| 71.78%
+| '''66.43%'''
+| style="background:#FFE8E8; color:red;"| −5.35
+|-
+| align="left"| [[Canary Islands]]
+| 30.72%
+| '''27.07%'''
+| style="background:#FFE8E8; color:red;"| −3.65
+| 51.00%
+| '''44.36%'''
+| style="background:#FFE8E8; color:red;"| −6.64
+| 68.15%
+| '''60.47%'''
+| style="background:#FFE8E8; color:red;"| −7.68
+| 62.46%
+| '''55.44%'''
+| style="background:#FFE8E8; color:red;"| −7.02
+|-
+| align="left"| [[Cantabria]]
+| 43.12%
+| '''39.12%'''
+| style="background:#FFE8E8; color:red;"| −4.00
+| 63.64%
+| '''59.28%'''
+| style="background:#FFE8E8; color:red;"| −4.36
+| 78.00%
+| '''70.83%'''
+| style="background:#FFE8E8; color:red;"| −7.17
+| 72.38%
+| '''65.74%'''
+| style="background:#FFE8E8; color:red;"| −6.64
+|-
+| align="left"| [[Castile and León]]
+| 41.80%
+| '''37.29%'''
+| style="background:#FFE8E8; color:red;"| −4.51
+| 61.99%
+| '''56.70%'''
+| style="background:#FFE8E8; color:red;"| −5.29
+| 78.16%
+| '''71.36%'''
+| style="background:#FFE8E8; color:red;"| −6.80
+| 72.87%
+| '''66.61%'''
+| style="background:#FFE8E8; color:red;"| −6.26
+|-
+| align="left"| [[Castilla–La Mancha]]
+| 42.71%
+| '''38.07%'''
+| style="background:#FFE8E8; color:red;"| −4.64
+| 62.35%
+| '''57.44%'''
+| style="background:#FFE8E8; color:red;"| −4.91
+| 78.02%
+| '''71.38%'''
+| style="background:#FFE8E8; color:red;"| −6.64
+| 76.57%
+| '''70.06%'''
+| style="background:#FFE8E8; color:red;"| −6.51
+|-
+| align="left"| [[Catalonia]]
+| 43.52%
+| '''40.58%'''
+| style="background:#FFE8E8; color:red;"| −2.94
+| 64.20%
+| '''59.88%'''
+| style="background:#FFE8E8; color:red;"| −4.32
+| 77.57%
+| '''72.14%'''
+| style="background:#FFE8E8; color:red;"| −5.43
+| 74.57%
+| '''69.40%'''
+| style="background:#FFE8E8; color:red;"| −5.17
+|-
+| align="left"| [[Extremadura]]
+| 42.86%
+| '''37.17%'''
+| style="background:#FFE8E8; color:red;"| −5.69
+| 60.21%
+| '''54.41%'''
+| style="background:#FFE8E8; color:red;"| −5.80
+| 76.31%
+| '''69.12%'''
+| style="background:#FFE8E8; color:red;"| −7.19
+| 74.17%
+| '''67.22%'''
+| style="background:#FFE8E8; color:red;"| −6.95
+|-
+| align="left"| [[Galicia (Spain)|Galicia]]
+| 36.97%
+| '''31.96%'''
+| style="background:#FFE8E8; color:red;"| −5.01
+| 58.91%
+| '''53.24%'''
+| style="background:#FFE8E8; color:red;"| −5.67
+| 73.97%
+| '''66.62%'''
+| style="background:#FFE8E8; color:red;"| −7.35
+| 61.87%
+| '''55.86%'''
+| style="background:#FFE8E8; color:red;"| −6.01
+|-
+| align="left"| [[La Rioja (Spain)|La Rioja]]
+| 44.67%
+| '''40.42%'''
+| style="background:#FFE8E8; color:red;"| −4.25
+| 61.51%
+| '''57.45%'''
+| style="background:#FFE8E8; color:red;"| −4.06
+| 78.12%
+| '''71.27%'''
+| style="background:#FFE8E8; color:red;"| −6.85
+| 73.38%
+| '''66.96%'''
+| style="background:#FFE8E8; color:red;"| −6.42
+|-
+| align="left"| [[Community of Madrid|Madrid]]
+| 43.61%
+| '''40.98%'''
+| style="background:#FFE8E8; color:red;"| −2.63
+| 65.10%
+| '''61.50%'''
+| style="background:#FFE8E8; color:red;"| −3.60
+| 79.76%
+| '''74.55%'''
+| style="background:#FFE8E8; color:red;"| −5.21
+| 75.46%
+| '''70.59%'''
+| style="background:#FFE8E8; color:red;"| −4.87
+|-
+| align="left"| [[Region of Murcia|Murcia]]
+| 43.41%
+| '''39.01%'''
+| style="background:#FFE8E8; color:red;"| −4.40
+| 61.75%
+| '''57.89%'''
+| style="background:#FFE8E8; color:red;"| −3.86
+| 75.69%
+| '''69.99%'''
+| style="background:#FFE8E8; color:red;"| −5.70
+| 73.53%
+| '''68.03%'''
+| style="background:#FFE8E8; color:red;"| −5.50
+|-
+| align="left"| [[Navarre]]
+| 43.79%
+| '''39.38%'''
+| style="background:#FFE8E8; color:red;"| −4.41
+| 60.89%
+| '''56.46%'''
+| style="background:#FFE8E8; color:red;"| −4.43
+| 76.32%
+| '''69.30%'''
+| style="background:#FFE8E8; color:red;"| −7.02
+| 72.53%
+| '''65.91%'''
+| style="background:#FFE8E8; color:red;"| −6.62
+|-
+| align="left"| [[Valencian Community]]
+| 45.87%
+| '''42.51%'''
+| style="background:#FFE8E8; color:red;"| −3.36
+| 61.64%
+| '''59.97%'''
+| style="background:#FFE8E8; color:red;"| −1.67
+| 76.33%
+| '''71.71%'''
+| style="background:#FFE8E8; color:red;"| −4.62
+| 74.29%
+| '''69.80%'''
+| style="background:#FFE8E8; color:red;"| −4.49
+|-
+| align="left"| [[Ceuta]]
+| 30.47%
+| '''27.27%'''
+| style="background:#FFE8E8; color:red;"| −3.20
+| 48.84%
+| '''43.77%'''
+| style="background:#FFE8E8; color:red;"| −5.07
+| 63.97%
+| '''56.19%'''
+| style="background:#FFE8E8; color:red;"| −7.78
+| 61.44%
+| '''53.98%'''
+| style="background:#FFE8E8; color:red;"| −7.46
+|-
+| align="left"| [[Melilla]]
+| 28.14%
+| '''24.61%'''
+| style="background:#FFE8E8; color:red;"| −3.53
+| 45.44%
+| '''38.98%'''
+| style="background:#FFE8E8; color:red;"| −6.46
+| 62.94%
+| '''57.12%'''
+| style="background:#FFE8E8; color:red;"| −5.82
+| 57.53%
+| '''52.39%'''
+| style="background:#FFE8E8; color:red;"| −5.14
+|- style="background:#CDCDCD;"
+| align="left"| '''Total'''
+| '''41.49%'''
+| '''37.92%'''
+| style="background:#FFE8E8; color:red;"| '''–3.57'''
+| '''60.74%'''
+| '''56.85%'''
+| style="background:#FFE8E8; color:red;"| '''–3.89'''
+| '''75.75%'''
+| '''69.86%'''
+| style="background:#FFE8E8; color:red;"| '''–5.89'''
+| '''71.76%'''
+| '''66.23%'''
+| style="background:#FFE8E8; color:red;"| '''–5.53'''
+|-
+| colspan="13" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="13"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=15 April 2022 |archive-date=5 August 2024 |archive-url=https://web.archive.org/web/20240805154842/https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |url-status=dead }}</ref>
+|}
+
+==Results==
+{{See also|14th Cortes Generales}}
+
+===Congress of Deputies===
+{{For|results by autonomous community/constituency|Results of the November 2019 Spanish Congress election}}
+{{For|elected deputies|14th Congress of Deputies}}
+{| class="wikitable" style="text-align:right;"
+|+ [[April 2019 Spanish general election#Congress of Deputies|←]] Summary of the 10 November 2019 [[Congress of Deputies]] election results [[2023 Spanish general election#Congress of Deputies|→]]
+|-
+| colspan="7"| [[File:SpainCongressDiagram2019-11.svg|center|400px]]
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 6,792,199 || 28.00 || style="color:red;"| −0.67
+| '''120''' || style="color:red;"| −3
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 5,047,040 || 20.81 || style="color:green;"| +4.12
+| '''89''' || style="color:green;"| +23
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 3,656,979 || 15.08 || style="color:green;"| +4.82
+| '''52''' || style="color:green;"| +28
+|- style="line-height:22px;"
+| rowspan="4" style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] (Unidas Podemos)
+| 3,119,364 || 12.86 || style="color:red;"| −1.46
+| '''35''' || style="color:red;"| −7
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]])</span>
+| 2,381,960 || 9.82 || style="color:red;"| −1.24
+| 26 || style="color:red;"| −7
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[En Comú Podem|In Common We Can–Let's Win the Change]] (ECP–Guanyem el Canvi)</span>
+| 549,173 || 2.26 || style="color:red;"| −0.09
+| 7 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[En Común|In Common–United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Galicia)|EU]])</span>
+| 188,231 || 0.78 || style="color:red;"| −0.13
+| 2 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 1,650,318 || 6.80 || style="color:red;"| −9.06
+| '''10''' || style="color:red;"| −47
+|- style="line-height:22px;"
+| rowspan="3" style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| align="left"| [[Republican Left of Catalonia–Sovereigntists]] ([[Republican Left of Catalonia|ERC]]–[[Sobiranistes]])
+| 880,734 || 3.63 || style="color:red;"| −0.28
+| '''13''' || style="color:red;"| −2
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Republican Left of Catalonia–Sovereigntists]] ([[Republican Left of Catalonia|ERC]]–[[Sobiranistes]])</span>
+| 874,859 || 3.61 || style="color:red;"| −0.28
+| 13 || style="color:red;"| −2
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Republican Left of the Valencian Country]] (ERPV)</span>
+| 5,875 || 0.02 || ±0.00
+| 0 || ±0
+|- style="line-height:22px;"
+| rowspan="5" style="color:inherit;background:{{party color|Más País}}"|
+| align="left"| [[Más País|More Country]] (Más País)
+| 582,306 || 2.40 || ''New''
+| '''3''' || style="color:green;"| +2
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Más País|More Country]]–[[Equo]] (Más País–Equo)</span>
+| 330,345 || 1.36 || ''New''
+| 2 || style="color:green;"| +2
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Més Compromís|More Commitment]] (Més Compromís)<sup>1</sup></span>
+| 176,287 || 0.73 || style="color:green;"| +0.07
+| 1 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Más País|More Country]] (Más País)</span>
+| 52,478 || 0.22 || ''New''
+| 0 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Más País|More Country]]–[[Chunta Aragonesista|Aragonese Union]]–[[Equo]] (Más País–CHA–Equo)</span>
+| 23,196 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| align="left"| [[Together for Catalonia (2017)|Together for Catalonia–Together]] (JxCat–Junts)
+| 530,225 || 2.19 || style="color:green;"| +0.28
+| '''8''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 379,002 || 1.56 || style="color:green;"| +0.05
+| '''6''' || ±0
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 277,621 || 1.14 || style="color:green;"| +0.15
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| align="left"| [[Popular Unity Candidacy|Popular Unity Candidacy–For Rupture]] (CUP–PR)
+| 246,971 || 1.02 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 228,856 || 0.94 || style="color:red;"| −0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition–New Canaries}}"|
+| align="left"| [[Canarian Coalition–New Canaries]] ([[Canarian Coalition|CCa]]–[[Canarian Nationalist Party|PNC]]–[[New Canaries|NC]])<sup>2</sup>
+| 124,289 || 0.51 || style="color:red;"| −0.15
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Galician Nationalist Bloc}}"|
+| align="left"| [[Galician Nationalist Bloc]] (BNG)
+| 120,456 || 0.50 || style="color:green;"| +0.14
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Navarra Suma}}"|
+| align="left"| [[Navarra Suma|Sum Navarre]] (NA+)
+| 99,078 || 0.41 || ±0.00
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| align="left"| [[Regionalist Party of Cantabria]] (PRC)
+| 68,830 || 0.28 || style="color:green;"| +0.08
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 35,042 || 0.14 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 27,272 || 0.11 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Teruel Existe}}"|
+| align="left"| [[Teruel Existe|Teruel Exists]] (¡TE!)
+| 19,761 || 0.08 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Més Esquerra}}"|
+| align="left"| [[Més Esquerra|More Left]] ([[Més per Mallorca|Més]]–[[Més per Menorca|MxMe]]–[[Republican Left of Catalonia|esquerra]])<sup>3</sup>
+| 18,295 || 0.08 || style="color:red;"| −0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andalucía por Sí}}"|
+| align="left"| [[Andalucía por Sí|Andalusia by Herself]] (AxSí)
+| 14,046 || 0.06 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 13,828 || 0.06 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 13,029 || 0.05 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Geroa Bai}}"|
+| align="left"| [[Geroa Bai|Yes to the Future]] (GBai)
+| 12,709 || 0.05 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Leonese People's Union}}"|
+| align="left"| [[Leonese People's Union]] (UPL)
+| 10,243 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Communist Workers' Party}}"|
+| align="left"| [[Spanish Communist Workers' Party (1973)|Spanish Communist Workers' Party]] (PCOE)
+| 9,725 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for Melilla}}"|
+| align="left"| [[Coalition for Melilla]] (CpM)
+| 8,955 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 5,970 || 0.02 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For Ávila}}"|
+| align="left"| [[For Ávila]] (XAV)
+| 5,416 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Avant}}"|
+| align="left"| Forward–[[The Eco-pacifist Greens|The Greens]] (Avant/Adelante–LV)
+| 5,416 || 0.02 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Verdes)
+| 3,287 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 3,150 || 0.01 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Feminist Initiative (Spain)}}"|
+| align="left"| Feminist Initiative (IFem)
+| 3,005 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|We Are Valencian}}"|
+| align="left"| We Are Valencian in Movement (UiG–Som–CUIDES)
+| 2,339 || 0.01 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Somos Región}}"|
+| align="left"| [[Somos Región|We Are Region]] (Somos Región)
+| 2,328 || 0.01 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Left in Positive}}"|
+| align="left"| Left in Positive (IZQP)
+| 2,325 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]])
+| 2,032 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Contigo Somos Democracia}}"|
+| align="left"| With You, We Are Democracy (Contigo)
+| 2,015 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Chunta Aragonesista}}"|
+| align="left"| [[Chunta Aragonesista|Aragonese Union]] (CHA)
+| 2,000 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Sorian People's Platform}}"|
+| align="left"| [[Sorian People's Platform]] (PPSO)
+| 1,466 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Extremadura}}"|
+| align="left"| [[United Extremadura]] (EU)
+| 1,347 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Retirees Social Democratic Party}}"|
+| align="left"| European Retirees Social Democratic Party (PDSJE)
+| 1,259 || 0.01 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Libertarian Party (Spain)}}"|
+| align="left"| Libertarian Party (P–LIB)
+| 1,171 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Aragonese Movement}}"|
+| align="left"| Social Aragonese Movement (MAS)
+| 1,068 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United for the Future (Spain)}}"|
+| align="left"| United–Acting for Democracy (Unidos SI–ACPS–DEf)
+| 1,067 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of the Leonese Country}}"|
+| align="left"| [[Regionalist Party of the Leonese Country]] (PREPAL)
+| 941 || 0.00 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (Andecha)
+| 887 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Movement for Dignity and Citizenship}}"|
+| align="left"| [[Movement for Dignity and Citizenship]] (MDyC)
+| 819 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Puyalón de Cuchas}}"|
+| align="left"| [[Puyalón de Cuchas|Puyalón]] (PYLN)
+| 630 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 616 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|AUna Comunitat Valenciana}}"|
+| align="left"| At Once Valencian Community (aUna CV)
+| 585 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Union of Castile and León}}"|
+| align="left"| Regionalist Union of Castile and León (Unión Regionalista)
+| 530 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andalusian Convergence}}"|
+| align="left"| [[Andalusian Convergence]] (CAnda)
+| 520 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Federation of Independents of Aragon}}"|
+| align="left"| Federation of Independents of Aragon (FIA)
+| 461 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Solidarity Action Party}}"|
+| align="left"| European Solidarity Action Party (Solidaria)
+| 270 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andalusian Solidary Independent Republican Party}}"|
+| align="left"| Andalusian Solidary Independent Republican Party (RISA)
+| 249 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Centrados}}"|
+| align="left"| [[Centrados|Centered]] (centrados)
+| 234 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Plural Democracy}}"|
+| align="left"| Plural Democracy (DPL)
+| 214 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Anticapitalist Left}}"|
+| align="left"| [[Revolutionary Anticapitalist Left]] (IZAR)
+| 113 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Converxencia XXI}}"|
+| align="left"| [[Converxencia XXI|XXI Convergence]] (C21)
+| 72 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union of Everyone}}"|
+| align="left"| Union of Everyone (UdT)
+| 26 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 217,227 || 0.90 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 24,258,228 || bgcolor="#E9E9E9" colspan="2"|
+| 350 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 24,258,228 || 98.98 || style="color:green;"| +0.03
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 249,487 || 1.02 || style="color:red;"| −0.03
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 24,507,715 || 66.23 || style="color:red;"| −5.53
+|-
+| align="left" colspan="2"| Abstentions
+| 12,493,664 || 33.77 || style="color:green;"| +5.53
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 37,001,379 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE">{{cite web |last=Lozano |first=Carles |url=https://www.historiaelectoral.com/e2020.html |title=Elecciones Generales 10 de noviembre de 2019 |language=es |website=Historia Electoral.com |access-date=25 August 2025}}</ref><ref name="Results1">{{cite journal |date=2 December 2019 |title=Resolución de 29 de noviembre de 2019, de la Presidencia de la Junta Electoral Central, por la que se publica el resumen de los resultados de las elecciones al Congreso de los Diputados y al Senado convocadas por Real Decreto 551/2019, de 24 de septiembre, y celebradas el 10 de noviembre de 2019, conforme a las actas de escrutinio general y de proclamación de electos remitidas por las correspondientes Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla |url=https://www.boe.es/boe/dias/2019/12/02/pdfs/BOE-A-2019-17344.pdf |language=es |journal=[[Official State Gazette]] |issue=289 |issn=0212-033X |pages=132096–132164 |access-date=19 October 2025}}</ref><ref>{{cite journal |date=18 December 2019 |title=Resolución de 17 de diciembre de 2019, de la Presidencia de la Junta Electoral Central, por la que se corrigen errores en la de 29 de noviembre de 2019, por la que se publica el resumen de los resultados de las elecciones al Congreso de los Diputados y al Senado convocadas por Real Decreto 551/2019, de 24 de septiembre, y celebradas el 10 de noviembre de 2019, conforme a las actas de escrutinio general y de proclamación de efectos remitidas por las correspondientes Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y Melilla |url=https://www.boe.es/boe/dias/2019/12/18/pdfs/BOE-A-2019-18147.pdf |language=es |journal=[[Official State Gazette]] |issue=303 |issn=0212-033X |pages=136615–136640 |access-date=19 October 2025}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Més Compromís|More Commitment]] results are compared to [[Coalició Compromís|Commitment]]: [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[Greens Equo of the Valencian Country|Greens Equo]] totals in the April 2019 election.
+| <sup>2</sup> [[Canarian Coalition–New Canaries]] results are compared to the combined totals of [[Canarian Coalition]]–[[Canarian Nationalist Party]] and [[New Canaries]] in the April 2019 election.
+| <sup>3</sup> [[Més Esquerra|More Left]] results are compared to [[Veus Progressistes|Progressive Voices]] totals in the April 2019 election.}}}}
+|}
+
+{{bar box
+|title=Popular vote
+|titlebar=#ddd
+|width=550px
+|barwidth=500px
+|bars=
+{{bar percent|[[Spanish Socialist Workers' Party|PSOE]]|{{party color|Spanish Socialist Workers' Party}}|28.00}}
+{{bar percent|[[People's Party (Spain)|PP]]|{{party color|People's Party (Spain)}}|20.81}}
+{{bar percent|[[Vox (political party)|Vox]]|{{party color|Vox (political party)}}|15.08}}
+{{bar percent|[[Unidas Podemos]]|{{party color|Unidas Podemos}}|12.86}}
+{{bar percent|[[Citizens (Spanish political party)|Cs]]|{{party color|Citizens (Spanish political party)}}|6.80}}
+{{bar percent|[[Republican Left of Catalonia–Sovereigntists|ERC–Sob.]]|{{party color|Republican Left of Catalonia–Sovereigntists}}|3.63}}
+{{bar percent|[[Más País]]|{{party color|Más País}}|2.40}}
+{{bar percent|[[Together for Catalonia (2017)|JxCat–Junts]]|{{party color|Together for Catalonia (2017)}}|2.19}}
+{{bar percent|[[Basque Nationalist Party|EAJ/PNV]]|{{party color|Basque Nationalist Party}}|1.56}}
+{{bar percent|[[EH Bildu]]|{{party color|EH Bildu}}|1.14}}
+{{bar percent|[[Popular Unity Candidacy|CUP–PR]]|{{party color|Popular Unity Candidacy}}|1.02}}
+{{bar percent|[[Canarian Coalition–New Canaries|CCa–PNC–NC]]|{{party color|Canarian Coalition–New Canaries}}|0.51}}
+{{bar percent|[[Galician Nationalist Bloc|BNG]]|{{party color|Galician Nationalist Bloc}}|0.50}}
+{{bar percent|[[Navarra Suma|NA+]]|{{party color|Navarra Suma}}|0.41}}
+{{bar percent|[[Regionalist Party of Cantabria|PRC]]|{{party color|Regionalist Party of Cantabria}}|0.28}}
+{{bar percent|[[Teruel Existe|¡TE!]]|{{party color|Teruel Existe}}|0.08}}
+{{bar percent|Others|#777777|2.73}}
+{{bar percent|Blank ballots|#DDDDDD|0.90}}
+}}
+{{bar box
+|title=Seats
+|titlebar=#ddd
+|width=550px
+|barwidth=500px
+|bars=
+{{bar percent|[[Spanish Socialist Workers' Party|PSOE]]|{{party color|Spanish Socialist Workers' Party}}|34.29}}
+{{bar percent|[[People's Party (Spain)|PP]]|{{party color|People's Party (Spain)}}|25.43}}
+{{bar percent|[[Vox (political party)|Vox]]|{{party color|Vox (political party)}}|14.86}}
+{{bar percent|[[Unidas Podemos]]|{{party color|Unidas Podemos}}|10.00}}
+{{bar percent|[[Republican Left of Catalonia–Sovereigntists|ERC–Sob.]]|{{party color|Republican Left of Catalonia–Sovereigntists}}|3.71}}
+{{bar percent|[[Citizens (Spanish political party)|Cs]]|{{party color|Citizens (Spanish political party)}}|2.86}}
+{{bar percent|[[Together for Catalonia (2017)|JxCat–Junts]]|{{party color|Together for Catalonia (2017)}}|2.29}}
+{{bar percent|[[Basque Nationalist Party|EAJ/PNV]]|{{party color|Basque Nationalist Party}}|1.71}}
+{{bar percent|[[EH Bildu]]|{{party color|EH Bildu}}|1.43}}
+{{bar percent|[[Más País]]|{{party color|Más País}}|0.86}}
+{{bar percent|[[Popular Unity Candidacy|CUP–PR]]|{{party color|Popular Unity Candidacy}}|0.57}}
+{{bar percent|[[Canarian Coalition–New Canaries|CCa–PNC–NC]]|{{party color|Canarian Coalition–New Canaries}}|0.57}}
+{{bar percent|[[Navarra Suma|NA+]]|{{party color|Navarra Suma}}|0.57}}
+{{bar percent|[[Galician Nationalist Bloc|BNG]]|{{party color|Galician Nationalist Bloc}}|0.29}}
+{{bar percent|[[Regionalist Party of Cantabria|PRC]]|{{party color|Regionalist Party of Cantabria}}|0.29}}
+{{bar percent|[[Teruel Existe|¡TE!]]|{{party color|Teruel Existe}}|0.29}}
+}}
+
+===Senate===
+{{For|elected senators|14th Senate of Spain}}
+{| class="wikitable" style="text-align:right;"
+|+ [[April 2019 Spanish general election#Senate|←]] Summary of the 10 November 2019 [[Senate of Spain]] election results [[2023 Spanish general election#Senate|→]]
+|-
+| colspan="7"| [[File:SpainSenateDiagram2019-11.svg|center|375px]]
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 19,481,846 || 30.62 || style="color:green;"| +1.29
+| '''93''' || style="color:red;"| −30
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 17,074,301 || 26.84 || style="color:green;"| +7.68
+| '''83''' || style="color:green;"| +29
+|- style="line-height:22px;"
+| rowspan="4" style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] (Unidas Podemos)
+| 7,884,444 || 12.39 || style="color:red;"| −0.38
+| 0 || ±0
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]])</span>
+| 5,993,304 || 9.42 || style="color:red;"| −0.25
+| 0 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[En Comú Podem|In Common We Can–Let's Win the Change]] (ECP–Guanyem el Canvi)</span>
+| 1,440,373 || 2.26 || style="color:green;"| +0.15
+| 0 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[En Común|In Common–United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Galicia)|EU]])</span>
+| 450,767 || 0.71 || style="color:red;"| −0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 4,951,350 || 7.78 || style="color:red;"| −7.07
+| 0 || style="color:red;"| −4
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 3,229,631 || 5.08 || style="color:red;"| −3.27
+| '''2''' || style="color:green;"| +2
+|- style="line-height:22px;"
+| rowspan="4" style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| align="left"| [[Republican Left of Catalonia–Sovereigntists]] ([[Republican Left of Catalonia|ERC]]–[[Sobiranistes]])
+| 3,054,285 || 4.80 || style="color:green;"| +0.41
+| '''11''' || ±0
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Republican Left of Catalonia–Sovereigntists]] ([[Republican Left of Catalonia|ERC]]–[[Sobiranistes]])</span>
+| 3,040,779 || 4.78 || style="color:green;"| +0.40
+| 11 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Republican Left of the Valencian Country]] (ERPV)</span>
+| 11,894 || 0.02 || style="color:green;"| +0.01
+| 0 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Republican Left of Catalonia|Republican Left]] (esquerra)<sup>1</sup></span>
+| 1,612 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| align="left"| [[Together for Catalonia (2017)|Together for Catalonia–Together]] (JxCat–Junts)
+| 1,689,482 || 2.66 || style="color:green;"| +0.53
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 1,152,440 || 1.81 || style="color:green;"| +0.16
+| '''9''' || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 977,844 || 1.54 || style="color:red;"| −0.30
+| 0 || ±0
+|- style="line-height:22px;"
+| rowspan="5" style="color:inherit;background:{{party color|Más País}}"|
+| align="left"| [[Más País|More Country]] (Más País)
+| 960,287 || 1.51 || ''New''
+| 0 || ±0
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Més Compromís|More Commitment]] (Més Compromís)<sup>2</sup></span>
+| 474,607 || 0.75 || style="color:red;"| −0.05
+| 0 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Más País|More Country]]–[[Equo]] (Más País–Equo)</span>
+| 384,728 || 0.60 || ''New''
+| 0 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Más País|More Country]]–[[Chunta Aragonesista|Aragonese Union]]–[[Equo]] (Más País–CHA–Equo)</span>
+| 51,532 || 0.08 || ''New''
+| 0 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Más País|More Country]] (Más País)</span>
+| 49,420 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 842,993 || 1.33 || style="color:green;"| +0.43
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Galician Nationalist Bloc}}"|
+| align="left"| [[Galician Nationalist Bloc]] (BNG)
+| 411,948 || 0.65 || style="color:green;"| +0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Navarra Suma}}"|
+| align="left"| [[Navarra Suma|Sum Navarre]] (NA+)
+| 309,357 || 0.49 || style="color:green;"| +0.04
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition–New Canaries}}"|
+| align="left"| [[Canarian Coalition–New Canaries]] ([[Canarian Coalition|CCa]]–[[Canarian Nationalist Party|PNC]]–[[New Canaries|NC]])<sup>3</sup>
+| 220,299 || 0.35 || style="color:red;"| −0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| align="left"| [[Regionalist Party of Cantabria]] (PRC)
+| 176,740 || 0.28 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 128,201 || 0.20 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 70,514 || 0.11 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 69,326 || 0.11 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Teruel Existe}}"|
+| align="left"| [[Teruel Existe|Teruel Exists]] (¡TE!)
+| 57,340 || 0.09 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Geroa Bai}}"|
+| align="left"| [[Geroa Bai|Yes to the Future]] (GBai)<sup>4</sup>
+| 52,076 || 0.08 || ''[[n/a]]''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andalucía por Sí}}"|
+| align="left"| [[Andalucía por Sí|Andalusia by Herself]] (AxSí)
+| 50,663 || 0.08 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Leonese People's Union}}"|
+| align="left"| [[Leonese People's Union]] (UPL)
+| 41,773 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Més Esquerra}}"|
+| align="left"| [[Més Esquerra|More Left]] ([[Més per Mallorca|Més]]–[[Republican Left of Catalonia|esquerra]])
+| 37,727 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 28,052 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 26,258 || 0.04 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 22,767 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For Ávila}}"|
+| align="left"| [[For Ávila]] (XAV)
+| 21,340 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for Melilla}}"|
+| align="left"| [[Coalition for Melilla]] (CpM)
+| 17,427 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Feminist Initiative (Spain)}}"|
+| align="left"| Feminist Initiative (IFem)
+| 14,139 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Avant}}"|
+| align="left"| Forward–[[The Eco-pacifist Greens|The Greens]] (Avant/Adelante–LV)
+| 13,099 || 0.02 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Somos Región}}"|
+| align="left"| [[Somos Región|We Are Region]] (Somos Región)
+| 12,888 || 0.02 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Chunta Aragonesista}}"|
+| align="left"| [[Chunta Aragonesista|Aragonese Union]] (CHA)
+| 7,622 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|We Are Valencian}}"|
+| align="left"| We Are Valencian in Movement (UiG–Som–CUIDES)
+| 7,058 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Extremadura}}"|
+| align="left"| [[United Extremadura]] (EU)
+| 7,021 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Sorian People's Platform}}"|
+| align="left"| [[Sorian People's Platform]] (PPSO)
+| 7,015 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of the Leonese Country}}"|
+| align="left"| [[Regionalist Party of the Leonese Country]] (PREPAL)
+| 6,350 || 0.01 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]])
+| 6,196 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Left in Positive}}"|
+| align="left"| Left in Positive (IZQP)
+| 4,786 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andecha Astur}}"|
+| align="left"| [[Andecha Astur]] (Andecha)
+| 4,518 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Contigo Somos Democracia}}"|
+| align="left"| With You, We Are Democracy (Contigo)
+| 4,276 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 4,179 || 0.01 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Gomera Socialist Group}}"|
+| align="left"| [[Gomera Socialist Group]] (ASG)
+| 3,628 || 0.01 || ±0.00
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Més per Menorca}}"|
+| align="left" | [[Més per Menorca|More for Menorca]] (MxMe)
+| 3,310 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Libertarian Party (Spain)}}"|
+| align="left"| Libertarian Party (P–LIB)
+| 2,331 || 0.01 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Federation of Independents of Aragon}}"|
+| align="left"| Federation of Independents of Aragon (FIA)
+| 2,327 || 0.00 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Union of Castile and León}}"|
+| align="left"| Regionalist Union of Castile and León (Unión Regionalista)
+| 2,307 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Verdes)
+| 1,862 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Retirees Social Democratic Party}}"|
+| align="left"| European Retirees Social Democratic Party (PDSJE)
+| 1,557 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Aragonese Movement}}"|
+| align="left"| Social Aragonese Movement (MAS)
+| 1,514 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Aragonese Land}}"|
+| align="left"| Aragonese Land (TA)
+| 1,509 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Movement for Dignity and Citizenship}}"|
+| align="left"| [[Movement for Dignity and Citizenship]] (MDyC)
+| 1,439 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Puyalón de Cuchas}}"|
+| align="left"| [[Puyalón de Cuchas|Puyalón]] (PYLN)
+| 1,373 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|AUna Comunitat Valenciana}}"|
+| align="left"| At Once Valencian Community (aUna CV)
+| 1,115 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Solidarity Action Party}}"|
+| align="left"| European Solidarity Action Party (Solidaria)
+| 974 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andalusian Solidary Independent Republican Party}}"|
+| align="left"| Andalusian Solidary Independent Republican Party (RISA)
+| 855 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Centrados}}"|
+| align="left"| [[Centrados|Centered]] (centrados)
+| 734 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Plural Democracy}}"|
+| align="left"| Plural Democracy (DPL)
+| 428 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United for the Future (Spain)}}"|
+| align="left"| United–Acting for Democracy (Unidos SI–ACPS–DEf)
+| 401 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Converxencia XXI}}"|
+| align="left"| [[Converxencia XXI|XXI Convergence]] (C21)
+| 257 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union of Everyone}}"|
+| align="left"| Union of Everyone (UdT)
+| 79 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots{{efn|The percentage of blank ballots is calculated over the official number of valid votes cast, irrespective of the total number of votes shown as a result of adding up the individual results for each party.}}
+| 451,449 || 1.89 || style="color:green;"| +0.18
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 63,619,307 || bgcolor="#E9E9E9" colspan="2"|
+| 208 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 23,825,576 || 97.70 || style="color:red;"| −0.28
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 561,601 || 2.30 || style="color:green;"| +0.28
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 24,387,177 || 65.91 || style="color:red;"| −5.41
+|-
+| align="left" colspan="2"| Abstentions
+| 12,614,202 || 34.09 || style="color:green;"| +5.41
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 37,001,379 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="HESenate"/><ref name="InfoE"/><ref name="HE"/><ref name="Results1"/><ref>{{cite web |last=Lozano |first=Carles |url=https://www.historiaelectoral.com/e2020comp.html#s |title=Elecciones al Senado 10 de noviembre de 2019 |language=es |website=Historia Electoral.com |access-date=25 August 2025}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Republican Left of Catalonia|Republican Left]] results are compared to [[Ara Eivissa|Now Ibiza and Formentera]] totals in the April 2019 election.
+| <sup>2</sup> [[Més Compromís|More Commitment]] results are compared to [[Coalició Compromís|Commitment]]: [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[Greens Equo of the Valencian Country|Greens Equo]] totals in the April 2019 election.
+| <sup>3</sup> [[Canarian Coalition–New Canaries]] results are compared to the combined totals of [[Canarian Coalition]]–[[Canarian Nationalist Party]] and [[New Canaries]] in the April 2019 election.
+| <sup>4</sup> Within the [[Cambio-Aldaketa|Change]] alliance in the April 2019 election.}}}}
+|}
+
+{{bar box
+|title=Popular vote
+|titlebar=#ddd
+|width=550px
+|barwidth=500px
+|bars=
+{{bar percent|[[Spanish Socialist Workers' Party|PSOE]]|{{party color|Spanish Socialist Workers' Party}}|30.62}}
+{{bar percent|[[People's Party (Spain)|PP]]|{{party color|People's Party (Spain)}}|26.84}}
+{{bar percent|[[Unidas Podemos]]|{{party color|Unidas Podemos}}|12.39}}
+{{bar percent|[[Citizens (Spanish political party)|Cs]]|{{party color|Citizens (Spanish political party)}}|7.78}}
+{{bar percent|[[Vox (political party)|Vox]]|{{party color|Vox (political party)}}|5.08}}
+{{bar percent|[[Republican Left of Catalonia–Sovereigntists|ERC–Sob.]]|{{party color|Republican Left of Catalonia–Sovereigntists}}|4.80}}
+{{bar percent|[[Together for Catalonia (2017)|JxCat–Junts]]|{{party color|Together for Catalonia (2017)}}|2.66}}
+{{bar percent|[[Basque Nationalist Party|EAJ/PNV]]|{{party color|Basque Nationalist Party}}|1.81}}
+{{bar percent|[[Animalist Party Against Mistreatment of Animals|PACMA]]|{{party color|Animalist Party Against Mistreatment of Animals}}|1.54}}
+{{bar percent|[[Más País]]|{{party color|Más País}}|1.51}}
+{{bar percent|[[EH Bildu]]|{{party color|EH Bildu}}|1.33}}
+{{bar percent|[[Navarra Suma|NA+]]|{{party color|Navarra Suma}}|0.49}}
+{{bar percent|[[Teruel Existe|¡TE!]]|{{party color|Teruel Existe}}|0.09}}
+{{bar percent|[[Gomera Socialist Group|ASG]]|{{party color|Gomera Socialist Group}}|0.01}}
+{{bar percent|Others|#777777|2.36}}
+{{bar percent|''Blank ballots''|#DDDDDD|1.89}}
+}}
+{{bar box
+|title=Seats
+|titlebar=#ddd
+|width=550px
+|barwidth=500px
+|bars=
+{{bar percent|[[Spanish Socialist Workers' Party|PSOE]]|{{party color|Spanish Socialist Workers' Party}}|44.71}}
+{{bar percent|[[People's Party (Spain)|PP]]|{{party color|People's Party (Spain)}}|39.90}}
+{{bar percent|[[Republican Left of Catalonia–Sovereigntists|ERC–Sob.]]|{{party color|Republican Left of Catalonia–Sovereigntists}}|5.29}}
+{{bar percent|[[Basque Nationalist Party|EAJ/PNV]]|{{party color|Basque Nationalist Party}}|4.33}}
+{{bar percent|[[Together for Catalonia (2017)|JxCat–Junts]]|{{party color|Together for Catalonia (2017)}}|1.44}}
+{{bar percent|[[Navarra Suma|NA+]]|{{party color|Navarra Suma}}|1.44}}
+{{bar percent|[[Vox (political party)|Vox]]|{{party color|Vox (political party)}}|0.96}}
+{{bar percent|[[Teruel Existe|¡TE!]]|{{party color|Teruel Existe}}|0.96}}
+{{bar percent|[[EH Bildu]]|{{party color|EH Bildu}}|0.48}}
+{{bar percent|[[Gomera Socialist Group|ASG]]|{{party color|Gomera Socialist Group}}|0.48}}
+}}
+
+===Maps===
+<gallery mode="packed" heights="250">
+File:November 2019 Spanish general election map.svg|Election results by constituency (Congress).
+File:November 2019 Spanish general election - Vote Strength.svg|Vote winner strength by constituency (Congress).
+File:November 2019 Spanish general election - Vote Strength by Community.svg|Vote winner strength by autonomous community (Congress).
+</gallery>
+
+==Aftermath==
+===Reactions===
+On 11 November, the day after the election, [[Albert Rivera]] resigned as leader of [[Citizens (Spanish political party)|Citizens]] (Cs)<ref>{{cite news |last=García de Blas |first=Elsa |date=11 November 2019 |title=Ciudadanos leader Albert Rivera quits after election debacle |url=https://elpais.com/elpais/2019/11/11/inenglish/1573467972_489207.html |newspaper=El País |location=Madrid |access-date=14 March 2026}}</ref> after the party lost over 80% of its seats in the Congress and one-third of its seats in the Senate (mainly to Vox and the PP), and announced his intention to give up the Congress seat to which he had been elected, and retire from politics entirely.<ref>{{cite news |last=Moraga |first=Carmen |date=11 November 2019 |title=Albert Rivera abandona la política: dimite como presidente de Ciudadanos y renuncia a su escaño tras el batacazo electoral |url=https://www.eldiario.es/politica/albert-rivera-presidente-ciudadanos-elecciones_1_1261528.html |language=es |newspaper=eldiario.es |access-date=14 March 2026}}</ref> The PP recovered around one-third of the seats it had lost in the Congress in the April 2019 election, and almost half of the Senate seats it had lost on that occasion. The right-wing nationalist Vox party saw its seats in the Congress more than double, and it won its first directly elected Senate seats. Más País gained two seats in the Congress from Madrid (one from the PSOE and one from Podemos), while the leftist and Catalan nationalist [[Popular Unity Candidacy]] (CUP) gained its first seats in the national legislature after choosing to participate at the national level for the first time.
+
+===Government formation===
+{{Further|2019–2020 Spanish government formation#Second formation round (November 2019 – January 2020)|Second government of Pedro Sánchez}}
+On 7 January 2020, Pedro Sánchez was confirmed as prime minister by the Congress of Deputies.<ref>{{cite news |date=7 January 2020 |url=https://www.bbc.com/news/world-europe-51019358 |title=Spain's Sánchez narrowly wins vote to govern in coalition |publisher=[[BBC News]] |access-date=27 July 2026}}</ref>
+
+{| class="wikitable" style="text-align:center;"
+|-
+| colspan="4"| '''Investiture'''<br/>[[Congress of Deputies]]<br/>{{small|Nomination of [[Pedro Sánchez]] ([[Spanish Socialist Workers' Party|PSOE]])}}
+|-
+! colspan="2" style="width:150px;"| Ballot →
+! 5 January 2020
+! 7 January 2020
+|-
+! colspan="2"| Required majority →
+| 176 out of 350 {{xmark|15}}
+| Simple {{tick|15}}
+|-
+! style="width:1px; color:inherit;background:green;"|
+| style="text-align:left;"| {{collapsible list |title = <span style="font-weight:normal;">Yes</span>
+| • [[Spanish Socialist Workers' Party|PSOE]] (120)
+| • [[Unidas Podemos|UP]]–[[En Comú Podem|ECP]]–[[En Común|GeC]] (35) {{small|(34 on 5 Jan)}}
+| • [[Basque Nationalist Party|PNV]] (6)
+| • [[Más País]] (2)
+| • [[Coalició Compromís|Compromís]] (1)
+| • [[New Canaries|NCa]] (1)
+| • [[Galician Nationalist Bloc|BNG]] (1)
+| • [[Teruel Existe|¡TE!]] (1)
+}}
+| {{Composition bar|166|350|green|width=125px}}
+| {{Composition bar|167|350|green|width=125px}}
+|-
+! style="color:inherit;background:red;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">No</span>
+| • [[People's Party (Spain)|PP]] (88)
+| • [[Vox (political party)|Vox]] (52)
+| • [[Citizens (Spanish political party)|Cs]] (10)
+| • [[Together for Catalonia (2017)|JxCat]] (8)
+| • [[Popular Unity Candidacy|CUP]] (2)
+| • [[Navarrese People's Union|UPN]] (2)
+| • [[Canarian Coalition|CCa]] (1)
+| • [[Regionalist Party of Cantabria|PRC]] (1)
+| • [[Asturias Forum|FAC]] (1)
+}}
+| {{Composition bar|165|350|red|width=125px}}
+| {{Composition bar|165|350|red|width=125px}}
+|-
+! style="color:inherit;background:gray;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">Abstentions</span>
+| • [[Republican Left of Catalonia|ERC]] (13)
+| • [[EH Bildu]] (5)
+}}
+| {{Composition bar|18|350|gray|width=125px}}
+| {{Composition bar|18|350|gray|width=125px}}
+|-
+! style="color:inherit;background:black;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">Absentees</span>
+| • [[Unidas Podemos|UP]]–[[En Comú Podem|ECP]]–[[En Común|GeC]] (1) {{small|(on 5 Jan)}}
+}}
+| {{Composition bar|1|350|black|width=125px}}
+| {{Composition bar|0|350|black|width=125px}}
+|-
+| style="text-align:left;" colspan="4"| Sources<ref name="HECongressVotes">{{cite web |last=Lozano |first=Carles |url=https://www.historiaelectoral.com/congresovota.html |title=Congreso de los Diputados: Votaciones más importantes |language=es |website=Historia Electoral.com |access-date=25 August 2025}}</ref><ref>{{cite news |last1=Díez |first1=Anabel |last2=Marcos |first2=José |date=5 January 2020 |url=https://elpais.com/politica/2020/01/05/actualidad/1578218753_319107.html |title=Sánchez no logra la confianza del Congreso en la primera votación |language=es |newspaper=El País |location=Madrid |access-date=27 July 2026}}</ref><ref>{{cite news |last1=Casqueiro |first1=Javier |last2=Pérez |first2=Fernando Jesús |date=7 January 2020 |url=https://elpais.com/politica/2020/01/07/actualidad/1578382922_404144.html |title=Pedro Sánchez logra la investidura y formará el primer Gobierno de coalición de la democracia |language=es |newspaper=El País |location=Madrid |access-date=14 March 2026}}</ref>
+|}
+
+===2020 motion of no confidence===
+{{Further|2020 vote of no confidence in the government of Pedro Sánchez}}
+{| class="wikitable" style="text-align:center;"
+|-
+| colspan="3"| '''Motion of no confidence'''<br/>[[Congress of Deputies]]<br/>{{small|Nomination of [[Santiago Abascal]] ([[Vox (political party)|Vox]])}}
+|-
+! colspan="2" style="width:150px;"| Ballot →
+! 22 October 2020
+|-
+! colspan="2"| Required majority →
+| 176 out of 350 {{xmark|15}}
+|-
+! style="width:1px; color:inherit;background:green;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">Yes</span>
+| • [[Vox (political party)|Vox]] (52)
+}}
+| {{Composition bar|52|350|green|width=125px}}
+|-
+! style="color:inherit;background:red;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">No</span>
+| • [[Spanish Socialist Workers' Party|PSOE]] (120)
+| • [[People's Party (Spain)|PP]] (88)
+| • [[Unidas Podemos|UP]]–[[En Comú Podem|ECP]]–[[En Común|GeC]] (35)
+| • [[Republican Left of Catalonia|ERC]] (13)
+| • [[Citizens (Spanish political party)|Cs]] (10)
+| • [[Basque Nationalist Party|PNV]] (6)
+| • [[EH Bildu]] (5)
+| • [[Together for Catalonia (2020)|Junts]] (4)
+| • [[Catalan European Democratic Party|PDeCAT]] (4)
+| • [[Más País]] (2)
+| • [[Popular Unity Candidacy|CUP]] (2)
+| • [[Navarrese People's Union|UPN]] (2)
+| • [[Coalició Compromís|Compromís]] (1)
+| • [[Canarian Coalition|CCa]] (1)
+| • [[New Canaries|NCa]] (1)
+| • [[Galician Nationalist Bloc|BNG]] (1)
+| • [[Regionalist Party of Cantabria|PRC]] (1)
+| • [[Asturias Forum|FAC]] (1)
+| • [[Teruel Existe|¡TE!]] (1)
+}}
+| {{Composition bar|298|350|red|width=125px}}
+|-
+! style="color:inherit;background:gray;"|
+| style="text-align:left;"| Abstentions
+| {{Composition bar|0|350|gray|width=125px}}
+|-
+! style="color:inherit;background:black;"|
+| style="text-align:left;"| Absentees
+| {{Composition bar|0|350|black|width=125px}}
+|-
+| style="text-align:left;" colspan="3"| Sources<ref name="HECongressVotes"/><ref>{{cite news |date=22 October 2020 |url=https://www.europapress.es/nacional/noticia-fracasa-mocion-censura-abascal-no-sumar-vox-voto-congreso-20201022141455.html |title=Fracasa la moción de censura de Abascal al no sumar Vox ni un voto en el Congreso |language=es |publisher=Europa Press |location=Madrid |access-date=27 July 2026}}</ref>
+|}
+
+===2023 motion of no confidence===
+{{Further|2023 vote of no confidence in the government of Pedro Sánchez}}
+In February 2023, [[Ramón Tamames]], a former member of the [[Communist Party of Spain]] (PCE), aged 89 at that moment, put himself forward to be an independent candidate for prime minister if a [[Vox (political party)|Vox]]-proposed motion of no confidence were successful.<ref>{{cite news |last=Gil |first=Andrés |date=3 February 2023 |title=Ramón Tamames, de fundador de Izquierda Unida a candidato de Vox |url=https://www.eldiario.es/politica/ramon-tamames-fundador-izquierda-unida-candidato-vox_1_9923210.html |language=es |newspaper=elDiario.es |access-date=23 March 2023}}</ref> The motion failed on 22 March with 52 votes in favour (Vox plus one independent), 91 abstentions ([[People's Party (Spain)|People's Party]] plus one independent) and 201 votes against.<ref>{{cite news |date=22 March 2023 |title=El Congreso rechaza la moción de censura de Vox contra Pedro Sánchez |trans-title=Congress rejects Vox's vote of no confidence against Pedro Sánchez |url=https://www.ondacero.es/noticias/espana/congreso-rechaza-mocion-censura-vox-pedro-sanchez_20230322641ae572079ac900017f6c5b.html |language=es |publisher=[[Onda Cero]] |location=Madrid |access-date=23 March 2023}}</ref>
+
+{| class="wikitable" style="text-align:center;"
+|-
+| colspan="3"| '''Motion of no confidence'''<br/>[[Congress of Deputies]]<br/>{{small|Nomination of [[Ramón Tamames]] ([[Independent politician|INDEP]])}}
+|-
+! colspan="2" style="width:150px;"| Ballot →
+! 22 March 2023
+|-
+! colspan="2"| Required majority →
+| 175 out of 349{{efn|Due to the vacancy of Unidas Podemos MP Alberto Rodríguez's seat, the effective absolute majority was at 175.<ref>{{cite news |date=22 March 2023 |title=¿Cuántos votos necesita Vox para ganar la moción de censura? |url=https://www.elperiodico.com/es/politica/20230322/votos-mocion-censura-vox-8166550 |language=es |newspaper=El Periódico |location=Madrid |access-date=15 March 2025}}</ref>}} {{xmark|15}}
+|-
+! style="width:1px; color:inherit;background:green;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">Yes</span>
+| • [[Vox (political party)|Vox]] (52)
+| • [[Independent politician|INDEP]] (1)
+}}
+| {{Composition bar|53|350|green|width=125px}}
+|-
+! style="color:inherit;background:red;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">No</span>
+| • [[Spanish Socialist Workers' Party|PSOE]] (120)
+| • [[Unidas Podemos|UP]]–[[En Comú Podem|ECP]]–[[En Común|GeC]] (30)
+| • [[Republican Left of Catalonia|ERC]] (13)
+| • [[Citizens (Spanish political party)|CS]] (9)
+| • [[Basque Nationalist Party|PNV]] (6)
+| • [[EH Bildu]] (4)
+| • [[Together for Catalonia (2020)|JxCat]] (4)
+| • [[Catalan European Democratic Party|PDeCAT]] (4)
+| • [[Más País]] (2)
+| • [[Popular Unity Candidacy|CUP]] (2)
+| • [[Canarian Coalition|CCa]] (2)
+| • [[Coalició Compromís|Compromís]] (1)
+| • [[Galician Nationalist Bloc|BNG]] (1)
+| • [[Regionalist Party of Cantabria|PRC]] (1)
+| • [[Teruel Existe|TE]] (1)
+| • [[Independent politician|INDEP]] (1)
+}}
+| {{Composition bar|201|350|red|width=125px}}
+|-
+! style="color:inherit;background:gray;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">Abstentions</span>
+| • [[People's Party (Spain)|PP]] (88)
+| • [[Navarre Platform|PN]] (2)
+| • [[Asturias Forum|Foro]] (1)
+}}
+| {{Composition bar|91|350|gray|width=125px}}
+|-
+! style="color:inherit;background:black;"|
+| style="text-align:left;"| {{Collapsible list | title = <span style="font-weight:normal;">Absentees</span>
+| • [[Unidas Podemos|UP]]–[[En Comú Podem|ECP]]–[[En Común|GeC]] (3)
+| • [[EH Bildu]] (1)
+}}
+| {{Composition bar|4|350|black|width=125px}}
+|-
+| style="text-align:left;" colspan="3"| Sources<ref name="HECongressVotes"/>
+|}
+
+==Notes==
+{{notelist}}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+'''Legislation'''
+{{refbegin}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |orig-date=version as of 27 September 2011 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229&p=20110927 |access-date=27 December 2016 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |orig-date=version as of 25 June 2019 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672&tn=1&p=20190625 |access-date=30 January 2020 |ref={{harvid|LOREG|1985}}}}
+*{{cite act |italics=y |title=Real Decreto 551/2019, de 24 de septiembre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones |type=Royal Decree |number=551/2019 |date=24 September 2019 |reporter=[[Official State Gazette]] |id=BOE-A-2019-13558 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-2019-13558 |access-date=1 April 2026 |ref={{harvid|Royal Decree 551/2019|2019}}}}
+{{refend}}
+
+'''Other'''
+{{refbegin}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+*{{cite journal |last=Rodon |first=Toni |year=2020 |title=The Spanish electoral cycle of 2019: a tale of two countries |url=https://figshare.com/articles/journal_contribution/12301469 |journal=[[West European Politics]] |volume=43 |issue=7 |pages=1490–1512 |issn=0140-2382 |doi=10.1080/01402382.2020.1761689 |s2cid=219424822}}
+{{refend}}
+
+==External links==
+*{{Commons category-inline}}
+
+{{Spanish elections}}
+
+{{DEFAULTSORT:2019 11 Spanish general election}}
+[[Category:2019 elections in Spain]]
+[[Category:General elections in Spain]]
+[[Category:November 2019 in Spain]]

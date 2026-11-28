@@ -1,0 +1,297 @@
+{
+ "avg": {
+  "PP": 31.304000000000002,
+  "PSOE": 28.923999999999996,
+  "Vox": 18.052,
+  "Podemos": 1.1142857142857143,
+  "SALF": 1.8187499999999999,
+  "AA": 1.8153846153846156,
+  "ERC": 2.63125,
+  "Junts": 1.26875,
+  "Bildu": 1.4733333333333334,
+  "PNV": 0.8533333333333335,
+  "BNG": 0.9142857142857144,
+  "CC": 0.39999999999999997,
+  "FV": 1.4333333333333333,
+  "FA": 5.3374999999999995,
+  "OTH": 2.6597939560439556
+ },
+ "range": {
+  "PP": [
+   28.9,
+   33.0,
+   25
+  ],
+  "PSOE": [
+   25.4,
+   32.9,
+   25
+  ],
+  "Vox": [
+   15.3,
+   20.6,
+   25
+  ],
+  "Podemos": [
+   0.6,
+   2.2,
+   21
+  ],
+  "SALF": [
+   1.0,
+   2.6,
+   16
+  ],
+  "AA": [
+   1.5,
+   2.4,
+   13
+  ],
+  "ERC": [
+   2.2,
+   3.5,
+   16
+  ],
+  "Junts": [
+   1.0,
+   1.5,
+   16
+  ],
+  "Bildu": [
+   1.3,
+   1.6,
+   15
+  ],
+  "PNV": [
+   0.7,
+   1.0,
+   15
+  ],
+  "BNG": [
+   0.6,
+   1.2,
+   14
+  ],
+  "CC": [
+   0.3,
+   0.6,
+   12
+  ],
+  "FV": [
+   1.0,
+   2.0,
+   9
+  ],
+  "FA": [
+   null,
+   null,
+   24
+  ],
+  "FA+FV": [
+   5.2,
+   8.9,
+   24
+  ]
+ },
+ "fa_plus_fv": 6.770833333333333,
+ "turnout": 73.47,
+ "turnout_n": 10,
+ "turnout_range": [
+  69.5,
+  76.9
+ ],
+ "polls": [
+  {
+   "pollster": "Data10",
+   "commissioner": "Okdiario",
+   "end": "2026-11-23",
+   "n": "1500",
+   "url": "https://okdiario.com/espana/ultima-encuesta-publicada-espana-antes-del-29-n-pp-saca-psoe-14-escanos-tendra-vox-mayoria-absoluta-193-21252508"
+  },
+  {
+   "pollster": "Sondaxe",
+   "commissioner": "La Voz de Galicia",
+   "end": "2026-11-22",
+   "n": "1000",
+   "url": "https://www.lavozdegalicia.es/noticia/espana/2026/11/23/ultima-encuesta-sondaxe-feijoo-logra-mejor-resultado-tracking-gobernar-vox/00031795453504723384652.htm"
+  },
+  {
+   "pollster": "40dB",
+   "commissioner": "Prisa",
+   "end": "2026-11-21",
+   "n": "7500",
+   "url": "https://elpais.com/espana/elecciones-generales/2026-11-23/la-ventaja-de-la-derecha-no-cede-mientras-el-psoe-pugna-por-el-primer-puesto.html | https://ep00.epimg.net/infografias/encuestas40db/2026/11-preelectoral2/PE2-cbe680f8658575bfec9654dda53767bbd334f392/2026_11_preelectoral2_voto.pdf"
+  },
+  {
+   "pollster": "Public First",
+   "commissioner": "Politico",
+   "end": "2026-11-17",
+   "n": "2454",
+   "url": "https://www.politico.eu/newsletter/madrid-playbook/a-falta-de-noticias-hemos-hecho-una-encuesta/ | https://www.politico.eu/article/spanish-election-race-tightens-final-week-poll/"
+  },
+  {
+   "pollster": "Sigma Dos",
+   "commissioner": "El Mundo",
+   "end": "2026-11-23",
+   "n": "5252",
+   "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/23/6b048219e9cf4a411a8b4580.html"
+  },
+  {
+   "pollster": "EM-Analytics",
+   "commissioner": "Electomanía",
+   "end": "2026-11-23",
+   "n": "9456",
+   "url": "https://electomania.es/tracking-electopanel-23-nov-la-prohibicion-de-publicar-sondeos-entra-en-vigor-con-pp-y-psoe-en-empate-tecnico-y-un-vox-en-descenso/"
+  },
+  {
+   "pollster": "SW Demoscopia",
+   "commissioner": "La Séptima",
+   "end": "2026-11-23",
+   "n": "13000",
+   "url": "https://laseptima.com/wp-content/uploads/2026/11/barometro-n19-23nov2026.pdf"
+  },
+  {
+   "pollster": "Metroscopia",
+   "commissioner": "",
+   "end": "2026-11-19",
+   "n": "",
+   "url": "https://www.lasexta.com/programas/al-rojo-vivo/ignacio-urquizu-experto-demoscopia-cara-elecciones-29n-bloque-derecha-esta-muy-consolidado-esta-torno-49_202611196afef28f21e74551e81f5586.html"
+  },
+  {
+   "pollster": "DYM",
+   "commissioner": "Henneo",
+   "end": "2026-11-19",
+   "n": "1010",
+   "url": "https://www.diariodenavarra.es/noticias/actualidad/nacional/2026/11/22/pp-vox-consolidan-ventaja-semana-elecciones-843312-28.html | https://www.diariodeleon.es/nacional/261123/2103963/ultima-semana-campana-pp-vox-mantienen-ventaja.html"
+  },
+  {
+   "pollster": "IMOP",
+   "commissioner": "El Confidencial",
+   "end": "2026-11-19",
+   "n": "1200",
+   "url": "https://www.elconfidencial.com/espana/2026-11-23/pp-vox-recta-final-margen-19-escanos-investidura-2023_4470100/ | https://www.electografica.com/2026/11/encuesta-imop-insights-261123.html"
+  },
+  {
+   "pollster": "Winston",
+   "commissioner": "Artículo14",
+   "end": "2026-11-19",
+   "n": "1482",
+   "url": "https://www.articulo14.es/politica/sanchez-recorta-distancias-a-feijoo-pero-la-mayoria-de-pp-y-vox-supera-los-190-escanos-20261123.html"
+  },
+  {
+   "pollster": "GAD3",
+   "commissioner": "Vocento",
+   "end": "2026-11-19",
+   "n": "1501",
+   "url": "https://www.abc.es/espana/derecha-mantiene-holgada-mayoria-194-escanos-semana-20261122023225-nt.html"
+  },
+  {
+   "pollster": "More in Common",
+   "commissioner": "",
+   "end": "2026-11-19",
+   "n": "2315",
+   "url": "https://moreincommones.substack.com/p/diez-dias-para-el-29n-nuestro-ultimo | https://moreincommon.es/pdfs/pulso-electoral/pulso-electoral-noviembre-2026.pdf"
+  },
+  {
+   "pollster": "InvyMark",
+   "commissioner": "laSexta",
+   "end": "2026-11-20",
+   "n": "",
+   "url": "https://www.lasexta.com/elecciones/generales/barometro-lasexta-vox-mantienen-solida-mayoria-absoluta-29n_202611236b0410dd50b7057c6d1423f2.html"
+  },
+  {
+   "pollster": "NC Report",
+   "commissioner": "La Razón",
+   "end": "2026-11-20",
+   "n": "1000",
+   "url": "https://www.larazon.es/espana/sanchez-remonta-alterar-mayoria-ppvox_202611236b032823c0d5c85b96c4a76e.html"
+  },
+  {
+   "pollster": "Hamalgama Métrica",
+   "commissioner": "Vozpópuli",
+   "end": "2026-11-20",
+   "n": "1000",
+   "url": "https://www.vozpopuli.com/espana/politica/pp-y-vox-se-disparan-a-210-escanos-y-frenan-en-seco-el-espiritu-de-remontada-del-psoe.html"
+  },
+  {
+   "pollster": "Celeste-Tel",
+   "commissioner": "Onda Cero",
+   "end": "2026-11-20",
+   "n": "1100",
+   "url": "https://www.electografica.com/2026/11/encuesta-celeste-tel-261123.html | https://www.celeste-tel.es/wp-content/uploads/2026/11/Bar%C3%B3metro-Electoral-Elecciones-29-N-23-Noviembre-2026.pdf"
+  },
+  {
+   "pollster": "Ipsos",
+   "commissioner": "La Vanguardia",
+   "end": "2026-11-20",
+   "n": "1999",
+   "url": "https://www.lavanguardia.com/politica/20261122/11689982/derecha-suma-mayoria-absoluta-psoe-acerca-pp.html"
+  },
+  {
+   "pollster": "Ateneo del Dato",
+   "commissioner": "elDiario.es",
+   "end": "2026-11-20",
+   "n": "2000",
+   "url": "https://www.eldiario.es/politica/pp-gana-minima-psoe-derecha-supera-izquierda-ultima-encuesta-29n_1_13684963.html"
+  },
+  {
+   "pollster": "GESOP",
+   "commissioner": "Prensa Ibérica",
+   "end": "2026-11-21",
+   "n": "905",
+   "url": "https://www.elperiodico.com/es/politica/20261123/encuesta-elecciones-generales-espana-2026-sondeo-29n-136693938"
+  },
+  {
+   "pollster": "Target Point",
+   "commissioner": "El Debate",
+   "end": "2026-11-21",
+   "n": "1206",
+   "url": "https://www.eldebate.com/espana/20261123/feijoo-sanchez-crecen-pelean-primer-puesto-mayoria-absoluta-derecha-sigue-solida_483831.html"
+  },
+  {
+   "pollster": "Cluster17",
+   "commissioner": "Agenda Pública",
+   "end": "2026-11-21",
+   "n": "1358",
+   "url": "https://agendapublica.es/noticia/21726/encuesta-29n-mayoria-absoluta-de-pp-y-vox-con-un-psoe-lider-a-costa-de-su-izquierda"
+  },
+  {
+   "pollster": "SocioMétrica",
+   "commissioner": "El Español",
+   "end": "2026-11-23",
+   "n": "7781",
+   "url": "https://www.elespanol.com/espana/politica/20261123/ultimo-sondeo-feijoo-sanchez-alza-puntos-escanos-favor-pp-mayoria-absoluta-derecha/1003744469260_0.html"
+  },
+  {
+   "pollster": "Convergent Opinion",
+   "commissioner": "",
+   "end": "2026-11-21",
+   "n": "6848",
+   "url": "https://x.com/convergentrsrch/status/2124613694394859794 | https://convergentopinion.substack.com/p/convergents-mrp-of-spain-finds-pp"
+  },
+  {
+   "pollster": "AtlasIntel",
+   "commissioner": "PollsterGraph",
+   "end": "2026-11-23",
+   "n": "1045",
+   "url": "https://web.archive.org/web/20261123222750/https://pollstergraph.com/uploads/reports/atlas/atlas-pollstergraph-es-20261123-f8115c808c94.pdf"
+  }
+ ],
+ "seats": {
+  "PP": 128,
+  "PSOE": 119,
+  "Vox": 64,
+  "FA": 6,
+  "Podemos": 0,
+  "FV": 3,
+  "SALF": 0,
+  "AA": 3,
+  "ERC": 10,
+  "Junts": 4,
+  "Bildu": 7,
+  "PNV": 3,
+  "BNG": 2,
+  "CC": 1
+ },
+ "seats_total": 350
+}

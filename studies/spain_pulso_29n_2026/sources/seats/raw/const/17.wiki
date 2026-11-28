@@ -1,0 +1,1692 @@
+{{Short description|Electoral constituency in Spain}}
+{{For|the [[Senate of Spain|Senate]] constituency|Ceuta (Senate constituency)}}
+{{Infobox constituency
+| name           = Ceuta
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(Ceuta).png
+| image_size     = 400px
+| caption        = Location of Ceuta within [[Spain]].
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Province of Cádiz|Cádiz]] (1977–1995)<br/>''None'' (1995–present)
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Andalusia]] (1977–1995)<br/>''None'' (1995–present)
+| population     = {{increase|size=10px}} 83,229 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{increase|size=10px}} 63,310 (2023)
+| towns          = [[Ceuta]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 1
+| members        = {{Color box|{{party color|People's Party (Spain)}}|border=darkgray}} [[People's Party (Spain)|PP]] (1)
+}}
+'''Ceuta''' is one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond to those of the [[Ceuta|homonymous autonomous city]]) currently elects one [[Deputy (legislator)|deputy]] using [[plurality voting]].
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=5em}}
+{{legend|{{party color|Spanish Socialist Workers' Party}}|[[Spanish Socialist Workers' Party|PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Vox (political party)}}|[[Vox (political party)|Vox]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Vox (political party)}}; width:100.00%; color:white;"| 1
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:1.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|People's Party (Spain)}}; width:100.00%; color:white;"| 1
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party, 2022)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos. Paz, Casa y Trabajo)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Se Acabó La Fiesta}}"|
+| align="left"| [[Se Acabó La Fiesta|The Party is Over]] (SALF)
+|  ||  || ''New''
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 65,591 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 12,918 || 38.77 || style="color:green;"| +16.49
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 11,332 || 34.01 || style="color:green;"| +2.70
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 7,752 || 23.26 || style="color:red;"| –11.93
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 821 || 2.46 || style="color:red;"| –1.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 53 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Free (Spain)}}"|
+| align="left"| Free (LB)
+| 53 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 33 || 0.10 || style="color:red;"| –0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 31 || 0.09 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 328 || 0.98 || style="color:green;"| +0.01
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 33,321 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 33,321 || 98.95 || style="color:red;"| –0.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 353 || 1.05 || style="color:green;"| +0.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 33,674 || 53.19 || style="color:red;"| –0.79
+|-
+| align="left" colspan="2"| Abstentions
+| 29,636 || 46.81 || style="color:green;"| +0.79
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 63,310 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 11,752 || 35.19 || style="color:green;"| +11.26
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 10,455 || 31.31 || style="color:red;"| –5.01
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 7,439 || 22.28 || style="color:green;"| +0.84
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]])
+| 1,300 || 3.89 || style="color:red;"| –0.95
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 1,138 || 3.41 || style="color:red;"| –8.56
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Movement for Dignity and Citizenship}}"|
+| align="left"| [[Movement for Dignity and Citizenship]] (MDyC)
+| 819 || 2.45 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 125 || 0.37 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 43 || 0.13 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 324 || 0.97 || style="color:green;"| +0.12
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 33,395 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 33,395 || 98.96 || style="color:green;"| +0.15
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 351 || 1.04 || style="color:red;"| –0.15
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 33,746 || 53.98 || style="color:red;"| –7.46
+|-
+| align="left" colspan="2"| Abstentions
+| 28,767 || 46.02 || style="color:green;"| +7.46
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 62,513 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 13,800 || 36.32 || style="color:green;"| +13.70
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 9,092 || 23.93 || style="color:green;"| +23.48
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 8,147 || 21.44 || style="color:red;"| –30.42
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 4,546 || 11.97 || style="color:green;"| +0.46
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]]–[[Equo]])
+| 1,838 || 4.84 || style="color:red;"| –6.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 157 || 0.41 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 87 || 0.23 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 324 || 0.85 || style="color:red;"| –0.17
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 37,991 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 37,991 || 98.81 || style="color:red;"| –0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 459 || 1.19 || style="color:green;"| +0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 38,450 || 61.44 || style="color:green;"| +10.79
+|-
+| align="left" colspan="2"| Abstentions
+| 24,130 || 38.56 || style="color:red;"| –10.79
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 62,580 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 15,991 || 51.86 || style="color:green;"| +7.00
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 6,974 || 22.62 || style="color:red;"| –0.48
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 3,549 || 11.51 || style="color:red;"| –1.79
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unidos Podemos}}"|
+| align="left"| [[Unidos Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]]–[[Equo]])<sup>1</sup>
+| 3,345 || 10.85 || style="color:red;"| –4.53
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 333 || 1.08 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 139 || 0.45 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 118 || 0.38 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 72 || 0.23 || style="color:red;"| –0.37
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 316 || 1.02 || style="color:red;"| –0.23
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 30,837 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 30,837 || 98.86 || style="color:green;"| +0.33
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 357 || 1.14 || style="color:red;"| –0.33
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 31,194 || 50.65 || style="color:red;"| –3.19
+|-
+| align="left" colspan="2"| Abstentions
+| 30,393 || 49.35 || style="color:green;"| +3.19
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 61,587 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Unidos Podemos|United We Can]] results are compared to the combined totals of [[Podemos (Spanish political party)|We Can]] and [[United Left (Spain)|United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 14,813 || 44.86 || style="color:red;"| –21.07
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 7,627 || 23.10 || style="color:green;"| +2.84
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos)
+| 4,646 || 14.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 4,392 || 13.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Popular Unity (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] (IU–UPeC)
+| 431 || 1.31 || style="color:red;"| –0.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 358 || 1.08 || style="color:green;"| +0.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 197 || 0.60 || style="color:red;"| –2.74
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 146 || 0.44 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 413 || 1.25 || style="color:red;"| –0.32
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 33,023 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 33,023 || 98.53 || style="color:green;"| +0.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 493 || 1.47 || style="color:red;"| –0.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 33,516 || 54.36 || style="color:green;"| +1.20
+|-
+| align="left" colspan="2"| Abstentions
+| 28,144 || 45.64 || style="color:red;"| –1.20
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 61,660 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 20,968 || 65.93 || style="color:green;"| +10.82
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 6,445 || 20.26 || style="color:red;"| –20.21
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caballas Coalition}}"|
+| align="left"| [[Caballas Coalition]] (Caballas)
+| 1,712 || 5.38 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 1,061 || 3.34 || style="color:green;"| +2.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Plural Left (Spain, 2011)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Democratic and Social Party of Ceuta]]: [[Plural Left (Spain, 2011)|Plural Left]] (IU–PDSC)
+| 576 || 1.81 || style="color:green;"| +1.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 293 || 0.92 || style="color:green;"| +0.32
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 186 || 0.58 || style="color:green;"| +0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 65 || 0.20 || style="color:green;"| +0.08
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 498 || 1.57 || style="color:green;"| +0.63
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 31,804 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 31,804 || 98.52 || style="color:red;"| –0.82
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 478 || 1.48 || style="color:green;"| +0.82
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 32,282 || 53.16 || style="color:red;"| –10.16
+|-
+| align="left" colspan="2"| Abstentions
+| 28,441 || 46.84 || style="color:green;"| +10.16
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 60,723 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 20,040 || 55.11 || style="color:red;"| –4.13
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 14,716 || 40.47 || style="color:green;"| +4.69
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 481 || 1.32 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left of Ceuta]] (IU)
+| 244 || 0.67 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 220 || 0.60 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 104 || 0.29 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party (Spain)}}"|
+| align="left"| [[Social Democratic Party (Spain)|Social Democratic Party]] (PSD)
+| 67 || 0.18 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 58 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 42 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 32 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 18 || 0.05 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 342 || 0.94 || style="color:red;"| –0.50
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"| 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 36,364 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"| 
+|-
+| align="left" colspan="2"| Valid votes
+| 36,364 || 99.34 || style="color:green;"| +0.23
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 241 || 0.66 || style="color:red;"| –0.23
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 36,605 || 63.32 || style="color:red;"| –0.13
+|-
+| align="left" colspan="2"| Abstentions
+| 21,200 || 36.68 || style="color:green;"| +0.13
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 57,805 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"| 
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 21,142 || 59.24 || style="color:green;"| +11.65
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 12,769 || 35.78 || style="color:green;"| +17.78
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the People of Ceuta}}"|
+| align="left"| [[Socialist Party of the People of Ceuta]] (PSPC)
+| 807 || 2.26 || style="color:red;"| –0.32
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 218 || 0.61 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 116 || 0.33 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 62 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 37 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 25 || 0.07 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 515 || 1.44 || style="color:red;"| –0.19
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 35,691 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 35,691 || 99.11 || style="color:green;"| +0.08
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 319 || 0.89 || style="color:red;"| –0.08
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 36,010 || 63.45 || style="color:green;"| +8.30
+|-
+| align="left" colspan="2"| Abstentions
+| 20,741 || 36.55 || style="color:red;"| –8.30
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 56,751 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 14,514 || 47.59 || style="color:red;"| –5.62
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Independent Group}}"|
+| align="left"| [[Liberal Independent Group]] (GIL)
+| 8,758 || 28.71 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[Democratic Party of the New Left|Progressives]] (PSOE–p)
+| 5,491 || 18.00 || style="color:red;"| –17.79
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the People of Ceuta}}"|
+| align="left"| [[Socialist Party of the People of Ceuta]] (PSPC)
+| 788 || 2.58 || style="color:red;"| –4.70
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 229 || 0.75 || style="color:red;"| –1.46
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 93 || 0.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 76 || 0.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre–Centrist Union]] (CDS–UC)
+| 31 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 24 || 0.08 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 497 || 1.63 || style="color:green;"| +0.41
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 30,501 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 30,501 || 99.03 || style="color:green;"| +0.23
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 300 || 0.97 || style="color:red;"| –0.23
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 30,801 || 55.15 || style="color:red;"| –8.66
+|-
+| align="left" colspan="2"| Abstentions
+| 25,047 || 44.85 || style="color:green;"| +8.66
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 55,848 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 17,288 || 53.21 || style="color:green;"| +2.28
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 11,627 || 35.79 || style="color:red;"| –4.79
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the People of Ceuta}}"|
+| align="left"| [[Socialist Party of the People of Ceuta]] (PSPC)
+| 2,365 || 7.28 || style="color:green;"| +3.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 718 || 2.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Party (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] (PRT)<sup>1</sup>
+| 56 || 0.17 || style="color:red;"| –0.16
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 41 || 0.13 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 395 || 1.22 || style="color:green;"| +0.45
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 32,490 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 32,490 || 99.26 || style="color:red;"| –0.24
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 242 || 0.74 || style="color:green;"| +0.24
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 32,732 || 63.81 || style="color:green;"| +1.68
+|-
+| align="left" colspan="2"| Abstentions
+| 18,566 || 36.19 || style="color:red;"| –1.68
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 51,298 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] results are compared to [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] totals in the 1993 election.}}}}
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 15,276 || 50.93 || style="color:green;"| +17.31
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 12,170 || 40.58 || style="color:green;"| +2.87
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the People of Ceuta}}"|
+| align="left"| [[Socialist Party of the People of Ceuta]] (PSPC)
+| 1,155 || 3.85 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (LV)<sup>1</sup>
+| 491 || 1.64 || style="color:red;"| –1.66
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 485 || 1.62 || style="color:red;"| –6.58
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 100 || 0.33 || style="color:red;"| –0.32
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 43 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Initiative for Ceuta (INCE)
+| 42 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 231 || 0.77 || style="color:red;"| –0.41
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 29,993 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 29,993 || 99.50 || style="color:green;"| +0.42
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 152 || 0.50 || style="color:red;"| –0.42
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 30,145 || 62.13 || style="color:green;"| +6.19
+|-
+| align="left" colspan="2"| Abstentions
+| 18,372 || 37.87 || style="color:red;"| –6.19
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 48,517 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Confederation of the Greens|The Greens]] results are compared to [[Green List (Spain)|The Greens–Green List]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 8,643 || 37.71 || style="color:red;"| –7.52
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 7,855 || 34.27 || style="color:red;"| –2.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Ceuta}}"|
+| align="left"| United Ceuta (CEU)
+| 2,760 || 12.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 1,880 || 8.20 || style="color:green;"| +0.23
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Green List (Spain)}}"|
+| align="left"| [[Green List (Spain)|The Greens–Green List]] (LV–LV)
+| 756 || 3.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 605 || 2.64 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 150 || 0.65 || style="color:green;"| +0.17
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 270 || 1.18 || style="color:green;"| +0.62
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 22,919 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 22,919 || 99.08 || style="color:green;"| +0.42
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 212 || 0.92 || style="color:red;"| –0.42
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 23,131 || 55.94 || style="color:red;"| –0.76
+|-
+| align="left" colspan="2"| Abstentions
+| 18,222 || 44.06 || style="color:green;"| +0.76
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 41,353 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 10,937 || 45.23 || style="color:red;"| –0.31
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 8,788 || 36.34 || style="color:green;"| +6.47
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 1,928 || 7.97 || style="color:green;"| +0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Candidacy for Autonomy (CA)
+| 758 || 3.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Electoral Group–Independent Group of Ceuta (AE–AIC)
+| 601 || 2.49 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Reformist Party}}"|
+| align="left"| [[Democratic Reformist Party]] (PRD)
+| 499 || 2.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)<sup>2</sup>
+| 351 || 1.45 || style="color:green;"| +0.72
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 117 || 0.48 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 66 || 0.27 || style="color:green;"| +0.20
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 136 || 0.56 || style="color:green;"| +0.10
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 24,181 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 24,181 || 98.66 || style="color:red;"| –0.09
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 329 || 1.34 || style="color:green;"| +0.09
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 24,510 || 56.70 || style="color:red;"| –15.59
+|-
+| align="left" colspan="2"| Abstentions
+| 18,720 || 43.30 || style="color:green;"| +15.59
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 43,230 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[People's Alliance–People's Democratic Party]] totals in the 1982 election.
+| <sup>2</sup> [[United Left (Spain)|United Left]] results are compared to [[Communist Party of Spain]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 11,698 || 45.54 || style="color:green;"| +10.23
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Alliance–People's Democratic Party}}"|
+| align="left"| [[People's Alliance–People's Democratic Party]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]])<sup>1</sup>
+| 7,674 || 29.87 || style="color:green;"| +22.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 2,010 || 7.82 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 1,870 || 7.28 || style="color:red;"| –44.59
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Nationalist Party of Ceuta}}"|
+| align="left"| Nationalist Party of Ceuta (PNCe)
+| 1,785 || 6.95 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 188 || 0.73 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>2</sup>
+| 173 || 0.67 || style="color:red;"| –2.79
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 137 || 0.53 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 19 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]] (MC)
+| 17 || 0.07 || style="color:red;"| –0.36
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 119 || 0.46 || style="color:red;"| –0.07
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 25,690 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 25,690 || 98.37 || style="color:red;"| –0.51
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 427 || 1.63 || style="color:green;"| +0.51
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 26,117 || 72.29 || style="color:green;"| +6.85
+|-
+| align="left" colspan="2"| Abstentions
+| 10,011 || 27.71 || style="color:red;"| –6.85
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 36,128 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Alliance–People's Democratic Party]] results are compared to [[Democratic Coalition (Spain)|Democratic Coalition]] totals in the 1979 election.
+| <sup>2</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 11,020 || 51.87 || style="color:green;"| +15.61
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)<sup>1</sup>
+| 7,502 || 35.31 || style="color:red;"| –8.54
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Coalition (Spain)}}"|
+| align="left"| [[Democratic Coalition (Spain)|Democratic Coalition]] (CD)<sup>2</sup>
+| 1,669 || 7.86 || style="color:red;"| –4.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)
+| 735 || 3.46 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)
+| 115 || 0.54 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]]–[[Organization of Communist Left]] (MC–OIC)
+| 91 || 0.43 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 112 || 0.53 || style="color:green;"| +0.25
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 21,244 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 21,244 || 98.88 || style="color:green;"| +0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 240 || 1.12 || style="color:red;"| –0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 21,484 || 65.44 || style="color:red;"| –12.16
+|-
+| align="left" colspan="2"| Abstentions
+| 11,347 || 34.56 || style="color:green;"| +12.16
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 32,831 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Spanish Socialist Workers' Party]] results are compared to the combined totals of Spanish Socialist Workers' Party and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Democratic Coalition (Spain)|Democratic Coalition]] results are compared to [[People's Alliance (Spain)|Action for Ceuta]] totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in Ceuta
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 8,808 || 36.26 || ''[[n/a]]''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 7,886 || 32.47 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Alliance (Spain)}}"|
+| align="left"| [[People's Alliance (Spain)|Action for Ceuta]] (APC)
+| 2,915 || 12.00 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 2,763 || 11.38 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:white"|
+| align="left"| Association of Ceuta Electors (ADEC)
+| 1,099 || 4.52 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Social Reform}}"|
+| align="left"| [[Spanish Social Reform]] (RSE)
+| 752 || 3.10 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 67 || 0.28 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 24,290 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 24,290 || 98.83 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 288 || 1.17 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 24,578 || 77.60 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 7,094 || 22.40 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 31,672 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Congress of Deputies constituencies in Spain}}
+
+{{Coord|35|53|N|5|18|W|display=title}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Politics of Ceuta]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]

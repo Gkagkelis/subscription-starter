@@ -1,0 +1,2171 @@
+{{Short description|Electoral constituency in Spain}}
+{{Infobox constituency
+| name           = Balearic Islands
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(BalearicIslands).png
+| image_size     = 400px
+| caption        = Location of Balearic Islands within [[Spain]]
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Balearic Islands]]
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Balearic Islands]]
+| population     = {{increase|size=10px}} 1,221,403 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{increase|size=10px}} 828,755 (2023)
+| towns          = [[Palma de Mallorca|Palma]], [[Calvià]], [[Ibiza (town)|Ibiza]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 6 (1977–1993)<br/>7 (1993–2004)<br/>8 (2004–present)
+| members        = {{unbulleted list
+ | {{Color box|{{party color|People's Party (Spain)}}|border=darkgray}} [[People's Party (Spain)|PP]] (3)
+ | {{Color box|{{party color|Spanish Socialist Workers' Party}}|border=darkgray}} [[Spanish Socialist Workers' Party|PSOE]] (3)
+ | {{Color box|{{party color|Sumar (electoral alliance)}}|border=darkgray}} [[Sumar (electoral alliance)|Sumar]] (1)
+ | {{Color box|{{party color|Vox (political party)}}|border=darkgray}} [[Vox (political party)|Vox]] (1)
+}}
+}}
+The '''Balearic Islands''' ({{langx|ca|Illes Balears}}, {{langx|es|Islas Baleares}})—'''Balearics''' until 2000 ({{langx|es|Baleares|link=no}}, {{langx|ca|Balears|link=no}})—are one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond with those of the [[Balearic Islands|homonymous province]]) currently elects eight [[Deputy (legislator)|deputies]]. The [[electoral system]] uses the [[D'Hondt method]] and [[Closed list|closed-list]] [[proportional voting]], with a minimum threshold of three percent.
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=7.5em}}
+{{legend|{{party color|Unidas Podemos}}|[[Units Podem Més|UPM]]/[[Unidas Podemos|UP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Podemos (Spanish political party)}}|[[Podemos (Spanish political party)|Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Sumar (electoral alliance)}}|[[Sumar (electoral alliance)|Sumar]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Spanish Socialist Workers' Party}}|[[Spanish Socialist Workers' Party|PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Citizens (Spanish political party)}}|[[Citizens (Spanish political party)|Cs]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Coalition (Spain)}}|[[People's Coalition (Spain)|CP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Alliance (Spain)}}|[[People's Alliance (Spain)|AP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Vox (political party)}}|[[Vox (political party)|Vox]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:66.67%; color:white;"| 4
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:66.67%; color:white;"| 4
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 3
+| style="background:{{party color|People's Alliance (Spain)}}; width:50.00%; color:white;"| 3
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 3
+| style="background:{{party color|People's Coalition (Spain)}}; width:50.00%; color:white;"| 3
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 3
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:57.14%; color:white;"| 4
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:57.14%; color:white;"| 4
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:71.43%; color:white;"| 5
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 4
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 4
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:62.50%; color:white;"| 5
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Podemos (Spanish political party)}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Units Podem Més}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|Vox (political party)}}; width:12.50%; color:white;"| 1
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Vox (political party)}}; width:25.00%; color:white;"| 2
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Sumar (electoral alliance)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Vox (political party)}}; width:12.50%; color:white;"| 1
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Balearic Islands}}"|
+| align="left"| [[Socialist Party of the Balearic Islands]] (PSIB–PSOE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Ara Més}}"|
+| align="left"| [[Ara Més|Now More]]–[[Broad Front (Spain)|Broad Front]] ([[Ara Més|Aramés]]–[[United Left of the Balearic Islands|EU]]–[[Sumar (political party)|MS]])<sup>1</sup>
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Se Acabó La Fiesta}}"|
+| align="left"| [[Se Acabó La Fiesta|The Party is Over]] (SALF)
+|  ||  || ''New''
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 870,718 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Ara Més|Now More]]–[[Broad Front (Spain)|Broad Front]] results are compared to the combined totals of [[Sumar Més|More for Mallorca–More for Menorca–Unite]] and [[Zero Cuts]] in the 2023 election.}}}}
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 179,303 || 35.63 || style="color:green;"| +12.79
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Balearic Islands}}"|
+| align="left"| [[Socialist Party of the Balearic Islands]] (PSIB–PSOE)
+| 151,786 || 30.16 || style="color:green;"| +4.72
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Sumar Més}}"|
+| align="left"| [[Sumar Més|More for Mallorca–More for Menorca–Unite]] (Més–MxMe–Sumar)<sup>1</sup>
+| 83,487 || 16.59 || style="color:red;"| –7.89
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 76,547 || 15.21 || style="color:red;"| –1.86
+| '''1''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 4,969 || 0.99 || style="color:red;"| –0.38
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,039 || 0.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 726 || 0.14 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 719 || 0.14 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,704 || 0.93 || style="color:red;"| –0.10
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 503,280 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 503,280 || 99.03 || style="color:red;"| –0.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,953 || 0.97 || style="color:green;"| +0.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 508,233 || 61.32 || style="color:green;"| +4.51
+|-
+| align="left" colspan="2"| Abstentions
+| 320,522 || 38.68 || style="color:red;"| –4.51
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 828,755 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar Més|More for Mallorca–More for Menorca–Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]], [[Més Esquerra|More Left]] and [[Más País|More Country]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 115,567 || 25.44 || style="color:red;"| –0.92
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 103,722 || 22.84 || style="color:green;"| +5.99
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of the Balearic Islands|EUIB]])
+| 82,225 || 18.10 || style="color:green;"| +0.26
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 77,520 || 17.07 || style="color:green;"| +5.77
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 33,451 || 7.36 || style="color:red;"| –10.06
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Més Esquerra}}"|
+| align="left"| [[Més Esquerra|More Left]] ([[Més per Mallorca|Més]]–[[Més per Menorca|MxMe]]–[[Republican Left of Catalonia|esquerra]])<sup>1</sup>
+| 18,295 || 4.03 || style="color:red;"| –0.83
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Más País}}"|
+| align="left"| [[Más País|More Country]] (Más País)
+| 10,652 || 2.35 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 6,207 || 1.37 || style="color:red;"| –0.34
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 947 || 0.21 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 573 || 0.13 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Libertarian Party (Spain)}}"|
+| align="left"| Libertarian Party (P–LIB)
+| 372 || 0.08 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,668 || 1.03 || style="color:green;"| +0.13
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 454,199 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 454,199 || 99.04 || style="color:green;"| +0.11
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,393 || 0.96 || style="color:red;"| –0.11
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 458,592 || 56.81 || style="color:red;"| –8.56
+|-
+| align="left" colspan="2"| Abstentions
+| 348,578 || 43.19 || style="color:green;"| +8.56
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 807,170 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Més Esquerra|More Left]] results are compared to [[Veus Progressistes|Progressive Voices]] totals in the April 2019 election.}}}}
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 136,698 || 26.36 || style="color:green;"| +6.27
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of the Balearic Islands|EUIB]])
+| 92,477 || 17.84 || style="color:red;"| –7.57
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 90,340 || 17.42 || style="color:green;"| +2.85
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 87,352 || 16.85 || style="color:red;"| –18.23
+| '''1''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 58,567 || 11.30 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Veus Progressistes}}"|
+| align="left"| [[Veus Progressistes|Progressive Voices]] ([[Ara Eivissa|Ara]]–[[Més per Mallorca|Més]]–[[Republican Left of Catalonia|esquerra]])
+| 25,191 || 4.86 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Proposta per les Illes}}"|
+| align="left"| [[Proposta per les Illes|El Pi–Proposal for the Isles]] (El Pi)
+| 11,692 || 2.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 8,864 || 1.71 || style="color:green;"| +0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,197 || 0.23 || style="color:red;"| –0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Actúa}}"|
+| align="left"| [[Actúa|Act]] (PACT)
+| 796 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 686 || 0.13 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,647 || 0.90 || style="color:red;"| –0.01
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 518,507 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 518,507 || 98.93 || style="color:red;"| –0.08
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,594 || 1.07 || style="color:green;"| +0.08
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 524,101 || 65.37 || style="color:green;"| +4.64
+|-
+| align="left" colspan="2"| Abstentions
+| 277,620 || 34.63 || style="color:red;"| –4.64
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 801,721 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 163,045 || 35.08 || style="color:green;"| +6.02
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Units Podem Més}}"|
+| align="left"| [[Units Podem Més|United We Can–More]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of the Balearic Islands|EUIB]]–[[Més per Mallorca|Més]])<sup>1</sup>
+| 118,082 || 25.41 || style="color:red;"| –7.03
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 93,363 || 20.09 || style="color:green;"| +1.78
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 67,700 || 14.57 || style="color:red;"| –0.21
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Sovereignty for the Isles}}"|
+| align="left"| [[Sovereignty for the Isles]] (SI)
+| 7,418 || 1.60 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 7,266 || 1.56 || style="color:green;"| +0.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,644 || 0.35 || style="color:green;"| +0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 1,197 || 0.26 || style="color:red;"| –0.21
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 846 || 0.18 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,226 || 0.91 || style="color:green;"| +0.08
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 464,787 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 464,787 || 99.01 || style="color:red;"| –0.03
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,650 || 0.99 || style="color:green;"| +0.03
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 469,437 || 60.73 || style="color:red;"| –2.62
+|-
+| align="left" colspan="2"| Abstentions
+| 303,502 || 39.27 || style="color:green;"| +2.62
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 772,939 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Units Podem Més|United We Can–More]] results are compared to the combined totals of [[Podemos (Spanish political party)|We Can]], [[Més per Mallorca|More for the Balearic Islands]] and [[United Left of the Balearic Islands|United Left]]–[[Popular Unity (Spain)|Balearic Popular Unity]] in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 140,640 || 29.06 || style="color:red;"| –20.53
+| '''3''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos)
+| 111,628 || 23.07 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 88,635 || 18.31 || style="color:red;"| –10.56
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 71,551 || 14.78 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Més per Mallorca}}"|
+| align="left"| [[Més per Mallorca|More for the Balearic Islands]] (Més)<sup>1</sup>
+| 33,877 || 7.00 || style="color:red;"| –0.17
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Proposta per les Illes}}"|
+| align="left"| [[Proposta per les Illes|El Pi–Proposal for the Isles]] (El Pi)
+| 12,910 || 2.67 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Popular Unity (Spain)}}"|
+| align="left"| [[United Left of the Balearic Islands|United Left]]–[[Popular Unity (Spain)|Balearic Popular Unity]] (IU–UPB)
+| 11,451 || 2.37 || style="color:red;"| –2.57
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 5,114 || 1.06 || style="color:green;"| +0.23
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 2,276 || 0.47 || style="color:red;"| –3.76
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,177 || 0.24 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 714 || 0.15 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,997 || 0.83 || style="color:red;"| –0.98
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 483,970 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 483,970 || 99.04 || style="color:green;"| +0.66
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,696 || 0.96 || style="color:red;"| –0.66
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 488,666 || 63.35 || style="color:green;"| +2.39
+|-
+| align="left" colspan="2"| Abstentions
+| 282,715 || 36.65 || style="color:red;"| –2.39
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 771,381 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Més per Mallorca|More for the Balearic Islands]] results are compared to [[PSM–Nationalist Agreement|PSM–Initiative Greens–Agreement]]–[[Equo]] totals in the 2011 election.}}}}
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 217,327 || 49.59 || style="color:green;"| +5.62
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 126,512 || 28.87 || style="color:red;"| –15.36
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|PSM–Nationalist Agreement}}"|
+| align="left"| [[PSM–Nationalist Agreement|PSM]]–[[IniciativaVerds|Initiative Greens]]–[[Entesa per Mallorca|Agreement]]–[[Equo]] (PSM–IV–ExM–eQuo)
+| 31,417 || 7.17 || style="color:green;"| +1.80
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left of the Balearic Islands}}"|
+| align="left"| [[United Left of the Balearic Islands]]: [[Plural Left (Spain, 2011)|Plural Left]] (EUIB)
+| 21,668 || 4.94 || style="color:green;"| +2.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 18,525 || 4.23 || style="color:green;"| +3.57
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia|Republican Left]] (esquerra)
+| 4,681 || 1.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 4,271 || 0.97 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 3,641 || 0.83 || style="color:green;"| +0.58
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,093 || 0.25 || style="color:green;"| +0.16
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 746 || 0.17 || style="color:green;"| +0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 450 || 0.10 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 7,941 || 1.81 || style="color:green;"| +0.54
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 438,272 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 438,272 || 98.38 || style="color:red;"| –0.77
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,216 || 1.62 || style="color:green;"| +0.77
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 445,488 || 60.96 || style="color:red;"| –6.61
+|-
+| align="left" colspan="2"| Abstentions
+| 285,252 || 39.04 || style="color:green;"| +6.61
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 730,740 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 209,451 || 44.23 || style="color:green;"| +4.75
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 208,246 || 43.97 || style="color:red;"| –1.92
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Unity for the Isles}}"|
+| align="left"| [[Unity for the Isles]] (UIB)<sup>1</sup>
+| 25,454 || 5.37 || ''[[n/a]]''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|United Left of the Balearic Islands}}"|
+| align="left"| [[United Left of the Balearic Islands|United Left]]–[[Confederation of the Greens|The Greens]] (EU–EV)<sup>1</sup>
+| 13,447 || 2.84 || ''n/a''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 3,107 || 0.66 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 2,098 || 0.44 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 1,173 || 0.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 1,010 || 0.21 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 723 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 425 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 415 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Islander Party of the Balearic Islands}}"|
+| align="left"| Islander Party of the Balearic Islands (PIIB)
+| 360 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 334 || 0.07 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 284 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 250 || 0.05 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 206 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers for Democracy Coalition}}"|
+| align="left"| Workers for Democracy Coalition (TD)
+| 159 || 0.03 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 158 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Balearic Alliance}}"|
+| align="left"| Balearic Alliance (ABA)
+| 145 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 112 || 0.02 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,026 || 1.27 || style="color:red;"| –0.66
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 473,583 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 473,583 || 99.15 || style="color:red;"| –0.14
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,079 || 0.85 || style="color:green;"| +0.14
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 477,662 || 67.57 || style="color:red;"| –1.27
+|-
+| align="left" colspan="2"| Abstentions
+| 229,276 || 32.43 || style="color:green;"| +1.27
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 706,938 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> Within the [[Progressives for the Balearic Islands]] alliance in the 2004 election.}}}}
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 215,737 || 45.89 || style="color:red;"| –7.98
+| '''4''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 185,623 || 39.48 || style="color:green;"| +10.20
+| '''4''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Progressives for the Balearic Islands}}"|
+| align="left"| [[Progressives for the Balearic Islands]] ([[PSM–Nationalist Agreement|PSM–EN]], [[United Left of the Balearic Islands|EU]], [[Confederation of the Greens|EV]], [[Republican Left of Catalonia|ER]])<sup>1</sup>
+| 40,289 || 8.57 || style="color:red;"| –4.07
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Majorcan Union}}"|
+| align="left"| [[Majorcan Union]] (UM)
+| 10,558 || 2.25 || style="color:green;"| +0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Green Group (Spain)}}"|
+| align="left"| European Green Group (GVE)
+| 2,662 || 0.57 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 1,588 || 0.34 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Independent Social Group}}"|
+| align="left"| Independent Social Group (ASI)
+| 1,237 || 0.26 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 825 || 0.18 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union of Centrists of Menorca}}"|
+| align="left"| Union of Centrists of Menorca (UCM)
+| 751 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Balearic People's Union}}"|
+| align="left"| [[Balearic People's Union]] (UPB)
+| 411 || 0.09 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers for Democracy Coalition}}"|
+| align="left"| Workers for Democracy Coalition (TD)
+| 407 || 0.09 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)<sup>2</sup>
+| 325 || 0.07 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 272 || 0.06 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 227 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Social Movement}}"|
+| align="left"| [[Republican Social Movement]] (MSR)
+| 134 || 0.03 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 9,073 || 1.93 || style="color:green;"| +0.44
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 470,119 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 470,119 || 99.29 || style="color:red;"| –0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,362 || 0.71 || style="color:green;"| +0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 473,481 || 68.84 || style="color:green;"| +7.41
+|-
+| align="left" colspan="2"| Abstentions
+| 214,353 || 31.16 || style="color:red;"| –7.41
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 652,009 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Progressives for the Balearic Islands]] results are compared to the combined totals of [[PSM–Nationalist Agreement|Socialist Party of Mallorca–Nationalist Agreement]], [[United Left (Spain)|United Left of the Balearic Islands]], [[Confederation of the Greens|The Greens of the Balearic Islands]] and [[Republican Left of Catalonia]] in the 2000 election.
+| <sup>2</sup> [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] results are compared to [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] totals in the 2000 election.}}}}
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in the Balearic Islands
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 214,348 || 53.87 || style="color:green;"| +7.46
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[Democratic Party of the New Left|Progressives]] (PSOE–p)
+| 116,515 || 29.28 || style="color:red;"| –6.67
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|PSM–Nationalist Agreement}}"|
+| align="left"| [[PSM–Nationalist Agreement]] (PSM–EN)
+| 23,482 || 5.90 || style="color:green;"| +0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left of the Balearic Islands}}"|
+| align="left"| [[United Left of the Balearic Islands]] (EU)
+| 15,928 || 4.00 || style="color:red;"| –3.69
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of the Balearic Islands]] (EVIB)
+| 9,556 || 2.40 || style="color:green;"| +0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Majorcan Union}}"|
+| align="left"| [[Majorcan Union|Majorcan Union–Independents of Menorca]] (UM–INME)
+| 8,372 || 2.10 || style="color:green;"| +0.49
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 1,340 || 0.34 || style="color:red;"| –0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Balearic People's Union}}"|
+| align="left"| [[Balearic People's Union]] (UPB)
+| 524 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers for Democracy Coalition}}"|
+| align="left"| Workers for Democracy Coalition (TD)
+| 423 || 0.11 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union–Democratic and Social Centre]] (UC–CDS)
+| 341 || 0.09 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Balearic Islands Renewal Party}}"|
+| align="left"| Balearic Islands Renewal Party (PRIB)
+| 334 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000 Platform]] (ES2000)
+| 221 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 220 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] (FEI–FE 2000)
+| 182 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Estat Català}}"|
+| align="left"| [[Estat Català|Catalan State]] (EC)
+| 169 || 0.04 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 5,943 || 1.49 || style="color:green;"| +0.49
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 397,898 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 397,898 || 99.34 || style="color:red;"| –0.08
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,661 || 0.66 || style="color:green;"| +0.08
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 400,559 || 61.43 || style="color:red;"| –10.20
+|-
+| align="left" colspan="2"| Abstentions
+| 251,450 || 38.57 || style="color:green;"| +10.20
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 652,009 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 194,859 || 45.13 || style="color:red;"| –1.28
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 155,244 || 35.95 || style="color:green;"| +1.98
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left of the Balearic Islands}}"|
+| align="left"| [[United Left of the Balearic Islands]] (IU)
+| 33,224 || 7.69 || style="color:green;"| +1.73
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Nationalist Left of the Balearic Islands Federation}}"|
+| align="left"| [[Nationalist Left of the Balearic Islands Federation|Nationalists of the Balearic Islands]] (PSM–ENE)
+| 24,644 || 5.71 || style="color:green;"| +0.83
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of the Balearic Islands]] (EVIB)
+| 9,539 || 2.21 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Majorcan Union}}"|
+| align="left"| [[Majorcan Union]] (UM)
+| 6,943 || 1.61 || style="color:red;"| –0.83
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 1,802 || 0.42 || style="color:red;"| –0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union]] (UC)
+| 449 || 0.10 || style="color:red;"| –1.75
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Coalition (Spain, 1996)}}"|
+| align="left"| [[Republican Coalition (Spain, 1996)|Republican Coalition]] (CR)<sup>1</sup>
+| 384 || 0.09 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Balearic Alliance}}"|
+| align="left"| Balearic Alliance (ABA)
+| 379 || 0.09 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,318 || 1.00 || style="color:green;"| +0.16
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 431,785 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 431,785 || 99.42 || style="color:red;"| –0.02
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,503 || 0.58 || style="color:green;"| +0.02
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 434,288 || 71.63 || style="color:red;"| –0.93
+|-
+| align="left" colspan="2"| Abstentions
+| 172,041 || 28.31 || style="color:green;"| +0.93
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 606,329 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Republican Coalition (Spain, 1996)|Republican Coalition]] results are compared to [[Coalition for a New Socialist Party]] totals in the 1993 election.}}}}
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 191,461 || 46.41 || style="color:green;"| +5.75
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 140,145 || 33.97 || style="color:red;"| –0.51
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left of the Islands]] (IU)
+| 24,574 || 5.96 || style="color:green;"| +0.87
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Nationalist Left of the Balearic Islands Federation}}"|
+| align="left"| [[Nationalist Left of the Balearic Islands Federation|Nationalists of the Balearic Islands]] (PSM–ENE)
+| 20,118 || 4.88 || style="color:green;"| +2.56
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Majorcan Union}}"|
+| align="left"| [[Majorcan Union|Mallorcan, Menorcan and Pityusic Union]] (UMMP)
+| 10,053 || 2.44 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of the Balearic Islands]] (EVIB)<sup>1</sup>
+| 8,971 || 2.17 || style="color:red;"| –0.37
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 7,648 || 1.85 || style="color:red;"| –7.34
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 2,848 || 0.69 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]]–[[European Democratic Alliance]] (ARM–ADE)
+| 1,268 || 0.31 || style="color:red;"| –2.22
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 550 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Spanish Balearic Alternative (ABE)
+| 416 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party]] (POR)
+| 369 || 0.09 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for a New Socialist Party}}"|
+| align="left"| [[Coalition for a New Socialist Party]] (CNPS)<sup>2</sup>
+| 357 || 0.09 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Radical Balearic Party (PRB)
+| 282 || 0.07 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,485 || 0.84 || style="color:red;"| –0.02
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 412,545 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 412,545 || 99.44 || style="color:green;"| +0.61
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,316 || 0.56 || style="color:red;"| –0.61
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 414,861 || 72.56 || style="color:green;"| +9.02
+|-
+| align="left" colspan="2"| Abstentions
+| 156,851 || 27.44 || style="color:red;"| –9.02
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 571,712 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Confederation of the Greens|The Greens of the Balearic Islands]] results are compared to [[Green List (Spain)|The Greens–Green List]] totals in the 1989 election.
+| <sup>2</sup> [[Coalition for a New Socialist Party]] results are compared to [[Alliance for the Republic (Spain)|Alliance for the Republic]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 140,163 || 40.66 || style="color:green;"| +6.35
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 118,833 || 34.48 || style="color:red;"| –5.80
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 31,671 || 9.19 || style="color:red;"| –2.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 17,555 || 5.09 || style="color:green;"| +2.76
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Green List (Spain)}}"|
+| align="left"| [[Green List (Spain)|The Greens–Green List]] (EV–LV)
+| 8,762 || 2.54 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 8,709 || 2.53 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Nationalist Left of the Balearic Islands Federation}}"|
+| align="left"| [[Nationalist Left of the Balearic Islands Federation|Nationalist Left]] (PSM–ENE)
+| 7,989 || 2.32 || style="color:green;"| +0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Balearic Union (UB)
+| 2,883 || 0.84 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,621 || 0.47 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,050 || 0.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Party of Spain–Communist Unity}}"|
+| align="left"| [[Workers' Party of Spain–Communist Unity]] (PTE–UC)<sup>2</sup>
+| 772 || 0.22 || style="color:red;"| –0.28
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 541 || 0.16 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party of Spain]] (PORE)
+| 431 || 0.13 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Balearic Radical Party (PRB)
+| 398 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alliance for the Republic (Spain)}}"|
+| align="left"| [[Alliance for the Republic (Spain)|Alliance for the Republic]] (AxR)<sup>3</sup>
+| 327 || 0.09 || style="color:red;"| –0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party of Catalonia}}"|
+| align="left"| Social Democratic Coalition (CSD)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,976 || 0.86 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 344,681 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 344,681 || 98.83 || style="color:green;"| +1.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,098 || 1.17 || style="color:red;"| –1.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 348,779 || 63.54 || style="color:red;"| –2.48
+|-
+| align="left" colspan="2"| Abstentions
+| 200,160 || 36.46 || style="color:green;"| +2.48
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 548,939 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.
+| <sup>2</sup> [[Workers' Party of Spain–Communist Unity]] results are compared to [[Communists' Unity Board]] totals in the 1986 election.
+| <sup>3</sup> [[Alliance for the Republic (Spain)|Alliance for the Republic]] results are compared to [[Internationalist Socialist Workers' Party]] totals in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 137,363 || 40.28 || style="color:red;"| –0.17
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 117,007 || 34.31 || style="color:red;"| –3.40
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 38,510 || 11.29 || style="color:green;"| +6.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Reformist Party}}"|
+| align="left"| [[Democratic Reformist Party]] (PRD)
+| 24,379 || 7.15 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)<sup>2</sup>
+| 7,942 || 2.33 || style="color:green;"| +0.66
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of Mallorca}}"|
+| align="left"| [[Socialist Party of Mallorca|Socialist Party of Mallorca–Nationalist Left]] (PSM–EN)
+| 7,539 || 2.21 || style="color:red;"| –0.21
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communists' Unity Board}}"|
+| align="left"| [[Communists' Unity Board]] (MUC)
+| 1,713 || 0.50 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 1,105 || 0.32 || style="color:green;"| +0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 1,062 || 0.31 || style="color:green;"| +0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Popular Unity}}"|
+| align="left"| [[Republican Popular Unity]] (UPR)<sup>3</sup>
+| 800 || 0.23 || style="color:green;"| +0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party of Spain]] (PORE)
+| 601 || 0.18 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 583 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,452 || 0.72 || style="color:green;"| +0.12
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 341,056 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 341,056 || 97.82 || style="color:green;"| +2.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,592 || 2.18 || style="color:red;"| –2.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 348,648 || 66.02 || style="color:red;"| –13.72
+|-
+| align="left" colspan="2"| Abstentions
+| 179,474 || 33.98 || style="color:green;"| +13.72
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 528,122 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[People's Alliance–People's Democratic Party]] totals in the 1982 election.
+| <sup>2</sup> [[United Left (Spain)|United Left]] results are compared to [[Communist Party of Spain]] totals in the 1982 election.
+| <sup>3</sup> [[Republican Popular Unity]] results are compared to [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 144,232 || 40.45 || style="color:green;"| +11.07
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Alliance (Spain)}}"|
+| align="left"| [[People's Alliance–People's Democratic Party]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]])<sup>1</sup>
+| 134,444 || 37.71 || style="color:green;"| +28.54
+| '''3''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 37,148 || 10.42 || style="color:red;"| –38.50
+| 0 || style="color:red;"| –4
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 18,722 || 5.25 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Socialist Party of Mallorca}}"|
+| align="left"| [[Socialist Party of Mallorca|Socialist Party of Mallorca–Nationalists of the Islands]] (PSM)
+| 8,633 || 2.42 || style="color:red;"| –0.92
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 5,962 || 1.67 || style="color:red;"| –3.24
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,716 || 0.48 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Communist Workers' Party}}"|
+| align="left"| [[Spanish Communist Workers' Party (1973)|Spanish Communist Workers' Party]] (PCOE)
+| 1,178 || 0.33 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>2</sup>
+| 879 || 0.25 || style="color:red;"| –0.80
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 518 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Solidarity}}"|
+| align="left"| [[Spanish Solidarity]] (SE)
+| 509 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))
+| 450 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Mallorcan Left (EM)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)
+| 0 || 0.00 || style="color:red;"| –0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,148 || 0.60 || style="color:green;"| +0.22
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 356,539 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 356,539 || 95.76 || style="color:green;"| +0.37
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,791 || 4.24 || style="color:red;"| –0.37
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 372,330 || 79.74 || style="color:green;"| +10.09
+|-
+| align="left" colspan="2"| Abstentions
+| 94,579 || 20.26 || style="color:red;"| –10.09
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 466,909 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Alliance–People's Democratic Party]] results are compared to [[Democratic Coalition (Spain)|Democratic Coalition]] totals in the 1979 election.
+| <sup>2</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 146,927 || 48.92 || style="color:red;"| –2.97
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)<sup>1</sup>
+| 88,232 || 29.38 || style="color:green;"| +0.89
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Coalition (Spain)}}"|
+| align="left"| [[Democratic Coalition (Spain)|Democratic Coalition]] (CD)<sup>2</sup>
+| 27,554 || 9.17 || style="color:green;"| +0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 14,757 || 4.91 || style="color:green;"| +0.45
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Islands}}"|
+| align="left"| [[Socialist Party of the Islands|Socialists of Mallorca and Menorca]] (SMiM)
+| 10,022 || 3.34 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)<sup>3</sup>
+| 3,165 || 1.05 || style="color:green;"| +0.86
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Labour of Spain}}"|
+| align="left"| [[Party of Labour of Spain]] (PTE)
+| 1,793 || 0.60 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Communist Party (Spain)}}"|
+| align="left"| [[Workers' Communist Party (Spain)|Workers' Communist Party]] (PCT)
+| 1,544 || 0.51 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 1,257 || 0.42 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]]–[[Organization of Communist Left]] (MC–OIC)
+| 1,179 || 0.39 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)<sup>4</sup>
+| 1,070 || 0.36 || style="color:green;"| +0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)
+| 893 || 0.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union for the Freedom of Speech (ULE)
+| 804 || 0.27 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,134 || 0.38 || style="color:red;"| –0.04
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 300,331 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 300,331 || 95.39 || style="color:red;"| –2.62
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 14,519 || 4.61 || style="color:green;"| +2.62
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 314,850 || 69.65 || style="color:red;"| –9.18
+|-
+| align="left" colspan="2"| Abstentions
+| 137,211 || 30.35 || style="color:green;"| +9.18
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 452,061 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Spanish Socialist Workers' Party]] results are compared to the combined totals of Spanish Socialist Workers' Party and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Democratic Coalition (Spain)|Democratic Coalition]] results are compared to [[People's Alliance (Spain)|People's Alliance]] totals in the 1977 election.
+| <sup>3</sup> [[National Union (Spain)|National Union]] results are compared to José Antonio Circles totals in the 1977 election.
+| <sup>4</sup> [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] are compared to Workers' Electoral Group totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in the Balearics
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 163,536 || 51.89 || ''[[n/a]]''
+| '''4''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 73,554 || 23.34 || ''n/a''
+| '''2''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Alliance (Spain)}}"|
+| align="left"| [[People's Alliance (Spain)|People's Alliance]] (AP)
+| 28,472 || 9.03 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 16,244 || 5.15 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 14,046 || 4.46 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Balearic Autonomist Union}}"|
+| align="left"| Balearic Autonomist Union (UAB)
+| 11,914 || 3.78 || ''n/a''
+| 0 || ''n/a''
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Federation of Christian Democracy}}"|
+| align="left"| [[Federation of Christian Democracy|Democratic Union of the Balearic Islands]] (UDIB)
+| 2,946 || 0.93 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Social Reform}}"|
+| align="left"| [[Spanish Social Reform]] (RSE)
+| 1,067 || 0.34 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Left Front (Spain)}}"|
+| align="left"| [[Democratic Left Front (Spain)|Democratic Left Front]] (FDI)
+| 775 || 0.25 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Electoral Group]] (AET)
+| 669 || 0.21 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|José Antonio Circles}}"|
+| align="left"| José Antonio Circles (CJA)
+| 613 || 0.19 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,311 || 0.42 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 315,147 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 315,147 || 98.01 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,405 || 1.99 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 321,552 || 78.83 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 86,374 || 21.17 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 407,899 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Congress of Deputies constituencies in Spain}}
+
+{{Coord|39|30|N|3|00|W|display=title}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Politics of the Balearic Islands]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]

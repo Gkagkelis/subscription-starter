@@ -77,7 +77,7 @@ def main():
         # --- υπόλοιπες ερωτήσεις από κατανομές τεκμηρίωσης (ανεξάρτητες κληρώσεις, όπως ο EGPS)
         for q in Q:
             qid = q['id']
-            if qid in a or qid not in ev or ev[qid].get('class') == 'NA':
+            if qid in a or qid not in ev or ev[qid].get('cls') == 'NA':
                 continue
             if qid in ('E8', 'E10') and not voted_party:
                 a[qid] = 'SKIPPED'
@@ -88,7 +88,10 @@ def main():
             e = ev[qid]
             t = q['type']
             if t in ('single', 'open', 'scale'):
-                d = dict(e['dist'])
+                if e.get('conditional_on') == 'E7':
+                    d = dict(e['cond'].get(a['E7']) or e['cond']['Δεν έχω αποφασίσει'])
+                else:
+                    d = dict(e['dist'])
                 if qid == 'E9' and a['E7'] in d:
                     d.pop(a['E7'])  # δεύτερη επιλογή ≠ πρώτη
                 a[qid] = draw(rng, norm(d))
@@ -106,6 +109,9 @@ def main():
         for k in row:
             if k not in cols and k not in extra and k != 'label':
                 extra.append(k)
+    for q in Q:
+        if ev.get(q['id'], {}).get('cls') == 'NA' and q['id'] not in extra:
+            extra.append(q['id'])
     order = cols + sorted(extra, key=lambda k: (int(k.split('|')[0][1:]), k)) + ['label']
     p = os.path.join(ROOT, 'run', 'respondents_1000.csv')
     with open(p, 'w', newline='', encoding='utf-8') as f:

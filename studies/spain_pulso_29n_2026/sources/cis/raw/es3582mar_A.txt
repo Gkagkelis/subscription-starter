@@ -1,0 +1,1558 @@
+BARÓMETRO DE OCTUBRE 2026
+
+AVANCE DE RESULTADOS
+
+Estudio nº 3582
+Octubre 2026
+BARÓMETRO DE OCTUBRE 2026
+
+AVANCE DE RESULTADOS
+FICHA TÉCNICA
+
+Estudio nº 3582
+Octubre 2026
+                                                          ESTUDIO CIS Nº 3582
+                                                 BARÓMETRO DE OCTUBRE 2026
+                                                             FICHA TÉCNICA
+
+
+Ámbito:
+Nacional.
+
+Universo:
+Población española de ambos sexos de 18 años y más.
+
+Tamaño de la muestra:
+Diseñada:            5.000 entrevistas.
+Realizada:           5.025 entrevistas.
+
+Afijación:
+No proporcional.
+
+Partiendo de una distribución proporcional por comunidades autónomas, se ajusta de forma que todas ellas
+alcancen un mínimo de 125 entrevistas, excepto las ciudades autónomas de Ceuta y Melilla que se fija un total de
+20 entrevistas en cada una de ellas.
+
+Ponderación:
+Para tratar la muestra en su conjunto es necesario aplicar coeficientes de ponderación (PESO)1. Los valores medios
+de estos coeficientes se adjuntan al final de esta ficha técnica.
+
+Para la estimación a nivel de cada autonomía, en el fichero de microdatos se incluye la ponderación para cada una
+de ellas (variable PESOCCAA).
+
+Puntos de muestreo:
+1.370 municipios y 50 provincias.
+
+Procedimiento de muestreo:
+Se ha procedido a la selección aleatoria de teléfonos fijos y móviles con un porcentaje del 14,3% y del 85,7%,
+respectivamente. La selección de las personas se ha llevado a cabo mediante la aplicación de cuotas de sexo y
+edad.
+
+Los estratos se han formado por el cruce de las 17 comunidades autónomas y las dos ciudades autónomas con el
+tamaño de hábitat, dividido en 7 categorías: menor o igual a 2.000 habitantes; de 2.001 a 10.000; de 10.001 a
+50.000; de 50.001 a 100.000; de 100.001 a 400.000; de 400.001 a 1.000.000; y más de 1.000.000 de habitantes.
+
+Los cuestionarios se han aplicado mediante entrevista telefónica asistida por ordenador (CATI).
+
+Error muestral:
+Para un nivel de confianza del 95,5% (dos sigmas) y P = Q, el error de muestreo es de ±1,4% para el conjunto de
+la muestra, en el supuesto de muestreo aleatorio simple.
+
+Fecha de realización:
+Del 1 al 6 de octubre de 2026.
+
+1 Para más información sobre la ponderación pueden consultar en: -https://www.cis.es/es/estudios/metodologia/muestra-y-ponderacion
+         Muestra diseñada, realizada, coeficientes de ponderación y error (%)
+
+                                           Muestra
+Código     Comunidad autónoma             Diseñada   Realizada   Ponderación   Error (%)
+01         Andalucía                          856         833        1,1623         3,5
+02         Aragón                             131         126        1,2758         8,9
+03         Asturias (Principado de)           125         126        0,9761         8,9
+04         Balears (Illes)                    125         123        0,9043         9,0
+05         Canarias                           219         219        1,1339         6,8
+06         Cantabria                          125         127        0,4809         8,9
+07         Castilla-La Mancha                 208         207        1,2799         7,0
+08         Castilla y León                    254         242        1,0898         6,4
+09         Cataluña                           731         760        1,0292         3,6
+10         Comunitat Valenciana               487         510        1,0521         4,4
+11         Extremadura                        125         124        1,0324         9,0
+12         Galicia                            294         299        0,9982         5,8
+13         Madrid (Comunidad de)              659         672        0,8905         3,9
+14         Murcia (Región de)                 143         145        1,0962         8,3
+15         Navarra (Comunidad Foral de)       125         123        0,4994         9,0
+16         País Vasco                         228         237        0,8851         6,5
+17         La Rioja                           125         114        0,2870         9,4
+18         Ceuta (Ciudad autónoma de)          20          18        0,5874        23,6
+19         Melilla (Ciudad autónoma de)        20          20        0,3360        22,4
+           Total                             5.000      5.025                       1,4
+BARÓMETRO DE OCTUBRE 2026
+
+AVANCE DE RESULTADOS
+DISTRIBUCIONES MARGINALES
+
+Estudio nº 3582
+Octubre 2026
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                  Octubre 2026
+
+
+
+
+NOTAS:
+A. Los/as entrevistadores/as no ofrecen las opciones de respuesta "NO LEER", pero las registran cuando son
+mencionadas espontáneamente por las personas entrevistadas.
+B. Las categorías de respuesta que muestran porcentaje 0,0 han recibido al menos una mención en la encuesta pero,
+debido a la presentación de resultados con 1 solo decimal y al redondeo, no llega a visualizarse el valor real. Si las
+categorías no han sido respondidas por ninguna persona entrevistada, en los resultados se indica con un guion ‘-‘.
+C. En las preguntas P13R y P14R los ítems cuyas menciones no alcanzan el 0,2% de las respuestas se han incluido en
+la categoría “Otras respuestas”.
+D. En la pregunta P15R se han incorporado los/as líderes cuyas menciones representan el 0,3% o más de las
+respuestas de las personas entrevistadas.
+E. La pregunta P15Ra recoge las mismas menciones que la P15R pero recalculando sus porcentajes sobre la población
+que menciona un/a presidente o presidenta concreto/a, es decir, eliminando de la base de cálculo las opciones de
+respuesta "Ninguno/a de ellos/as", “N.S.” y “N.C.”.
+F. En las preguntas P17R y P18R se han incorporado los partidos con representación parlamentaria nacional y los
+partidos cuyas menciones alcanzan el 0,3%. El resto han sido incluidos en la categoría "Otro partido".
+G. En las preguntas P17R y P18R la opción "Sumar" incluye las menciones a Frente Amplio, Movimiento Sumar,
+Izquierda Unida (Esquerda Unida, ICV (Iniciativa per Catalunya-Verds)), Compromís, Más País, Catalunya en Comú,
+CHA, Més per Mallorca, Més per Menorca, Drago Verdes Canarias, Más Madrid, Por Andalucía, Verdes-Equo; en Aragón
+la opción “Existe” recoge las menciones a Teruel Existe y España Vaciada; en la provincia de Burgos las menciones a
+España Vaciada se incluyen en “Partido Castellano-Tierra Comunera”; y en Soria la opción “Soria Ya” incluye las
+menciones a Soria Ya y España Vaciada. A principios de diciembre de 2023 Podemos se escinde de la coalición Sumar,
+por ello se presentan sus resultados desglosados junto con las menciones a Unidas Podemos y En Común-Unidas
+Podemos. La variable VOTO+SIMPATÍA (P19a) sigue el mismo criterio.
+H. En las preguntas P19R y P26R aquellos partidos cuyas menciones no alcanzan el 0,3% han sido incluidos en la
+categoría "Otro partido".
+I. La pregunta P19aR recoge las mismas menciones que la P19a pero recalculando sus porcentajes sobre la población
+que menciona un partido concreto, es decir, eliminando de la base de cálculo las opciones de respuesta “En blanco”,
+“Voto nulo”, "Ninguno", “N.S.” y “N.C.”.
+J. La pregunta P26Ra recoge las mismas menciones que la P26R pero recalculando sus porcentajes sobre la población
+que menciona un partido concreto, es decir, eliminando de la base de cálculo las opciones de respuesta "Ninguno",
+“N.S.” y “N.C.”.
+K. En la P29R aquellos partidos cuyas menciones no alcanzan el 0,3% han sido incluidos en la categoría "Otro partido".
+L. Se ha abierto la clave “Coalición de izquierdas” en abril de 2026 para recoger las respuestas que hacen referencia a la
+inclinación del voto hacia la iniciativa de Gabriel Rufián de estudiar una posible confluencia de partidos de izquierda en
+las próximas elecciones generales, en un formato por determinar.
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                    Octubre 2026
+
+Pregunta A1
+Sexo:
+    Hombre                           48,3
+    Mujer                            51,7
+    (N)                           (5.025)
+
+Pregunta A2
+¿Qué edad tiene Ud.?
+    De 18 a 24 años                   8,4
+    De 25 a 34 años                  12,1
+    De 35 a 44 años                  15,1
+    De 45 a 54 años                  19,7
+    De 55 a 64 años                  17,9
+    De 65 a 74 años                  13,3
+    75 y más años                    13,5
+    (N)                           (5.025)
+
+Pregunta 0a
+En primer lugar quisiera preguntarle si tiene Ud....
+    La nacionalidad española                   96,9
+    La nacionalidad española y otra             3,1
+    (N)                                     (5.025)
+
+Pregunta 0b
+¿Y tiene Ud. la nacionalidad española desde que nació o la ha adquirido con posterioridad?
+    Desde que nació                             95,7
+    La ha adquirido con posterioridad            4,2
+    N.C.                                         0,1
+    (N)                                      (5.025)
+
+Pregunta 0c
+¿En qué país ha nacido Ud.?
+    En España                        94,6
+    En otro país                      5,4
+    N.C.                              0,0
+    (N)                           (5.025)
+
+
+
+
+                                                                                                   Pág 1
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                      Octubre 2026
+
+                                   SOLO A QUIENES HAN NACIDO FUERA DE ESPAÑA
+                                                    (2 en P0c)
+                                                     (N=272)
+
+Pregunta 0d
+¿Cuál?
+   Colombia                     10,1
+   Ecuador                       9,9
+   Venezuela                     9,3
+   Perú                          8,0
+   Francia                       6,5
+   Argentina                     6,5
+   Honduras                      5,6
+   Alemania                      5,2
+   Uruguay                       5,0
+   República Dominicana          4,4
+   Chile                         3,3
+   Marruecos                     3,1
+   Suiza                         3,0
+   Cuba                          2,4
+   El Salvador                   2,0
+   Bolivia                       1,8
+   Brasil                        1,6
+   México                        1,6
+   Bélgica                       1,4
+   Rumanía                       1,2
+   Andorra                       1,1
+   Italia                        1,1
+   China                         0,7
+   Rusia                         0,7
+   Panamá                        0,6
+   Suecia                        0,4
+   Guinea Ecuatorial             0,4
+   Guatemala                     0,4
+   Estados Unidos de América     0,3
+   Bulgaria                      0,3
+   Bangladés                     0,2
+   Georgia                       0,2
+   Reino Unido                   0,2
+   Polonia                       0,2
+   Argelia                       0,2
+   Angola                        0,2
+   Portugal                      0,2
+   Filipinas                     0,2
+   Etiopía                       0,1
+   Liberia                       0,1
+   Costa de Marfil               0,1
+   (N)                         (272)
+
+
+
+
+                                                                                     Pág 2
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                             Octubre 2026
+
+Pregunta 1
+¿Ha oído hablar del caso del desahucio de Maricarmen?
+   Sí, con bastante detalle                         54,1
+   Sí, pero solo de forma general                   34,8
+   Me suena, pero sé muy poco                        9,1
+   No lo conozco                                     1,5
+   N.S.                                              0,1
+   N.C.                                              0,3
+   (N)                                           (5.025)
+
+
+                                              SOLO A QUIENES HAN OÍDO HABLAR DEL CASO DE MARICARMEN
+                                                                   (1, 2 o 3 en P1)
+                                                                      (N=4.925)
+
+Pregunta 2
+¿Qué importancia tiene para Ud. un caso como el del desahucio de Maricarmen?
+   Mucha                                 46,4
+   Bastante                              28,7
+   (NO LEER) Regular                      0,9
+   Poca                                  13,3
+   Ninguna                                9,4
+   N.S.                                   1,0
+   N.C.                                   0,3
+   (N)                                (4.925)
+
+
+                                              SOLO A QUIENES HAN OÍDO HABLAR DEL CASO DE MARICARMEN
+                                                                   (1, 2 o 3 en P1)
+                                                                      (N=4.925)
+
+Pregunta 3
+¿Qué aspecto cree que debería tener más importancia en situaciones como esta?
+   El cumplimiento de la ley y los contratos                  32,7
+   La protección de personas vulnerables                      57,1
+   (NO LEER) Ambos por igual                                   7,1
+   (NO LEER) Ninguno de los anteriores                         1,0
+   N.S.                                                        1,4
+   N.C.                                                        0,6
+   (N)                                                     (4.925)
+
+Pregunta 4
+¿Sabe Ud. que el Gobierno aprobó el pasado martes 29 de septiembre dos decretos sobre vivienda?
+   Sí                                  80,4
+   No                                  17,7
+   N.S.                                 1,0
+   N.C.                                 0,8
+   (N)                              (5.025)
+
+
+
+
+                                                                                                            Pág 3
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                                                                   Octubre 2026
+
+                SOLO A QUIENES SABEN QUE EL GOBIERNO APROBÓ EL PASADO 29 DE SEPTIEMBRE DOS DECRETOS SOBRE VIVIENDA
+                                                             (1 en P4)
+                                                             (N=4.041)
+
+Pregunta 4a
+En general, ¿cómo valora Ud. esta medida?
+      Muy positivamente                                              13,6
+      Bastante positivamente                                         33,6
+      (NO LEER) Ni positiva ni negativamente                          3,2
+      Bastante negativamente                                         17,8
+      Muy negativamente                                              24,5
+      N.S.                                                            5,3
+      N.C.                                                            2,1
+      (N)                                                         (4.041)
+
+Pregunta 5
+¿Está Ud. a favor o en contra de las medidas aprobadas en los decretos?
+                                                                                                                         (NO LEER) Ni a
+                                                                                                   A favor   En contra     favor ni en    N.S.     N.C.      (N)
+                                                                                                                             contra
+Prohibición de los desahucios para hogares vulnerables hasta 2030                                     64,9       30,0             1,6        2,0      1,5    (5.025)
+Prórroga automática de hasta dos años de los contratos de alquiler que finalicen antes del 31 de      58,6       37,4             0,9        2,1      1,0    (5.025)
+diciembre de 2028
+Endurecimiento de las condiciones de los alquileres de temporada y por habitaciones                   64,0       31,6            1,0         2,3      1,0    (5.025)
+Prohibición temporal de compra de viviendas por determinados fondos buitre o grandes                  67,1       29,0            1,0         2,0      0,9    (5.025)
+inversores especulativos hasta 2028
+Mayores recargos en el IBI a viviendas vacías y viviendas turísticas                                  59,0       36,2            1,1         2,3      1,3    (5.025)
+Rebajas de impuestos a propietarios/as que bajen o congelen el alquiler                               81,4       14,9            1,1         2,0      0,6    (5.025)
+Rebajas de impuestos a los/as inquilinos/as                                                           81,4       13,3            1,3         2,4      1,6    (5.025)
+Impuesto generalizado del 10% a los pisos turísticos                                                  75,1       20,7            0,6         2,5      1,0    (5.025)
+La prórroga automática de los alquileres y que estos sean indefinidos                                 43,0       52,1            1,2         2,8      0,9    (5.025)
+Línea de crédito de 50.000 euros del ICO sin intereses ni comisiones para la compra de la             87,9        8,9            0,5         2,1      0,5    (5.025)
+primera vivienda
+IVA rebajado al 4% en la construcción de vivienda protegida                                           95,1         3,5           0,3         0,8      0,3    (5.025)
+
+Pregunta 6a
+Por lo que Ud. sabe, ¿cuál es la administración que actualmente tiene mayores competencias en el tema de la vivienda, el
+Estado, las comunidades autónomas o los ayuntamientos?
+      El Estado                                        35,0
+      Las CC.AA.                                       40,7
+      Los ayuntamientos                                10,2
+      (NO LEER) Todas por igual                         3,0
+      N.S.                                             10,5
+      N.C.                                              0,6
+      (N)                                           (5.025)
+
+Pregunta 6b
+Y en su opinión, ¿cuál es la administración que debería tener mayores competencias para mejorar el acceso a la vivienda,
+el Estado, las comunidades autónomas o los ayuntamientos?
+      El Estado                                        48,1
+      Las CC.AA.                                       23,9
+      Los ayuntamientos                                21,8
+      (NO LEER) Todas por igual                         3,2
+      (NO LEER) Ninguna                                 0,1
+      N.S.                                              2,3
+      N.C.                                              0,6
+      (N)                                           (5.025)
+
+
+                                                                                                                                                                       Pág 4
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                              Octubre 2026
+
+Pregunta 7
+En lo referente a la política de vivienda en estos momentos, ¿cree Ud. que lo más importante que habría que priorizar
+es…?
+   El derecho a la vivienda como un derecho constitucional             82,3
+   La vivienda como bien de mercado                                    11,5
+   (NO LEER) Las dos por igual                                          2,0
+   N.S.                                                                 2,4
+   N.C.                                                                 1,8
+   (N)                                                              (5.025)
+
+Pregunta 8
+¿Diría Ud. que en estos momentos el cambio climático le preocupa mucho, bastante, poco o nada?
+   Mucho                               37,4
+   Bastante                            36,2
+   (NO LEER) Regular                    0,6
+   Poco                                15,1
+   Nada                                10,1
+   N.S.                                 0,0
+   N.C.                                 0,6
+   (N)                              (5.025)
+
+Pregunta 9
+¿Y podría decirme si está Ud. muy preocupado/a, bastante, algo, poco o nada preocupado/a por la invasión de Rusia a
+Ucrania?
+   Muy preocupado/a                              23,5
+   Bastante preocupado/a                         44,9
+   Algo preocupado/a                             11,7
+   Poco preocupado/a                             12,2
+   Nada preocupado/a                              5,0
+   (NO LEER) No tiene criterio                    0,5
+   (NO LEER) Le es indiferente                    0,7
+   N.S.                                           1,0
+   N.C.                                           0,5
+   (N)                                        (5.025)
+
+Pregunta 10
+Y por la guerra en Oriente Próximo, ¿está Ud. muy preocupado/a, bastante, algo, poco o nada preocupado/a?
+   Muy preocupado/a                                                              31,8
+   Bastante preocupado/a                                                         40,8
+   Algo preocupado/a                                                             14,0
+   Poco preocupado/a                                                              7,1
+   Nada preocupado/a                                                              5,0
+   (NO LEER) No tiene criterio                                                    0,2
+   (NO LEER) Le es indiferente                                                    0,2
+   (NO LEER) No tiene información, no sabe de qué guerra se trata                 0,1
+   N.S.                                                                           0,5
+   N.C.                                                                           0,3
+   (N)                                                                        (5.025)
+
+
+
+
+                                                                                                               Pág 5
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                            Octubre 2026
+
+Pregunta 11
+Cambiando de tema, ¿cómo calificaría Ud. su situación económica personal en la actualidad: muy buena, buena, mala o
+muy mala?
+   Muy buena                   4,1
+   Buena                      64,3
+   (NO LEER) Regular           7,7
+   Mala                       17,5
+   Muy mala                    5,4
+   N.S.                        0,3
+   N.C.                        0,7
+   (N)                     (5.025)
+
+Pregunta 12
+Refiriéndonos a la situación económica general de España actualmente, ¿cómo la calificaría Ud.: muy buena, buena,
+mala o muy mala?
+   Muy buena                   3,1
+   Buena                      33,1
+   (NO LEER) Regular           4,5
+   Mala                       38,3
+   Muy mala                   19,5
+   N.S.                        1,2
+   N.C.                        0,2
+   (N)                     (5.025)
+
+
+
+
+                                                                                                             Pág 6
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                                                 Octubre 2026
+
+Pregunta 13R
+¿Cuál es, a su juicio, el principal problema que existe actualmente en España? ¿Y el segundo? ¿Y el tercero?
+(RESPUESTA ESPONTÁNEA). (MULTIRRESPUESTA). (RECODIFICADA).
+                                                                                                   Primer     Segundo      Tercer
+                                                                                                                                      TOTAL
+                                                                                                  problema    problema    problema
+   La vivienda                                                                                         29,9        17,5         8,2     55,7
+   La inmigración                                                                                       6,1         8,7         6,1     20,9
+   La crisis económica, los problemas de índole económica                                               5,9         7,1         7,3     20,3
+   Los problemas relacionados con la calidad del empleo                                                 5,0         9,0         5,4     19,4
+   El Gobierno y partidos o políticos/as concretos/as                                                  12,1         1,6         1,4     15,1
+   La sanidad                                                                                           1,6         5,2         7,6     14,4
+   Los problemas políticos en general                                                                   5,4         2,3         2,5     10,1
+   El paro                                                                                              2,5         3,8         3,3      9,6
+   La educación                                                                                         0,5         2,1         6,0      8,7
+   El mal comportamiento de los/as políticos/as                                                         4,3         2,6         1,7      8,5
+   Los extremismos                                                                                      3,7         2,4         1,5      7,7
+   Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as               2,2         3,0         2,0      7,2
+   jóvenes
+   La corrupción y el fraude                                                                            2,9         2,2         1,6      6,7
+   Crisis con Marruecos. Fronteras de Ceuta y Melilla                                                   1,8         2,7         2,0      6,5
+   Lo que hacen los partidos políticos                                                                  2,9         2,3         0,6      5,8
+   Los problemas de índole social                                                                       1,5         1,5         2,0      4,9
+   La inseguridad ciudadana                                                                             0,6         1,6         2,1      4,3
+   El cambio climático                                                                                  0,1         1,5         2,4      4,0
+   Las desigualdades, incluida la de género, diferencias de clases, la pobreza                          1,2         1,2         1,4      3,8
+   La crisis de valores                                                                                 0,5         1,6         1,6      3,6
+   La subida de los impuestos                                                                           1,0         1,3         1,2      3,5
+   Aumento de la crispación social, revueltas sociales                                                  1,0         0,9         1,3      3,2
+   El funcionamiento de los servicios públicos                                                          0,7         1,3         1,0      3,0
+   El funcionamiento de la democracia                                                                   0,9         0,7         0,5      2,1
+   La subida de tarifas energéticas, crisis energética                                                  0,2         0,7         1,1      2,0
+   Papel de los medios de comunicación y redes: desinformación, manipulación informativa,               0,5         0,9         0,6      2,0
+   difusión de bulos
+   Las guerras en general                                                                               0,2         0,3         1,2       1,7
+   Las pensiones                                                                                        0,3         0,6         0,6       1,4
+   La Administración de Justicia                                                                        0,4         0,4         0,4       1,3
+   Política exterior y relaciones internacionales. Papel de España en el marco internacional            0,2         0,5         0,6       1,2
+   La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política         0,5         0,6         0,2       1,2
+   El racismo                                                                                           0,2         0,3         0,6       1,1
+   Las infraestructuras                                                                                 0,0         0,4         0,6       1,1
+   La falta de confianza en los/las políticos/as y las instituciones                                    0,3         0,4         0,2       1,0
+   El modelo productivo español. La falta de inversión en industrias e I+D                              0,1         0,4         0,4       0,9
+   Los estatutos de autonomía                                                                           0,1         0,3         0,4       0,8
+   Los problemas relacionados con los/as autónomos/as                                                   0,1         0,2         0,5       0,8
+   El medio ambiente                                                                                    0,1         0,1         0,5       0,7
+   Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)                             0,1         0,2         0,2       0,5
+   Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro                               0,2         0,2         0,1       0,5
+   La ocupación de viviendas                                                                            0,1         0,2         0,1       0,5
+   Los problemas derivados del turismo. Masificación                                                    0,0         0,2         0,2       0,5
+   Los problemas de la agricultura, ganadería y pesca                                                     -         0,1         0,3       0,4
+   Las drogas                                                                                             -         0,1         0,2       0,3
+   La violencia de género                                                                               0,0         0,1         0,2       0,3
+   Los nacionalismos                                                                                    0,0         0,1         0,2       0,3
+   La España vaciada, la despoblación                                                                   0,1         0,0         0,1       0,2
+   El fraude fiscal                                                                                     0,1         0,1         0,1       0,2
+   La Monarquía                                                                                         0,0         0,1         0,1       0,2
+   La independencia de Cataluña                                                                         0,0         0,1         0,1       0,2
+   La falta de servicios públicos. Los recortes                                                           -         0,1         0,1       0,2
+   Los incendios                                                                                          -           -         0,0       0,0
+   Otras respuestas                                                                                     0,8         1,2         0,7       2,7
+   Ninguno                                                                                              0,1         1,5         1,9       0,1
+   N.S.                                                                                                 1,1         2,7         5,3       1,1
+   N.C.                                                                                                 0,1         2,6        11,4       0,1
+   (N)                                                                                              (5.025)     (5.025)     (5.025)   (5.025)
+
+                                                                                                                                                Pág 7
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                                                 Octubre 2026
+
+Pregunta 14R
+¿Y cuál es el problema que a Ud., personalmente, le afecta más? ¿Y el segundo? ¿Y el tercero? (RESPUESTA
+ESPONTÁNEA). (MULTIRRESPUESTA). (RECODIFICADA).
+                                                                                                   Primer     Segundo      Tercer
+                                                                                                                                      TOTAL
+                                                                                                  problema    problema    problema
+   La vivienda                                                                                         15,5        11,1         7,2     33,8
+   La crisis económica, los problemas de índole económica                                              13,4         9,8         7,1     30,3
+   La sanidad                                                                                           9,0         8,4         6,6     24,0
+   Los problemas relacionados con la calidad del empleo                                                 7,0         7,8         4,0     18,8
+   La inmigración                                                                                       3,1         4,4         3,7     11,2
+   La educación                                                                                         2,0         3,6         4,3     10,0
+   Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as               3,9         3,5         2,0      9,4
+   jóvenes
+   La subida de los impuestos                                                                           2,8         3,0         1,4      7,2
+   La inseguridad ciudadana                                                                             2,0         2,6         2,1      6,7
+   El paro                                                                                              2,5         2,5         1,5      6,5
+   Los problemas de índole social                                                                       2,4         2,0         1,7      6,1
+   La subida de tarifas energéticas, crisis energética                                                  1,7         2,0         1,7      5,4
+   El cambio climático                                                                                  1,4         1,7         1,7      4,8
+   El Gobierno y partidos o políticos/as concretos/as                                                   3,0         1,0         0,8      4,8
+   Las pensiones                                                                                        2,1         0,8         1,1      4,0
+   Preocupación sobre la salud propia, de familiares y/o allegados/as                                   2,0         1,2         0,8      3,9
+   Los problemas políticos en general                                                                   1,3         1,2         1,2      3,7
+   Los extremismos                                                                                      1,5         0,9         0,9      3,3
+   Crisis con Marruecos. Fronteras de Ceuta y Melilla                                                   1,4         1,0         0,6      3,0
+   La crisis de valores                                                                                 1,3         0,8         0,9      2,9
+   Las infraestructuras                                                                                 0,4         0,9         1,4      2,8
+   Las desigualdades, incluida la de género, diferencias de clases, la pobreza                          1,1         0,9         0,8      2,8
+   El mal comportamiento de los/as políticos/as                                                         1,3         0,7         0,7      2,7
+   Las guerras en general                                                                               0,7         0,7         1,0      2,3
+   La corrupción y el fraude                                                                            0,8         0,7         0,6      2,1
+   El funcionamiento de los servicios públicos                                                          0,6         0,5         0,9      2,1
+   Aumento de la crispación social, revueltas sociales                                                  1,0         0,5         0,6      2,0
+   Las preocupaciones y situaciones personales                                                          1,0         0,3         0,5      1,9
+   Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro                               0,9         0,4         0,4      1,7
+   El funcionamiento de la democracia                                                                   0,6         0,5         0,5      1,5
+   Lo que hacen los partidos políticos                                                                  0,5         0,5         0,3      1,4
+   Papel de los medios de comunicación y redes: desinformación, manipulación informativa,               0,5         0,3         0,5      1,3
+   difusión de bulos
+   Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)                          0,3         0,6         0,2      1,1
+   El medio ambiente                                                                                    0,2         0,3         0,6      1,1
+   Los problemas relacionados con los/as autónomos/as                                                   0,4         0,4         0,2      1,0
+   La España vaciada, la despoblación                                                                   0,4         0,3         0,3      0,9
+   Política exterior y relaciones internacionales. Papel de España en el marco internacional            0,2         0,2         0,4      0,8
+   La Administración de Justicia                                                                        0,2         0,3         0,3      0,8
+   El modelo productivo español. La falta de inversión en industrias e I+D                              0,3         0,3         0,2      0,7
+   Los problemas de la agricultura, ganadería y pesca                                                   0,2         0,1         0,4      0,7
+   El racismo                                                                                           0,2         0,2         0,3      0,6
+   Los problemas derivados del turismo. Masificación                                                    0,1         0,1         0,3      0,5
+   La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política         0,1         0,3         0,1      0,5
+   Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)                             0,1         0,3         0,1      0,5
+   Las hipotecas                                                                                        0,1         0,2         0,1      0,4
+   La ocupación de viviendas                                                                            0,1         0,1         0,1      0,4
+   La independencia de Cataluña                                                                         0,1         0,2         0,0      0,3
+   La falta de servicios públicos. Los recortes                                                         0,1         0,1         0,1      0,3
+   Los problemas relacionados con la mujer                                                              0,1         0,1         0,1      0,3
+   Los nacionalismos                                                                                    0,1         0,2         0,0      0,3
+   Los estatutos de autonomía                                                                           0,1         0,1         0,1      0,3
+   La falta de confianza en los/las políticos/as y las instituciones                                    0,1         0,1         0,1      0,3
+   Los bancos                                                                                           0,1         0,1         0,1      0,3
+   Las drogas                                                                                           0,1         0,1         0,1      0,2
+   La violencia de género                                                                               0,1         0,0         0,1      0,2
+   Los desahucios                                                                                       0,1         0,1         0,0      0,2
+   Guerra de Ucrania y Rusia                                                                            0,0         0,1         0,1      0,2
+
+                                                                                                                                                Pág 8
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                           Octubre 2026
+
+                                                                             Primer     Segundo      Tercer
+                                                                                                                TOTAL
+                                                                            problema    problema    problema
+   Los incendios                                                                  0,0           -         0,1       0,1
+   Otras respuestas                                                               0,5         0,4         0,8       1,7
+   Ninguno                                                                        5,5         6,9         6,2       5,5
+   N.S.                                                                           0,9         3,5         5,4       0,9
+   N.C.                                                                           0,3         7,9        23,8       0,3
+   (N)                                                                        (5.025)     (5.025)     (5.025)   (5.025)
+
+Pregunta 15R
+De los/as principales líderes políticos/as, ¿quién preferiría que fuese el/la presidente/a del Gobierno en estos momentos?
+(RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+   Pedro Sánchez                  25,8
+   Alberto Núñez Feijóo            9,6
+   Santiago Abascal                9,1
+   Gabriel Rufián                  8,1
+   Isabel Díaz Ayuso               3,3
+   Yolanda Díaz                    2,2
+   Irene Montero                   1,0
+   Alvise Pérez                    0,9
+   Emiliano García-Page            0,3
+   Otro/a                          5,3
+   Ninguno/a de ellos/as          23,6
+   N.S.                            7,5
+   N.C.                            3,1
+   (N)                         (5.025)
+
+
+                            SOLO A QUIENES MENCIONAN UN/A LÍDER CONCRETO/A COMO PRESIDENTE/A
+                                  (A todos/as excepto 'Ninguno/a de ellos/as', 'N.S.' y 'N.C.' en P15R)
+                                                             (N=3.305)
+
+Pregunta 15Ra
+De los/as principales líderes políticos/as, ¿quién preferiría que fuese el/la presidente/a del Gobierno en estos momentos?
+(RESPUESTA ESPONTÁNEA). (RECODIFICADA). (SOBRE LA POBLACIÓN QUE MENCIONA UN/A PRESIDENTE/A
+CONCRETO/A).
+   Pedro Sánchez                  39,3
+   Alberto Núñez Feijóo           14,7
+   Santiago Abascal               13,8
+   Gabriel Rufián                 12,3
+   Isabel Díaz Ayuso               5,0
+   Yolanda Díaz                    3,4
+   Irene Montero                   1,6
+   Alvise Pérez                    1,4
+   Emiliano García-Page            0,5
+   Otro/a                          8,0
+   (N)                         (3.305)
+
+
+
+
+                                                                                                                          Pág 9
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                 Octubre 2026
+
+Pregunta 16
+Cambiando de tema, me gustaría que me dijera cuál es la probabilidad de que Ud. vaya a votar si mañana se celebrasen
+elecciones generales al Parlamento español. Para contestar utilice una escala de 0 a 10, en la que 0 significa 'con toda
+seguridad no iría a votar' y 10 'con toda seguridad, iría a votar'.
+   0 Con toda seguridad no iría a votar                 5,9
+   1                                                    0,3
+   2                                                    0,9
+   3                                                    0,8
+   4                                                    0,6
+   5                                                    3,4
+   6                                                    1,2
+   7                                                    2,0
+   8                                                    3,7
+   9                                                    2,8
+   10 Con toda seguridad, iría a votar                 78,2
+   N.S.                                                 0,1
+   N.C.                                                 0,2
+   (N)                                              (5.025)
+   Media                                               8,84
+   Desviación típica                                   2,72
+   (N)                                              (5.009)
+
+Pregunta 17R
+Y en unas próximas elecciones al Parlamento español, ¿a qué partido votaría Ud.? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+   PSOE                                      25,3
+   PP                                        14,7
+   VOX                                       11,6
+   Sumar                                      4,5
+   Podemos                                    2,2
+   ERC                                        1,8
+   Se Acabó la Fiesta                         1,1
+   EH Bildu                                   0,9
+   Coalición de izquierdas                    0,8
+   Junts                                      0,8
+   PACMA                                      0,7
+   BNG                                        0,7
+   Adelante Andalucía                         0,4
+   EAJ-PNV                                    0,4
+   CCa                                        0,1
+   UPN                                        0,0
+   Otro partido                               3,8
+   En blanco                                  3,2
+   Voto nulo                                  1,9
+   No votaría                                 5,1
+   No sabe todavía                           17,3
+   N.C.                                       2,6
+   (N)                                    (5.025)
+
+
+
+
+                                                                                                                 Pág 10
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                                      Octubre 2026
+
+                           SOLO A QUIENES VOTARÍAN A ALGÚN PARTIDO EN LAS PRÓXIMAS ELECCIONES GENERALES
+                             (A todos/as, excepto 'Voto nulo', 'En blanco', 'No votaría', 'No sabe todavía' o 'N.C.' en P17)
+                                                                       (N=3.508)
+
+Pregunta 18R
+En el caso de que por cualquier razón finalmente no votase por el partido que me ha dicho, ¿a qué otro partido votaría
+Ud.? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+   Sumar                                                                          17,1
+   PP                                                                             11,3
+   VOX                                                                            10,5
+   PSOE                                                                            8,4
+   Podemos                                                                         5,3
+   ERC                                                                             2,8
+   Se Acabó la Fiesta                                                              2,0
+   Coalición de izquierdas                                                         1,2
+   Adelante Andalucía                                                              1,0
+   PACMA                                                                           0,8
+   EH Bildu                                                                        0,7
+   EAJ-PNV                                                                         0,7
+   BNG                                                                             0,6
+   Junts                                                                           0,6
+   Frente Obrero                                                                   0,3
+   CCa                                                                             0,3
+   UPN                                                                             0,0
+   Otro partido                                                                    7,3
+   En blanco                                                                       6,2
+   Voto nulo                                                                       1,2
+   (NO LEER) No votaría a ningún otro partido (cita el mismo partido)              7,7
+   No votaría                                                                      6,8
+   N.S.                                                                            6,6
+   N.C.                                                                            0,6
+   (N)                                                                         (3.508)
+
+
+
+
+                                                                                                                                    Pág 11
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                               Octubre 2026
+
+                        SOLO A QUIENES NO VOTARÍAN A NINGÚN PARTIDO EN LAS PRÓXIMAS ELECCIONES GENERALES
+                                (Contestan 'Voto nulo', 'En blanco', 'No votaría', 'No sabe todavía' o 'N.C.' en P17)
+                                                                     (N=1.517)
+
+Pregunta 19R
+Sin ningún compromiso por su parte, ¿me podría decir por qué partido siente Ud. más simpatía? (RESPUESTA
+ESPONTÁNEA). (RECODIFICADA).
+   PSOE                              13,1
+   PP                                 8,8
+   VOX                                2,6
+   Sumar                              2,5
+   ERC                                2,1
+   IU                                 1,5
+   Junts                              1,2
+   Aliança Catalana                   1,2
+   Podemos                            0,8
+   Compromís                          0,7
+   Ciudadanos                         0,5
+   Se Acabó la Fiesta                 0,5
+   Adelante Andalucía                 0,5
+   BNG                                0,4
+   PACMA                              0,4
+   CCa                                0,3
+   Otro partido                       6,2
+   Ninguno                           44,3
+   N.S.                               5,7
+   N.C.                               6,4
+   (N)                            (1.517)
+
+Pregunta 19a
+VOTO+SIMPATÍA (ELECCIONES GENERALES).
+   PSOE                                 28,7
+   PP                                   17,0
+   VOX                                  12,2
+   Sumar                                 6,0
+   Podemos                               2,4
+   ERC                                   2,2
+   Se Acabó la Fiesta                    1,2
+   Junts                                 1,1
+   EH Bildu                              1,0
+   Coalición de izquierdas               0,8
+   PACMA                                 0,8
+   BNG                                   0,7
+   Adelante Andalucía                    0,6
+   EAJ-PNV                               0,4
+   CCa                                   0,2
+   UPN                                   0,0
+   Otro partido                          5,7
+   En blanco                             3,2
+   Voto nulo                             1,9
+   Ninguno                              10,4
+   N.S.                                  1,7
+   N.C.                                  1,7
+   (N)                               (5.025)
+
+
+
+
+                                                                                                                             Pág 12
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                                                              Octubre 2026
+
+                                          SOLO A QUIENES MENCIONAN UN PARTIDO CONCRETO EN VOTO+SIMPATÍA
+                                          (A todos/as, excepto 'En blanco', 'Voto nulo', 'Ninguno', 'N.S.' y 'N.C.' en P19a)
+                                                                             (N=4.075)
+
+Pregunta 19aR
+VOTO+SIMPATÍA (ELECCIONES GENERALES). (SOBRE LA POBLACIÓN QUE MENCIONA UN PARTIDO
+CONCRETO).
+     PSOE                                         35,4
+     PP                                           20,9
+     VOX                                          15,1
+     Sumar                                         7,4
+     Podemos                                       3,0
+     ERC                                           2,8
+     Se Acabó la Fiesta                            1,5
+     Junts                                         1,4
+     EH Bildu                                      1,2
+     Coalición de izquierdas                       1,0
+     PACMA                                         0,9
+     BNG                                           0,9
+     Adelante Andalucía                            0,7
+     EAJ-PNV                                       0,5
+     CCa                                           0,2
+     UPN                                           0,1
+     Otro partido                                  7,0
+     (N)                                       (4.075)
+
+Pregunta 20
+A continuación, voy a mencionarle los nombres de algunos/as líderes políticos/as y nos gustaría que nos dijera si los/las
+conoce.
+                                     Conoce               No conoce                N.C.                  (N)
+     Pedro Sánchez                      99,8                    0,2                       -             (5.025)
+     Alberto Núñez Feijóo               97,4                    2,6                       -             (5.025)
+     Yolanda Díaz                       97,1                    2,9                       -             (5.025)
+     Santiago Abascal                   97,5                    2,5                       -             (5.025)
+
+
+                                     SOLO A QUIENES CONOCEN A LOS/AS LÍDERES POLÍTICOS/AS MENCIONADOS/AS
+                                                             (Citan algún 1 en P20)
+
+Pregunta 20a
+Por otra parte, ¿qué valoración le merece cada uno/a de ellos/as? Puntúelos/as de 1 a 10, sabiendo que el 1 significa que
+lo/a valora 'muy mal' y el 10 que lo/a valora 'muy bien'.
+                       1 Muy mal      2          3        4      5       6           7          8        9         10 Muy bien   N.S.   N.C.      (N)
+Pedro Sánchez               36,4        4,3        5,1     5,2    8,9        7,1          9,1    10,5        2,8          9,5       0,3    0,5   (5.017)
+Alberto Núñez Feijóo        31,9       11,6       13,2    11,3   12,7        5,6          4,7     4,8        1,0          2,3       0,4    0,6   (4.896)
+Yolanda Díaz                31,8        6,5        6,2     7,7   11,0        9,7          9,2     8,0        4,5          4,0       0,6    0,6   (4.878)
+Santiago Abascal            56,5        5,8        5,3     6,0    7,6        3,8          4,0     3,9        2,1          3,9       0,4    0,6   (4.897)
+
+                                   Desviac
+                        Media         ión        (N)
+                                    típica
+Pedro Sánchez               4,42        3,23    (4.975)
+Alberto Núñez Feijóo        3,43        2,41    (4.845)
+Yolanda Díaz                4,22        2,90    (4.817)
+Santiago Abascal            2,89        2,72    (4.848)
+
+
+
+
+                                                                                                                                                            Pág 13
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                             Octubre 2026
+
+                                        SOLO A QUIENES CONOCEN A PEDRO SÁNCHEZ
+                                                 (1 en el primer ítem de P20)
+                                                           (N=5.017)
+
+Pregunta 21
+El presidente del Gobierno, Pedro Sánchez, ¿le inspira a Ud., mucha confianza, bastante confianza, poca o ninguna
+confianza?
+   Mucha confianza             8,4
+   Bastante confianza         24,5
+   Poca confianza             21,3
+   Ninguna confianza          44,7
+   N.S.                        0,4
+   N.C.                        0,7
+   (N)                     (5.017)
+
+
+                                     SOLO A QUIENES CONOCEN A ALBERTO NÚÑEZ FEIJÓO
+                                                (1 en el segundo ítem de P20)
+                                                           (N=4.896)
+
+Pregunta 22
+¿Y el líder del principal partido de la oposición, Alberto Núñez Feijóo, le inspira, personalmente, mucha confianza,
+bastante, poca o ninguna confianza?
+   Mucha confianza             2,8
+   Bastante confianza         14,0
+   Poca confianza             33,0
+   Ninguna confianza          49,0
+   N.S.                        0,5
+   N.C.                        0,8
+   (N)                     (4.896)
+
+
+
+
+                                                                                                             Pág 14
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                                                   Octubre 2026
+
+Pregunta 23
+A continuación voy a leerle la lista de los ministros y las ministras que forman parte del Gobierno. Dígame, por favor, para
+cada uno/a de ellos/as si lo/a conoce.
+                                       Conoce               No conoce            N.C.              (N)
+     Sara Aagesen                         26,8                   73,2               0,0           (5.025)
+     José Manuel Albares                  61,8                   38,2               0,0           (5.025)
+     Félix Bolaños                        80,1                   19,8               0,1           (5.025)
+     Pablo Bustinduy                      38,9                   61,0               0,0           (5.025)
+     Carlos Cuerpo                        53,6                   46,4               0,0           (5.025)
+     Yolanda Díaz                         97,4                    2,6               0,0           (5.025)
+     Arcadi España                        39,8                   60,1               0,0           (5.025)
+     Mónica García                        60,8                   39,1               0,0           (5.025)
+     Fernando Grande-Marlaska             90,4                    9,6               0,0           (5.025)
+     Jordi Hereu                          26,7                   73,2               0,0           (5.025)
+     Óscar López                          59,8                   40,2               0,0           (5.025)
+     Diana Morant                         33,3                   66,6               0,1           (5.025)
+     Luis Planas                          48,1                   51,8               0,1           (5.025)
+     Óscar Puente                         81,3                   18,6               0,0           (5.025)
+     Ana Redondo                          37,3                   62,7               0,0           (5.025)
+     Sira Rego                            29,5                   70,5               0,0           (5.025)
+     Margarita Robles                     86,2                   13,8               0,0           (5.025)
+     Isabel Rodríguez                     43,8                   56,1               0,0           (5.025)
+     Elma Saiz                            30,2                   69,8               0,1           (5.025)
+     Milagros Tolón                       15,0                   84,9               0,0           (5.025)
+     Ángel Víctor Torres                  52,5                   47,5               0,0           (5.025)
+     Ernest Urtasun                       41,7                   58,3               0,0           (5.025)
+
+
+                                       SOLO A QUIENES CONOCEN A LOS/AS MINISTROS/AS MENCIONADOS/AS
+                                                           (Citan algún 1 en P23)
+
+Pregunta 23a
+Dígame, por favor, cómo lo/a valoraría en una escala de 1 a 10, sabiendo que el 1 significa que lo/a valora 'muy mal'y el
+10 que lo/a valora 'muy bien'.
+                           1 Muy mal    2         3         4         5       6       7       8       9       10 Muy bien   N.S.   N.C.      (N)
+Sara Aagesen                    19,3        6,7       7,4       8,1    17,7    11,4    10,7    9,7      2,8          2,4       3,5    0,3   (1.345)
+José Manuel Albares             24,2        7,3       6,5       7,2    14,9    10,5     9,7    9,0      3,4          4,4       2,4    0,7   (3.106)
+Félix Bolaños                   29,7        5,9       5,5       7,7    12,4     8,6     8,3    9,4      4,8          5,5       1,7    0,5   (4.027)
+Pablo Bustinduy                 19,4        5,0       5,8       5,5    10,1     8,7    13,2   13,6      8,4          7,6       2,2    0,5   (1.956)
+Carlos Cuerpo                   17,3        5,1       6,5       7,3    12,5     8,6     9,4    9,9     10,5        11,4        1,5    0,2   (2.693)
+Yolanda Díaz                    32,4        6,2       5,4       5,8     9,9     8,3     9,5    9,0      6,4          6,0       0,7    0,4   (4.895)
+Arcadi España                   19,4        6,6       6,9       9,0    16,3    13,0    12,0    6,1      2,4          3,6       4,4    0,4   (2.002)
+Mónica García                   29,8        5,8       5,3       4,8    10,7    10,8    10,4   10,3      4,5          5,5       1,5    0,4   (3.058)
+Fernando Grande-Marlaska        40,8        6,5       6,9       7,8    11,1     6,7     7,5    5,2      2,7          3,5       0,7    0,6   (4.543)
+Jordi Hereu                     19,2        6,4       6,7       7,2    18,4    13,6    11,6    7,9      1,3          3,4       3,7    0,7   (1.343)
+Óscar López                     31,2        6,6       5,9       6,0    12,7     9,1     9,9    7,8      4,3          4,6       1,3    0,6   (3.006)
+Diana Morant                    25,2        6,6       7,5       6,4    11,8    12,9    12,6    7,6      2,5          4,0       2,6    0,3   (1.673)
+Luis Planas                     22,4        5,9       7,4       9,3    13,5    11,5    10,7    8,7      2,4          4,8       2,8    0,5   (2.418)
+Óscar Puente                    39,6        4,8       5,2       5,4     8,0     6,7     8,9    7,9      6,3          6,2       0,7    0,3   (4.087)
+Ana Redondo                     25,2        6,9       8,2       6,2    14,2    11,3    10,3    7,5      3,1          3,5       3,0    0,5   (1.873)
+Sira Rego                       26,5        6,5       5,2       5,9    10,5    12,2    14,7    8,2      3,9          3,4       2,3    0,5   (1.480)
+Margarita Robles                16,6        5,1       7,4       8,6    16,1    11,5    11,2   10,2      6,3          6,1       0,7    0,3   (4.330)
+Isabel Rodríguez                26,1        6,6       7,5       6,9    12,9    12,0    11,0    7,0      2,8          3,8       2,6    0,7   (2.203)
+Elma Saiz                       30,3        6,8       6,4       4,8    11,5    11,4    12,7    6,7      3,3          3,7       2,3    0,2   (1.517)
+Milagros Tolón                  23,4        7,4       7,9       8,0    16,1    10,4    11,3    6,4      3,5          2,7       2,0    0,9     (756)
+Ángel Víctor Torres             31,5        7,1       5,6       7,1    11,2     8,7     9,6    8,6      4,1          4,9       1,2    0,3   (2.637)
+Ernest Urtasun                  24,6        5,5       4,8       5,7     9,7     9,2    13,5   14,1      5,5          5,5       1,6    0,4   (2.095)
+
+
+
+
+                                                                                                                                                      Pág 15
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                             Octubre 2026
+
+                                       Desviac
+                            Media         ión       (N)
+                                        típica
+Sara Aagesen                    4,63        2,58   (1.295)
+José Manuel Albares             4,52        2,79   (3.010)
+Félix Bolaños                   4,44        2,98   (3.939)
+Pablo Bustinduy                 5,39        3,01   (1.902)
+Carlos Cuerpo                   5,52        3,05   (2.647)
+Yolanda Díaz                    4,44        3,10   (4.840)
+Arcadi España                   4,61        2,58   (1.907)
+Mónica García                   4,56        3,02   (2.997)
+Fernando Grande-Marlaska        3,60        2,79   (4.486)
+Jordi Hereu                     4,65        2,55   (1.284)
+Óscar López                     4,29        2,93   (2.951)
+Diana Morant                    4,48        2,77   (1.624)
+Luis Planas                     4,60        2,74   (2.338)
+Óscar Puente                    4,15        3,18   (4.043)
+Ana Redondo                     4,38        2,74   (1.808)
+Sira Rego                       4,56        2,84   (1.438)
+Margarita Robles                5,15        2,75   (4.284)
+Isabel Rodríguez                4,37        2,76   (2.130)
+Elma Saiz                       4,28        2,85   (1.480)
+Milagros Tolón                  4,39        2,65     (734)
+Ángel Víctor Torres             4,28        2,96   (2.598)
+Ernest Urtasun                  4,98        3,00   (2.052)
+
+Pregunta 24
+¿Me podría decir si en las últimas elecciones generales celebradas el 23 de julio de 2023 Ud....?
+     Votó                                        84,0
+     No votó                                     10,9
+     No tenía edad para votar                     3,9
+     No tenía derecho a voto                      0,8
+     N.R.                                         0,4
+     N.C.                                         0,0
+     (N)                                      (5.025)
+
+
+                                         SOLO A QUIENES VOTARON EN LAS ELECCIONES GENERALES DE 2023
+                                                                 (1 en P24)
+                                                                  (N=4.219)
+
+Pregunta 24aR
+¿Y podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+     PP                                19,5
+     PSOE                              38,2
+     VOX                                9,6
+     Sumar                             11,1
+     ERC                                2,4
+     Junts                              1,5
+     EH Bildu                           1,1
+     EAJ-PNV                            0,7
+     BNG                                0,7
+     CCa                                0,4
+     UPN                                0,0
+     PACMA                              0,5
+     Otro partido                       1,9
+     En blanco                          2,1
+     Voto nulo                          0,9
+     N.R.                               3,2
+     N.C.                               6,2
+     (N)                            (4.219)
+
+                                                                                                           Pág 16
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                               Octubre 2026
+
+Pregunta 24aa
+RECUERDO DE PARTICIPACIÓN + RECUERDO DE VOTO EN ELECCIONES GENERALES DE 2023.
+   PP                                  16,4
+   PSOE                                32,1
+   VOX                                  8,1
+   Sumar                                9,3
+   ERC                                  2,0
+   Junts                                1,2
+   EH Bildu                             1,0
+   EAJ-PNV                              0,6
+   BNG                                  0,6
+   CCa                                  0,3
+   UPN                                  0,0
+   PACMA                                0,4
+   Otro partido                         1,6
+   En blanco                            1,8
+   Nulo                                 0,8
+   No votó                             10,9
+   No tenía edad                        3,9
+   No tenía derecho a voto              0,8
+   N.R.                                 3,1
+   N.C.                                 5,2
+   (N)                              (5.025)
+
+
+                             A TODOS EXCEPTO A QUIENES NO VOTARON EN LAS ELECCIONES GENERALES DE 2023
+                                                    (Todos excepto 2, 3 y 4 en P24)
+                                                              (N=4.241)
+
+Pregunta 25
+Si mañana se celebrasen elecciones generales al Parlamento español, Ud., ¿votaría lo mismo que votó en las pasadas
+elecciones de julio de 2023?
+   Sí                                      63,5
+   No                                      26,5
+   (NO LEER) No votó en 2023                0,0
+   N.S.                                     9,6
+   N.C.                                     0,4
+   (N)                                  (4.241)
+
+
+
+
+                                                                                                             Pág 17
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                    Octubre 2026
+
+Pregunta 26R
+En todo caso, ¿qué partido considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+   PSOE                    25,1
+   PP                      17,2
+   VOX                     11,4
+   Sumar                    7,0
+   Podemos                  3,7
+   ERC                      3,4
+   IU                       1,6
+   Se Acabó la Fiesta       1,5
+   EH Bildu                 1,3
+   Junts                    1,0
+   BNG                      0,9
+   Compromís                0,8
+   Adelante Andalucía       0,7
+   Ciudadanos               0,6
+   Aliança Catalana         0,6
+   EAJ-PNV                  0,5
+   PACMA                    0,4
+   Frente Obrero            0,3
+   Otro partido             3,6
+   Ninguno                 13,3
+   N.S.                     3,4
+   N.C.                     1,6
+   (N)                  (5.025)
+
+
+                           SOLO A QUIENES MENCIONAN UN PARTIDO CONCRETO EN CERCANÍA
+                                   (A todos/as excepto 'Ninguno', 'N.S.' y 'N.C.' en P26R)
+                                                         (N=4.104)
+
+Pregunta 26Ra
+En todo caso, ¿qué partido considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA). (SOBRE LA POBLACIÓN QUE MENCIONA UN PARTIDO CONCRETO).
+   PSOE                    30,8
+   PP                      21,1
+   VOX                     13,9
+   Sumar                    8,6
+   Podemos                  4,6
+   ERC                      4,2
+   IU                       2,0
+   Se Acabó la Fiesta       1,8
+   EH Bildu                 1,6
+   Junts                    1,2
+   BNG                      1,1
+   Compromís                1,0
+   Adelante Andalucía       0,8
+   Ciudadanos               0,7
+   Aliança Catalana         0,7
+   EAJ-PNV                  0,7
+   PACMA                    0,5
+   Frente Obrero            0,3
+   Otro partido             4,4
+   (N)                  (4.104)
+
+
+
+
+                                                                                                  Pág 18
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                               Octubre 2026
+
+Pregunta 27
+Pensando en las próximas elecciones generales...
+¿Es Ud. de las personas que votan siempre por el mismo partido, que por lo general suelen votar por el mismo partido o
+según lo que más le convenza en ese momento votan por un partido u otro o no votan?
+    Votan siempre por el mismo partido                                                         15,3
+    Por lo general suele votar por el mismo partido                                            22,3
+    Según lo que más le convenza en ese momento votan por un partido u otro o no               56,5
+    votan
+    (NO LEER) Votan en blanco o nulo                                                             0,4
+    (NO LEER) No suelen votar                                                                    3,5
+    (NO LEER) Es la primera vez que votan                                                        1,0
+    N.S.                                                                                         0,4
+    N.C.                                                                                         0,6
+    (N)                                                                                      (5.025)
+
+Pregunta 28
+¿Cuándo suele Ud. decidir por qué partido político o coalición va a votar?
+    Lo decide mucho antes del inicio de la campaña electoral                          57,7
+    Lo decide al comienzo de la campaña electoral                                     12,6
+    Lo decide durante la última semana de la campaña electoral                        15,8
+    Lo decide durante la jornada de reflexión, la víspera de las elecciones            5,5
+    Lo decide el mismo día de las elecciones                                           4,4
+    (NO LEER) Aún no ha votado en ningunas elecciones                                  1,1
+    N.S.                                                                               1,1
+    N.C.                                                                               1,8
+    (N)                                                                            (5.025)
+
+
+
+
+                                                                                                               Pág 19
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                     Octubre 2026
+
+Pregunta 29R
+Y en unas próximas elecciones a su comunidad autónoma, ¿a qué partido votaría Ud.? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+    PSOE                        24,3
+    PP                          20,1
+    VOX                          8,0
+    ERC                          3,3
+    Adelante Andalucía           2,9
+    Compromís                    2,5
+    Aliança Catalana             1,9
+    BNG                          1,9
+    Más Madrid                   1,6
+    EH Bildu                     1,5
+    Sumar                        1,3
+    Podemos                      1,3
+    Junts                        0,9
+    EAJ-PNV                      0,9
+    CCa                          0,8
+    IU                           0,8
+    CHA                          0,6
+    CUP                          0,5
+    Se Acabó la Fiesta           0,4
+    Unidas Podemos               0,4
+    PACMA                        0,3
+    Comuns Sumar                 0,3
+    UPN                          0,3
+    Otro partido                 3,4
+    En blanco                    1,6
+    Voto nulo                    0,6
+    No votaría                   4,5
+    No sabe todavía             10,8
+    N.C.                         2,2
+    (N)                      (5.025)
+
+Pregunta 30
+En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una
+escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 'lo más a la derecha', ¿dónde se colocaría Ud.?
+    1 Izquierda                              18,9
+    2                                         7,2
+    3                                        11,6
+    4                                         7,6
+    5                                        22,0
+    6                                         7,2
+    7                                         7,7
+    8                                         6,1
+    9                                         1,5
+    10 Derecha                                6,7
+    N.S.                                      1,2
+    N.C.                                      2,2
+    (N)                                   (5.025)
+    Media                                    4,51
+    Desviación típica                        2,66
+    (N)                                   (4.854)
+
+
+
+
+                                                                                                                     Pág 20
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                   Octubre 2026
+
+Pregunta 31
+¿Ha ido Ud. a la escuela o cursado algún tipo de estudios?
+   No, es analfabeto/a                              -
+   No, pero sabe leer y escribir                  1,3
+   Sí, ha ido a la escuela                       98,7
+   N.C.                                             -
+   (N)                                        (5.025)
+
+
+                                                        SOLO A QUIENES HAN IDO A LA ESCUELA
+                                                                     (3 en P31)
+                                                                     (N=4.957)
+
+Pregunta 31a
+¿Cuáles son los estudios de más alto nivel oficial que Ud. ha terminado obteniendo la titulación correspondiente?
+   Menos de 5 años de escolarización o primaria incompleta                                    1,1
+   Educación Primaria (Educación Primaria de LOGSE, 5º curso de EGB, enseñanza                9,4
+   primaria antigua)
+   FP Básica (FPB). Cualificación profesional grado inicial (FP grado inicial). PCPI          0,4
+   (Programas de Cualificación Profesional Inicial, que no precisan de titulación
+   académica de la primera etapa de secundaria para su realización). Programas de
+   Garantía Social
+   Educación secundaria (ESO, EGB. Graduado Escolar. Certificado de Escolaridad,           28,3
+   Bachillerato Elemental)
+   FP de Grado Medio (ciclo/módulo formativo de FP (grado medio), de Artes Plásticas          7,2
+   y Diseño, Música y Danza, enseñanzas deportivas, FP I, Bachiller Laboral Elemental.
+   Oficialía Industrial; Bachillerato Comercial)
+   Bachillerato (Bachillerato LOGSE, BUP, Bachillerato Superior (6º), Bachillerato         15,7
+   Universitario (7º), incluidos COU y PREU)
+   FP de Grado Superior (ciclo/módulo formativo de FP (grado superior) de Artes               9,0
+   Plásticas, Diseño, Música y Danza, Deporte, FP II, Bachillerato Laboral Superior,
+   Maestría industrial, perito/a mercantil; Secretariado de 2º grado; Grado Medio
+   conservatorio)
+   Arquitectura/Ingeniería Técnica (aparejador/a; peritos/as)                                 1,1
+   Diplomatura (ATENCIÓN: sólo diplomaturas oficiales, no codificar aquí los tres             4,4
+   primeros años de una licenciatura o grado con mayor duración)
+   Grado (estudios de grado, enseñanzas artísticas equivalentes (desde 2006))                 4,9
+   Licenciatura (titulaciones con equivalencia oficial: 2º ciclo INEF; Danza y Arte           7,0
+   Dramático (desde 1992); Grado Superior de Música)
+   Arquitectura/Ingeniería                                                                   1,2
+   Máster oficial universitario (especialidades médicas o equivalente)                       6,9
+   Doctorado                                                                                 1,5
+   Títulos propios de posgrado (máster no oficial, etc.)                                     0,9
+   Otros estudios                                                                            0,4
+   N.S./N.R.                                                                                 0,6
+   (N)                                                                                   (4.957)
+
+Pregunta 31aa
+ESTUDIOS.
+   Sin estudios                         2,4
+   Primaria                             9,3
+   Secundaria 1ª etapa                 28,0
+   Secundaria 2ª etapa                 15,5
+   F.P.                                16,4
+   Superiores                          27,5
+   Otros                                0,4
+   N.C.                                 0,6
+   (N)                              (5.025)
+
+
+
+
+                                                                                                                    Pág 21
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                  Octubre 2026
+
+Pregunta 32
+¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión,
+agnóstico/a, indiferente o no creyente, o ateo/a?
+   Católico/a practicante                       15,6
+   Católico/a no practicante                    37,8
+   Creyente de otra religión                     2,6
+   Agnóstico/a                                  13,3
+   Indiferente, no creyente                     12,2
+   Ateo/a                                       17,3
+   N.C.                                          1,1
+   (N)                                       (5.025)
+
+
+                               SOLO A QUIENES SE DEFINEN COMO CATÓLICOS/AS O CREYENTES DE OTRA RELIGIÓN
+                                                            (1, 2 o 3 en P32)
+                                                                (N=2.815)
+
+Pregunta 32a
+¿Con qué frecuencia asiste Ud. a misa u otros oficios religiosos, sin contar las ocasiones relacionadas con ceremonias de
+tipo social, por ejemplo, bodas, comuniones o funerales?
+   Nunca                                             30,2
+   Casi nunca                                        24,5
+   Varias veces al año                               21,7
+   Dos o tres veces al mes                            8,9
+   Todos los domingos y festivos                     10,2
+   Varias veces a la semana                           3,6
+   N.C.                                               1,0
+   (N)                                            (2.815)
+
+Pregunta 33
+¿Cuál es su estado civil?
+   Casado/a                           49,1
+   Soltero/a                          33,7
+   Viudo/a                             7,0
+   Separado/a                          1,8
+   Divorciado/a                        8,2
+   N.C.                                0,2
+   (N)                             (5.025)
+
+Pregunta 34
+¿En qué situación laboral se encuentra Ud. actualmente?
+   Trabaja                                                     52,5
+   Jubilado/a o pensionista (anteriormente ha trabajado)       23,6
+   Pensionista (anteriormente no ha trabajado)                  2,7
+   En paro y ha trabajado antes                                 8,6
+   En paro y busca su primer empleo                             0,6
+   Estudiante                                                   5,2
+   Trabajo doméstico no remunerado                              3,9
+   Otra situación                                               2,8
+   N.C.                                                         0,2
+   (N)                                                      (5.025)
+
+
+
+
+                                                                                                                 Pág 22
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                         Octubre 2026
+
+                                                      SOLO A QUIENES ACTUALMENTE TRABAJAN
+                                                                    (1 en P34)
+                                                                     (N=2.636)
+
+Pregunta 34a
+¿Ud. trabaja como...?
+   Asalariado/a por cuenta ajena                                                          83,8
+   Empresario/a o profesional con asalariados/as                                           4,8
+   Profesional o trabajador/a autónomo/a (sin asalariados/as)                             10,2
+   Ayuda familiar (sin remuneración reglamentada en la empresa o negocio de un/a           0,1
+   familiar)
+   Miembro de una cooperativa                                                               0,6
+   Otra situación                                                                           0,2
+   N.C.                                                                                     0,4
+   (N)                                                                                  (2.636)
+
+
+                                                      SOLO A QUIENES ACTUALMENTE TRABAJAN
+                                                                    (1 en P34)
+                                                                     (N=2.636)
+
+Pregunta 34b
+¿Me puede decir cuál es su ocupación actual? (RESPUESTA ESPONTÁNEA).
+   Directores/as y gerentes                                                                6,5
+   Profesionales, científicos/as e intelectuales                                          24,5
+   Técnicos/as y profesionales de nivel medio                                             15,6
+   Personal de apoyo administrativo                                                        7,8
+   Trabajadores/as de los servicios y vendedores/as de comercios y mercados               16,0
+   Agricultores/as y trabajadores/as cualificados/as agropecuarios, forestales y           1,3
+   pesqueros/as
+   Oficiales/as, operarios/as, artesanos/as y trabajadores/as de artes mecánicas y de     10,1
+   otros oficios
+   Operadores/as de instalaciones y máquinas y ensambladores/as                             6,4
+   Ocupaciones elementales                                                                  7,4
+   Ocupaciones militares y cuerpos policiales                                               2,6
+   Otra/o                                                                                   0,3
+   N.C.                                                                                     1,5
+   (N)                                                                                  (2.636)
+
+
+
+
+                                                                                                       Pág 23
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026                                                                Octubre 2026
+
+Pregunta 34ba
+POBLACIÓN ACTIVA E INACTIVA.
+   Directores/as y gerentes                                                            3,4
+   Profesionales, científicos/as e intelectuales                                      12,8
+   Técnicos/as y profesionales de nivel medio                                          8,2
+   Personal de apoyo administrativo                                                    4,1
+   Trabajadores/as de los servicios y vendedores/as de comercios y mercados            8,4
+   Agricultores/as y trabajadores/as agropecuarios/as, forestales y pesqueros/as       0,7
+   Oficiales/as, operarios/as y artesanos/as                                           5,3
+   Operadores/as de instalaciones y máquinas y ensambladores/as                        3,4
+   Ocupaciones elementales                                                             3,9
+   Ocupaciones militares y cuerpos policiales                                          1,3
+   Otra ocupación                                                                      0,2
+   Jubilado o pensionista (anteriormente ha trabajado)                                23,6
+   Estudiante                                                                          5,2
+   Trabajo doméstico no remunerado                                                     3,9
+   Otra situación inactiva                                                             5,4
+   Parados/as                                                                          9,2
+   N.C.                                                                                1,0
+   (N)                                                                             (5.025)
+
+Pregunta 35
+Actualmente, entre todos/as los/as miembros del hogar (incluido Ud.) y por todos los conceptos, ¿de cuántos ingresos al
+mes disponen en su hogar, después de la deducción de impuestos (o sea, ingresos netos)? No le pido la cantidad exacta,
+sino que me diga en qué tramos de la escala que voy a leerle están los ingresos de su hogar.
+   Más de 5.000 €                      8,1
+   De 3.901 a 5.000 €                 13,3
+   De 2.701 a 3.900 €                 19,6
+   De 1.801 a 2.700 €                 22,5
+   De 1.100 a 1.800 €                 24,1
+   Menos de 1.100 €                    8,8
+   N.S.                                1,5
+   N.C.                                2,0
+   (N)                             (5.025)
+
+Pregunta 36
+¿A qué clase social diría Ud. que pertenece? (RESPUESTA ESPONTÁNEA).
+   Clase alta                                 0,6
+   Clase media-alta                           2,6
+   Clase media-media                         37,5
+   Clase media-baja                          13,0
+   Clase trabajadora/obrera                  16,5
+   Clase baja                                16,8
+   Clase pobre                                3,8
+   Proletariado                               0,3
+   A los/as de abajo                          0,2
+   Excluidos/as                               0,4
+   A la gente común                           1,7
+   Otras                                      3,4
+   No cree en las clases                      0,6
+   No sabe, duda                              1,9
+   N.C.                                       0,6
+   (N)                                    (5.025)
+
+
+
+
+                                                                                                               Pág 24
+Estudio nº3582. BARÓMETRO DE OCTUBRE 2026            Octubre 2026
+
+Pregunta 36a
+IDENTIFICACIÓN SUBJETIVA DE CLASE.
+   Clase alta y media alta                     3,2
+   Clase media-media                          37,5
+   Clase media-baja                           13,0
+   Clase trabajadora/obrera/proletariado      16,8
+   Clase baja/pobre                           20,6
+   Otras                                       6,3
+   N.S.                                        1,9
+   N.C.                                        0,6
+   (N)                                     (5.025)
+
+
+
+
+                                                          Pág 25
+ ESTIMACIÓN DE VOTO
+     Estudio nº 3582
+Barómetro de octubre 2026
+CIS
+Estudio nº 3582 Barómetro de octubre 2026                                                            ESTIMACIÓN DE VOTO
+
+
+
+
+                                                   NOTA METODOLÓGICA
+
+                                Ficha técnica estimación Barómetro de octubre E3582
+
+El Centro de Investigaciones Sociológicas aplica desde hace años una metodología de estimación de apoyo electoral
+basada en la especificación de escenarios. Una medición por escenarios que no posee intención prospectiva y se
+encuentra referida al periodo de recolección de los datos. Desde inicios de 2019 1 se procede a una sistematización
+teórica y metodológica de los modelos dando lugar a una ampliación del número y diversidad de escenarios con la
+finalidad de ampliar el rango de configuraciones posibles. En una situación con una volatilidad elevada de aparición y
+desaparición de organizaciones políticas es conveniente conocer las probabilidades de realización empírica
+(estimación) de cada una de ellas en diferentes presupuestos. El resultado de dicha labor desarrolla teórica y
+empíricamente el “modelo bidimensional inercia-incertidumbre Alaminos-Tezanos” 2 que se utiliza como referencia de
+medición de apoyo electoral estructural (coyuntural) a partidos políticos.
+
+El CIS pone a disposición sus matrices de datos con los microdatos en abierto de todos los estudios que realiza. De
+esta manera, cualquiera puede aplicar sus propios modelos para el cálculo de estimaciones de voto, modelos que
+pueden dar lugar a estimaciones diferentes a las del CIS.
+
+Una información más detallada de los análisis efectuados para la estimación electoral de este estudio puede
+consultarse en el documento ‘Informe técnico de la estimación del Estudio 3582: ‘Barómetro de octubre 2026’. Puede
+accederse a él a través de este enlace https://www.cis.es/es/estudios/preguntas-frecuentes/informes-tecnicos
+
+                                                        Ficha técnica
+
+Datos: encuesta de opinión pública. Barómetro de octubre 2026 ES3582
+Fuente: Centro de Investigaciones Sociológicas
+Objetivo: medición de la probabilidad de apoyo electoral a partidos políticos
+Temporalidad: sincrónica estructural
+Método: escenarios
+Modelo: modelo bidimensional inercia-incertidumbre Alaminos-Tezanos
+
+
+
+
+1
+  Departamento de Investigación (2019a). Nota metodológica de las elecciones de abril de 2019. Madrid: CIS.
+Departamento de Investigación (2019b). Nota metodológica de las elecciones de noviembre de 2019. Madrid: CIS.
+2
+  La lógica del modelo bidimensional inercia-incertidumbre Alaminos-Tezanos, así como la diferencia entre métodos de medición
+y métodos prospectivos se desarrolla más ampliamente en Alaminos, A (2022) El método de escenarios en la estimación de
+resultados electorales. Una aplicación al caso de Castilla y León. Revista Española de Investigaciones Sociológicas. Número 178.
+Páginas 173-182. Alaminos, A. y Alaminos-Fernández A.F. (2023) Modelo Bifactorial Inercia-Incertidumbre Alaminos-Tezanos.
+Aplicación al diagnóstico preelectoral y evaluación del impacto de campaña. Centro de Investigaciones Sociológicas. Cuadernos
+metodológicos, 63.
+CIS
+Estudio nº 3582 Barómetro de octubre 2026                                                 ESTIMACIÓN DE VOTO
+
+
+
+
+                                                       Barómetro CIS de octubre 2026
+
+
+
+
+                                         Voto directo en                              Estimación de
+                                          la encuesta          Margen teórico            voto CIS
+                                          (en % sobre             de error*           (en % sobre el
+                                             censo)                                    voto válido)
+
+
+        PSOE                                    25,3                  ±1,2                    34
+        PP                                      14,7                  ±1,2                   22,2
+        VOX                                     11,6                  ±0,9                   17,1
+        SUMAR / Frente Amplio                    4,5                  ±0,6                    6,1
+        Podemos                                  2,2                  ±0,4                    3,1
+        ERC                                      1,8                  ±0,4                    3,0
+        Se Acabó la Fiesta                       1,1                  ±0,3                    1,8
+        EH Bildu                                 0,9                  ±0,3                    1,6
+        Junts                                    0,8                  ±0,2                    1,1
+        BNG                                      0,7                  ±0,2                    0,9
+        EAJ-PNV                                  0,4                  ±0,2                    0,6
+        CCa                                      0,1                  ±0,1                    0,2
+        UPN***                                  0,04                  ±0,05                   0,1
+        Otros partidos                           5,7                  ±0,6                    7,9
+        En blanco                                3,2                  ±0,5                    0,3
+        Voto nulo                                1,9                  ±0,4
+        Abstención (“No votaría”)                5,1                  ±0,6
+        No sabe                                 17,3                  ±1,0
+        No contesta                              2,6                  ±0,4
+        (N)                                   (5.025)
+
+
+
+
+       Como consecuencia del efecto de redondeo del segundo decimal el sumatorio puede no ser exactamente 100.
+
+       * Intervalo de confianza (95%).
+       ** El voto estimado de SUMAR agrupa a los partidos que firmaron la coalición excepto Podemos.
+       ***Dada la volatilidad de las estimaciones de UPN, como consecuencia muestral al ser partido de implantación
+       uniprovincial, se le imputa el estimado medio establecido como referencia en 0,1.
+

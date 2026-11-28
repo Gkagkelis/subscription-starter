@@ -1,0 +1,2303 @@
+{{Short description|Electoral constituency in Spain}}
+{{About||the [[Basque Parliament]] constituency|Gipuzkoa (Basque Parliament constituency)|the [[Senate of Spain|Senate]] constituency|Gipuzkoa (Senate constituency)}}
+{{Infobox constituency
+| name           = Gipuzkoa
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(Gipuzkoa).png
+| image_size     = 400px
+| caption        = Location of Gipuzkoa within [[Spain]]
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Gipuzkoa]]
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Basque Country (autonomous community)|Basque Country]]
+| population     = {{increase|size=10px}} 731,182 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{increase|size=10px}} 585,873 (2023)
+| towns          = [[San Sebastián]], [[Irun]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 7 (1977–1993)<br/>6 (1993–present)
+| members        = {{unbulleted list
+ | {{Color box|{{party color|EH Bildu (2023)}}|border=darkgray}} [[EH Bildu]] (2)
+ | {{Color box|{{party color|Spanish Socialist Workers' Party}}|border=darkgray}} [[Spanish Socialist Workers' Party|PSOE]] (2)
+ | {{Color box|{{party color|Basque Nationalist Party}}|border=darkgray}} [[Basque Nationalist Party|PNV]] (2)
+}}
+}}
+'''Gipuzkoa''' ({{langx|es|Guipúzcoa}}) is one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond to those of the [[Gipuzkoa|homonymous province]]) currently elects six [[Deputy (legislator)|deputies]]. The [[electoral system]] uses the [[D'Hondt method]] and [[Closed list|closed-list]] [[proportional voting]], with a minimum threshold of three percent.
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=7.5em}}
+{{legend|{{party color|Herri Batasuna}}|[[Herri Batasuna|HB]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Amaiur}}|[[Amaiur]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|EH Bildu (2023)}}|[[EH Bildu]]{{efn|From 2023.}}|border=1px solid #AAAAAA}}
+{{legend|{{party color|EH Bildu}}|[[EH Bildu]]{{efn|Until 2023.}}|border=1px solid #AAAAAA}}
+{{legend|{{party color|Unidas Podemos}}|[[Unidas Podemos|U.Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Podemos (Spanish political party)}}|[[Podemos (Spanish political party)|Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Euskadiko Ezkerra}}|[[Euskadiko Ezkerra|EE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Spanish Socialist Workers' Party}}|[[Spanish Socialist Workers' Party|PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Basque Solidarity}}|[[Basque Solidarity|EA]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Basque Nationalist Party}}|[[Basque Nationalist Party|PNV]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Euskadiko Ezkerra}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|Basque Nationalist Party}}; width:42.86%; color:white;"| 3
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Herri Batasuna}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Euskadiko Ezkerra}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Basque Nationalist Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:14.29%; color:white;"| 1
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Herri Batasuna}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Euskadiko Ezkerra}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Basque Nationalist Party}}; width:42.86%; color:white;"| 3
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Herri Batasuna}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Euskadiko Ezkerra}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Basque Nationalist Party}}; width:28.57%; color:white;"| 2
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Herri Batasuna}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Euskadiko Ezkerra}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Eusko Alkartasuna}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:14.29%; color:white;"| 1
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Herri Batasuna}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Eusko Alkartasuna}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:16.67%; color:white;"| 1
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Herri Batasuna}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Eusko Alkartasuna}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:16.67%; color:white;"| 1
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Eusko Alkartasuna}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:33.33%; color:white;"| 2
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Eusko Alkartasuna}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:16.67%; color:white;"| 1
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.0%; color:white;"| 3
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:16.67%; color:white;"| 1
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Amaiur}}; width:50.00%; color:white;"| 3
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:16.67%; color:white;"| 1
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|EH Bildu}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Podemos (Spanish political party)}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|EH Bildu}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Unidos Podemos}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|EH Bildu}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Unidas Podemos}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|EH Bildu}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Unidas Podemos}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|EH Bildu (2023)}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:33.33%; color:white;"| 2
+| style="background:{{party color|Basque Nationalist Party}}; width:33.33%; color:white;"| 2
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| width="1" style="color:inherit;background:{{party color|EH Bildu (2023)}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Broad Front (Spain)}}"|
+| align="left"| [[Broad Front (Spain)|Broad Front]] (FA)<sup>1</sup>
+|  ||  || ''[[n/a]]''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party, 2022)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos)<sup>1</sup>
+|  ||  || ''n/a''
+|  || 
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of the Basque Country]] (PCTE/ELAK)
+|  ||  || 
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 597,859 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> Within the [[Sumar (electoral alliance)|Unite]] alliance in the 2023 election.}}}}
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|EH Bildu (2023)}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 117,321 || 31.15 || style="color:green;"| +5.31
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 87,709 || 23.29 || style="color:green;"| +5.18
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 85,026 || 22.58 || style="color:red;"| –7.92
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 40,081 || 10.64 || style="color:red;"| –4.34
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 32,721 || 8.69 || style="color:green;"| +2.52
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 7,877 || 2.09 || style="color:green;"| +0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 1,568 || 0.42 || style="color:red;"| –0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 933 || 0.25 || style="color:green;"| +0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 530 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 442 || 0.12 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of the Basque Country]] (PCTE/ELAK)
+| 259 || 0.07 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 149 || 0.04 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,005 || 0.53 || style="color:green;"| +0.03
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 376,621 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 376,621 || 99.38 || style="color:red;"| –0.18
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,344 || 0.62 || style="color:green;"| +0.18
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 378,965 || 64.68 || style="color:red;"| –1.11
+|-
+| align="left" colspan="2"| Abstentions
+| 206,908 || 35.32 || style="color:green;"| +1.11
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 585,873 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 116,761 || 30.50 || style="color:green;"| +1.46
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 98,951 || 25.84 || style="color:green;"| +2.46
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 69,342 || 18.11 || style="color:red;"| –0.75
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Elkarrekin Podemos}}"|
+| align="left"| [[Elkarrekin Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]])
+| 57,363 || 14.98 || style="color:red;"| –2.32
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 23,619 || 6.17 || style="color:green;"| +1.12
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 7,274 || 1.90 || style="color:green;"| +0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 3,824 || 1.00 || style="color:red;"| –1.89
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 2,070 || 0.54 || style="color:red;"| –0.23
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB/AZ)
+| 570 || 0.15 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 510 || 0.13 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 401 || 0.10 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of the Basque Country]] (ELAK/PCTE)
+| 276 || 0.07 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,907 || 0.50 || style="color:red;"| –0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 382,868 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 382,868 || 99.56 || style="color:green;"| +0.16
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 1,678 || 0.44 || style="color:red;"| –0.16
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 384,546 || 65.79 || style="color:red;"| –5.23
+|-
+| align="left" colspan="2"| Abstentions
+| 199,915 || 34.21 || style="color:green;"| +5.23
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 584,461 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 119,668 || 29.04 || style="color:green;"| +5.78
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 96,364 || 23.38 || style="color:green;"| +4.27
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 77,720 || 18.86 || style="color:green;"| +4.78
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Elkarrekin Podemos}}"|
+| align="left"| [[Elkarrekin Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]]–[[Equo|Equo Berdeak]])
+| 71,296 || 17.30 || style="color:red;"| –11.31
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 20,797 || 5.05 || style="color:red;"| –4.61
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 11,892 || 2.89 || style="color:red;"| –0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 6,783 || 1.65 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 3,171 || 0.77 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB/AZ)
+| 678 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 593 || 0.14 || style="color:red;"| –0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 429 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of the Basque Country]] (ELAK/PCTE)
+| 313 || 0.08 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,422 || 0.59 || style="color:red;"| –0.15
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 412,126 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 412,126 || 99.40 || style="color:red;"| –0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,474 || 0.60 || style="color:green;"| +0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 414,600 || 71.02 || style="color:green;"| +7.74
+|-
+| align="left" colspan="2"| Abstentions
+| 169,145 || 28.98 || style="color:red;"| –7.74
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 583,745 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Unidos Podemos}}"|
+| align="left"| [[Unidos Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos/Ahal Dugu]]–[[United Left (Spain)|IU]]–[[Equo]])<sup>1</sup>
+| 104,566 || 28.61 || style="color:green;"| +0.56
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 85,015 || 23.26 || style="color:red;"| –0.20
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 69,828 || 19.11 || style="color:red;"| –1.76
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 51,449 || 14.08 || style="color:green;"| +0.79
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 35,312 || 9.66 || style="color:green;"| +0.96
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 11,683 || 3.20 || style="color:red;"| –0.55
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 2,788 || 0.76 || style="color:green;"| +0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,172 || 0.32 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 478 || 0.13 || style="color:red;"| –0.21
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 284 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Libertarian Party (Spain)}}"|
+| align="left"| Libertarian Party (P–LIB)
+| 207 || 0.06 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,711 || 0.74 || style="color:green;"| +0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 365,493 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 365,493 || 99.46 || style="color:red;"| –0.02
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 1,971 || 0.54 || style="color:green;"| +0.02
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 367,464 || 63.28 || style="color:red;"| –4.12
+|-
+| align="left" colspan="2"| Abstentions
+| 213,242 || 36.72 || style="color:green;"| +4.12
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 580,706 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Unidos Podemos|United We Can]] results are compared to the combined totals of [[Podemos (Spanish political party)|We Can]] and [[United Left (Spain)|United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Podemos (Spanish political party)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos/Ahal Dugu)
+| 98,533 || 25.30 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 91,359 || 23.46 || style="color:green;"| +1.08
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|EH Bildu}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)<sup>1</sup>
+| 81,257 || 20.87 || style="color:red;"| –13.91
+| '''1''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 51,764 || 13.29 || style="color:red;"| –7.69
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 33,884 || 8.70 || style="color:red;"| –5.03
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 14,608 || 3.75 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Popular Unity (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] (IU–UPeC)
+| 10,722 || 2.75 || style="color:red;"| –0.62
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 2,276 || 0.58 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 1,313 || 0.34 || style="color:red;"| –1.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 782 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Navarrese Freedom}}"|
+| align="left"| Navarrese Freedom (Ln)
+| 368 || 0.09 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,537 || 0.65 || style="color:red;"| –0.48
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 389,403 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 389,403 || 99.48 || style="color:green;"| +0.32
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,030 || 0.52 || style="color:red;"| –0.32
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 391,433 || 67.40 || style="color:green;"| +1.85
+|-
+| align="left" colspan="2"| Abstentions
+| 189,292 || 32.60 || style="color:red;"| –1.85
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 580,725 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[EH Bildu|Basque Country Gather]] results are compared to [[Amaiur]] totals in the 2011 election.}}}}
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in Gipuzkoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Amaiur}}"|
+| align="left"| [[Amaiur]] (Amaiur)<sup>1</sup>
+| 130,055 || 34.78 || style="color:green;"| +21.72
+| '''3''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 83,703 || 22.38 || style="color:red;"| –1.38
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 78,462 || 20.98 || style="color:red;"| –18.02
+| '''1''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 51,362 || 13.73 || style="color:red;"| –0.87
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Plural Left (Spain, 2011)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[Confederation of the Greens|The Greens]]: [[Plural Left (Spain, 2011)|Plural Left]] (IU–LV)
+| 12,595 || 3.37 || style="color:red;"| –1.45
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 5,734 || 1.53 || style="color:green;"| +0.73
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Equo}}"|
+| align="left"| [[Equo]] (Equo)
+| 4,390 || 1.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 1,990 || 0.53 || style="color:green;"| +0.20
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,038 || 0.28 || style="color:green;"| +0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 399 || 0.11 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,239 || 1.13 || style="color:red;"| –1.16
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 373,967 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 373,967 || 99.16 || style="color:green;"| +0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,152 || 0.84 || style="color:red;"| –0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 377,119 || 65.55 || style="color:green;"| +8.17
+|-
+| align="left" colspan="2"| Abstentions
+| 198,215 || 34.45 || style="color:red;"| –8.17
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 575,334 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Amaiur]] results are compared to the combined totals of [[Eusko Alkartasuna|Basque Solidarity]] and [[Aralar (Basque political party)|Aralar]] in the 2008 election.}}}}
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 127,840 || 39.00 || style="color:green;"| +12.69
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 77,903 || 23.76 || style="color:red;"| –7.20
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 47,858 || 14.60 || style="color:red;"| –0.66
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Eusko Alkartasuna}}"|
+| align="left"| [[Eusko Alkartasuna|Basque Solidarity]] (EA)
+| 25,455 || 7.77 || style="color:red;"| –3.76
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Aralar (Basque political party)}}"|
+| align="left"| [[Aralar (Basque political party)|Aralar]] (Aralar)
+| 17,332 || 5.29 || style="color:red;"| –0.71
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left–Greens}}"|
+| align="left"| [[United Left–Greens|United Left–Greens–Alternative]] (EB–B)
+| 15,812 || 4.82 || style="color:red;"| –2.87
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 2,620 || 0.80 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (B/LV)
+| 2,003 || 0.61 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 1,089 || 0.33 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 642 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 422 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Engine and Sports Alternative}}"|
+| align="left"| Engine and Sports Alternative (AMD)
+| 375 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party}}"|
+| align="left"| [[Carlist Party of Euskal Herria|Carlist Party of the Basque Country]]–[[Carlist Party (1970)|Carlist Party]] (EKA–PC)
+| 240 || 0.07 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 203 || 0.06 || style="color:red;"| –0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 185 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 131 || 0.04 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 85 || 0.03 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 63 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Centrist Union (Spain)}}"|
+| align="left"| Liberal Centrist Union (UCL)
+| 44 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 7,513 || 2.29 || style="color:green;"| +0.81
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 327,815 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 327,815 || 99.11 || style="color:green;"| +10.80
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,958 || 0.89 || style="color:red;"| –10.80
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 330,773 || 57.38 || style="color:red;"| –15.17
+|-
+| align="left" colspan="2"| Abstentions
+| 245,728 || 42.62 || style="color:green;"| +15.17
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 576,501 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 115,402 || 30.96 || style="color:green;"| +3.23
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 98,100 || 26.31 || style="color:green;"| +2.61
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 56,904 || 15.26 || style="color:red;"| –9.35
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Eusko Alkartasuna}}"|
+| align="left"| [[Eusko Alkartasuna|Basque Solidarity]] (EA)
+| 42,971 || 11.53 || style="color:red;"| –2.53
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (EB/IU)
+| 28,668 || 7.69 || style="color:green;"| +3.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Aralar (Basque political party)}}"|
+| align="left"| [[Aralar (Basque political party)|Aralar]]–[[Zutik|Stand up]] (Aralar–Zutik)
+| 22,352 || 6.00 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,155 || 0.31 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 505 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 323 || 0.09 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 249 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party}}"|
+| align="left"| [[Carlist Party of Euskal Herria|Carlist Party of the Basque Country]]–[[Carlist Party (1970)|Carlist Party]] (EKA–PC)
+| 208 || 0.06 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Social Movement}}"|
+| align="left"| [[Republican Social Movement]] (MSR)
+| 161 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)<sup>1</sup>
+| 115 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 100 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 70 || 0.02 || ±0.00
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 5,509 || 1.48 || style="color:red;"| –2.11
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 372,792 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 372,792 || 88.31 || style="color:red;"| –10.82
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 49,329 || 11.69 || style="color:green;"| +10.82
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 422,121 || 72.55 || style="color:green;"| +16.67
+|-
+| align="left" colspan="2"| Abstentions
+| 159,697 || 27.45 || style="color:red;"| –16.67
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 581,818 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] results are compared to [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] totals in the 2000 election.}}}}
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 89,783 || 27.73 || style="color:green;"| +7.99
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 79,696 || 24.61 || style="color:green;"| +10.27
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 76,731 || 23.70 || style="color:green;"| +1.01
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Eusko Alkartasuna}}"|
+| align="left"| [[Eusko Alkartasuna|Basque Solidarity]] (EA)
+| 45,525 || 14.06 || style="color:red;"| –0.63
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (EB/IU)
+| 15,107 || 4.67 || style="color:red;"| –2.58
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (B/LV)
+| 2,772 || 0.86 || style="color:green;"| +0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 855 || 0.26 || style="color:green;"| +0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 648 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 263 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party of Euskal Herria}}"|
+| align="left"| [[Carlist Party of Euskal Herria|Carlist Party]] (EKA)
+| 248 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre–Centrist Union]] (CDS–UC)
+| 155 || 0.05 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000 Platform]] (ES2000)
+| 140 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Struggle}}"|
+| align="left"| Internationalist Struggle (LI (LIT–CI))
+| 115 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 78 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] (FEI–FE 2000)
+| 75 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Euskal Herritarrok}}"|
+| align="left"| [[Euskal Herritarrok|Basque Citizens]] (EH)<sup>1</sup>
+| 0 || 0.00 || style="color:red;"| –18.44
+| 0 || style="color:red;"| –1
+|-
+| align="left" colspan="2"| Blank ballots
+| 11,634 || 3.59 || style="color:green;"| +1.57
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 323,825 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 323,825 || 99.13 || style="color:red;"| –0.23
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,841 || 0.87 || style="color:green;"| +0.23
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 326,666 || 55.88 || style="color:red;"| –13.68
+|-
+| align="left" colspan="2"| Abstentions
+| 257,952 || 44.12 || style="color:green;"| +13.68
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 584,618 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Euskal Herritarrok|Basque Citizens]] results are compared to [[Herri Batasuna|Popular Unity]] totals in the 1996 election. EH called for [[election boycott]] and urged its supporters to abstain.}}}}
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 89,645 || 22.69 || style="color:red;"| –0.54
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 77,976 || 19.74 || style="color:green;"| +2.48
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Herri Batasuna}}"|
+| align="left"| [[Herri Batasuna|Popular Unity]] (HB)
+| 72,829 || 18.44 || style="color:red;"| –2.07
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Eusko Alkartasuna}}"|
+| align="left"| [[Eusko Alkartasuna|Basque Solidarity]] (EA)
+| 58,030 || 14.69 || style="color:red;"| –3.22
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 56,651 || 14.34 || style="color:green;"| +2.80
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU/EB)
+| 28,644 || 7.25 || style="color:green;"| +2.48
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|European Greens–Basque Country Greens]] (VE–EHB)
+| 2,199 || 0.56 || style="color:red;"| –0.44
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Party (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] (PRT)
+| 431 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 374 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union]] (UC)
+| 236 || 0.06 || style="color:red;"| –0.49
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party]] (POR)
+| 0 || 0.00 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 7,998 || 2.02 || style="color:red;"| –0.34
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 395,013 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 395,013 || 99.36 || style="color:green;"| +0.04
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,549 || 0.64 || style="color:red;"| –0.04
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 397,562 || 69.56 || style="color:green;"| +2.66
+|-
+| align="left" colspan="2"| Abstentions
+| 173,954 || 30.44 || style="color:red;"| –2.66
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 571,516 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))<sup>1</sup>
+| 86,410 || 23.23 || style="color:red;"| –6.97
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Herri Batasuna}}"|
+| align="left"| [[Herri Batasuna|Popular Unity]] (HB)
+| 76,309 || 20.51 || style="color:red;"| –1.54
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Eusko Alkartasuna}}"|
+| align="left"| [[Eusko Alkartasuna|Basque Solidarity]]–[[Euskal Ezkerra|Basque Left]] (EA–EuE)
+| 66,645 || 17.91 || style="color:red;"| –0.03
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 64,195 || 17.26 || style="color:green;"| +1.09
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 42,934 || 11.54 || style="color:green;"| +4.59
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU/EB)
+| 17,733 || 4.77 || style="color:green;"| +2.81
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Berdeak/LV)
+| 3,703 || 1.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 2,044 || 0.55 || style="color:red;"| –1.69
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologists]] (LE)
+| 1,839 || 0.49 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]]–[[European Democratic Alliance]] (ARM–ADE)
+| 779 || 0.21 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 310 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party]] (POR)
+| 216 || 0.06 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for a New Socialist Party}}"|
+| align="left"| [[Coalition for a New Socialist Party]] (CNPS)<sup>2</sup>
+| 123 || 0.03 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,775 || 2.36 || style="color:green;"| +1.73
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 372,023 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 372,023 || 99.32 || style="color:red;"| –0.17
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,549 || 0.68 || style="color:green;"| +0.17
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 374,572 || 66.90 || style="color:green;"| +0.58
+|-
+| align="left" colspan="2"| Abstentions
+| 185,289 || 33.10 || style="color:red;"| –0.58
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 559,861 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Socialist Party of the Basque Country–Basque Country Left]] results are compared to the combined totals of [[Socialist Party of the Basque Country]] and [[Euskadiko Ezkerra|Basque Country Left]] in the 1989 election.
+| <sup>2</sup> [[Coalition for a New Socialist Party]] results are compared to [[Alliance for the Republic (Spain)|Alliance for the Republic]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Herri Batasuna}}"|
+| align="left"| [[Herri Batasuna|Popular Unity]] (HB)
+| 78,138 || 22.05 || style="color:red;"| –1.00
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country}}"|
+| align="left"| [[Socialist Party of the Basque Country]] (PSE–PSOE)
+| 70,183 || 19.80 || style="color:red;"| –3.34
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Eusko Alkartasuna}}"|
+| align="left"| [[Eusko Alkartasuna|Basque Solidarity]] (EA)
+| 63,569 || 17.94 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 57,290 || 16.17 || style="color:red;"| –12.49
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Euskadiko Ezkerra}}"|
+| align="left"| [[Euskadiko Ezkerra|Basque Country Left]] (EE)
+| 36,857 || 10.40 || style="color:red;"| –0.32
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 24,638 || 6.95 || style="color:red;"| –1.16
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 7,941 || 2.24 || style="color:red;"| –1.36
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU/EB)
+| 6,935 || 1.96 || style="color:green;"| +1.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologist Greens]] (LVE)
+| 2,278 || 0.64 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 1,245 || 0.35 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Party of Spain–Communist Unity}}"|
+| align="left"| [[Workers' Party of Spain–Communist Unity|Workers' Party of the Basque Country–Basque Country Workers]] (PTE–EL)<sup>2</sup>
+| 1,192 || 0.34 || style="color:red;"| –0.40
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 700 || 0.20 || style="color:red;"| –0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 315 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 257 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 241 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party of Spain]] (PORE)
+| 217 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alliance for the Republic (Spain)}}"|
+| align="left"| [[Alliance for the Republic (Spain)|Alliance for the Republic]] (AxR)<sup>3</sup>
+| 146 || 0.04 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))<sup>4</sup>
+| 0 || 0.00 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]]–[[Communist Movement of Euskadi|Communist Movement]] (LKI–EMK)<sup>5</sup>
+| 0 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,229 || 0.63 || style="color:green;"| +0.15
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 354,371 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 354,371 || 99.49 || style="color:green;"| +0.44
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 1,803 || 0.51 || style="color:red;"| –0.44
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 356,174 || 66.32 || style="color:green;"| +0.86
+|-
+| align="left" colspan="2"| Abstentions
+| 180,867 || 33.68 || style="color:red;"| –0.86
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 537,041 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.
+| <sup>2</sup> [[Workers' Party of Spain–Communist Unity|Workers' Party of the Basque Country–Basque Country Workers]] results are compared to [[Communist Party of the Basque Country]] totals in the 1986 election.
+| <sup>3</sup> [[Alliance for the Republic (Spain)|Alliance for the Republic]] results are compared to [[Internationalist Socialist Workers' Party]] totals in the 1986 election.
+| <sup>4</sup> [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] results are compared to [[Republican Popular Unity]] totals in the 1986 election.
+| <sup>5</sup> [[Revolutionary Communist League (Spain)|Revolutionary Communist League]]–[[Communist Movement of Euskadi|Communist Movement]] results are compared to the combined totals of Communist Movement of the Basque Country and Revolutionary Communist League in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 99,515 || 28.66 || style="color:red;"| –3.94
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country}}"|
+| align="left"| [[Socialist Party of the Basque Country]] (PSE–PSOE)
+| 80,336 || 23.14 || style="color:red;"| –2.85
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Herri Batasuna}}"|
+| align="left"| [[Herri Batasuna|Popular Unity]] (HB)
+| 80,032 || 23.05 || style="color:green;"| +3.76
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Euskadiko Ezkerra}}"|
+| align="left"| [[Euskadiko Ezkerra|Basque Country Left]] (EE)
+| 37,237 || 10.72 || style="color:green;"| +0.80
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 28,155 || 8.11 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 12,487 || 3.60 || style="color:green;"| +1.93
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)
+| 2,890 || 0.83 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Basque Country}}"|
+| align="left"| [[Communist Party of the Basque Country]] (PCE/EPK)
+| 2,578 || 0.74 || style="color:red;"| –0.52
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,105 || 0.32 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Popular Unity}}"|
+| align="left"| [[Republican Popular Unity]] (UPR)<sup>2</sup>
+| 482 || 0.14 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 449 || 0.13 || style="color:green;"| +0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 299 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LKI)
+| 0 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement of Euskadi}}"|
+| align="left"| [[Communist Movement of Euskadi|Communist Movement of the Basque Country]] (EMK)
+| 0 || 0.00 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,681 || 0.48 || style="color:green;"| +0.05
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 347,246 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 347,246 || 99.05 || style="color:green;"| +0.73
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,336 || 0.95 || style="color:red;"| –0.73
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 350,582 || 65.46 || style="color:red;"| –12.66
+|-
+| align="left" colspan="2"| Abstentions
+| 185,025 || 34.54 || style="color:green;"| +12.66
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 535,607 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[AP–PDP–PDL–UCD]] totals in the 1982 election.
+| <sup>2</sup> [[Republican Popular Unity]] results are compared to [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 125,389 || 32.60 || style="color:green;"| +6.10
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country}}"|
+| align="left"| [[Socialist Party of the Basque Country]] (PSE–PSOE)
+| 99,972 || 25.99 || style="color:green;"| +7.78
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Herri Batasuna}}"|
+| align="left"| [[Herri Batasuna|Popular Unity]] (HB)
+| 74,217 || 19.29 || style="color:green;"| +1.70
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Euskadiko Ezkerra}}"|
+| align="left"| [[Euskadiko Ezkerra|Basque Country Left–Left for Socialism]] (EE)
+| 38,156 || 9.92 || style="color:red;"| –2.95
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|AP–PDP–PDL–UCD}}"|
+| align="left"| [[AP–PDP–PDL–UCD|Democratic Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Democratic Party (Spain, 1982)|PDL]]–[[Union of the Democratic Centre (Spain)|UCD]])<sup>1</sup>
+| 31,308 || 8.14 || style="color:red;"| –8.28
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 6,407 || 1.67 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Basque Country}}"|
+| align="left"| [[Communist Party of the Basque Country]] (PCE/EPK)
+| 4,844 || 1.26 || style="color:red;"| –1.79
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,142 || 0.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>2</sup>
+| 435 || 0.11 || style="color:red;"| –0.62
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unified Communist Party of Spain}}"|
+| align="left"| [[Unified Communist Party of Spain|Communist Unity Candidacy]] (CUC)
+| 389 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))
+| 281 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 206 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist League–Internationalist Socialist Workers' Coalition]] (LC (COSI))
+| 183 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement of Euskadi}}"|
+| align="left"| [[Communist Movement of Euskadi|Communist Movement of the Basque Country]] (EMK)
+| 63 || 0.02 || style="color:red;"| –1.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LKI)
+| 11 || 0.00 || style="color:red;"| –0.61
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,657 || 0.43 || style="color:green;"| +0.20
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 384,660 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 384,660 || 98.32 || style="color:green;"| +0.15
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,577 || 1.68 || style="color:red;"| –0.15
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 391,237 || 78.12 || style="color:green;"| +12.11
+|-
+| align="left" colspan="2"| Abstentions
+| 109,583 || 21.88 || style="color:red;"| –12.11
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 500,820 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[AP–PDP–PDL–UCD]] results are compared to the combined totals of the [[Foral Union of the Basque Country]] and [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] in the 1979 election.
+| <sup>2</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 87,090 || 26.50 || style="color:red;"| –4.44
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country}}"|
+| align="left"| [[Socialist Party of the Basque Country]] (PSE–PSOE)<sup>1</sup>
+| 59,863 || 18.21 || style="color:red;"| –11.32
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Herri Batasuna}}"|
+| align="left"| [[Herri Batasuna|Popular Unity]] (HB)<sup>2</sup>
+| 57,811 || 17.59 || style="color:green;"| +11.56
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 50,551 || 15.38 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Euskadiko Ezkerra}}"|
+| align="left"| [[Euskadiko Ezkerra|Basque Country Left]] (EE)
+| 42,293 || 12.87 || style="color:green;"| +3.45
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Basque Country}}"|
+| align="left"| [[Communist Party of the Basque Country]] (PCE/EPK)
+| 10,034 || 3.05 || style="color:red;"| –0.58
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]]–[[Organization of Communist Left]] (MC–OIC)
+| 4,754 || 1.45 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 4,124 || 1.25 || style="color:green;"| +1.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Foral Union of the Basque Country}}"|
+| align="left"| [[Foral Union of the Basque Country]] (UFPV)<sup>3</sup>
+| 3,419 || 1.04 || style="color:red;"| –11.80
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)<sup>4</sup>
+| 2,765 || 0.84 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)
+| 2,397 || 0.73 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)<sup>5</sup>
+| 2,000 || 0.61 || style="color:red;"| –0.55
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left of the Basque Country]] (IR–E)
+| 498 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 287 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union for the Freedom of Speech (ULE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 761 || 0.23 || style="color:red;"| –0.12
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 328,647 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 328,647 || 98.17 || style="color:red;"| –0.57
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,126 || 1.83 || style="color:green;"| +0.57
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 334,773 || 66.01 || style="color:red;"| –10.66
+|-
+| align="left" colspan="2"| Abstentions
+| 172,369 || 33.99 || style="color:green;"| +10.66
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 507,142 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Socialist Party of the Basque Country]] results are compared to the combined totals of Socialist Party of the Basque Country and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Herri Batasuna|Popular Unity]] results are compared to the combined totals of the [[Basque Socialist Party]] and [[Basque Nationalist Action]] in the 1977 election.
+| <sup>3</sup> [[Foral Union of the Basque Country]] results are compared to the combined totals of [[United Gipuzkoa]] and Basque Independent Democrats in the 1977 election.
+| <sup>4</sup> [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] results are compared to Workers' Electoral Group totals in the 1977 election.
+| <sup>5</sup> [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] results are compared to [[Front for Workers' Unity]] totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in Guipúzcoa
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 102,494 || 30.94 || ''[[n/a]]''
+| '''3''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Basque Country}}"|
+| align="left"| [[Socialist Party of the Basque Country]] (PSE–PSOE)
+| 93,010 || 28.07 || ''n/a''
+| '''3''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Euskadiko Ezkerra}}"|
+| align="left"| [[Euskadiko Ezkerra|Basque Country Left]] (EE)
+| 31,208 || 9.42 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|United Gipuzkoa}}"|
+| align="left"| [[United Gipuzkoa]] (GU)
+| 27,048 || 8.16 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Basque Socialist Party}}"|
+| align="left"| [[Basque Socialist Party]] (ESB/PSV)
+| 18,167 || 5.48 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Basque Christian Democracy}}"|
+| align="left"| [[Basque Christian Democracy]] (DCV)
+| 16,627 || 5.02 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Basque Independent Democrats}}"|
+| align="left"| Basque Independent Democrats (DIV)
+| 15,505 || 4.68 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Basque Country}}"|
+| align="left"| [[Communist Party of the Basque Country]] (PCE/EPK)
+| 12,042 || 3.63 || ''n/a''
+| 0 || ''n/a''
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 4,841 || 1.46 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Front for Workers' Unity}}"|
+| align="left"| [[Front for Workers' Unity]] (FUT)
+| 3,830 || 1.16 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Electoral Group]] (AET)
+| 2,476 || 0.75 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Action}}"|
+| align="left"| [[Basque Nationalist Action]] (EAE/ANV)
+| 1,818 || 0.55 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Left Front (Spain)}}"|
+| align="left"| [[Democratic Left Front (Spain)|Democratic Left Front]] (FDI)
+| 1,059 || 0.32 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Montejurra–Federalism–Self-Management]] (MFA)
+| 10 || 0.00 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,157 || 0.35 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 331,292 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 331,292 || 98.74 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,220 || 1.26 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 335,512 || 76.67 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 102,080 || 23.33 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 437,592 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==Notes==
+{{notelist}}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Congress of Deputies constituencies in Spain}}
+
+{{Coord|43|10|N|2|10|W|display=title}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Gipuzkoa]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]
+[[Category:Basque politics]]

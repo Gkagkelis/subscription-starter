@@ -1,0 +1,1001 @@
+respondent_id,ccaa,gdl,gender,age_band,education,income_quintile,settlement,household_type,weight
+ES0001,Galicia,ESPr101,female,65+,upper_secondary,2,urban,couple,1.0129
+ES0002,Galicia,ESPr101,male,65+,primary,3,urban,couple,1.0339
+ES0003,Galicia,ESPr101,female,55-64,tertiary,4,urban,couple,1.1554
+ES0004,Galicia,ESPr101,female,25-34,lower_secondary,5,urban,couple_with_children_and_relatives,1.1215
+ES0005,Galicia,ESPr101,male,55-64,upper_secondary,3,urban,single_parent,1.1228
+ES0006,Galicia,ESPr101,male,45-54,tertiary,5,urban,couple_with_children,1.0735
+ES0007,Galicia,ESPr101,female,35-44,lower_secondary,4,urban,couple_with_children,0.7805
+ES0008,Galicia,ESPr101,male,45-54,upper_secondary,4,rural,couple_with_children,1.0735
+ES0009,Galicia,ESPr101,male,45-54,primary,2,rural,single_parent,1.0735
+ES0010,Galicia,ESPr101,female,65+,primary,1,rural,single,1.0129
+ES0011,Galicia,ESPr101,female,35-44,upper_secondary,5,urban,couple_with_children,0.7805
+ES0012,Galicia,ESPr101,female,18-24,upper_secondary,2,urban,single_parent,0.9361
+ES0013,Galicia,ESPr101,male,65+,primary,4,urban,couple,1.0339
+ES0014,Galicia,ESPr101,female,65+,primary,3,urban,other,1.0129
+ES0015,Galicia,ESPr101,male,45-54,tertiary,5,rural,single,1.0735
+ES0016,Galicia,ESPr101,male,35-44,upper_secondary,4,urban,single_parent,0.8049
+ES0017,Galicia,ESPr101,male,65+,primary,3,urban,single,1.0339
+ES0018,Galicia,ESPr101,male,65+,primary,3,rural,couple_with_children,1.0339
+ES0019,Galicia,ESPr101,female,65+,lower_secondary,3,rural,single_parent,1.0129
+ES0020,Galicia,ESPr101,female,65+,upper_secondary,3,urban,couple_with_children,1.0129
+ES0021,Galicia,ESPr101,female,18-24,upper_secondary,5,urban,couple_with_children,0.9361
+ES0022,Galicia,ESPr101,male,65+,primary,3,rural,couple,1.0339
+ES0023,Galicia,ESPr101,female,45-54,primary,1,rural,couple,1.1038
+ES0024,Galicia,ESPr101,female,35-44,tertiary,1,rural,couple,0.7805
+ES0025,Galicia,ESPr101,female,65+,lower_secondary,4,urban,couple,1.0129
+ES0026,Galicia,ESPr101,female,35-44,tertiary,4,rural,couple_with_children_and_relatives,0.7805
+ES0027,Galicia,ESPr101,female,65+,tertiary,3,urban,single,1.0129
+ES0028,Galicia,ESPr101,male,18-24,upper_secondary,5,urban,couple_with_children,1.0526
+ES0029,Galicia,ESPr101,male,25-34,primary,2,rural,single_parent_with_relatives,0.8669
+ES0030,Galicia,ESPr101,male,45-54,tertiary,4,urban,couple_with_children,1.0735
+ES0031,Galicia,ESPr101,female,55-64,lower_secondary,1,rural,couple,1.1554
+ES0032,Galicia,ESPr101,male,35-44,less_than_primary,1,rural,couple_with_children_and_relatives,0.8049
+ES0033,Galicia,ESPr101,female,65+,primary,2,urban,other,1.0129
+ES0034,Galicia,ESPr101,male,25-34,primary,5,urban,couple_with_children_and_relatives,0.8669
+ES0035,Galicia,ESPr101,male,25-34,primary,5,urban,couple_with_relatives,0.8669
+ES0036,Galicia,ESPr101,male,65+,primary,3,urban,single,1.0339
+ES0037,Galicia,ESPr101,female,25-34,tertiary,3,urban,couple_with_children,1.1215
+ES0038,Galicia,ESPr101,male,18-24,upper_secondary,4,urban,couple_with_children,1.0526
+ES0039,Galicia,ESPr101,male,25-34,tertiary,2,rural,single_parent,0.8669
+ES0040,Galicia,ESPr101,female,65+,less_than_primary,1,rural,single,1.0129
+ES0041,Galicia,ESPr101,male,35-44,tertiary,2,urban,couple,0.8049
+ES0042,Galicia,ESPr101,female,55-64,lower_secondary,2,urban,couple,1.1554
+ES0043,Galicia,ESPr101,male,65+,tertiary,5,urban,couple,1.0339
+ES0044,Galicia,ESPr101,female,35-44,tertiary,5,urban,couple_with_children,0.7805
+ES0045,Galicia,ESPr101,female,65+,primary,4,urban,other,1.0129
+ES0046,Galicia,ESPr101,male,65+,lower_secondary,2,rural,other,1.0339
+ES0047,Galicia,ESPr101,female,65+,tertiary,5,rural,single,1.0129
+ES0048,Galicia,ESPr101,male,35-44,lower_secondary,2,urban,single_parent,0.8049
+ES0049,Galicia,ESPr101,female,45-54,lower_secondary,2,rural,single_parent,1.1038
+ES0050,Galicia,ESPr101,male,65+,tertiary,5,urban,couple,1.0339
+ES0051,Galicia,ESPr101,female,65+,primary,2,urban,couple_with_children,1.0129
+ES0052,Galicia,ESPr101,female,65+,upper_secondary,4,urban,couple_with_children,1.0129
+ES0053,Galicia,ESPr101,female,65+,less_than_primary,5,urban,couple_with_children,1.0129
+ES0054,Galicia,ESPr101,female,65+,primary,1,urban,couple,1.0129
+ES0055,Galicia,ESPr101,female,65+,tertiary,2,rural,single_parent,1.0129
+ES0056,Galicia,ESPr101,female,45-54,primary,5,rural,couple_with_children,1.1038
+ES0057,Galicia,ESPr101,male,45-54,tertiary,5,rural,couple,1.0735
+ES0058,Galicia,ESPr101,male,65+,lower_secondary,3,urban,couple,1.0339
+ES0059,Galicia,ESPr101,female,25-34,primary,5,urban,couple_with_children_and_relatives,1.1215
+ES0060,Galicia,ESPr101,female,65+,less_than_primary,4,urban,couple_with_children_and_relatives,1.0129
+ES0061,Galicia,ESPr101,female,65+,primary,1,rural,couple_with_relatives,1.0129
+ES0062,Galicia,ESPr101,male,65+,primary,3,rural,couple,1.0339
+ES0063,Asturias,ESPr102,male,18-24,upper_secondary,4,urban,single_parent,1.0616
+ES0064,Asturias,ESPr102,male,45-54,tertiary,5,urban,couple,1.0827
+ES0065,Asturias,ESPr102,male,65+,tertiary,5,urban,couple,1.0428
+ES0066,Asturias,ESPr102,female,35-44,tertiary,2,urban,couple_with_children,0.7872
+ES0067,Asturias,ESPr102,female,55-64,upper_secondary,5,rural,single,1.1653
+ES0068,Asturias,ESPr102,male,18-24,lower_secondary,5,urban,single_parent,1.0616
+ES0069,Asturias,ESPr102,female,25-34,tertiary,3,urban,single,1.1311
+ES0070,Asturias,ESPr102,female,65+,primary,1,rural,single,1.0216
+ES0071,Asturias,ESPr102,female,65+,primary,4,urban,couple_with_children,1.0216
+ES0072,Asturias,ESPr102,female,45-54,tertiary,2,rural,couple_with_children,1.1132
+ES0073,Asturias,ESPr102,male,35-44,lower_secondary,4,urban,couple,0.8118
+ES0074,Asturias,ESPr102,male,55-64,upper_secondary,4,rural,couple,1.1324
+ES0075,Asturias,ESPr102,female,45-54,upper_secondary,2,urban,couple,1.1132
+ES0076,Asturias,ESPr102,female,55-64,tertiary,4,urban,couple,1.1653
+ES0077,Asturias,ESPr102,female,35-44,lower_secondary,2,rural,single_parent,0.7872
+ES0078,Asturias,ESPr102,female,35-44,tertiary,4,urban,couple,0.7872
+ES0079,Asturias,ESPr102,male,65+,tertiary,5,urban,couple_with_children_and_relatives,1.0428
+ES0080,Asturias,ESPr102,female,45-54,upper_secondary,3,rural,couple_with_children,1.1132
+ES0081,Asturias,ESPr102,female,65+,tertiary,5,urban,single_parent_with_relatives,1.0216
+ES0082,Asturias,ESPr102,female,35-44,tertiary,5,urban,couple_with_children,0.7872
+ES0083,Asturias,ESPr102,female,65+,primary,2,urban,single,1.0216
+ES0084,Asturias,ESPr102,male,25-34,lower_secondary,1,urban,couple_with_children,0.8743
+ES0085,Asturias,ESPr102,female,55-64,lower_secondary,2,urban,single,1.1653
+ES0086,Cantabria,ESPr103,male,25-34,lower_secondary,2,rural,single,0.851
+ES0087,Cantabria,ESPr103,female,55-64,lower_secondary,4,urban,couple_with_children,1.1343
+ES0088,Cantabria,ESPr103,female,45-54,tertiary,4,rural,couple_with_children,1.0836
+ES0089,Cantabria,ESPr103,male,35-44,upper_secondary,5,urban,couple_with_children,0.7901
+ES0090,Cantabria,ESPr103,male,55-64,tertiary,3,urban,couple_with_children,1.1022
+ES0091,Cantabria,ESPr103,male,45-54,lower_secondary,2,urban,single,1.0538
+ES0092,Cantabria,ESPr103,female,55-64,primary,3,urban,couple,1.1343
+ES0093,Cantabria,ESPr103,male,55-64,primary,3,rural,couple_with_children,1.1022
+ES0094,Cantabria,ESPr103,female,35-44,upper_secondary,4,urban,single_parent_with_relatives,0.7662
+ES0095,Cantabria,ESPr103,male,45-54,lower_secondary,2,rural,couple_with_children,1.0538
+ES0096,Cantabria,ESPr103,male,45-54,lower_secondary,4,urban,couple_with_children,1.0538
+ES0097,Cantabria,ESPr103,female,45-54,tertiary,4,urban,couple,1.0836
+ES0098,Cantabria,ESPr103,female,65+,upper_secondary,2,urban,couple,0.9944
+ES0099,País Vasco,ESPr104,male,45-54,tertiary,5,urban,couple_with_children,1.0789
+ES0100,País Vasco,ESPr104,male,45-54,tertiary,4,urban,couple_with_children,1.0789
+ES0101,País Vasco,ESPr104,male,65+,primary,3,urban,single,1.0392
+ES0102,País Vasco,ESPr104,female,35-44,tertiary,5,urban,single_parent,0.7845
+ES0103,País Vasco,ESPr104,male,45-54,upper_secondary,2,urban,single,1.0789
+ES0104,País Vasco,ESPr104,male,45-54,lower_secondary,3,urban,couple_with_children,1.0789
+ES0105,País Vasco,ESPr104,female,25-34,tertiary,5,urban,couple_with_children,1.1272
+ES0106,País Vasco,ESPr104,male,35-44,tertiary,5,urban,couple_with_children,0.8089
+ES0107,País Vasco,ESPr104,male,65+,upper_secondary,3,urban,single,1.0392
+ES0108,País Vasco,ESPr104,female,35-44,upper_secondary,3,urban,couple,0.7845
+ES0109,País Vasco,ESPr104,female,25-34,tertiary,5,urban,other,1.1272
+ES0110,País Vasco,ESPr104,female,35-44,tertiary,2,urban,single,0.7845
+ES0111,País Vasco,ESPr104,female,18-24,tertiary,3,urban,couple_with_children,0.9408
+ES0112,País Vasco,ESPr104,male,65+,tertiary,3,rural,couple,1.0392
+ES0113,País Vasco,ESPr104,female,65+,tertiary,5,urban,single_parent,1.0181
+ES0114,País Vasco,ESPr104,male,55-64,lower_secondary,4,rural,couple,1.1284
+ES0115,País Vasco,ESPr104,female,45-54,tertiary,4,urban,couple_with_children_and_relatives,1.1094
+ES0116,País Vasco,ESPr104,male,65+,lower_secondary,3,urban,couple_with_children,1.0392
+ES0117,País Vasco,ESPr104,male,65+,lower_secondary,4,urban,single,1.0392
+ES0118,País Vasco,ESPr104,male,25-34,tertiary,4,urban,couple_with_children,0.8713
+ES0119,País Vasco,ESPr104,female,35-44,tertiary,3,urban,single,0.7845
+ES0120,País Vasco,ESPr104,female,35-44,tertiary,5,urban,couple_with_children,0.7845
+ES0121,País Vasco,ESPr104,male,65+,lower_secondary,2,rural,couple,1.0392
+ES0122,País Vasco,ESPr104,male,18-24,less_than_primary,3,urban,couple_with_children,1.0579
+ES0123,País Vasco,ESPr104,female,65+,tertiary,3,urban,single_parent_with_relatives,1.0181
+ES0124,País Vasco,ESPr104,female,65+,primary,3,urban,couple,1.0181
+ES0125,País Vasco,ESPr104,female,18-24,lower_secondary,3,urban,single_parent,0.9408
+ES0126,País Vasco,ESPr104,male,65+,lower_secondary,5,urban,couple_with_children,1.0392
+ES0127,País Vasco,ESPr104,female,25-34,upper_secondary,5,urban,single_parent_with_relatives,1.1272
+ES0128,País Vasco,ESPr104,female,55-64,less_than_primary,1,urban,other,1.1613
+ES0129,País Vasco,ESPr104,female,35-44,tertiary,5,urban,couple_with_children,0.7845
+ES0130,País Vasco,ESPr104,male,55-64,lower_secondary,5,urban,couple,1.1284
+ES0131,País Vasco,ESPr104,male,55-64,tertiary,4,urban,couple,1.1284
+ES0132,País Vasco,ESPr104,male,35-44,lower_secondary,5,urban,couple_with_children_and_relatives,0.8089
+ES0133,País Vasco,ESPr104,female,35-44,upper_secondary,4,urban,single_parent_with_relatives,0.7845
+ES0134,País Vasco,ESPr104,female,25-34,tertiary,5,urban,couple_with_children,1.1272
+ES0135,País Vasco,ESPr104,female,65+,primary,3,urban,couple,1.0181
+ES0136,País Vasco,ESPr104,female,55-64,upper_secondary,5,urban,couple_with_children,1.1613
+ES0137,País Vasco,ESPr104,male,55-64,tertiary,5,urban,couple_with_children,1.1284
+ES0138,País Vasco,ESPr104,female,55-64,tertiary,5,urban,couple,1.1613
+ES0139,País Vasco,ESPr104,male,65+,tertiary,2,urban,couple_with_children,1.0392
+ES0140,País Vasco,ESPr104,female,45-54,tertiary,3,urban,single_parent,1.1094
+ES0141,País Vasco,ESPr104,female,55-64,primary,2,urban,couple,1.1613
+ES0142,País Vasco,ESPr104,female,18-24,lower_secondary,5,urban,couple_with_children,0.9408
+ES0143,País Vasco,ESPr104,male,35-44,upper_secondary,4,rural,couple_with_children,0.8089
+ES0144,País Vasco,ESPr104,female,35-44,lower_secondary,5,rural,couple_with_children_and_relatives,0.7845
+ES0145,País Vasco,ESPr104,female,65+,lower_secondary,1,urban,single,1.0181
+ES0146,País Vasco,ESPr104,female,55-64,tertiary,5,urban,couple_with_children,1.1613
+ES0147,Navarra,ESPr105,male,65+,lower_secondary,3,urban,couple_with_children_and_relatives,1.016
+ES0148,Navarra,ESPr105,female,45-54,upper_secondary,3,rural,single,1.0846
+ES0149,Navarra,ESPr105,female,45-54,lower_secondary,5,urban,couple,1.0846
+ES0150,Navarra,ESPr105,female,35-44,upper_secondary,2,rural,couple_with_children,0.767
+ES0151,Navarra,ESPr105,male,55-64,tertiary,4,urban,single_parent,1.1033
+ES0152,Navarra,ESPr105,female,35-44,primary,5,rural,couple,0.767
+ES0153,Navarra,ESPr105,male,65+,tertiary,4,rural,single,1.016
+ES0154,Navarra,ESPr105,female,45-54,lower_secondary,4,rural,couple,1.0846
+ES0155,Navarra,ESPr105,male,45-54,upper_secondary,4,rural,couple_with_children,1.0549
+ES0156,Navarra,ESPr105,male,55-64,primary,3,urban,single,1.1033
+ES0157,Navarra,ESPr105,male,35-44,lower_secondary,5,rural,couple_with_children_and_relatives,0.7909
+ES0158,Navarra,ESPr105,male,55-64,primary,2,rural,single,1.1033
+ES0159,Navarra,ESPr105,female,55-64,upper_secondary,5,urban,other,1.1354
+ES0160,Navarra,ESPr105,male,25-34,tertiary,5,rural,couple_with_children,0.8518
+ES0161,La Rioja,ESPr106,male,18-24,primary,5,urban,other,0.9968
+ES0162,La Rioja,ESPr106,male,65+,upper_secondary,2,urban,couple_with_children,0.9791
+ES0163,La Rioja,ESPr106,female,25-34,tertiary,5,urban,couple_with_relatives,1.0621
+ES0164,La Rioja,ESPr106,male,25-34,tertiary,4,rural,couple_with_children,0.8209
+ES0165,La Rioja,ESPr106,male,45-54,tertiary,3,urban,couple_with_children,1.0166
+ES0166,La Rioja,ESPr106,male,45-54,tertiary,4,urban,couple_with_children,1.0166
+ES0167,La Rioja,ESPr106,male,35-44,tertiary,5,urban,couple_with_children,0.7622
+ES0168,Aragón,ESPr107,male,35-44,primary,3,urban,single,0.8055
+ES0169,Aragón,ESPr107,male,55-64,upper_secondary,4,rural,couple_with_children,1.1236
+ES0170,Aragón,ESPr107,male,35-44,lower_secondary,4,urban,couple_with_children,0.8055
+ES0171,Aragón,ESPr107,male,45-54,lower_secondary,1,urban,single,1.0743
+ES0172,Aragón,ESPr107,female,65+,tertiary,4,rural,single_parent_with_relatives,1.0137
+ES0173,Aragón,ESPr107,male,35-44,upper_secondary,4,urban,couple_with_children,0.8055
+ES0174,Aragón,ESPr107,male,45-54,lower_secondary,2,urban,couple_with_children,1.0743
+ES0175,Aragón,ESPr107,male,18-24,lower_secondary,2,rural,couple_with_children,1.0533
+ES0176,Aragón,ESPr107,female,18-24,lower_secondary,4,rural,couple_with_children_and_relatives,0.9368
+ES0177,Aragón,ESPr107,female,55-64,lower_secondary,3,rural,single_parent,1.1563
+ES0178,Aragón,ESPr107,female,65+,primary,5,rural,couple,1.0137
+ES0179,Aragón,ESPr107,female,65+,upper_secondary,1,urban,single,1.0137
+ES0180,Aragón,ESPr107,male,65+,upper_secondary,3,urban,couple,1.0347
+ES0181,Aragón,ESPr107,male,35-44,upper_secondary,2,urban,single,0.8055
+ES0182,Aragón,ESPr107,male,35-44,primary,1,rural,couple_with_children,0.8055
+ES0183,Aragón,ESPr107,female,55-64,lower_secondary,2,urban,couple,1.1563
+ES0184,Aragón,ESPr107,female,45-54,tertiary,4,urban,couple_with_children,1.1046
+ES0185,Aragón,ESPr107,female,55-64,tertiary,4,urban,couple_with_children_and_relatives,1.1563
+ES0186,Aragón,ESPr107,male,25-34,tertiary,4,rural,couple_with_children,0.8675
+ES0187,Aragón,ESPr107,male,55-64,primary,4,urban,single,1.1236
+ES0188,Aragón,ESPr107,female,65+,upper_secondary,2,rural,couple,1.0137
+ES0189,Aragón,ESPr107,female,45-54,tertiary,4,urban,couple_with_children,1.1046
+ES0190,Aragón,ESPr107,female,65+,primary,3,urban,couple_with_children,1.0137
+ES0191,Aragón,ESPr107,female,35-44,tertiary,5,rural,couple,0.7811
+ES0192,Aragón,ESPr107,male,45-54,upper_secondary,5,urban,single,1.0743
+ES0193,Aragón,ESPr107,female,65+,primary,3,rural,couple,1.0137
+ES0194,Aragón,ESPr107,male,35-44,tertiary,4,urban,single,0.8055
+ES0195,Aragón,ESPr107,male,45-54,upper_secondary,3,rural,single,1.0743
+ES0196,Madrid,ESPr108,male,45-54,lower_secondary,2,urban,couple_with_children,1.0552
+ES0197,Madrid,ESPr108,male,55-64,tertiary,5,urban,couple_with_children,1.1037
+ES0198,Madrid,ESPr108,male,18-24,less_than_primary,4,urban,couple_with_children,1.0347
+ES0199,Madrid,ESPr108,female,45-54,primary,2,urban,couple_with_children,1.085
+ES0200,Madrid,ESPr108,female,18-24,upper_secondary,5,urban,couple_with_children,0.9202
+ES0201,Madrid,ESPr108,female,65+,primary,2,urban,couple,0.9957
+ES0202,Madrid,ESPr108,male,35-44,tertiary,5,urban,couple_with_children,0.7912
+ES0203,Madrid,ESPr108,female,35-44,tertiary,4,urban,couple_with_children,0.7673
+ES0204,Madrid,ESPr108,male,25-34,lower_secondary,4,urban,couple_with_children,0.8521
+ES0205,Madrid,ESPr108,female,18-24,tertiary,1,urban,couple_with_children,0.9202
+ES0206,Madrid,ESPr108,female,45-54,lower_secondary,4,urban,couple_with_children,1.085
+ES0207,Madrid,ESPr108,female,45-54,primary,4,urban,single_parent_with_relatives,1.085
+ES0208,Madrid,ESPr108,male,45-54,upper_secondary,4,urban,couple_with_children,1.0552
+ES0209,Madrid,ESPr108,male,55-64,upper_secondary,5,urban,couple_with_children,1.1037
+ES0210,Madrid,ESPr108,female,35-44,primary,5,urban,couple_with_children,0.7673
+ES0211,Madrid,ESPr108,male,18-24,less_than_primary,4,urban,couple_with_children,1.0347
+ES0212,Madrid,ESPr108,male,35-44,tertiary,5,urban,couple_with_children,0.7912
+ES0213,Madrid,ESPr108,male,25-34,upper_secondary,5,urban,other,0.8521
+ES0214,Madrid,ESPr108,male,65+,lower_secondary,2,rural,couple,1.0163
+ES0215,Madrid,ESPr108,male,45-54,upper_secondary,4,urban,couple_with_children,1.0552
+ES0216,Madrid,ESPr108,female,45-54,primary,5,urban,single_parent,1.085
+ES0217,Madrid,ESPr108,male,65+,upper_secondary,3,urban,couple,1.0163
+ES0218,Madrid,ESPr108,male,45-54,upper_secondary,2,urban,couple,1.0552
+ES0219,Madrid,ESPr108,female,35-44,upper_secondary,2,urban,single_parent,0.7673
+ES0220,Madrid,ESPr108,female,25-34,lower_secondary,5,rural,couple_with_children,1.1024
+ES0221,Madrid,ESPr108,female,65+,primary,4,urban,single_parent_with_relatives,0.9957
+ES0222,Madrid,ESPr108,female,35-44,tertiary,1,urban,single_parent,0.7673
+ES0223,Madrid,ESPr108,female,25-34,upper_secondary,3,urban,couple_with_children,1.1024
+ES0224,Madrid,ESPr108,female,45-54,tertiary,3,urban,couple_with_children,1.085
+ES0225,Madrid,ESPr108,female,65+,tertiary,4,urban,single,0.9957
+ES0226,Madrid,ESPr108,male,55-64,primary,2,urban,couple,1.1037
+ES0227,Madrid,ESPr108,female,55-64,less_than_primary,3,urban,other,1.1358
+ES0228,Madrid,ESPr108,male,18-24,upper_secondary,5,urban,couple_with_children,1.0347
+ES0229,Madrid,ESPr108,female,65+,primary,2,urban,single_parent,0.9957
+ES0230,Madrid,ESPr108,male,35-44,tertiary,5,urban,couple_with_children,0.7912
+ES0231,Madrid,ESPr108,female,25-34,tertiary,1,urban,single,1.1024
+ES0232,Madrid,ESPr108,female,25-34,tertiary,4,urban,couple_with_children,1.1024
+ES0233,Madrid,ESPr108,female,25-34,upper_secondary,2,urban,couple_with_children,1.1024
+ES0234,Madrid,ESPr108,female,55-64,tertiary,5,urban,couple_with_children,1.1358
+ES0235,Madrid,ESPr108,male,45-54,lower_secondary,1,urban,single,1.0552
+ES0236,Madrid,ESPr108,male,35-44,tertiary,2,urban,single,0.7912
+ES0237,Madrid,ESPr108,female,65+,upper_secondary,5,urban,couple,0.9957
+ES0238,Madrid,ESPr108,female,35-44,upper_secondary,3,urban,single,0.7673
+ES0239,Madrid,ESPr108,male,65+,primary,3,urban,couple_with_children,1.0163
+ES0240,Madrid,ESPr108,male,35-44,tertiary,5,urban,couple_with_children,0.7912
+ES0241,Madrid,ESPr108,female,45-54,upper_secondary,3,urban,couple,1.085
+ES0242,Madrid,ESPr108,female,35-44,primary,5,urban,couple_with_children,0.7673
+ES0243,Madrid,ESPr108,male,45-54,less_than_primary,2,urban,single,1.0552
+ES0244,Madrid,ESPr108,male,65+,tertiary,4,urban,other,1.0163
+ES0245,Madrid,ESPr108,female,55-64,primary,5,urban,couple_with_children,1.1358
+ES0246,Madrid,ESPr108,female,35-44,tertiary,1,urban,couple_with_children,0.7673
+ES0247,Madrid,ESPr108,male,18-24,upper_secondary,4,urban,single_parent,1.0347
+ES0248,Madrid,ESPr108,male,65+,upper_secondary,3,urban,single,1.0163
+ES0249,Madrid,ESPr108,male,65+,tertiary,3,urban,couple,1.0163
+ES0250,Madrid,ESPr108,female,65+,primary,4,urban,single_parent_with_relatives,0.9957
+ES0251,Madrid,ESPr108,female,65+,tertiary,3,urban,single_parent,0.9957
+ES0252,Madrid,ESPr108,female,55-64,tertiary,5,urban,other,1.1358
+ES0253,Madrid,ESPr108,male,55-64,upper_secondary,5,urban,couple_with_children_and_relatives,1.1037
+ES0254,Madrid,ESPr108,female,45-54,tertiary,3,urban,single_parent,1.085
+ES0255,Madrid,ESPr108,male,18-24,upper_secondary,5,rural,couple_with_children,1.0347
+ES0256,Madrid,ESPr108,female,25-34,lower_secondary,2,urban,couple,1.1024
+ES0257,Madrid,ESPr108,female,35-44,upper_secondary,4,rural,couple_with_children,0.7673
+ES0258,Madrid,ESPr108,female,45-54,tertiary,5,urban,couple,1.085
+ES0259,Madrid,ESPr108,male,55-64,lower_secondary,3,urban,couple,1.1037
+ES0260,Madrid,ESPr108,male,25-34,tertiary,4,urban,single,0.8521
+ES0261,Madrid,ESPr108,female,65+,less_than_primary,4,urban,couple_with_children,0.9957
+ES0262,Madrid,ESPr108,male,25-34,upper_secondary,2,urban,couple_with_children_and_relatives,0.8521
+ES0263,Madrid,ESPr108,female,65+,tertiary,5,urban,other,0.9957
+ES0264,Madrid,ESPr108,male,25-34,lower_secondary,4,urban,single_parent_with_relatives,0.8521
+ES0265,Madrid,ESPr108,male,65+,primary,2,urban,couple_with_children_and_relatives,1.0163
+ES0266,Madrid,ESPr108,female,65+,tertiary,3,urban,couple_with_children,0.9957
+ES0267,Madrid,ESPr108,male,18-24,lower_secondary,3,urban,couple_with_children,1.0347
+ES0268,Madrid,ESPr108,female,55-64,upper_secondary,4,urban,couple,1.1358
+ES0269,Madrid,ESPr108,female,65+,primary,1,urban,single,0.9957
+ES0270,Madrid,ESPr108,male,25-34,tertiary,2,urban,couple_with_children,0.8521
+ES0271,Madrid,ESPr108,male,35-44,lower_secondary,5,urban,couple_with_children,0.7912
+ES0272,Madrid,ESPr108,female,65+,lower_secondary,5,urban,couple_with_children,0.9957
+ES0273,Madrid,ESPr108,female,45-54,upper_secondary,4,urban,couple_with_children,1.085
+ES0274,Madrid,ESPr108,female,55-64,tertiary,1,urban,single,1.1358
+ES0275,Madrid,ESPr108,female,65+,less_than_primary,2,urban,single_parent,0.9957
+ES0276,Madrid,ESPr108,female,65+,primary,2,urban,single_parent,0.9957
+ES0277,Madrid,ESPr108,female,45-54,tertiary,3,urban,single,1.085
+ES0278,Madrid,ESPr108,male,55-64,tertiary,1,urban,single,1.1037
+ES0279,Madrid,ESPr108,male,35-44,upper_secondary,3,urban,couple_with_children,0.7912
+ES0280,Madrid,ESPr108,male,35-44,tertiary,5,urban,couple,0.7912
+ES0281,Madrid,ESPr108,male,45-54,lower_secondary,4,rural,couple_with_children,1.0552
+ES0282,Madrid,ESPr108,male,65+,lower_secondary,1,urban,couple_with_children,1.0163
+ES0283,Madrid,ESPr108,male,35-44,tertiary,4,urban,single,0.7912
+ES0284,Madrid,ESPr108,male,55-64,tertiary,4,urban,couple,1.1037
+ES0285,Madrid,ESPr108,male,65+,primary,3,urban,couple_with_children,1.0163
+ES0286,Madrid,ESPr108,male,45-54,lower_secondary,5,urban,couple,1.0552
+ES0287,Madrid,ESPr108,female,55-64,less_than_primary,3,urban,couple_with_children,1.1358
+ES0288,Madrid,ESPr108,female,45-54,tertiary,4,urban,couple_with_children,1.085
+ES0289,Madrid,ESPr108,female,25-34,lower_secondary,5,urban,couple,1.1024
+ES0290,Madrid,ESPr108,female,45-54,primary,1,urban,single_parent,1.085
+ES0291,Madrid,ESPr108,female,25-34,tertiary,1,urban,couple_with_children_and_relatives,1.1024
+ES0292,Madrid,ESPr108,female,55-64,lower_secondary,5,urban,couple,1.1358
+ES0293,Madrid,ESPr108,male,45-54,upper_secondary,4,urban,couple_with_children,1.0552
+ES0294,Madrid,ESPr108,male,18-24,tertiary,2,urban,single_parent,1.0347
+ES0295,Madrid,ESPr108,female,25-34,upper_secondary,1,urban,single,1.1024
+ES0296,Madrid,ESPr108,female,65+,tertiary,3,urban,couple_with_children,0.9957
+ES0297,Madrid,ESPr108,male,55-64,tertiary,5,urban,single,1.1037
+ES0298,Madrid,ESPr108,female,35-44,tertiary,4,urban,couple_with_children,0.7673
+ES0299,Madrid,ESPr108,male,35-44,tertiary,4,urban,couple,0.7912
+ES0300,Madrid,ESPr108,female,25-34,tertiary,1,urban,other,1.1024
+ES0301,Madrid,ESPr108,female,25-34,tertiary,4,urban,single,1.1024
+ES0302,Madrid,ESPr108,male,25-34,lower_secondary,1,urban,single,0.8521
+ES0303,Madrid,ESPr108,female,65+,primary,4,urban,single_parent,0.9957
+ES0304,Madrid,ESPr108,male,65+,less_than_primary,2,urban,couple,1.0163
+ES0305,Madrid,ESPr108,male,55-64,primary,1,urban,single,1.1037
+ES0306,Madrid,ESPr108,female,65+,upper_secondary,2,urban,couple_with_children,0.9957
+ES0307,Madrid,ESPr108,female,55-64,tertiary,5,urban,single,1.1358
+ES0308,Madrid,ESPr108,female,25-34,lower_secondary,2,urban,single_parent,1.1024
+ES0309,Madrid,ESPr108,female,65+,upper_secondary,2,urban,single_parent,0.9957
+ES0310,Madrid,ESPr108,male,65+,primary,1,urban,single,1.0163
+ES0311,Madrid,ESPr108,female,18-24,lower_secondary,4,urban,couple_with_children,0.9202
+ES0312,Madrid,ESPr108,female,45-54,less_than_primary,5,urban,couple_with_children,1.085
+ES0313,Madrid,ESPr108,male,45-54,upper_secondary,4,urban,couple_with_children,1.0552
+ES0314,Madrid,ESPr108,male,55-64,upper_secondary,3,urban,couple,1.1037
+ES0315,Madrid,ESPr108,male,45-54,tertiary,2,urban,single,1.0552
+ES0316,Madrid,ESPr108,female,25-34,less_than_primary,1,urban,couple,1.1024
+ES0317,Madrid,ESPr108,female,65+,primary,5,urban,couple_with_children,0.9957
+ES0318,Madrid,ESPr108,female,35-44,tertiary,5,urban,couple_with_children,0.7673
+ES0319,Madrid,ESPr108,female,65+,primary,4,rural,couple_with_children,0.9957
+ES0320,Madrid,ESPr108,female,65+,primary,4,urban,single_parent,0.9957
+ES0321,Madrid,ESPr108,female,65+,tertiary,4,urban,couple_with_children,0.9957
+ES0322,Madrid,ESPr108,female,65+,primary,3,urban,couple_with_children_and_relatives,0.9957
+ES0323,Madrid,ESPr108,male,35-44,tertiary,1,urban,single,0.7912
+ES0324,Madrid,ESPr108,male,35-44,upper_secondary,5,urban,couple_with_children,0.7912
+ES0325,Madrid,ESPr108,male,45-54,tertiary,5,urban,couple_with_children,1.0552
+ES0326,Madrid,ESPr108,female,35-44,tertiary,2,urban,couple_with_children,0.7673
+ES0327,Madrid,ESPr108,male,55-64,upper_secondary,1,urban,couple,1.1037
+ES0328,Madrid,ESPr108,male,65+,primary,3,urban,couple_with_children,1.0163
+ES0329,Madrid,ESPr108,male,45-54,tertiary,3,urban,single,1.0552
+ES0330,Madrid,ESPr108,male,35-44,lower_secondary,4,urban,couple_with_children,0.7912
+ES0331,Madrid,ESPr108,male,45-54,tertiary,4,urban,couple_with_children,1.0552
+ES0332,Madrid,ESPr108,female,35-44,upper_secondary,4,urban,couple_with_children,0.7673
+ES0333,Madrid,ESPr108,female,55-64,primary,2,urban,couple,1.1358
+ES0334,Madrid,ESPr108,female,55-64,tertiary,5,urban,couple,1.1358
+ES0335,Madrid,ESPr108,female,45-54,tertiary,5,urban,couple_with_children_and_relatives,1.085
+ES0336,Madrid,ESPr108,female,45-54,tertiary,2,urban,couple_with_children,1.085
+ES0337,Castilla y León,ESPr109,male,45-54,upper_secondary,5,urban,couple_with_children,1.0705
+ES0338,Castilla y León,ESPr109,male,25-34,tertiary,4,rural,couple_with_children,0.8645
+ES0339,Castilla y León,ESPr109,male,45-54,tertiary,3,rural,couple_with_children,1.0705
+ES0340,Castilla y León,ESPr109,female,35-44,upper_secondary,4,urban,other,0.7784
+ES0341,Castilla y León,ESPr109,male,45-54,lower_secondary,2,urban,couple_with_children,1.0705
+ES0342,Castilla y León,ESPr109,female,55-64,primary,3,urban,couple_with_children_and_relatives,1.1522
+ES0343,Castilla y León,ESPr109,female,25-34,upper_secondary,5,urban,couple_with_children,1.1184
+ES0344,Castilla y León,ESPr109,female,18-24,less_than_primary,2,rural,single_parent,0.9335
+ES0345,Castilla y León,ESPr109,female,18-24,upper_secondary,5,urban,couple_with_children,0.9335
+ES0346,Castilla y León,ESPr109,male,65+,primary,1,rural,couple,1.0311
+ES0347,Castilla y León,ESPr109,male,65+,primary,3,rural,couple,1.0311
+ES0348,Castilla y León,ESPr109,female,65+,primary,2,urban,single,1.0101
+ES0349,Castilla y León,ESPr109,female,35-44,lower_secondary,4,rural,couple_with_children,0.7784
+ES0350,Castilla y León,ESPr109,female,65+,lower_secondary,3,urban,couple_with_children_and_relatives,1.0101
+ES0351,Castilla y León,ESPr109,female,45-54,upper_secondary,5,urban,couple_with_children,1.1007
+ES0352,Castilla y León,ESPr109,female,65+,upper_secondary,5,urban,couple,1.0101
+ES0353,Castilla y León,ESPr109,male,65+,tertiary,5,urban,couple,1.0311
+ES0354,Castilla y León,ESPr109,female,45-54,lower_secondary,4,rural,couple_with_children,1.1007
+ES0355,Castilla y León,ESPr109,male,45-54,lower_secondary,1,urban,couple_with_children,1.0705
+ES0356,Castilla y León,ESPr109,female,45-54,lower_secondary,2,urban,couple_with_children,1.1007
+ES0357,Castilla y León,ESPr109,male,18-24,lower_secondary,2,rural,single_parent,1.0497
+ES0358,Castilla y León,ESPr109,female,65+,primary,2,urban,couple,1.0101
+ES0359,Castilla y León,ESPr109,male,18-24,upper_secondary,3,urban,couple_with_children,1.0497
+ES0360,Castilla y León,ESPr109,male,65+,primary,2,rural,couple_with_children,1.0311
+ES0361,Castilla y León,ESPr109,male,65+,tertiary,5,urban,couple_with_children,1.0311
+ES0362,Castilla y León,ESPr109,female,35-44,lower_secondary,3,rural,single,0.7784
+ES0363,Castilla y León,ESPr109,male,18-24,less_than_primary,4,urban,single_parent,1.0497
+ES0364,Castilla y León,ESPr109,male,65+,lower_secondary,1,rural,single,1.0311
+ES0365,Castilla y León,ESPr109,female,65+,less_than_primary,2,urban,couple,1.0101
+ES0366,Castilla y León,ESPr109,male,35-44,tertiary,3,urban,single,0.8026
+ES0367,Castilla y León,ESPr109,female,35-44,primary,1,urban,couple_with_children,0.7784
+ES0368,Castilla y León,ESPr109,female,45-54,tertiary,3,rural,couple,1.1007
+ES0369,Castilla y León,ESPr109,male,55-64,primary,2,urban,couple_with_children,1.1196
+ES0370,Castilla y León,ESPr109,female,25-34,primary,1,rural,couple_with_children,1.1184
+ES0371,Castilla y León,ESPr109,male,45-54,lower_secondary,5,urban,other,1.0705
+ES0372,Castilla y León,ESPr109,male,35-44,lower_secondary,3,urban,couple_with_children,0.8026
+ES0373,Castilla y León,ESPr109,male,35-44,tertiary,5,urban,couple_with_children,0.8026
+ES0374,Castilla y León,ESPr109,male,25-34,primary,1,urban,couple_with_children,0.8645
+ES0375,Castilla y León,ESPr109,female,65+,upper_secondary,1,rural,couple,1.0101
+ES0376,Castilla y León,ESPr109,male,65+,less_than_primary,1,urban,couple,1.0311
+ES0377,Castilla y León,ESPr109,female,45-54,tertiary,2,rural,couple_with_children,1.1007
+ES0378,Castilla y León,ESPr109,male,55-64,tertiary,5,urban,couple_with_children,1.1196
+ES0379,Castilla y León,ESPr109,female,55-64,tertiary,5,urban,other,1.1522
+ES0380,Castilla y León,ESPr109,male,65+,upper_secondary,4,rural,couple,1.0311
+ES0381,Castilla y León,ESPr109,female,45-54,tertiary,3,urban,single,1.1007
+ES0382,Castilla y León,ESPr109,male,65+,less_than_primary,3,rural,couple_with_children,1.0311
+ES0383,Castilla y León,ESPr109,female,45-54,lower_secondary,4,rural,couple_with_children_and_relatives,1.1007
+ES0384,Castilla y León,ESPr109,female,45-54,less_than_primary,2,rural,couple_with_children,1.1007
+ES0385,Castilla y León,ESPr109,male,25-34,tertiary,1,rural,single,0.8645
+ES0386,Castilla y León,ESPr109,male,18-24,lower_secondary,1,urban,other,1.0497
+ES0387,Castilla y León,ESPr109,female,18-24,tertiary,4,urban,couple_with_children,0.9335
+ES0388,Castilla y León,ESPr109,male,65+,lower_secondary,2,urban,couple,1.0311
+ES0389,Castilla y León,ESPr109,male,55-64,tertiary,5,urban,couple_with_children,1.1196
+ES0390,Castilla-La Mancha,ESPr110,female,35-44,lower_secondary,5,rural,couple_with_children,0.7768
+ES0391,Castilla-La Mancha,ESPr110,female,65+,upper_secondary,2,urban,single_parent,1.0081
+ES0392,Castilla-La Mancha,ESPr110,female,55-64,primary,3,urban,couple,1.1499
+ES0393,Castilla-La Mancha,ESPr110,male,65+,less_than_primary,2,rural,couple,1.029
+ES0394,Castilla-La Mancha,ESPr110,female,35-44,tertiary,5,urban,couple_with_children,0.7768
+ES0395,Castilla-La Mancha,ESPr110,female,45-54,tertiary,3,urban,single,1.0985
+ES0396,Castilla-La Mancha,ESPr110,male,45-54,tertiary,2,urban,single_parent,1.0684
+ES0397,Castilla-La Mancha,ESPr110,male,55-64,lower_secondary,3,urban,couple_with_children,1.1174
+ES0398,Castilla-La Mancha,ESPr110,male,25-34,tertiary,3,rural,couple,0.8627
+ES0399,Castilla-La Mancha,ESPr110,male,45-54,lower_secondary,4,urban,couple_with_children,1.0684
+ES0400,Castilla-La Mancha,ESPr110,female,18-24,lower_secondary,2,urban,couple_with_children_and_relatives,0.9316
+ES0401,Castilla-La Mancha,ESPr110,male,55-64,tertiary,1,urban,couple_with_children,1.1174
+ES0402,Castilla-La Mancha,ESPr110,male,65+,tertiary,4,rural,couple,1.029
+ES0403,Castilla-La Mancha,ESPr110,male,35-44,lower_secondary,2,rural,couple_with_children,0.801
+ES0404,Castilla-La Mancha,ESPr110,male,55-64,lower_secondary,4,urban,couple,1.1174
+ES0405,Castilla-La Mancha,ESPr110,male,65+,less_than_primary,1,rural,single,1.029
+ES0406,Castilla-La Mancha,ESPr110,male,35-44,lower_secondary,4,urban,couple_with_children,0.801
+ES0407,Castilla-La Mancha,ESPr110,male,45-54,tertiary,4,urban,couple,1.0684
+ES0408,Castilla-La Mancha,ESPr110,male,55-64,tertiary,3,urban,couple,1.1174
+ES0409,Castilla-La Mancha,ESPr110,male,25-34,lower_secondary,1,urban,single,0.8627
+ES0410,Castilla-La Mancha,ESPr110,female,18-24,less_than_primary,1,urban,couple_with_children,0.9316
+ES0411,Castilla-La Mancha,ESPr110,female,55-64,primary,1,rural,single,1.1499
+ES0412,Castilla-La Mancha,ESPr110,female,45-54,less_than_primary,2,rural,couple_with_children,1.0985
+ES0413,Castilla-La Mancha,ESPr110,female,45-54,less_than_primary,1,urban,couple,1.0985
+ES0414,Castilla-La Mancha,ESPr110,male,55-64,tertiary,5,urban,couple,1.1174
+ES0415,Castilla-La Mancha,ESPr110,female,55-64,primary,3,rural,couple_with_relatives,1.1499
+ES0416,Castilla-La Mancha,ESPr110,male,55-64,less_than_primary,1,urban,single,1.1174
+ES0417,Castilla-La Mancha,ESPr110,female,35-44,primary,2,urban,couple_with_children,0.7768
+ES0418,Castilla-La Mancha,ESPr110,female,45-54,lower_secondary,4,rural,couple_with_children,1.0985
+ES0419,Castilla-La Mancha,ESPr110,female,35-44,primary,4,rural,other,0.7768
+ES0420,Castilla-La Mancha,ESPr110,male,25-34,tertiary,5,urban,single,0.8627
+ES0421,Castilla-La Mancha,ESPr110,female,55-64,primary,3,urban,couple_with_children,1.1499
+ES0422,Castilla-La Mancha,ESPr110,male,45-54,lower_secondary,3,urban,couple_with_children,1.0684
+ES0423,Castilla-La Mancha,ESPr110,male,65+,lower_secondary,2,rural,single,1.029
+ES0424,Castilla-La Mancha,ESPr110,female,65+,less_than_primary,1,rural,single,1.0081
+ES0425,Castilla-La Mancha,ESPr110,male,25-34,tertiary,2,rural,couple_with_children,0.8627
+ES0426,Castilla-La Mancha,ESPr110,female,65+,primary,1,urban,couple,1.0081
+ES0427,Castilla-La Mancha,ESPr110,female,25-34,tertiary,2,rural,couple,1.1162
+ES0428,Castilla-La Mancha,ESPr110,male,45-54,tertiary,5,rural,couple_with_children,1.0684
+ES0429,Castilla-La Mancha,ESPr110,female,65+,upper_secondary,1,rural,couple,1.0081
+ES0430,Castilla-La Mancha,ESPr110,male,25-34,upper_secondary,1,rural,couple_with_children,0.8627
+ES0431,Castilla-La Mancha,ESPr110,female,45-54,primary,4,urban,couple_with_children,1.0985
+ES0432,Castilla-La Mancha,ESPr110,male,18-24,upper_secondary,1,rural,couple_with_children,1.0476
+ES0433,Castilla-La Mancha,ESPr110,female,65+,tertiary,5,urban,couple,1.0081
+ES0434,Extremadura,ESPr111,female,35-44,tertiary,1,rural,couple_with_children,0.7754
+ES0435,Extremadura,ESPr111,female,35-44,lower_secondary,1,urban,couple_with_children,0.7754
+ES0436,Extremadura,ESPr111,female,35-44,lower_secondary,2,urban,couple,0.7754
+ES0437,Extremadura,ESPr111,male,35-44,lower_secondary,1,urban,single_parent,0.7995
+ES0438,Extremadura,ESPr111,male,25-34,less_than_primary,1,urban,single_parent_with_relatives,0.8611
+ES0439,Extremadura,ESPr111,male,35-44,primary,1,rural,couple_with_children,0.7995
+ES0440,Extremadura,ESPr111,female,55-64,lower_secondary,4,rural,couple_with_children,1.1478
+ES0441,Extremadura,ESPr111,male,65+,primary,3,rural,couple_with_children,1.0271
+ES0442,Extremadura,ESPr111,female,45-54,lower_secondary,1,urban,single_parent,1.0965
+ES0443,Extremadura,ESPr111,female,55-64,lower_secondary,2,rural,couple,1.1478
+ES0444,Extremadura,ESPr111,male,65+,primary,2,urban,other,1.0271
+ES0445,Extremadura,ESPr111,female,45-54,tertiary,1,urban,single_parent,1.0965
+ES0446,Extremadura,ESPr111,female,18-24,upper_secondary,2,urban,couple_with_children_and_relatives,0.9299
+ES0447,Extremadura,ESPr111,male,55-64,upper_secondary,2,urban,other,1.1153
+ES0448,Extremadura,ESPr111,female,55-64,less_than_primary,2,urban,couple,1.1478
+ES0449,Extremadura,ESPr111,male,45-54,lower_secondary,4,rural,couple_with_children,1.0664
+ES0450,Extremadura,ESPr111,male,45-54,tertiary,3,rural,couple,1.0664
+ES0451,Extremadura,ESPr111,female,65+,lower_secondary,2,rural,couple,1.0062
+ES0452,Extremadura,ESPr111,female,45-54,tertiary,1,rural,couple_with_children,1.0965
+ES0453,Extremadura,ESPr111,male,55-64,primary,3,rural,single_parent_with_relatives,1.1153
+ES0454,Extremadura,ESPr111,male,65+,lower_secondary,2,urban,couple,1.0271
+ES0455,Extremadura,ESPr111,female,55-64,lower_secondary,4,urban,couple_with_children,1.1478
+ES0456,Extremadura,ESPr111,male,35-44,lower_secondary,2,urban,other,0.7995
+ES0457,Extremadura,ESPr111,female,55-64,primary,4,rural,couple_with_children,1.1478
+ES0458,Cataluña,ESPr112,male,25-34,tertiary,5,urban,single,0.9003
+ES0459,Cataluña,ESPr112,female,55-64,lower_secondary,1,urban,single,1.2
+ES0460,Cataluña,ESPr112,male,45-54,tertiary,1,urban,other,1.1149
+ES0461,Cataluña,ESPr112,female,35-44,upper_secondary,2,urban,couple,0.8106
+ES0462,Cataluña,ESPr112,female,35-44,tertiary,1,urban,single,0.8106
+ES0463,Cataluña,ESPr112,male,18-24,less_than_primary,4,urban,single_parent,1.0932
+ES0464,Cataluña,ESPr112,male,25-34,upper_secondary,2,urban,single,0.9003
+ES0465,Cataluña,ESPr112,female,35-44,tertiary,3,urban,single,0.8106
+ES0466,Cataluña,ESPr112,female,45-54,upper_secondary,1,rural,couple_with_children,1.1463
+ES0467,Cataluña,ESPr112,female,35-44,upper_secondary,5,urban,couple_with_children,0.8106
+ES0468,Cataluña,ESPr112,male,45-54,upper_secondary,1,urban,couple_with_children,1.1149
+ES0469,Cataluña,ESPr112,male,35-44,upper_secondary,4,rural,other,0.8359
+ES0470,Cataluña,ESPr112,male,25-34,tertiary,1,urban,couple_with_children,0.9003
+ES0471,Cataluña,ESPr112,female,55-64,upper_secondary,5,urban,couple_with_children,1.2
+ES0472,Cataluña,ESPr112,female,65+,upper_secondary,1,urban,single,1.052
+ES0473,Cataluña,ESPr112,male,35-44,tertiary,5,urban,couple_with_children,0.8359
+ES0474,Cataluña,ESPr112,male,55-64,upper_secondary,5,urban,other,1.166
+ES0475,Cataluña,ESPr112,male,55-64,upper_secondary,2,rural,other,1.166
+ES0476,Cataluña,ESPr112,female,35-44,upper_secondary,3,rural,couple,0.8106
+ES0477,Cataluña,ESPr112,female,35-44,primary,5,urban,couple_with_children,0.8106
+ES0478,Cataluña,ESPr112,female,35-44,upper_secondary,2,urban,single_parent,0.8106
+ES0479,Cataluña,ESPr112,male,45-54,primary,1,urban,couple,1.1149
+ES0480,Cataluña,ESPr112,male,65+,upper_secondary,3,urban,couple,1.0738
+ES0481,Cataluña,ESPr112,female,35-44,tertiary,5,urban,couple_with_children,0.8106
+ES0482,Cataluña,ESPr112,male,35-44,tertiary,5,urban,couple_with_children_and_relatives,0.8359
+ES0483,Cataluña,ESPr112,male,25-34,tertiary,3,rural,couple,0.9003
+ES0484,Cataluña,ESPr112,female,35-44,primary,1,urban,couple_with_children,0.8106
+ES0485,Cataluña,ESPr112,female,35-44,tertiary,5,urban,single,0.8106
+ES0486,Cataluña,ESPr112,male,25-34,tertiary,3,urban,couple_with_children,0.9003
+ES0487,Cataluña,ESPr112,male,65+,upper_secondary,1,urban,couple,1.0738
+ES0488,Cataluña,ESPr112,male,65+,tertiary,4,urban,couple,1.0738
+ES0489,Cataluña,ESPr112,male,25-34,tertiary,3,urban,couple_with_children,0.9003
+ES0490,Cataluña,ESPr112,male,35-44,upper_secondary,1,urban,couple_with_relatives,0.8359
+ES0491,Cataluña,ESPr112,male,35-44,lower_secondary,2,urban,couple_with_children,0.8359
+ES0492,Cataluña,ESPr112,male,35-44,less_than_primary,5,rural,couple_with_children_and_relatives,0.8359
+ES0493,Cataluña,ESPr112,female,65+,lower_secondary,5,urban,couple_with_relatives,1.052
+ES0494,Cataluña,ESPr112,female,55-64,primary,4,urban,couple,1.2
+ES0495,Cataluña,ESPr112,male,35-44,less_than_primary,4,urban,couple_with_children,0.8359
+ES0496,Cataluña,ESPr112,female,65+,primary,5,urban,couple_with_children_and_relatives,1.052
+ES0497,Cataluña,ESPr112,female,35-44,primary,4,rural,couple_with_children,0.8106
+ES0498,Cataluña,ESPr112,male,45-54,primary,3,urban,couple,1.1149
+ES0499,Cataluña,ESPr112,female,55-64,less_than_primary,4,urban,other,1.2
+ES0500,Cataluña,ESPr112,male,65+,upper_secondary,3,urban,couple,1.0738
+ES0501,Cataluña,ESPr112,male,25-34,primary,1,urban,single_parent_with_relatives,0.9003
+ES0502,Cataluña,ESPr112,male,35-44,tertiary,1,urban,single,0.8359
+ES0503,Cataluña,ESPr112,female,25-34,primary,4,urban,couple,1.1647
+ES0504,Cataluña,ESPr112,male,35-44,tertiary,3,urban,couple_with_children,0.8359
+ES0505,Cataluña,ESPr112,male,45-54,lower_secondary,1,urban,single,1.1149
+ES0506,Cataluña,ESPr112,male,65+,upper_secondary,5,urban,couple,1.0738
+ES0507,Cataluña,ESPr112,male,18-24,less_than_primary,5,urban,couple_with_children,1.0932
+ES0508,Cataluña,ESPr112,male,25-34,tertiary,4,rural,couple_with_children,0.9003
+ES0509,Cataluña,ESPr112,male,55-64,tertiary,2,urban,single,1.166
+ES0510,Cataluña,ESPr112,female,45-54,lower_secondary,5,urban,couple_with_children,1.1463
+ES0511,Cataluña,ESPr112,male,35-44,upper_secondary,4,urban,couple,0.8359
+ES0512,Cataluña,ESPr112,male,35-44,upper_secondary,5,urban,couple_with_children_and_relatives,0.8359
+ES0513,Cataluña,ESPr112,female,35-44,upper_secondary,3,urban,couple_with_children,0.8106
+ES0514,Cataluña,ESPr112,female,65+,less_than_primary,4,urban,couple_with_children_and_relatives,1.052
+ES0515,Cataluña,ESPr112,female,35-44,lower_secondary,4,urban,couple_with_children,0.8106
+ES0516,Cataluña,ESPr112,male,65+,upper_secondary,5,urban,couple,1.0738
+ES0517,Cataluña,ESPr112,male,55-64,lower_secondary,5,urban,couple,1.166
+ES0518,Cataluña,ESPr112,male,25-34,upper_secondary,2,rural,couple,0.9003
+ES0519,Cataluña,ESPr112,female,65+,primary,4,urban,couple,1.052
+ES0520,Cataluña,ESPr112,male,65+,tertiary,5,rural,couple,1.0738
+ES0521,Cataluña,ESPr112,male,35-44,lower_secondary,3,urban,couple_with_children,0.8359
+ES0522,Cataluña,ESPr112,male,35-44,upper_secondary,4,urban,couple_with_children_and_relatives,0.8359
+ES0523,Cataluña,ESPr112,female,25-34,tertiary,1,urban,single_parent,1.1647
+ES0524,Cataluña,ESPr112,male,35-44,upper_secondary,3,rural,couple_with_children,0.8359
+ES0525,Cataluña,ESPr112,female,25-34,tertiary,5,urban,couple_with_children,1.1647
+ES0526,Cataluña,ESPr112,male,35-44,lower_secondary,1,urban,couple,0.8359
+ES0527,Cataluña,ESPr112,male,45-54,primary,1,urban,couple_with_children,1.1149
+ES0528,Cataluña,ESPr112,female,45-54,tertiary,5,urban,couple_with_children,1.1463
+ES0529,Cataluña,ESPr112,male,35-44,tertiary,5,urban,couple_with_children,0.8359
+ES0530,Cataluña,ESPr112,male,65+,primary,4,urban,single_parent_with_relatives,1.0738
+ES0531,Cataluña,ESPr112,female,25-34,tertiary,5,urban,couple_with_children,1.1647
+ES0532,Cataluña,ESPr112,female,25-34,upper_secondary,4,urban,couple_with_children,1.1647
+ES0533,Cataluña,ESPr112,male,65+,less_than_primary,2,urban,single,1.0738
+ES0534,Cataluña,ESPr112,male,35-44,upper_secondary,2,urban,single,0.8359
+ES0535,Cataluña,ESPr112,female,25-34,lower_secondary,3,rural,couple,1.1647
+ES0536,Cataluña,ESPr112,male,35-44,upper_secondary,4,urban,couple_with_children,0.8359
+ES0537,Cataluña,ESPr112,male,65+,upper_secondary,3,urban,single_parent_with_relatives,1.0738
+ES0538,Cataluña,ESPr112,female,55-64,upper_secondary,4,urban,single,1.2
+ES0539,Cataluña,ESPr112,female,25-34,tertiary,5,urban,couple_with_children,1.1647
+ES0540,Cataluña,ESPr112,male,35-44,lower_secondary,2,urban,couple_with_children,0.8359
+ES0541,Cataluña,ESPr112,female,65+,upper_secondary,2,rural,couple,1.052
+ES0542,Cataluña,ESPr112,female,18-24,tertiary,2,urban,other,0.9722
+ES0543,Cataluña,ESPr112,female,35-44,primary,5,urban,couple_with_children,0.8106
+ES0544,Cataluña,ESPr112,female,45-54,primary,2,urban,couple_with_children,1.1463
+ES0545,Cataluña,ESPr112,female,65+,tertiary,1,urban,single,1.052
+ES0546,Cataluña,ESPr112,female,35-44,primary,4,urban,couple,0.8106
+ES0547,Cataluña,ESPr112,male,25-34,upper_secondary,5,urban,couple_with_children,0.9003
+ES0548,Cataluña,ESPr112,female,55-64,upper_secondary,2,urban,couple,1.2
+ES0549,Cataluña,ESPr112,male,25-34,less_than_primary,4,urban,couple_with_children,0.9003
+ES0550,Cataluña,ESPr112,female,35-44,upper_secondary,2,urban,couple_with_children,0.8106
+ES0551,Cataluña,ESPr112,male,55-64,primary,3,urban,single_parent,1.166
+ES0552,Cataluña,ESPr112,female,35-44,tertiary,4,urban,couple_with_children,0.8106
+ES0553,Cataluña,ESPr112,male,18-24,lower_secondary,3,urban,single_parent,1.0932
+ES0554,Cataluña,ESPr112,male,45-54,tertiary,5,urban,couple_with_children,1.1149
+ES0555,Cataluña,ESPr112,female,35-44,upper_secondary,1,rural,couple_with_children,0.8106
+ES0556,Cataluña,ESPr112,male,65+,primary,5,urban,single,1.0738
+ES0557,Cataluña,ESPr112,female,65+,primary,2,rural,couple_with_relatives,1.052
+ES0558,Cataluña,ESPr112,male,18-24,primary,5,urban,couple_with_children_and_relatives,1.0932
+ES0559,Cataluña,ESPr112,female,35-44,lower_secondary,1,urban,single_parent_with_relatives,0.8106
+ES0560,Cataluña,ESPr112,female,45-54,lower_secondary,5,urban,other,1.1463
+ES0561,Cataluña,ESPr112,male,55-64,tertiary,5,urban,couple,1.166
+ES0562,Cataluña,ESPr112,female,25-34,less_than_primary,1,urban,couple,1.1647
+ES0563,Cataluña,ESPr112,female,45-54,tertiary,5,urban,couple_with_children,1.1463
+ES0564,Cataluña,ESPr112,female,55-64,tertiary,4,urban,couple_with_children,1.2
+ES0565,Cataluña,ESPr112,female,65+,less_than_primary,1,urban,couple_with_children,1.052
+ES0566,Cataluña,ESPr112,female,45-54,upper_secondary,5,urban,couple_with_children,1.1463
+ES0567,Cataluña,ESPr112,female,55-64,lower_secondary,1,urban,single_parent,1.2
+ES0568,Cataluña,ESPr112,male,45-54,primary,1,urban,couple_with_children,1.1149
+ES0569,Cataluña,ESPr112,female,35-44,primary,1,urban,couple_with_children,0.8106
+ES0570,Cataluña,ESPr112,male,45-54,tertiary,5,urban,couple_with_children_and_relatives,1.1149
+ES0571,Cataluña,ESPr112,female,25-34,tertiary,4,rural,couple_with_children,1.1647
+ES0572,Cataluña,ESPr112,male,35-44,tertiary,4,urban,couple,0.8359
+ES0573,Cataluña,ESPr112,female,65+,primary,3,rural,couple,1.052
+ES0574,Cataluña,ESPr112,female,65+,primary,5,urban,couple_with_children,1.052
+ES0575,Cataluña,ESPr112,male,25-34,lower_secondary,2,urban,couple_with_children_and_relatives,0.9003
+ES0576,Cataluña,ESPr112,male,45-54,less_than_primary,5,urban,single_parent_with_relatives,1.1149
+ES0577,Cataluña,ESPr112,male,35-44,tertiary,5,urban,couple_with_children,0.8359
+ES0578,Cataluña,ESPr112,male,45-54,lower_secondary,2,urban,single,1.1149
+ES0579,Cataluña,ESPr112,female,18-24,upper_secondary,5,urban,single_parent,0.9722
+ES0580,Cataluña,ESPr112,female,18-24,tertiary,1,urban,couple_with_children,0.9722
+ES0581,Cataluña,ESPr112,female,65+,tertiary,3,urban,couple,1.052
+ES0582,Cataluña,ESPr112,female,45-54,tertiary,5,urban,couple_with_children,1.1463
+ES0583,Cataluña,ESPr112,male,25-34,tertiary,5,urban,single,0.9003
+ES0584,Cataluña,ESPr112,male,25-34,tertiary,1,rural,couple_with_children_and_relatives,0.9003
+ES0585,Cataluña,ESPr112,female,65+,tertiary,2,urban,couple,1.052
+ES0586,Cataluña,ESPr112,male,65+,primary,2,rural,couple,1.0738
+ES0587,Cataluña,ESPr112,female,55-64,upper_secondary,3,urban,couple,1.2
+ES0588,Cataluña,ESPr112,female,35-44,tertiary,5,urban,couple_with_children,0.8106
+ES0589,Cataluña,ESPr112,female,65+,primary,1,urban,single,1.052
+ES0590,Cataluña,ESPr112,male,25-34,lower_secondary,2,rural,single,0.9003
+ES0591,Cataluña,ESPr112,female,18-24,upper_secondary,1,rural,single_parent,0.9722
+ES0592,Cataluña,ESPr112,female,55-64,lower_secondary,3,rural,couple_with_children_and_relatives,1.2
+ES0593,Cataluña,ESPr112,female,18-24,lower_secondary,4,urban,couple_with_children,0.9722
+ES0594,Cataluña,ESPr112,male,35-44,upper_secondary,4,rural,couple_with_children,0.8359
+ES0595,Cataluña,ESPr112,male,45-54,upper_secondary,5,urban,couple_with_children,1.1149
+ES0596,Cataluña,ESPr112,female,65+,less_than_primary,3,rural,other,1.052
+ES0597,Cataluña,ESPr112,male,65+,primary,1,rural,couple,1.0738
+ES0598,Cataluña,ESPr112,female,65+,tertiary,2,rural,single_parent_with_relatives,1.052
+ES0599,Cataluña,ESPr112,female,18-24,less_than_primary,4,urban,couple_with_children,0.9722
+ES0600,Cataluña,ESPr112,male,65+,less_than_primary,3,rural,couple_with_children,1.0738
+ES0601,Cataluña,ESPr112,male,45-54,lower_secondary,4,urban,couple_with_children,1.1149
+ES0602,Cataluña,ESPr112,female,65+,less_than_primary,5,urban,single_parent_with_relatives,1.052
+ES0603,Cataluña,ESPr112,female,18-24,less_than_primary,5,urban,couple_with_children,0.9722
+ES0604,Cataluña,ESPr112,female,35-44,less_than_primary,2,urban,other,0.8106
+ES0605,Cataluña,ESPr112,male,25-34,tertiary,2,urban,single,0.9003
+ES0606,Cataluña,ESPr112,female,18-24,lower_secondary,3,urban,single_parent,0.9722
+ES0607,Cataluña,ESPr112,male,35-44,lower_secondary,2,urban,single_parent,0.8359
+ES0608,Cataluña,ESPr112,female,65+,lower_secondary,5,urban,couple,1.052
+ES0609,Cataluña,ESPr112,female,35-44,tertiary,2,urban,single,0.8106
+ES0610,Cataluña,ESPr112,male,55-64,tertiary,1,urban,couple,1.166
+ES0611,Cataluña,ESPr112,female,25-34,tertiary,1,rural,single,1.1647
+ES0612,Cataluña,ESPr112,female,65+,tertiary,3,urban,single,1.052
+ES0613,Cataluña,ESPr112,male,35-44,upper_secondary,4,urban,other,0.8359
+ES0614,Comunitat Valenciana,ESPr113,female,35-44,lower_secondary,4,urban,couple_with_children,0.7873
+ES0615,Comunitat Valenciana,ESPr113,male,35-44,tertiary,3,urban,couple_with_children,0.8119
+ES0616,Comunitat Valenciana,ESPr113,female,18-24,tertiary,5,urban,couple_with_children_and_relatives,0.9443
+ES0617,Comunitat Valenciana,ESPr113,female,25-34,upper_secondary,3,rural,couple,1.1313
+ES0618,Comunitat Valenciana,ESPr113,female,35-44,upper_secondary,3,urban,single_parent,0.7873
+ES0619,Comunitat Valenciana,ESPr113,female,45-54,tertiary,2,urban,couple_with_children,1.1134
+ES0620,Comunitat Valenciana,ESPr113,male,45-54,primary,1,urban,couple_with_children,1.0829
+ES0621,Comunitat Valenciana,ESPr113,male,55-64,tertiary,5,urban,couple_with_children,1.1326
+ES0622,Comunitat Valenciana,ESPr113,female,45-54,lower_secondary,3,urban,couple_with_children,1.1134
+ES0623,Comunitat Valenciana,ESPr113,male,65+,less_than_primary,2,urban,couple,1.0429
+ES0624,Comunitat Valenciana,ESPr113,female,45-54,lower_secondary,2,urban,couple_with_children,1.1134
+ES0625,Comunitat Valenciana,ESPr113,female,65+,lower_secondary,1,urban,couple,1.0218
+ES0626,Comunitat Valenciana,ESPr113,female,45-54,tertiary,1,urban,couple,1.1134
+ES0627,Comunitat Valenciana,ESPr113,female,35-44,primary,3,urban,couple_with_children,0.7873
+ES0628,Comunitat Valenciana,ESPr113,male,55-64,primary,3,urban,couple_with_children,1.1326
+ES0629,Comunitat Valenciana,ESPr113,male,55-64,upper_secondary,2,urban,couple,1.1326
+ES0630,Comunitat Valenciana,ESPr113,male,45-54,primary,1,urban,single,1.0829
+ES0631,Comunitat Valenciana,ESPr113,female,25-34,upper_secondary,5,rural,couple_with_children,1.1313
+ES0632,Comunitat Valenciana,ESPr113,male,18-24,lower_secondary,2,urban,couple_with_children_and_relatives,1.0618
+ES0633,Comunitat Valenciana,ESPr113,female,65+,primary,2,rural,couple,1.0218
+ES0634,Comunitat Valenciana,ESPr113,male,35-44,lower_secondary,2,urban,single,0.8119
+ES0635,Comunitat Valenciana,ESPr113,male,55-64,tertiary,4,urban,single_parent,1.1326
+ES0636,Comunitat Valenciana,ESPr113,male,45-54,lower_secondary,1,rural,single,1.0829
+ES0637,Comunitat Valenciana,ESPr113,female,45-54,lower_secondary,3,urban,couple_with_children,1.1134
+ES0638,Comunitat Valenciana,ESPr113,female,25-34,tertiary,1,urban,couple,1.1313
+ES0639,Comunitat Valenciana,ESPr113,female,35-44,upper_secondary,2,urban,couple_with_children,0.7873
+ES0640,Comunitat Valenciana,ESPr113,female,65+,primary,2,urban,single_parent,1.0218
+ES0641,Comunitat Valenciana,ESPr113,female,35-44,upper_secondary,2,urban,couple_with_children,0.7873
+ES0642,Comunitat Valenciana,ESPr113,male,65+,tertiary,5,urban,other,1.0429
+ES0643,Comunitat Valenciana,ESPr113,female,35-44,tertiary,3,urban,couple_with_children,0.7873
+ES0644,Comunitat Valenciana,ESPr113,female,65+,tertiary,5,urban,couple_with_children,1.0218
+ES0645,Comunitat Valenciana,ESPr113,male,45-54,lower_secondary,4,rural,couple_with_children,1.0829
+ES0646,Comunitat Valenciana,ESPr113,female,55-64,lower_secondary,1,urban,single,1.1655
+ES0647,Comunitat Valenciana,ESPr113,female,65+,tertiary,1,urban,single,1.0218
+ES0648,Comunitat Valenciana,ESPr113,female,18-24,primary,5,urban,couple_with_children,0.9443
+ES0649,Comunitat Valenciana,ESPr113,male,65+,tertiary,3,urban,couple,1.0429
+ES0650,Comunitat Valenciana,ESPr113,female,65+,primary,2,rural,single,1.0218
+ES0651,Comunitat Valenciana,ESPr113,male,25-34,tertiary,1,urban,couple_with_children,0.8744
+ES0652,Comunitat Valenciana,ESPr113,male,35-44,lower_secondary,5,urban,couple_with_children,0.8119
+ES0653,Comunitat Valenciana,ESPr113,female,35-44,upper_secondary,3,rural,couple_with_children,0.7873
+ES0654,Comunitat Valenciana,ESPr113,female,35-44,tertiary,4,urban,other,0.7873
+ES0655,Comunitat Valenciana,ESPr113,male,45-54,lower_secondary,1,urban,couple_with_children,1.0829
+ES0656,Comunitat Valenciana,ESPr113,female,45-54,lower_secondary,1,urban,single_parent,1.1134
+ES0657,Comunitat Valenciana,ESPr113,male,45-54,primary,2,urban,couple_with_children,1.0829
+ES0658,Comunitat Valenciana,ESPr113,female,18-24,upper_secondary,3,urban,single_parent,0.9443
+ES0659,Comunitat Valenciana,ESPr113,female,18-24,tertiary,4,urban,couple_with_children,0.9443
+ES0660,Comunitat Valenciana,ESPr113,male,35-44,upper_secondary,2,urban,couple_with_children,0.8119
+ES0661,Comunitat Valenciana,ESPr113,male,18-24,upper_secondary,5,urban,couple_with_children,1.0618
+ES0662,Comunitat Valenciana,ESPr113,female,65+,upper_secondary,3,rural,couple_with_children_and_relatives,1.0218
+ES0663,Comunitat Valenciana,ESPr113,female,35-44,upper_secondary,2,urban,single_parent,0.7873
+ES0664,Comunitat Valenciana,ESPr113,male,45-54,tertiary,3,urban,couple_with_children,1.0829
+ES0665,Comunitat Valenciana,ESPr113,male,35-44,lower_secondary,2,rural,couple_with_children,0.8119
+ES0666,Comunitat Valenciana,ESPr113,female,25-34,tertiary,5,urban,couple_with_children,1.1313
+ES0667,Comunitat Valenciana,ESPr113,female,35-44,lower_secondary,1,urban,couple,0.7873
+ES0668,Comunitat Valenciana,ESPr113,female,65+,primary,1,urban,couple,1.0218
+ES0669,Comunitat Valenciana,ESPr113,female,18-24,upper_secondary,4,urban,couple_with_children,0.9443
+ES0670,Comunitat Valenciana,ESPr113,male,18-24,lower_secondary,1,urban,single_parent_with_relatives,1.0618
+ES0671,Comunitat Valenciana,ESPr113,female,55-64,primary,4,rural,couple_with_children,1.1655
+ES0672,Comunitat Valenciana,ESPr113,male,65+,upper_secondary,2,urban,single,1.0429
+ES0673,Comunitat Valenciana,ESPr113,male,35-44,less_than_primary,2,urban,single_parent_with_relatives,0.8119
+ES0674,Comunitat Valenciana,ESPr113,male,65+,upper_secondary,3,urban,single,1.0429
+ES0675,Comunitat Valenciana,ESPr113,male,35-44,primary,2,urban,couple_with_children,0.8119
+ES0676,Comunitat Valenciana,ESPr113,male,25-34,tertiary,3,urban,couple_with_children,0.8744
+ES0677,Comunitat Valenciana,ESPr113,male,25-34,tertiary,2,urban,couple,0.8744
+ES0678,Comunitat Valenciana,ESPr113,male,55-64,less_than_primary,1,urban,single,1.1326
+ES0679,Comunitat Valenciana,ESPr113,female,55-64,lower_secondary,2,urban,couple,1.1655
+ES0680,Comunitat Valenciana,ESPr113,female,55-64,lower_secondary,4,urban,couple,1.1655
+ES0681,Comunitat Valenciana,ESPr113,male,55-64,primary,2,rural,couple_with_relatives,1.1326
+ES0682,Comunitat Valenciana,ESPr113,female,65+,lower_secondary,1,urban,couple,1.0218
+ES0683,Comunitat Valenciana,ESPr113,female,65+,lower_secondary,3,urban,couple_with_children,1.0218
+ES0684,Comunitat Valenciana,ESPr113,female,65+,primary,2,urban,single,1.0218
+ES0685,Comunitat Valenciana,ESPr113,male,25-34,less_than_primary,1,urban,couple_with_children,0.8744
+ES0686,Comunitat Valenciana,ESPr113,male,65+,lower_secondary,1,urban,couple,1.0429
+ES0687,Comunitat Valenciana,ESPr113,female,55-64,lower_secondary,4,rural,couple_with_children_and_relatives,1.1655
+ES0688,Comunitat Valenciana,ESPr113,male,35-44,lower_secondary,1,urban,couple_with_children,0.8119
+ES0689,Comunitat Valenciana,ESPr113,male,65+,upper_secondary,4,rural,couple_with_children_and_relatives,1.0429
+ES0690,Comunitat Valenciana,ESPr113,male,35-44,upper_secondary,2,urban,couple_with_children,0.8119
+ES0691,Comunitat Valenciana,ESPr113,male,25-34,upper_secondary,2,urban,couple_with_children,0.8744
+ES0692,Comunitat Valenciana,ESPr113,male,18-24,lower_secondary,1,urban,other,1.0618
+ES0693,Comunitat Valenciana,ESPr113,male,65+,tertiary,5,urban,couple_with_children,1.0429
+ES0694,Comunitat Valenciana,ESPr113,male,25-34,lower_secondary,1,urban,single,0.8744
+ES0695,Comunitat Valenciana,ESPr113,male,25-34,lower_secondary,2,urban,couple_with_children_and_relatives,0.8744
+ES0696,Comunitat Valenciana,ESPr113,female,25-34,tertiary,1,rural,single_parent,1.1313
+ES0697,Comunitat Valenciana,ESPr113,male,25-34,tertiary,2,rural,single,0.8744
+ES0698,Comunitat Valenciana,ESPr113,female,25-34,primary,2,urban,single_parent,1.1313
+ES0699,Comunitat Valenciana,ESPr113,male,55-64,primary,1,rural,couple_with_children,1.1326
+ES0700,Comunitat Valenciana,ESPr113,male,18-24,upper_secondary,5,urban,single_parent_with_relatives,1.0618
+ES0701,Comunitat Valenciana,ESPr113,female,65+,less_than_primary,4,rural,couple_with_children,1.0218
+ES0702,Comunitat Valenciana,ESPr113,male,35-44,tertiary,4,urban,single,0.8119
+ES0703,Comunitat Valenciana,ESPr113,female,65+,less_than_primary,1,urban,single,1.0218
+ES0704,Comunitat Valenciana,ESPr113,male,55-64,primary,3,urban,couple,1.1326
+ES0705,Comunitat Valenciana,ESPr113,male,35-44,upper_secondary,2,rural,couple_with_children,0.8119
+ES0706,Comunitat Valenciana,ESPr113,female,65+,primary,1,urban,couple,1.0218
+ES0707,Comunitat Valenciana,ESPr113,male,25-34,primary,2,urban,couple_with_children,0.8744
+ES0708,Comunitat Valenciana,ESPr113,female,45-54,upper_secondary,4,urban,single_parent,1.1134
+ES0709,Comunitat Valenciana,ESPr113,male,55-64,primary,1,urban,couple_with_children,1.1326
+ES0710,Comunitat Valenciana,ESPr113,male,25-34,primary,3,urban,couple,0.8744
+ES0711,Comunitat Valenciana,ESPr113,female,55-64,lower_secondary,4,urban,couple,1.1655
+ES0712,Comunitat Valenciana,ESPr113,male,55-64,upper_secondary,2,urban,couple_with_children,1.1326
+ES0713,Comunitat Valenciana,ESPr113,female,18-24,lower_secondary,3,rural,couple_with_children,0.9443
+ES0714,Comunitat Valenciana,ESPr113,female,65+,tertiary,5,urban,couple,1.0218
+ES0715,Comunitat Valenciana,ESPr113,female,45-54,lower_secondary,4,urban,couple_with_children,1.1134
+ES0716,Comunitat Valenciana,ESPr113,male,45-54,lower_secondary,3,urban,couple_with_children,1.0829
+ES0717,Comunitat Valenciana,ESPr113,female,65+,primary,4,urban,couple,1.0218
+ES0718,Illes Balears,ESPr114,male,25-34,tertiary,4,urban,couple,0.9005
+ES0719,Illes Balears,ESPr114,male,65+,tertiary,3,rural,couple_with_relatives,1.074
+ES0720,Illes Balears,ESPr114,female,45-54,tertiary,3,rural,other,1.1466
+ES0721,Illes Balears,ESPr114,female,45-54,tertiary,3,urban,couple_with_children,1.1466
+ES0722,Illes Balears,ESPr114,female,65+,less_than_primary,1,urban,couple,1.0522
+ES0723,Illes Balears,ESPr114,male,55-64,primary,4,rural,couple,1.1663
+ES0724,Illes Balears,ESPr114,female,35-44,upper_secondary,3,rural,couple_with_children,0.8108
+ES0725,Illes Balears,ESPr114,male,55-64,primary,2,urban,couple,1.1663
+ES0726,Illes Balears,ESPr114,male,65+,tertiary,4,urban,couple,1.074
+ES0727,Illes Balears,ESPr114,male,45-54,primary,4,rural,couple,1.1151
+ES0728,Illes Balears,ESPr114,male,35-44,lower_secondary,1,urban,single,0.8361
+ES0729,Illes Balears,ESPr114,female,18-24,upper_secondary,2,rural,single_parent,0.9724
+ES0730,Illes Balears,ESPr114,male,25-34,less_than_primary,2,urban,couple_with_children,0.9005
+ES0731,Illes Balears,ESPr114,female,55-64,lower_secondary,1,urban,couple_with_children,1.2002
+ES0732,Illes Balears,ESPr114,male,65+,tertiary,4,urban,couple_with_children,1.074
+ES0733,Illes Balears,ESPr114,female,35-44,primary,3,rural,couple_with_children,0.8108
+ES0734,Illes Balears,ESPr114,male,25-34,primary,5,urban,couple_with_children,0.9005
+ES0735,Illes Balears,ESPr114,female,65+,less_than_primary,3,rural,single_parent,1.0522
+ES0736,Illes Balears,ESPr114,male,25-34,lower_secondary,3,rural,couple,0.9005
+ES0737,Illes Balears,ESPr114,female,65+,less_than_primary,2,rural,single_parent_with_relatives,1.0522
+ES0738,Illes Balears,ESPr114,female,35-44,upper_secondary,1,urban,other,0.8108
+ES0739,Illes Balears,ESPr114,female,45-54,lower_secondary,1,urban,single_parent,1.1466
+ES0740,Illes Balears,ESPr114,female,35-44,tertiary,5,urban,couple_with_children,0.8108
+ES0741,Andalucía,ESPr115,male,18-24,lower_secondary,2,urban,couple_with_children,1.0526
+ES0742,Andalucía,ESPr115,male,45-54,upper_secondary,3,rural,single,1.0735
+ES0743,Andalucía,ESPr115,female,18-24,tertiary,3,urban,couple_with_children,0.9361
+ES0744,Andalucía,ESPr115,female,65+,lower_secondary,1,urban,single_parent,1.0129
+ES0745,Andalucía,ESPr115,female,25-34,lower_secondary,1,rural,couple,1.1215
+ES0746,Andalucía,ESPr115,female,25-34,lower_secondary,1,urban,couple_with_children,1.1215
+ES0747,Andalucía,ESPr115,male,25-34,lower_secondary,5,urban,couple_with_children,0.8669
+ES0748,Andalucía,ESPr115,female,55-64,tertiary,4,urban,couple,1.1554
+ES0749,Andalucía,ESPr115,female,65+,primary,2,urban,couple,1.0129
+ES0750,Andalucía,ESPr115,male,25-34,tertiary,1,urban,single,0.8669
+ES0751,Andalucía,ESPr115,male,45-54,primary,1,urban,couple_with_children,1.0735
+ES0752,Andalucía,ESPr115,female,65+,upper_secondary,5,urban,couple,1.0129
+ES0753,Andalucía,ESPr115,female,35-44,tertiary,3,urban,couple_with_children,0.7805
+ES0754,Andalucía,ESPr115,male,55-64,primary,3,urban,couple_with_children,1.1227
+ES0755,Andalucía,ESPr115,male,25-34,tertiary,5,urban,couple_with_children,0.8669
+ES0756,Andalucía,ESPr115,female,45-54,tertiary,2,urban,couple_with_children,1.1038
+ES0757,Andalucía,ESPr115,male,45-54,upper_secondary,4,rural,couple_with_children,1.0735
+ES0758,Andalucía,ESPr115,female,18-24,upper_secondary,4,rural,couple_with_children,0.9361
+ES0759,Andalucía,ESPr115,male,45-54,lower_secondary,2,urban,couple_with_children,1.0735
+ES0760,Andalucía,ESPr115,female,55-64,tertiary,4,urban,single,1.1554
+ES0761,Andalucía,ESPr115,male,65+,primary,5,urban,couple_with_children,1.0339
+ES0762,Andalucía,ESPr115,male,45-54,less_than_primary,1,urban,couple_with_children_and_relatives,1.0735
+ES0763,Andalucía,ESPr115,male,65+,lower_secondary,3,urban,single,1.0339
+ES0764,Andalucía,ESPr115,female,65+,less_than_primary,1,rural,single,1.0129
+ES0765,Andalucía,ESPr115,male,35-44,upper_secondary,5,urban,couple_with_children_and_relatives,0.8049
+ES0766,Andalucía,ESPr115,female,65+,primary,1,urban,single_parent,1.0129
+ES0767,Andalucía,ESPr115,female,35-44,tertiary,1,urban,other,0.7805
+ES0768,Andalucía,ESPr115,female,35-44,primary,3,urban,other,0.7805
+ES0769,Andalucía,ESPr115,female,55-64,upper_secondary,5,urban,couple_with_children,1.1554
+ES0770,Andalucía,ESPr115,male,45-54,less_than_primary,2,rural,couple_with_children,1.0735
+ES0771,Andalucía,ESPr115,male,35-44,lower_secondary,1,urban,couple_with_children,0.8049
+ES0772,Andalucía,ESPr115,male,55-64,less_than_primary,3,rural,couple_with_children,1.1227
+ES0773,Andalucía,ESPr115,female,18-24,tertiary,1,urban,couple_with_children,0.9361
+ES0774,Andalucía,ESPr115,male,65+,tertiary,3,urban,couple_with_children,1.0339
+ES0775,Andalucía,ESPr115,female,55-64,tertiary,3,urban,couple_with_children,1.1554
+ES0776,Andalucía,ESPr115,female,45-54,tertiary,4,urban,couple_with_children,1.1038
+ES0777,Andalucía,ESPr115,male,45-54,tertiary,1,urban,single,1.0735
+ES0778,Andalucía,ESPr115,female,18-24,primary,2,urban,other,0.9361
+ES0779,Andalucía,ESPr115,male,35-44,primary,2,urban,couple_with_children,0.8049
+ES0780,Andalucía,ESPr115,female,55-64,primary,2,rural,couple,1.1554
+ES0781,Andalucía,ESPr115,male,65+,tertiary,5,urban,couple_with_children,1.0339
+ES0782,Andalucía,ESPr115,female,45-54,lower_secondary,4,rural,couple_with_children,1.1038
+ES0783,Andalucía,ESPr115,male,18-24,upper_secondary,4,urban,couple_with_children,1.0526
+ES0784,Andalucía,ESPr115,male,55-64,lower_secondary,3,urban,couple,1.1227
+ES0785,Andalucía,ESPr115,male,65+,tertiary,1,urban,couple,1.0339
+ES0786,Andalucía,ESPr115,male,35-44,primary,5,rural,couple_with_children,0.8049
+ES0787,Andalucía,ESPr115,female,35-44,tertiary,1,rural,couple_with_children,0.7805
+ES0788,Andalucía,ESPr115,male,35-44,upper_secondary,2,urban,other,0.8049
+ES0789,Andalucía,ESPr115,male,18-24,upper_secondary,1,urban,couple_with_children,1.0526
+ES0790,Andalucía,ESPr115,male,25-34,tertiary,3,urban,single_parent,0.8669
+ES0791,Andalucía,ESPr115,female,35-44,upper_secondary,1,urban,couple_with_children,0.7805
+ES0792,Andalucía,ESPr115,male,45-54,primary,1,rural,other,1.0735
+ES0793,Andalucía,ESPr115,male,25-34,upper_secondary,2,urban,other,0.8669
+ES0794,Andalucía,ESPr115,female,55-64,less_than_primary,5,urban,couple_with_children,1.1554
+ES0795,Andalucía,ESPr115,male,18-24,lower_secondary,3,urban,couple_with_children,1.0526
+ES0796,Andalucía,ESPr115,male,65+,less_than_primary,1,rural,single,1.0339
+ES0797,Andalucía,ESPr115,male,25-34,upper_secondary,1,urban,single,0.8669
+ES0798,Andalucía,ESPr115,female,18-24,upper_secondary,2,urban,couple_with_children,0.9361
+ES0799,Andalucía,ESPr115,male,25-34,less_than_primary,1,rural,couple_with_children,0.8669
+ES0800,Andalucía,ESPr115,male,55-64,upper_secondary,2,urban,single,1.1227
+ES0801,Andalucía,ESPr115,male,25-34,primary,2,urban,single,0.8669
+ES0802,Andalucía,ESPr115,female,55-64,lower_secondary,2,urban,couple_with_children,1.1554
+ES0803,Andalucía,ESPr115,male,55-64,less_than_primary,5,urban,couple,1.1227
+ES0804,Andalucía,ESPr115,female,25-34,upper_secondary,3,urban,couple_with_children_and_relatives,1.1215
+ES0805,Andalucía,ESPr115,female,55-64,less_than_primary,4,rural,couple_with_children,1.1554
+ES0806,Andalucía,ESPr115,female,65+,primary,3,urban,couple_with_children_and_relatives,1.0129
+ES0807,Andalucía,ESPr115,female,55-64,tertiary,1,rural,single_parent,1.1554
+ES0808,Andalucía,ESPr115,male,45-54,primary,5,rural,couple_with_relatives,1.0735
+ES0809,Andalucía,ESPr115,male,65+,tertiary,4,rural,couple,1.0339
+ES0810,Andalucía,ESPr115,female,65+,primary,2,rural,couple,1.0129
+ES0811,Andalucía,ESPr115,male,65+,primary,1,rural,single,1.0339
+ES0812,Andalucía,ESPr115,male,55-64,upper_secondary,2,urban,couple,1.1227
+ES0813,Andalucía,ESPr115,female,45-54,primary,2,urban,couple_with_children,1.1038
+ES0814,Andalucía,ESPr115,female,25-34,lower_secondary,1,urban,couple,1.1215
+ES0815,Andalucía,ESPr115,female,25-34,less_than_primary,1,rural,couple_with_children,1.1215
+ES0816,Andalucía,ESPr115,female,45-54,less_than_primary,5,urban,couple_with_children_and_relatives,1.1038
+ES0817,Andalucía,ESPr115,male,65+,tertiary,4,urban,couple_with_children,1.0339
+ES0818,Andalucía,ESPr115,female,18-24,less_than_primary,4,rural,couple_with_children,0.9361
+ES0819,Andalucía,ESPr115,male,35-44,less_than_primary,1,rural,couple_with_children,0.8049
+ES0820,Andalucía,ESPr115,male,25-34,lower_secondary,3,rural,couple,0.8669
+ES0821,Andalucía,ESPr115,male,35-44,tertiary,1,urban,single,0.8049
+ES0822,Andalucía,ESPr115,male,35-44,primary,1,urban,couple_with_children_and_relatives,0.8049
+ES0823,Andalucía,ESPr115,female,55-64,lower_secondary,4,urban,single_parent,1.1554
+ES0824,Andalucía,ESPr115,female,45-54,tertiary,5,urban,single,1.1038
+ES0825,Andalucía,ESPr115,male,45-54,primary,2,urban,couple_with_children,1.0735
+ES0826,Andalucía,ESPr115,male,18-24,upper_secondary,2,rural,couple_with_children,1.0526
+ES0827,Andalucía,ESPr115,male,45-54,primary,1,rural,couple_with_children,1.0735
+ES0828,Andalucía,ESPr115,male,18-24,lower_secondary,4,rural,couple_with_children,1.0526
+ES0829,Andalucía,ESPr115,male,45-54,lower_secondary,3,rural,couple_with_children,1.0735
+ES0830,Andalucía,ESPr115,male,35-44,lower_secondary,3,urban,couple_with_children,0.8049
+ES0831,Andalucía,ESPr115,male,65+,lower_secondary,3,urban,single,1.0339
+ES0832,Andalucía,ESPr115,female,55-64,upper_secondary,1,rural,single,1.1554
+ES0833,Andalucía,ESPr115,female,65+,upper_secondary,4,urban,couple,1.0129
+ES0834,Andalucía,ESPr115,male,18-24,upper_secondary,3,urban,couple_with_relatives,1.0526
+ES0835,Andalucía,ESPr115,female,55-64,upper_secondary,4,urban,couple_with_children_and_relatives,1.1554
+ES0836,Andalucía,ESPr115,male,35-44,lower_secondary,1,rural,couple_with_children,0.8049
+ES0837,Andalucía,ESPr115,female,65+,less_than_primary,1,urban,other,1.0129
+ES0838,Andalucía,ESPr115,female,45-54,lower_secondary,4,urban,couple,1.1038
+ES0839,Andalucía,ESPr115,female,35-44,tertiary,1,urban,single_parent_with_relatives,0.7805
+ES0840,Andalucía,ESPr115,male,35-44,tertiary,5,urban,single,0.8049
+ES0841,Andalucía,ESPr115,male,65+,tertiary,3,urban,single,1.0339
+ES0842,Andalucía,ESPr115,female,25-34,lower_secondary,2,rural,couple,1.1215
+ES0843,Andalucía,ESPr115,male,25-34,primary,2,urban,couple_with_children,0.8669
+ES0844,Andalucía,ESPr115,female,18-24,upper_secondary,3,urban,other,0.9361
+ES0845,Andalucía,ESPr115,male,18-24,less_than_primary,5,urban,couple_with_children_and_relatives,1.0526
+ES0846,Andalucía,ESPr115,male,18-24,primary,5,urban,couple_with_children,1.0526
+ES0847,Andalucía,ESPr115,female,35-44,tertiary,1,urban,other,0.7805
+ES0848,Andalucía,ESPr115,male,45-54,lower_secondary,3,urban,couple_with_children,1.0735
+ES0849,Andalucía,ESPr115,male,45-54,lower_secondary,4,urban,couple_with_children,1.0735
+ES0850,Andalucía,ESPr115,female,18-24,tertiary,3,rural,couple_with_children,0.9361
+ES0851,Andalucía,ESPr115,female,35-44,less_than_primary,4,urban,couple_with_children,0.7805
+ES0852,Andalucía,ESPr115,female,55-64,lower_secondary,5,rural,couple_with_children,1.1554
+ES0853,Andalucía,ESPr115,female,18-24,less_than_primary,2,urban,couple_with_children,0.9361
+ES0854,Andalucía,ESPr115,male,55-64,primary,3,urban,couple_with_children,1.1227
+ES0855,Andalucía,ESPr115,female,45-54,tertiary,1,rural,couple_with_children,1.1038
+ES0856,Andalucía,ESPr115,male,45-54,primary,3,urban,couple,1.0735
+ES0857,Andalucía,ESPr115,female,65+,tertiary,1,rural,single,1.0129
+ES0858,Andalucía,ESPr115,female,65+,primary,1,rural,single,1.0129
+ES0859,Andalucía,ESPr115,male,45-54,lower_secondary,3,urban,couple_with_children,1.0735
+ES0860,Andalucía,ESPr115,male,35-44,lower_secondary,3,urban,single_parent,0.8049
+ES0861,Andalucía,ESPr115,male,55-64,lower_secondary,2,rural,couple,1.1227
+ES0862,Andalucía,ESPr115,male,55-64,lower_secondary,3,urban,couple_with_children,1.1227
+ES0863,Andalucía,ESPr115,female,25-34,upper_secondary,5,urban,couple_with_children,1.1215
+ES0864,Andalucía,ESPr115,male,45-54,tertiary,4,urban,couple_with_children_and_relatives,1.0735
+ES0865,Andalucía,ESPr115,female,35-44,lower_secondary,4,rural,couple_with_children_and_relatives,0.7805
+ES0866,Andalucía,ESPr115,male,35-44,tertiary,2,rural,single,0.8049
+ES0867,Andalucía,ESPr115,female,55-64,primary,1,urban,couple,1.1554
+ES0868,Andalucía,ESPr115,male,18-24,upper_secondary,2,urban,couple_with_children,1.0526
+ES0869,Andalucía,ESPr115,female,18-24,upper_secondary,3,urban,couple_with_children,0.9361
+ES0870,Andalucía,ESPr115,female,25-34,lower_secondary,1,rural,couple_with_children,1.1215
+ES0871,Andalucía,ESPr115,male,55-64,upper_secondary,5,urban,couple_with_children,1.1227
+ES0872,Andalucía,ESPr115,female,45-54,lower_secondary,3,urban,couple_with_children,1.1038
+ES0873,Andalucía,ESPr115,male,65+,lower_secondary,2,urban,single,1.0339
+ES0874,Andalucía,ESPr115,male,35-44,less_than_primary,1,urban,couple_with_children,0.8049
+ES0875,Andalucía,ESPr115,male,35-44,tertiary,5,urban,couple_with_children,0.8049
+ES0876,Andalucía,ESPr115,male,35-44,upper_secondary,5,urban,other,0.8049
+ES0877,Andalucía,ESPr115,female,25-34,tertiary,3,rural,single_parent_with_relatives,1.1215
+ES0878,Andalucía,ESPr115,female,45-54,lower_secondary,4,urban,couple_with_children,1.1038
+ES0879,Andalucía,ESPr115,male,18-24,lower_secondary,1,urban,couple_with_children,1.0526
+ES0880,Andalucía,ESPr115,male,18-24,less_than_primary,1,urban,single_parent,1.0526
+ES0881,Andalucía,ESPr115,male,55-64,primary,4,urban,couple,1.1227
+ES0882,Andalucía,ESPr115,male,45-54,lower_secondary,2,rural,couple,1.0735
+ES0883,Andalucía,ESPr115,female,35-44,tertiary,4,urban,couple_with_children,0.7805
+ES0884,Andalucía,ESPr115,male,25-34,lower_secondary,1,urban,other,0.8669
+ES0885,Andalucía,ESPr115,female,65+,primary,2,urban,single,1.0129
+ES0886,Andalucía,ESPr115,female,45-54,tertiary,2,rural,couple_with_children,1.1038
+ES0887,Andalucía,ESPr115,male,35-44,tertiary,1,urban,couple_with_children,0.8049
+ES0888,Andalucía,ESPr115,female,65+,primary,1,urban,couple,1.0129
+ES0889,Andalucía,ESPr115,female,25-34,primary,1,urban,couple_with_children,1.1215
+ES0890,Andalucía,ESPr115,female,45-54,primary,1,urban,single_parent,1.1038
+ES0891,Andalucía,ESPr115,female,65+,less_than_primary,1,urban,single_parent_with_relatives,1.0129
+ES0892,Andalucía,ESPr115,male,18-24,upper_secondary,2,urban,couple_with_children,1.0526
+ES0893,Andalucía,ESPr115,male,65+,primary,3,urban,couple_with_children,1.0339
+ES0894,Andalucía,ESPr115,male,65+,less_than_primary,1,rural,single,1.0339
+ES0895,Andalucía,ESPr115,female,18-24,less_than_primary,4,rural,couple_with_children,0.9361
+ES0896,Andalucía,ESPr115,female,35-44,tertiary,2,urban,couple,0.7805
+ES0897,Andalucía,ESPr115,female,45-54,upper_secondary,4,urban,couple_with_children,1.1038
+ES0898,Andalucía,ESPr115,male,25-34,upper_secondary,2,urban,couple_with_children,0.8669
+ES0899,Andalucía,ESPr115,female,65+,less_than_primary,1,rural,single,1.0129
+ES0900,Andalucía,ESPr115,female,65+,less_than_primary,1,urban,single_parent,1.0129
+ES0901,Andalucía,ESPr115,male,18-24,lower_secondary,4,urban,couple_with_children,1.0526
+ES0902,Andalucía,ESPr115,male,25-34,tertiary,2,urban,couple_with_children_and_relatives,0.8669
+ES0903,Andalucía,ESPr115,female,35-44,primary,3,rural,other,0.7805
+ES0904,Andalucía,ESPr115,male,25-34,lower_secondary,2,urban,couple_with_children_and_relatives,0.8669
+ES0905,Andalucía,ESPr115,male,25-34,lower_secondary,1,urban,couple,0.8669
+ES0906,Andalucía,ESPr115,male,45-54,lower_secondary,3,urban,couple_with_children,1.0735
+ES0907,Andalucía,ESPr115,male,25-34,tertiary,2,urban,couple_with_children,0.8669
+ES0908,Andalucía,ESPr115,male,65+,less_than_primary,1,rural,couple,1.0339
+ES0909,Andalucía,ESPr115,male,65+,lower_secondary,2,urban,couple,1.0339
+ES0910,Andalucía,ESPr115,female,35-44,tertiary,4,urban,couple_with_children,0.7805
+ES0911,Andalucía,ESPr115,female,65+,primary,2,urban,single,1.0129
+ES0912,Andalucía,ESPr115,male,25-34,less_than_primary,3,rural,couple_with_children,0.8669
+ES0913,Andalucía,ESPr115,female,55-64,tertiary,4,urban,couple,1.1554
+ES0914,Andalucía,ESPr115,female,25-34,tertiary,3,urban,couple_with_children,1.1215
+ES0915,Andalucía,ESPr115,male,45-54,tertiary,5,urban,couple_with_children,1.0735
+ES0916,Andalucía,ESPr115,female,18-24,upper_secondary,3,urban,couple_with_children,0.9361
+ES0917,Andalucía,ESPr115,male,55-64,less_than_primary,3,rural,single_parent,1.1227
+ES0918,Andalucía,ESPr115,female,65+,tertiary,1,rural,single_parent,1.0129
+ES0919,Andalucía,ESPr115,female,45-54,tertiary,1,urban,couple_with_children,1.1038
+ES0920,Andalucía,ESPr115,female,25-34,tertiary,2,urban,couple_with_children,1.1215
+ES0921,Andalucía,ESPr115,female,65+,upper_secondary,1,urban,other,1.0129
+ES0922,Andalucía,ESPr115,male,35-44,tertiary,3,urban,couple,0.8049
+ES0923,Región de Murcia,ESPr116,female,55-64,primary,2,urban,couple_with_children,1.1515
+ES0924,Región de Murcia,ESPr116,female,45-54,lower_secondary,2,rural,single_parent,1.1001
+ES0925,Región de Murcia,ESPr116,female,35-44,lower_secondary,5,rural,couple_with_children,0.7779
+ES0926,Región de Murcia,ESPr116,male,35-44,lower_secondary,3,rural,couple_with_children,0.8022
+ES0927,Región de Murcia,ESPr116,female,35-44,lower_secondary,3,rural,couple_with_children_and_relatives,0.7779
+ES0928,Región de Murcia,ESPr116,male,65+,lower_secondary,2,urban,couple,1.0304
+ES0929,Región de Murcia,ESPr116,female,25-34,upper_secondary,1,urban,couple_with_children,1.1177
+ES0930,Región de Murcia,ESPr116,male,65+,less_than_primary,1,urban,couple,1.0304
+ES0931,Región de Murcia,ESPr116,male,55-64,tertiary,5,urban,couple_with_children,1.119
+ES0932,Región de Murcia,ESPr116,female,35-44,tertiary,3,urban,couple_with_children,0.7779
+ES0933,Región de Murcia,ESPr116,female,65+,upper_secondary,1,urban,single,1.0095
+ES0934,Región de Murcia,ESPr116,female,25-34,lower_secondary,1,rural,couple_with_children_and_relatives,1.1177
+ES0935,Región de Murcia,ESPr116,female,65+,primary,1,urban,single_parent,1.0095
+ES0936,Región de Murcia,ESPr116,female,65+,less_than_primary,3,urban,other,1.0095
+ES0937,Región de Murcia,ESPr116,male,35-44,upper_secondary,4,rural,couple_with_children,0.8022
+ES0938,Región de Murcia,ESPr116,male,55-64,primary,3,rural,couple_with_children,1.119
+ES0939,Región de Murcia,ESPr116,female,65+,primary,1,urban,single,1.0095
+ES0940,Región de Murcia,ESPr116,female,65+,less_than_primary,1,urban,single,1.0095
+ES0941,Región de Murcia,ESPr116,female,45-54,upper_secondary,4,urban,couple_with_children,1.1001
+ES0942,Región de Murcia,ESPr116,female,45-54,lower_secondary,2,rural,couple_with_children_and_relatives,1.1001
+ES0943,Región de Murcia,ESPr116,male,35-44,lower_secondary,3,urban,single,0.8022
+ES0944,Región de Murcia,ESPr116,male,55-64,primary,3,rural,couple_with_children,1.119
+ES0945,Región de Murcia,ESPr116,female,35-44,primary,3,urban,couple_with_children,0.7779
+ES0946,Región de Murcia,ESPr116,female,35-44,lower_secondary,3,rural,couple_with_children_and_relatives,0.7779
+ES0947,Región de Murcia,ESPr116,female,45-54,primary,2,rural,single_parent,1.1001
+ES0948,Región de Murcia,ESPr116,male,25-34,tertiary,2,rural,couple_with_children,0.8639
+ES0949,Región de Murcia,ESPr116,male,55-64,lower_secondary,4,urban,other,1.119
+ES0950,Región de Murcia,ESPr116,male,45-54,lower_secondary,4,rural,single_parent,1.0699
+ES0951,Región de Murcia,ESPr116,male,55-64,tertiary,2,urban,couple_with_children,1.119
+ES0952,Región de Murcia,ESPr116,female,18-24,lower_secondary,1,urban,couple_with_children_and_relatives,0.9329
+ES0953,Región de Murcia,ESPr116,male,65+,less_than_primary,2,rural,couple,1.0304
+ES0954,Canarias,ESPr119,female,35-44,tertiary,1,urban,couple,0.7763
+ES0955,Canarias,ESPr119,male,65+,lower_secondary,2,rural,couple_with_children,1.0283
+ES0956,Canarias,ESPr119,female,18-24,lower_secondary,4,urban,couple_with_children,0.931
+ES0957,Canarias,ESPr119,male,35-44,tertiary,2,urban,single,0.8005
+ES0958,Canarias,ESPr119,male,65+,primary,4,urban,couple_with_children_and_relatives,1.0283
+ES0959,Canarias,ESPr119,male,55-64,lower_secondary,5,urban,couple_with_relatives,1.1167
+ES0960,Canarias,ESPr119,female,45-54,upper_secondary,1,urban,couple_with_children,1.0978
+ES0961,Canarias,ESPr119,male,55-64,tertiary,2,urban,couple_with_children,1.1167
+ES0962,Canarias,ESPr119,male,65+,tertiary,1,urban,couple_with_children,1.0283
+ES0963,Canarias,ESPr119,female,35-44,lower_secondary,1,urban,couple_with_children,0.7763
+ES0964,Canarias,ESPr119,female,65+,upper_secondary,3,urban,single_parent,1.0074
+ES0965,Canarias,ESPr119,female,45-54,tertiary,3,urban,other,1.0978
+ES0966,Canarias,ESPr119,male,65+,upper_secondary,2,urban,other,1.0283
+ES0967,Canarias,ESPr119,male,25-34,lower_secondary,1,urban,couple,0.8622
+ES0968,Canarias,ESPr119,female,65+,tertiary,1,urban,couple_with_children,1.0074
+ES0969,Canarias,ESPr119,male,25-34,upper_secondary,1,urban,couple_with_children,0.8622
+ES0970,Canarias,ESPr119,female,55-64,upper_secondary,5,rural,other,1.1492
+ES0971,Canarias,ESPr119,female,65+,tertiary,4,urban,other,1.0074
+ES0972,Canarias,ESPr119,male,25-34,upper_secondary,2,urban,single_parent,0.8622
+ES0973,Canarias,ESPr119,female,65+,less_than_primary,1,urban,other,1.0074
+ES0974,Canarias,ESPr119,male,18-24,tertiary,3,urban,couple_with_children,1.0469
+ES0975,Canarias,ESPr119,female,25-34,tertiary,2,urban,couple_with_children_and_relatives,1.1154
+ES0976,Canarias,ESPr119,female,18-24,lower_secondary,4,urban,couple_with_children_and_relatives,0.931
+ES0977,Canarias,ESPr119,male,18-24,upper_secondary,2,urban,single_parent,1.0469
+ES0978,Canarias,ESPr119,female,65+,less_than_primary,1,urban,single,1.0074
+ES0979,Canarias,ESPr119,female,65+,less_than_primary,1,urban,other,1.0074
+ES0980,Canarias,ESPr119,female,55-64,primary,3,rural,couple,1.1492
+ES0981,Canarias,ESPr119,female,55-64,upper_secondary,2,urban,couple,1.1492
+ES0982,Canarias,ESPr119,male,35-44,lower_secondary,3,rural,couple_with_children_and_relatives,0.8005
+ES0983,Canarias,ESPr119,female,18-24,upper_secondary,2,urban,couple_with_children_and_relatives,0.931
+ES0984,Canarias,ESPr119,female,45-54,upper_secondary,3,urban,couple_with_children,1.0978
+ES0985,Canarias,ESPr119,female,25-34,lower_secondary,1,urban,single,1.1154
+ES0986,Canarias,ESPr119,male,65+,tertiary,3,urban,couple_with_children,1.0283
+ES0987,Canarias,ESPr119,female,45-54,lower_secondary,3,urban,couple_with_children,1.0978
+ES0988,Canarias,ESPr119,female,25-34,lower_secondary,4,urban,couple,1.1154
+ES0989,Canarias,ESPr119,female,18-24,upper_secondary,3,urban,couple_with_children,0.931
+ES0990,Canarias,ESPr119,female,45-54,upper_secondary,5,urban,couple,1.0978
+ES0991,Canarias,ESPr119,male,55-64,tertiary,1,urban,single,1.1167
+ES0992,Canarias,ESPr119,male,18-24,tertiary,3,urban,couple_with_children,1.0469
+ES0993,Canarias,ESPr119,male,35-44,primary,2,urban,couple_with_children,0.8005
+ES0994,Canarias,ESPr119,male,25-34,upper_secondary,5,rural,couple_with_children,0.8622
+ES0995,Canarias,ESPr119,female,35-44,lower_secondary,1,rural,couple_with_children_and_relatives,0.7763
+ES0996,Canarias,ESPr119,male,35-44,lower_secondary,2,rural,single,0.8005
+ES0997,Canarias,ESPr119,male,65+,tertiary,3,urban,single,1.0283
+ES0998,Canarias,ESPr119,male,25-34,primary,1,rural,single_parent,0.8622
+ES0999,Canarias,ESPr119,male,45-54,tertiary,3,urban,couple_with_children,1.0677
+ES1000,Canarias,ESPr119,female,25-34,tertiary,5,urban,couple_with_children,1.1154

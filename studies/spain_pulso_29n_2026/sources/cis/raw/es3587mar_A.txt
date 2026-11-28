@@ -1,0 +1,1680 @@
+BARÓMETRO DE NOVIEMBRE 2026
+
+AVANCE DE RESULTADOS
+
+Estudio nº 3587
+Noviembre 2026
+BARÓMETRO DE NOVIEMBRE 2026
+
+AVANCE DE RESULTADOS
+FICHA TÉCNICA
+
+Estudio nº 3587
+Noviembre 2026
+                                                          ESTUDIO CIS Nº 3587
+                                                BARÓMETRO DE NOVIEMBRE 2026
+                                                             FICHA TÉCNICA
+
+
+Ámbito:
+Nacional.
+
+Universo:
+Población española de ambos sexos de 18 años y más.
+
+Tamaño de la muestra:
+Diseñada:            8.000 entrevistas.
+Realizada:           8.034 entrevistas.
+
+Afijación:
+No proporcional.
+
+Partiendo de una distribución proporcional por comunidades autónomas, se ajusta de forma que todas ellas
+alcancen un mínimo de 200 entrevistas, excepto las ciudades autónomas de Ceuta y Melilla que se fija un total de
+20 entrevistas en cada una de ellas.
+
+Ponderación:
+Para tratar la muestra en su conjunto es necesario aplicar coeficientes de ponderación (PESO)1. Los valores medios
+de estos coeficientes se adjuntan al final de esta ficha técnica.
+
+Para la estimación a nivel de cada autonomía, en el fichero de microdatos se incluye la ponderación para cada una
+de ellas (variable PESOCCAA).
+
+Puntos de muestreo:
+1.688 municipios y 50 provincias.
+
+Procedimiento de muestreo:
+Se ha procedido a la selección aleatoria de teléfonos fijos y móviles con un porcentaje del 13,2% y del 86,8%,
+respectivamente. La selección de las personas se ha llevado a cabo mediante la aplicación de cuotas de sexo y
+edad.
+
+Los estratos se han formado por el cruce de las 17 comunidades autónomas y las dos ciudades autónomas con el
+tamaño de hábitat, dividido en 7 categorías: menor o igual a 2.000 habitantes; de 2.001 a 10.000; de 10.001 a
+50.000; de 50.001 a 100.000; de 100.001 a 400.000; de 400.001 a 1.000.000; y más de 1.000.000 de habitantes.
+
+Los cuestionarios se han aplicado mediante entrevista telefónica asistida por ordenador (CATI).
+
+Error muestral:
+Para un nivel de confianza del 95,5% (dos sigmas) y P = Q, el error de muestreo es de ±1,1% para el conjunto de
+la muestra, en el supuesto de muestreo aleatorio simple.
+
+Fecha de realización:
+Del 10 al 17 de noviembre de 2026.
+
+1 Para más información sobre la ponderación pueden consultar en: -https://www.cis.es/es/estudios/metodologia/muestra-y-ponderacion
+     Muestra diseñada, realizada, coeficientes de ponderación y error (%)
+
+                                         Muestra
+Código   Comunidad autónoma             Diseñada   Realizada   Ponderación   Error (%)
+01       Andalucía                         1.375      1.367        1,1268         2,7
+02       Aragón                             210         219        0,9901         6,8
+03       Asturias (Principado de)           200         209        0,8961         6,9
+04       Balears (Illes)                    200         197        0,8949         7,1
+05       Canarias                           351         340        1,0543         5,4
+06       Cantabria                          200         194        0,4644         7,2
+07       Castilla-La Mancha                 334         334        1,3393         5,5
+08       Castilla y León                    409         388        1,1376         5,1
+09       Cataluña                          1.174      1.146        1,0946         3,0
+10       Comunitat Valenciana               781         776        1,1032         3,6
+11       Extremadura                        200         189        1,0420         7,3
+12       Galicia                            472         463        0,9934         4,6
+13       Madrid (Comunidad de)             1.057      1.150        0,8947         2,9
+14       Murcia (Región de)                 230         227        1,0320         6,6
+15       Navarra (Comunidad Foral de)       200         213        0,4947         6,9
+16       País Vasco                         367         391        0,9111         5,1
+17       La Rioja                           200         190        0,3085         7,3
+18       Ceuta (Ciudad autónoma de)          20          22        0,5603        21,3
+19       Melilla (Ciudad autónoma de)        20          19        0,6771        22,9
+         Total                             8.000      8.034                       1,1
+BARÓMETRO DE NOVIEMBRE 2026
+
+AVANCE DE RESULTADOS
+DISTRIBUCIONES MARGINALES
+
+Estudio nº 3587
+Noviembre 2026
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                            Noviembre 2026
+
+
+
+
+NOTAS:
+A. Los/as entrevistadores/as no ofrecen las opciones de respuesta "NO LEER", pero las registran cuando son
+mencionadas espontáneamente por las personas entrevistadas.
+B. Las categorías de respuesta que muestran porcentaje 0,0 han recibido al menos una mención en la encuesta pero,
+debido a la presentación de resultados con 1 solo decimal y al redondeo, no llega a visualizarse el valor real. Si las
+categorías no han sido respondidas por ninguna persona entrevistada, en los resultados se indica con un guion ‘-‘.
+C. En las preguntas P6R y P7R los ítems cuyas menciones no alcanzan el 0,2% de las respuestas se han incluido en la
+categoría “Otras respuestas”.
+D. En la pregunta P8R se han incorporado los/as líderes cuyas menciones representan el 0,3% o más de las respuestas
+de las personas entrevistadas.
+E. La pregunta P8Ra recoge las mismas menciones que la P8R pero recalculando sus porcentajes sobre la población
+que menciona un/a presidente o presidenta concreto/a, es decir, eliminando de la base de cálculo las opciones de
+respuesta "Ninguno/a de ellos/as", “N.S.” y “N.C.”.
+F. En las preguntas P10R y P11R la opción "Frente Amplio" incluye las menciones a Frente Amplio, Movimiento Sumar,
+Izquierda Unida (Esquerda Unida, ICV (Iniciativa per Catalunya-Verds)), Más País, Catalunya en Comú, CHA, Izquierda
+Asturiana, Recortes Cero, Batzarre, Más Madrid, Iniciativa del Pueblo Andaluz y Verdes-Equo. La opción “Podemos”
+incluye las menciones a Unidas Podemos, se presentan por separado, salvo en la Comunidad Valenciana donde la
+opción “Compromís: Front Valencià” incluye las menciones a estos dos partidos y las menciones a “Compromís”, en
+Canarias la opción “Unidad del Pueblo Canario” aúna estos dos partidos junto con las menciones a “Nueva Canarias-
+Bloque Canarista” y en Baleares la opción “Ara Més-Front Ampli” aúna estos dos partidos junto con las menciones a Més
+per Mallorca y Més per Menorca.
+En Asturias, la opción “PP” incluye las menciones al FAC que pidió el voto para ese partido; en Aragón, la opción “PP”
+incluye las menciones al PAR que pidió el voto para ese partido; en Canarias la opción “Coalición Canaria-Municipalistas
+Primero Canarias” incluye las menciones a Cca; en Cataluña, la opción “ERC” incluye las menciones a Podemos y en la
+provincia de Barcelona, la opción “Democracia 21” incluye las menciones a Ciudadanos; en la provincia de Madrid, la
+opción “Democracia 21” incluye las menciones a Ciudadanos; en Navarra, la opción “UPN” incluye a las menciones al PP
+porque se presentan en coalición y “Geroa Bai” incluye las menciones al PNV. La variable VOTO+SIMPATÍA (P12a)
+sigue el mismo criterio.
+G. La pregunta P12aR recoge las mismas menciones que la P12a pero recalculando sus porcentajes sobre la población
+que menciona un partido concreto, es decir, eliminando de la base de cálculo las opciones de respuesta “En blanco”,
+“Voto nulo”, "Ninguno", “N.S.” y “N.C.”.
+H. La pregunta P12aR recoge las mismas menciones que la P12a pero recalculando sus porcentajes sobre la población
+que menciona un partido concreto, es decir, eliminando de la base de cálculo las opciones de respuesta “En blanco”,
+“Voto nulo”, "Ninguno", “N.S.” y “N.C.”.
+I. Las preguntas P15Ra, P16Ra y P20Ra recogen las mismas menciones que P15R, P16R y P20R pero recalculando
+sus porcentajes sobre la población que menciona un partido concreto, es decir, eliminando de la base de cálculo las
+opciones de respuesta "Ninguno", “N.S.” y “N.C.”.
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                  Noviembre 2026
+
+Pregunta A1
+Sexo:
+    Hombre                           48,3
+    Mujer                            51,7
+    (N)                           (8.034)
+
+Pregunta A2
+¿Qué edad tiene Ud.?
+    De 18 a 24 años                   8,7
+    De 25 a 34 años                  11,8
+    De 35 a 44 años                  15,1
+    De 45 a 54 años                  19,7
+    De 55 a 64 años                  17,9
+    De 65 a 74 años                  13,3
+    75 y más años                    13,5
+    (N)                           (8.034)
+
+Pregunta 0a
+En primer lugar quisiera preguntarle si tiene Ud....
+    La nacionalidad española                   96,2
+    La nacionalidad española y otra             3,8
+    (N)                                     (8.034)
+
+Pregunta 0b
+¿Y tiene Ud. la nacionalidad española desde que nació o la ha adquirido con posterioridad?
+    Desde que nació                             96,0
+    La ha adquirido con posterioridad            4,0
+    N.C.                                           -
+    (N)                                      (8.034)
+
+Pregunta 0c
+¿En qué país ha nacido Ud.?
+    En España                        95,0
+    En otro país                      5,0
+    N.C.                              0,0
+    (N)                           (8.034)
+
+
+
+
+                                                                                                     Pág 1
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                    Noviembre 2026
+
+                                   SOLO A QUIENES HAN NACIDO FUERA DE ESPAÑA
+                                                    (2 en P0c)
+                                                     (N=405)
+
+Pregunta 0d
+¿Cuál?
+   Colombia                     12,9
+   Venezuela                    11,6
+   Argentina                     7,8
+   Ecuador                       7,5
+   Cuba                          6,6
+   Francia                       6,4
+   Marruecos                     5,9
+   República Dominicana          5,0
+   Perú                          4,9
+   Bolivia                       3,2
+   Reino Unido                   3,1
+   Alemania                      2,8
+   Honduras                      2,5
+   Paraguay                      2,0
+   Uruguay                       1,9
+   Brasil                        1,8
+   Suiza                         1,5
+   México                        1,2
+   Ucrania                       1,1
+   Irlanda                       1,0
+   Chile                         1,0
+   Portugal                      0,7
+   Rumanía                       0,7
+   Italia                        0,6
+   El Salvador                   0,6
+   Andorra                       0,5
+   Nicaragua                     0,4
+   Rusia                         0,4
+   India                         0,3
+   Moldavia                      0,3
+   Países Bajos                  0,3
+   Estados Unidos de América     0,3
+   Mauritania                    0,3
+   Bulgaria                      0,2
+   Apátridas                     0,2
+   Guatemala                     0,2
+   Hungría                       0,2
+   Australia                     0,2
+   Suecia                        0,2
+   Lituania                      0,2
+   Polonia                       0,1
+   Armenia                       0,1
+   N.C.                          1,3
+   (N)                         (405)
+
+
+
+
+                                                                                       Pág 2
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                         Noviembre 2026
+
+Pregunta 1
+¿Diría Ud. que en estos momentos el cambio climático le preocupa mucho, bastante, poco o nada?
+   Mucho                              33,0
+   Bastante                           41,5
+   (NO LEER) Regular                   1,3
+   Poco                               16,7
+   Nada                                7,1
+   N.S.                                0,2
+   N.C.                                0,3
+   (N)                             (8.034)
+
+Pregunta 2
+¿Y podría decirme si está Ud. muy preocupado/a, bastante, algo, poco o nada preocupado/a por la invasión de Rusia a
+Ucrania?
+   Muy preocupado/a                             19,4
+   Bastante preocupado/a                        46,5
+   Algo preocupado/a                            14,7
+   Poco preocupado/a                            13,2
+   Nada preocupado/a                             4,6
+   (NO LEER) No tiene criterio                   0,3
+   (NO LEER) Le es indiferente                   0,4
+   N.S.                                          0,4
+   N.C.                                          0,5
+   (N)                                       (8.034)
+
+Pregunta 3
+Y por la guerra en Oriente Próximo, ¿está Ud. muy preocupado/a, bastante, algo, poco o nada preocupado/a?
+   Muy preocupado/a                                                    26,3
+   Bastante preocupado/a                                               39,5
+   Algo preocupado/a                                                   18,9
+   Poco preocupado/a                                                    8,7
+   Nada preocupado/a                                                    5,3
+   (NO LEER) No tiene criterio                                          0,1
+   (NO LEER) Le es indiferente                                          0,2
+   (NO LEER) No tiene información, no sabe de qué guerra se trata       0,2
+   N.S.                                                                 0,4
+   N.C.                                                                 0,3
+   (N)                                                              (8.034)
+
+Pregunta 4
+Cambiando de tema, ¿cómo calificaría Ud. su situación económica personal en la actualidad: muy buena, buena, mala o
+muy mala?
+   Muy buena                           3,2
+   Buena                              62,8
+   (NO LEER) Regular                   9,4
+   Mala                               18,9
+   Muy mala                            5,2
+   N.S.                                0,2
+   N.C.                                0,3
+   (N)                             (8.034)
+
+
+
+
+                                                                                                             Pág 3
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                                           Noviembre 2026
+
+Pregunta 5
+Refiriéndonos a la situación económica general de España actualmente, ¿cómo la calificaría Ud.: muy buena, buena,
+mala o muy mala?
+   Muy buena                                 2,6
+   Buena                                    30,8
+   (NO LEER) Regular                         5,4
+   Mala                                     39,2
+   Muy mala                                 20,6
+   N.S.                                      1,0
+   N.C.                                      0,5
+   (N)                                   (8.034)
+
+Pregunta 6R
+¿Cuál es, a su juicio, el principal problema que existe actualmente en España? ¿Y el segundo? ¿Y el tercero?
+(RESPUESTA ESPONTÁNEA). (MULTIRRESPUESTA). (RECODIFICADA).
+                                                                                                   Primer     Segundo      Tercer
+                                                                                                                                      TOTAL
+                                                                                                  problema    problema    problema
+   La vivienda                                                                                         33,3        18,1         8,0     59,5
+   La crisis económica, los problemas de índole económica                                               7,2         9,6         7,9     24,7
+   Los problemas relacionados con la calidad del empleo                                                 4,9        12,2         6,8     23,9
+   La inmigración                                                                                       5,7         9,7         7,6     23,1
+   Los problemas políticos en general                                                                   6,9         3,1         3,2     13,2
+   La sanidad                                                                                           1,3         4,5         6,9     12,7
+   El Gobierno y partidos o políticos/as concretos/as                                                  10,1         1,0         1,2     12,4
+   El paro                                                                                              2,7         3,6         2,9      9,1
+   El mal comportamiento de los/as políticos/as                                                         4,5         2,6         1,7      8,8
+   Los extremismos                                                                                      3,3         2,6         2,1      8,0
+   La corrupción y el fraude                                                                            3,0         2,9         1,7      7,6
+   Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as               2,1         2,7         2,7      7,5
+   jóvenes
+   La educación                                                                                         0,5         2,0         4,0      6,5
+   La inseguridad ciudadana                                                                             0,7         2,2         2,6      5,5
+   La crisis de valores                                                                                 1,8         1,3         1,7      4,9
+   Las desigualdades, incluida la de género, diferencias de clases, la pobreza                          1,4         1,5         1,6      4,6
+   Aumento de la crispación social, revueltas sociales                                                  1,3         1,4         1,6      4,3
+   Lo que hacen los partidos políticos                                                                  1,8         1,0         0,9      3,7
+   El cambio climático                                                                                  0,2         1,1         2,3      3,6
+   El funcionamiento de los servicios públicos                                                          1,0         0,9         1,6      3,5
+   Los problemas de índole social                                                                       0,6         0,8         1,3      2,7
+   La subida de los impuestos                                                                           0,6         0,9         0,8      2,3
+   Papel de los medios de comunicación y redes: desinformación, manipulación informativa,               0,5         0,8         0,6      1,9
+   difusión de bulos
+   Las pensiones                                                                                        0,3         0,6         1,0      1,8
+   El funcionamiento de la democracia                                                                   0,3         0,5         0,5      1,3
+   Política exterior y relaciones internacionales. Papel de España en el marco internacional            0,1         0,5         0,5      1,1
+   Las infraestructuras                                                                                 0,2         0,7         0,2      1,1
+   Los problemas relacionados con el agua, la sequía                                                      -           -         1,1      1,1
+   La Administración de Justicia                                                                        0,3         0,4         0,3      1,1
+   El racismo                                                                                           0,2         0,3         0,5      1,0
+   Las guerras en general                                                                               0,1         0,3         0,5      0,9
+   La falta de confianza en los/las políticos/as y las instituciones                                    0,2         0,4         0,3      0,9
+   La subida de tarifas energéticas, crisis energética                                                  0,1         0,2         0,6      0,9
+   La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política         0,5         0,1         0,2      0,8
+   El modelo productivo español. La falta de inversión en industrias e I+D                              0,1         0,3         0,3      0,7
+   La violencia de género                                                                               0,0         0,3         0,4      0,7
+   El medio ambiente                                                                                    0,0         0,2         0,4      0,7
+   Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro                               0,2         0,3         0,2      0,7
+   Crisis con Marruecos. Fronteras de Ceuta y Melilla                                                   0,0         0,2         0,3      0,5
+   Los problemas relacionados con los/as autónomos/as                                                   0,0         0,2         0,2      0,5
+   Los problemas de la agricultura, ganadería y pesca                                                   0,0         0,2         0,2      0,4
+   Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)                             0,0         0,3         0,1      0,4
+
+
+                                                                                                                                               Pág 4
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                                        Noviembre 2026
+
+                                                                                                Primer     Segundo      Tercer
+                                                                                                                                   TOTAL
+                                                                                               problema    problema    problema
+   La ocupación de viviendas                                                                         0,0         0,1         0,2       0,4
+   Los nacionalismos                                                                                 0,1         0,1         0,2       0,4
+   La falta de servicios públicos. Los recortes                                                      0,0         0,1         0,2       0,3
+   Los problemas relacionados con la mujer                                                           0,0         0,2         0,1       0,3
+   Los estatutos de autonomía                                                                        0,0         0,1         0,1       0,3
+   Los problemas derivados del turismo. Masificación                                                   -         0,1         0,2       0,3
+   Preocupación sobre la salud propia, de familiares y/o allegados/as                                  -         0,2         0,1       0,3
+   Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)                       0,0         0,0         0,1       0,2
+   La España vaciada, la despoblación                                                                  -         0,0         0,2       0,2
+   La Monarquía                                                                                      0,0         0,1         0,1       0,2
+   La independencia de Cataluña                                                                      0,0         0,1         0,1       0,2
+   Las drogas                                                                                        0,1         0,0         0,1       0,2
+   Los incendios                                                                                     0,0           -         0,0       0,1
+   Otras respuestas                                                                                  0,3         0,3         0,6       1,3
+   Ninguno                                                                                           0,0         1,3         2,5       0,0
+   N.S.                                                                                              1,1         2,2         5,2       1,1
+   N.C.                                                                                              0,1         2,3        10,4       0,1
+   (N)                                                                                           (8.034)     (8.034)     (8.034)   (8.034)
+
+Pregunta 7R
+¿Y cuál es el problema que a Ud., personalmente, le afecta más? ¿Y el segundo? ¿Y el tercero? (RESPUESTA
+ESPONTÁNEA). (MULTIRRESPUESTA). (RECODIFICADA).
+                                                                                                Primer     Segundo      Tercer
+                                                                                                                                   TOTAL
+                                                                                               problema    problema    problema
+   La vivienda                                                                                      15,1        12,2         7,7     35,1
+   La crisis económica, los problemas de índole económica                                           15,9        11,4         6,5     33,8
+   La sanidad                                                                                        7,6         7,4         6,0     21,0
+   Los problemas relacionados con la calidad del empleo                                              8,5         7,5         4,5     20,5
+   La inmigración                                                                                    3,0         4,4         4,1     11,5
+   La educación                                                                                      1,8         3,5         3,5      8,8
+   Los problemas relacionados con la juventud. Falta de apoyo y oportunidades para los/as            3,3         2,8         1,7      7,8
+   jóvenes
+   La inseguridad ciudadana                                                                          2,6         2,4         2,7      7,7
+   Los problemas políticos en general                                                                2,6         2,0         1,9      6,5
+   Preocupación sobre la salud propia, de familiares y/o allegados/as                                3,4         2,0         0,9      6,4
+   El paro                                                                                           2,3         2,3         1,3      5,9
+   El cambio climático                                                                               1,1         1,5         2,4      5,0
+   Las pensiones                                                                                     2,3         1,5         1,1      5,0
+   La subida de los impuestos                                                                        2,3         1,5         1,0      4,8
+   Los problemas de índole social                                                                    1,1         1,4         1,6      4,2
+   El Gobierno y partidos o políticos/as concretos/as                                                2,4         0,8         0,7      4,0
+   Las infraestructuras                                                                              0,7         1,3         1,9      3,9
+   El mal comportamiento de los/as políticos/as                                                      1,5         1,2         1,1      3,8
+   Los extremismos                                                                                   1,6         1,2         1,0      3,8
+   El funcionamiento de los servicios públicos                                                       1,0         1,1         1,0      3,1
+   Las desigualdades, incluida la de género, diferencias de clases, la pobreza                       1,2         1,0         0,9      3,1
+   Aumento de la crispación social, revueltas sociales                                               0,9         0,8         1,1      2,9
+   Las incertidumbres ante el futuro, la inseguridad y el miedo al futuro                            1,1         0,8         0,8      2,7
+   La subida de tarifas energéticas, crisis energética                                               0,6         0,9         1,2      2,6
+   Las preocupaciones y situaciones personales                                                       1,3         0,9         0,5      2,6
+   La corrupción y el fraude                                                                         1,0         0,9         0,7      2,5
+   La crisis de valores                                                                              0,8         0,6         0,7      2,1
+   Las guerras en general                                                                            0,6         0,5         0,7      1,8
+   Lo que hacen los partidos políticos                                                               0,6         0,3         0,3      1,1
+   Los problemas relacionados con los/as autónomos/as                                                0,6         0,2         0,2      1,0
+   El funcionamiento de la democracia                                                                0,3         0,3         0,5      1,0
+   Problemas psicológicos (preocupaciones, soledad, tristeza, desamparo, etc.)                       0,3         0,5         0,1      1,0
+   Política exterior y relaciones internacionales. Papel de España en el marco internacional         0,2         0,2         0,5      0,9
+   Papel de los medios de comunicación y redes: desinformación, manipulación informativa,            0,3         0,2         0,3      0,9
+   difusión de bulos
+   El medio ambiente                                                                                 0,2         0,3         0,3      0,8
+   El racismo                                                                                        0,2         0,2         0,3      0,7
+
+                                                                                                                                             Pág 5
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                                           Noviembre 2026
+
+                                                                                                   Primer     Segundo      Tercer
+                                                                                                                                      TOTAL
+                                                                                                  problema    problema    problema
+   La Administración de Justicia                                                                        0,3         0,2         0,1       0,6
+   El modelo productivo español. La falta de inversión en industrias e I+D                              0,2         0,3         0,1       0,6
+   La violencia de género                                                                               0,2         0,2         0,2       0,5
+   Los problemas de la agricultura, ganadería y pesca                                                   0,2         0,1         0,1       0,5
+   La falta de acuerdos, unidad y capacidad de colaboración. Situación e inestabilidad política         0,2         0,1         0,2       0,4
+   La ocupación de viviendas                                                                            0,1         0,2         0,1       0,4
+   Los problemas derivados del turismo. Masificación                                                    0,1         0,1         0,1       0,4
+   La falta de servicios públicos. Los recortes                                                         0,1         0,2         0,1       0,4
+   La falta de confianza en los/las políticos/as y las instituciones                                    0,1         0,2         0,1       0,4
+   Los problemas relacionados con la mujer                                                              0,1         0,1         0,2       0,4
+   La España vaciada, la despoblación                                                                   0,1         0,1         0,1       0,3
+   Los nacionalismos                                                                                    0,2         0,0         0,1       0,3
+   Crisis con Marruecos. Fronteras de Ceuta y Melilla                                                   0,1         0,1         0,1       0,3
+   Poca conciencia ciudadana (falta de civismo, de sentido espíritu cívico)                             0,1         0,1         0,0       0,3
+   La independencia de Cataluña                                                                         0,0         0,2         0,0       0,3
+   Los estatutos de autonomía                                                                           0,1         0,0         0,1       0,2
+   Catástrofes naturales: crisis de la DANA                                                             0,1         0,1         0,0       0,2
+   Los incendios                                                                                        0,0         0,0         0,0       0,1
+   Otras respuestas                                                                                     0,5         1,0         0,9       2,4
+   Ninguno                                                                                              5,8         7,4         7,2       5,8
+   N.S.                                                                                                 0,8         2,9         5,4       0,8
+   N.C.                                                                                                 0,3         8,3        23,1       0,3
+   (N)                                                                                              (8.034)     (8.034)     (8.034)   (8.034)
+
+Pregunta 8R
+De los/as principales líderes políticos/as, ¿quién preferiría que fuese el/la presidente/a del Gobierno en estos momentos?
+(RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+   Pedro Sánchez                              31,6
+   Alberto Núñez Feijóo                       17,4
+   Santiago Abascal                            9,9
+   Ada Colau                                   3,7
+   Gabriel Rufián                              3,6
+   Alvise Pérez                                1,6
+   Irene Montero                               1,0
+   Isabel Díaz Ayuso                           0,9
+   Yolanda Díaz                                0,4
+   Otro/a                                      4,5
+   Ninguno/a de ellos/as                      16,3
+   N.S.                                        6,7
+   N.C.                                        2,5
+   (N)                                     (8.034)
+
+
+
+
+                                                                                                                                                Pág 6
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                     Noviembre 2026
+
+                                   SOLO A QUIENES MENCIONAN UN/A LÍDER CONCRETO/A COMO PRESIDENTE/A
+                                         (A todos/as excepto 'Ninguno/a de ellos/as', 'N.S.' y 'N.C.' en P8R)
+                                                                    (N=5.992)
+
+Pregunta 8Ra
+De los/as principales líderes políticos/as, ¿quién preferiría que fuese el/la presidente/a del Gobierno en estos momentos?
+(RESPUESTA ESPONTÁNEA). (RECODIFICADA). (SOBRE LA POBLACIÓN QUE MENCIONA UN/A PRESIDENTE/A
+CONCRETO/A).
+   Pedro Sánchez                         42,4
+   Alberto Núñez Feijóo                  23,3
+   Santiago Abascal                      13,2
+   Ada Colau                              5,0
+   Gabriel Rufián                         4,8
+   Alvise Pérez                           2,2
+   Irene Montero                          1,3
+   Isabel Díaz Ayuso                      1,2
+   Yolanda Díaz                           0,5
+   Otro/a                                 6,1
+   (N)                                (5.992)
+
+Pregunta 9
+Cambiando de tema, me gustaría que me dijera cuál es la probabilidad de que Ud. vaya a votar si mañana se celebrasen
+elecciones generales al Parlamento español. Para contestar utilice una escala de 0 a 10, en la que 0 significa 'con toda
+seguridad no iría a votar' y 10 'con toda seguridad, iría a votar'.
+   0 Con toda seguridad no iría a votar               4,4
+   1                                                  0,4
+   2                                                  0,4
+   3                                                  0,5
+   4                                                  0,5
+   5                                                  2,0
+   6                                                  1,1
+   7                                                  1,6
+   8                                                  3,5
+   9                                                  3,4
+   10 Con toda seguridad, iría a votar               81,9
+   N.S.                                               0,3
+   N.C.                                               0,2
+   (N)                                            (8.034)
+   Media                                             9,14
+   Desviación típica                                 2,37
+   (N)                                            (7.994)
+
+
+
+
+                                                                                                                        Pág 7
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                            Noviembre 2026
+
+Pregunta 10R
+Y en las próximas elecciones al Parlamento español, ¿a qué partido votará Ud.? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+   PSOE                                                          28,4
+   PP                                                            18,0
+   VOX                                                           11,6
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)       4,1
+   ERC                                                            2,1
+   Compromís: Front Valencià                                      1,5
+   EH Bildu                                                       1,5
+   Adelante Andalucía                                             1,4
+   Se Acabó la Fiesta                                             1,3
+   BNG                                                            1,0
+   Junts                                                          0,8
+   Podemos                                                        0,5
+   EAJ-PNV                                                        0,5
+   PACMA                                                          0,3
+   Aramés-Front Ampli                                             0,3
+   UPC (NC-BC-Podemos, IU, Sumar)                                 0,2
+   Coalición Canaria-Municipalistas Primero Canarias              0,2
+   Frente Obrero                                                  0,2
+   UPN-PP                                                         0,2
+   Alhora                                                         0,1
+   Democracia 21                                                  0,1
+   Falange Española de las JONS                                   0,0
+   Iustitia Europa                                                0,0
+   Teruel Existe                                                  0,0
+   PCTE                                                           0,0
+   Geroa Bai                                                      0,0
+   Partido Libertario                                             0,0
+   Drago Canarias Verdes                                          0,0
+   Por un Mundo más Justo (M+J)                                   0,0
+   PREPAL                                                         0,0
+   Otro partido                                                   1,7
+   En blanco                                                      2,2
+   Voto nulo                                                      0,9
+   No votaría                                                     3,8
+   No sabe todavía                                               13,8
+   N.C.                                                           3,0
+   (N)                                                        (8.034)
+
+
+
+
+                                                                                                Pág 8
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                                    Noviembre 2026
+
+                           SOLO A QUIENES VOTARÍAN A ALGÚN PARTIDO EN LAS PRÓXIMAS ELECCIONES GENERALES
+                             (A todos/as, excepto 'Voto nulo', 'En blanco', 'No votaría', 'No sabe todavía' o 'N.C.' en P10)
+                                                                       (N=6.125)
+
+Pregunta 11R
+En el caso de que por cualquier razón finalmente no votase por el partido que me ha dicho, ¿a qué otro partido votaría
+Ud.? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)                       14,0
+   VOX                                                                            13,3
+   PP                                                                             11,7
+   PSOE                                                                            9,4
+   ERC                                                                             3,2
+   Compromís: Front Valencià                                                       2,7
+   Podemos                                                                         2,7
+   Se Acabó la Fiesta                                                              2,1
+   Adelante Andalucía                                                              2,1
+   UPC (NC-BC-Podemos, IU, Sumar)                                                  1,2
+   BNG                                                                             1,1
+   Aramés-Front Ampli                                                              0,8
+   EAJ-PNV                                                                         0,7
+   PACMA                                                                           0,6
+   EH Bildu                                                                        0,5
+   Junts                                                                           0,4
+   Coalición Canaria-Municipalistas Primero Canarias                               0,3
+   Frente Obrero                                                                   0,2
+   Alhora                                                                          0,1
+   Democracia 21                                                                   0,1
+   UPN-PP                                                                          0,1
+   Falange Española de las JONS                                                    0,1
+   PCTE                                                                            0,1
+   PCPE                                                                            0,0
+   Geroa Bai                                                                       0,0
+   Partido Libertario                                                              0,0
+   Democracia Nacional                                                             0,0
+   Cat-Junts+                                                                      0,0
+   Drago Canarias Verdes                                                           0,0
+   Teruel Existe                                                                   0,0
+   Escaños en Blanco                                                               0,0
+   UPyD                                                                            0,0
+   Partido Riojano                                                                 0,0
+   Otro partido                                                                    4,2
+   En blanco                                                                       7,2
+   Voto nulo                                                                       1,2
+   (NO LEER) No votaría a ningún otro partido (cita el mismo partido)              9,6
+   No votaría                                                                      6,0
+   N.S.                                                                            3,8
+   N.C.                                                                            0,4
+   (N)                                                                         (6.125)
+
+
+
+
+                                                                                                                                       Pág 9
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                               Noviembre 2026
+
+           SOLO A QUIENES NO EXPRESAN INTENCIÓN DE VOTO A UN PARTIDO EN LAS ELECCIONES GENERALES DE NOVIEMBRE
+                                                                  DE 2026
+                            (Contestan 'Voto nulo', 'En blanco', 'No votaría', 'No sabe todavía' o 'N.C.' en P10)
+                                                                 (N=1.909)
+
+Pregunta 12R
+Sin ningún compromiso por su parte, ¿me podría decir por qué partido siente Ud. más simpatía? (RESPUESTA
+ESPONTÁNEA). (RECODIFICADA).
+   PSOE                                                          13,3
+   PP                                                             8,1
+   VOX                                                            3,7
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)       3,3
+   ERC                                                            2,4
+   Se Acabó la Fiesta                                             1,1
+   IU                                                             1,0
+   Podemos                                                        1,0
+   Sumar                                                          0,9
+   Junts                                                          0,9
+   Adelante Andalucía                                             0,8
+   PACMA                                                          0,6
+   Compromís: Front Valencià                                      0,6
+   Frente Obrero                                                  0,5
+   Aliança Catalana                                               0,5
+   EAJ-PNV                                                        0,5
+   EH Bildu                                                       0,4
+   BNG                                                            0,4
+   Escaños en Blanco                                              0,3
+   Democracia 21                                                  0,3
+   CUP                                                            0,2
+   Ciudadanos                                                     0,1
+   Más Madrid                                                     0,1
+   Comuns Sumar                                                   0,1
+   CCa                                                            0,1
+   UPC (NC-BC-Podemos, IU, Sumar)                                 0,1
+   Compromís                                                      0,1
+   Falange Española de las JONS                                   0,1
+   Iustitia Europa                                                0,1
+   España Vaciada                                                 0,1
+   Drago Canarias Verdes                                          0,0
+   Coalición Canaria-Municipalistas Primero Canarias              0,0
+   Nueva Canarias                                                 0,0
+   Teruel Existe                                                  0,0
+   Aramés-Front Ampli                                             0,0
+   Los Verdes                                                     0,0
+   Otro partido                                                   5,4
+   Ninguno                                                       37,2
+   N.S.                                                           7,7
+   N.C.                                                           8,1
+   (N)                                                        (1.909)
+
+
+
+
+                                                                                                                    Pág 10
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                             Noviembre 2026
+
+Pregunta 12a
+VOTO+SIMPATÍA (ELECCIONES GENERALES).
+   PSOE                                                          31,2
+   PP                                                            19,7
+   VOX                                                           12,4
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)       5,1
+   ERC                                                            2,5
+   Compromís: Front Valencià                                      1,8
+   Adelante Andalucía                                             1,6
+   EH Bildu                                                       1,6
+   Se Acabó la Fiesta                                             1,6
+   BNG                                                            1,0
+   Junts                                                          1,0
+   Podemos                                                        0,7
+   EAJ-PNV                                                        0,6
+   PACMA                                                          0,4
+   Frente Obrero                                                  0,3
+   UPC (Unidad del Pueblo Canario)                                0,3
+   Ara Més-Front Ampli                                            0,3
+   Coalición Canaria-Municipalistas Primero Canarias              0,3
+   UPN-PP                                                         0,2
+   Alhora                                                         0,1
+   Democracia 21                                                  0,1
+   Falange Española de las JONS                                   0,0
+   Iustitia Europa                                                0,0
+   Teruel Existe                                                  0,0
+   Drago Canarias Verdes                                          0,0
+   PCTE                                                           0,0
+   Geroa Bai                                                      0,0
+   Partido Libertario                                             0,0
+   Por un Mundo más Justo (M+J)                                   0,0
+   PREPAL                                                         0,0
+   Otro partido                                                   3,4
+   En blanco                                                      2,2
+   Voto nulo                                                      0,9
+   Ninguno                                                        6,9
+   N.S.                                                           1,8
+   N.C.                                                           1,9
+   (N)                                                        (8.034)
+
+
+
+
+                                                                               Pág 11
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                           Noviembre 2026
+
+                                 SOLO A QUIENES MENCIONAN UN PARTIDO CONCRETO EN VOTO+SIMPATÍA
+                                 (A todos/as, excepto 'En blanco', 'Voto nulo', 'Ninguno', 'N.S.' y 'N.C.' en P12a)
+                                                                    (N=6.932)
+
+Pregunta 12aR
+VOTO+SIMPATÍA (ELECCIONES GENERALES). (SOBRE LA POBLACIÓN QUE MENCIONA UN PARTIDO
+CONCRETO).
+   PSOE                                                                      36,1
+   PP                                                                        22,9
+   VOX                                                                       14,4
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)                   5,9
+   ERC                                                                        2,9
+   Compromís: Front Valencià                                                  2,0
+   Adelante Andalucía                                                         1,9
+   EH Bildu                                                                   1,8
+   Se Acabó la Fiesta                                                         1,8
+   BNG                                                                        1,2
+   Junts                                                                      1,2
+   Podemos                                                                    0,8
+   EAJ-PNV                                                                    0,7
+   PACMA                                                                      0,5
+   Frente Obrero                                                              0,4
+   UPC (Unidad del Pueblo Canario)                                            0,4
+   Ara Més-Front Ampli                                                        0,4
+   Coalición Canaria-Municipalistas Primero Canarias                          0,3
+   UPN-PP                                                                     0,2
+   Alhora                                                                     0,1
+   Democracia 21                                                              0,1
+   Falange Española de las JONS                                               0,0
+   Iustitia Europa                                                            0,0
+   Teruel Existe                                                              0,0
+   Drago Canarias Verdes                                                      0,0
+   PCTE                                                                       0,0
+   Geroa Bai                                                                  0,0
+   Partido Libertario                                                         0,0
+   Por un Mundo más Justo (M+J)                                               0,0
+   PREPAL                                                                     0,0
+   Otro partido                                                               3,9
+   (N)                                                                    (6.932)
+
+Pregunta 13
+El presidente del Gobierno, Pedro Sánchez, ¿le inspira a Ud., mucha confianza, bastante confianza, poca o ninguna
+confianza?
+   Mucha confianza                 11,8
+   Bastante confianza              23,9
+   Poca confianza                  19,6
+   Ninguna confianza               43,5
+   N.S.                             0,4
+   N.C.                             0,7
+   (N)                          (8.034)
+
+
+
+
+                                                                                                                             Pág 12
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                        Noviembre 2026
+
+Pregunta 14
+¿Y el líder del principal partido de la oposición, Alberto Núñez Feijóo, le inspira, personalmente, mucha confianza,
+bastante, poca o ninguna confianza?
+   Mucha confianza                  5,7
+   Bastante confianza              17,1
+   Poca confianza                  26,0
+   Ninguna confianza               49,4
+   N.S.                             0,9
+   N.C.                             0,9
+   (N)                          (8.034)
+
+Pregunta 15R
+Independientemente de que ejerza o no su derecho al voto en las próximas elecciones generales del 29 de noviembre,
+¿qué partido o coalición cree Ud. que va a ganar las elecciones? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+   PP                                                            55,4
+   PSOE                                                          27,0
+   VOX                                                            3,0
+   Coalición PP-derechas                                          1,3
+   Algún partido/opción de izquierdas. La izquierda               0,3
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)       0,2
+   Algún partido/opción de derechas. La derecha                   0,2
+   Coalición PSOE-izquierdas                                      0,1
+   ERC                                                            0,1
+   Adelante Andalucía                                             0,0
+   Junts                                                          0,0
+   Podemos                                                        0,0
+   Se Acabó la Fiesta                                             0,0
+   EH Bildu                                                       0,0
+   UPN-PP                                                         0,0
+   Otro partido                                                   0,1
+   Ninguno                                                        0,5
+   N.S.                                                          10,9
+   N.C.                                                           0,9
+   (N)                                                        (8.034)
+
+
+
+
+                                                                                                             Pág 13
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                           Noviembre 2026
+
+                                       SOLO A QUIENES MENCIONAN UN PARTIDO CONCRETO EN P15R
+                                            (A todos/as excepto 'Ninguno', 'N.S.' y 'N.C.' en P15R)
+                                                                  (N=7.052)
+
+Pregunta 15Ra
+Independientemente de que ejerza o no su derecho al voto en las próximas elecciones generales del 29 de noviembre,
+¿qué partido o coalición cree Ud. que va a ganar las elecciones? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+(SOBRE LA POBLACIÓN QUE MENCIONA UN PARTIDO CONCRETO).
+   PP                                                                   63,1
+   PSOE                                                                 30,7
+   VOX                                                                   3,4
+   Coalición PP-derechas                                                 1,5
+   Algún partido/opción de izquierdas. La izquierda                      0,3
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)              0,3
+   Algún partido/opción de derechas. La derecha                          0,3
+   Coalición PSOE-izquierdas                                             0,2
+   ERC                                                                   0,1
+   Adelante Andalucía                                                    0,0
+   Junts                                                                 0,0
+   Podemos                                                               0,0
+   Se Acabó la Fiesta                                                    0,0
+   EH Bildu                                                              0,0
+   UPN-PP                                                                0,0
+   Otro partido                                                          0,1
+   (N)                                                               (7.052)
+
+
+
+
+                                                                                                             Pág 14
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                            Noviembre 2026
+
+Pregunta 16R
+¿Y qué partido le gustaría a Ud. que ganara? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+   PSOE                                                          36,6
+   PP                                                            22,9
+   VOX                                                           10,6
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)       6,2
+   Se Acabó la Fiesta                                             1,8
+   Podemos                                                        1,3
+   ERC                                                            1,2
+   Algún partido/opción de izquierdas. La izquierda               1,1
+   Adelante Andalucía                                             0,8
+   Junts                                                          0,4
+   EH Bildu                                                       0,3
+   IU                                                             0,3
+   Sumar                                                          0,3
+   PACMA                                                          0,3
+   Frente Obrero                                                  0,3
+   BNG                                                            0,2
+   Coalición PSOE-izquierdas                                      0,2
+   Compromís                                                      0,1
+   Algún partido/opción de derechas. La derecha                   0,1
+   Democracia 21                                                  0,1
+   EAJ-PNV                                                        0,1
+   Coalición PP-derechas                                          0,1
+   Iustitia Europa                                                0,1
+   Falange Española de las JONS                                   0,1
+   Escaños en Blanco                                              0,1
+   Alhora                                                         0,1
+   Unidas Podemos                                                 0,0
+   Aliança Catalana                                               0,0
+   CCa                                                            0,0
+   Ciudadanos                                                     0,0
+   CHA                                                            0,0
+   Los Verdes                                                     0,0
+   Drago Canarias Verdes                                          0,0
+   EXISTE                                                         0,0
+   UPC (NC-BC-Podemos, IU, Sumar)                                 0,0
+   Teruel Existe                                                  0,0
+   Por un Mundo más Justo (M+J)                                   0,0
+   PREPAL                                                         0,0
+   Partido Castellano-Tierra Comunera-Recortes Cero               0,0
+   UPN-PP                                                         0,0
+   Otro partido                                                   0,6
+   Ninguno                                                        5,9
+   N.S.                                                           5,4
+   N.C.                                                           2,2
+   (N)                                                        (8.034)
+
+
+
+
+                                                                                              Pág 15
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                           Noviembre 2026
+
+                                       SOLO A QUIENES MENCIONAN UN PARTIDO CONCRETO EN P16R
+                                            (A todos/as excepto 'Ninguno', 'N.S.' y 'N.C.' en P16R)
+                                                                  (N=6.946)
+
+Pregunta 16Ra
+Y qué partido le gustaría a Ud. que ganara? (RESPUESTA ESPONTÁNEA). (RECODIFICADA). (SOBRE LA POBLACIÓN
+QUE MENCIONA UN PARTIDO CONCRETO).
+   PSOE                                                                 42,3
+   PP                                                                   26,5
+   VOX                                                                  12,2
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)              7,1
+   Se Acabó la Fiesta                                                    2,1
+   Podemos                                                               1,5
+   ERC                                                                   1,4
+   Algún partido/opción de izquierdas. La izquierda                      1,3
+   Adelante Andalucía                                                    0,9
+   Junts                                                                 0,5
+   EH Bildu                                                              0,4
+   IU                                                                    0,3
+   Sumar                                                                 0,3
+   PACMA                                                                 0,3
+   Frente Obrero                                                         0,3
+   BNG                                                                   0,3
+   Coalición PSOE-izquierdas                                             0,2
+   Compromís                                                             0,2
+   Algún partido/opción de derechas. La derecha                          0,1
+   Democracia 21                                                         0,1
+   EAJ-PNV                                                               0,1
+   Coalición PP-derechas                                                 0,1
+   Iustitia Europa                                                       0,1
+   Falange Española de las JONS                                          0,1
+   Escaños en Blanco                                                     0,1
+   Alhora                                                                0,1
+   Unidas Podemos                                                        0,1
+   Aliança Catalana                                                      0,0
+   CCa                                                                   0,0
+   Ciudadanos                                                            0,0
+   CHA                                                                   0,0
+   Los Verdes                                                            0,0
+   Drago Canarias Verdes                                                 0,0
+   EXISTE                                                                0,0
+   UPC (NC-BC-Podemos, IU, Sumar)                                        0,0
+   Teruel Existe                                                         0,0
+   Por un Mundo más Justo (M+J)                                          0,0
+   PREPAL                                                                0,0
+   Partido Castellano-Tierra Comunera-Recortes Cero                      0,0
+   UPN-PP                                                                0,0
+   Otro partido                                                          0,7
+   (N)                                                               (6.946)
+
+
+
+
+                                                                                                             Pág 16
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                         Noviembre 2026
+
+Pregunta 17
+¿Me podría decir si en las últimas elecciones generales celebradas el 23 de julio de 2023 Ud....?
+    Votó                                    84,0
+    No votó                                 10,6
+    No tenía edad para votar                 3,9
+    No tenía derecho a voto                  1,0
+    N.R.                                     0,5
+    N.C.                                     0,1
+    (N)                                  (8.034)
+
+
+                                    SOLO A QUIENES VOTARON EN LAS ELECCIONES GENERALES DE 2023
+                                                            (1 en P17)
+                                                             (N=6.745)
+
+Pregunta 18aR
+¿Y podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA). (RECODIFICADA).
+    PP                            20,4
+    PSOE                          39,8
+    VOX                            8,4
+    Sumar                         11,6
+    ERC                            2,4
+    Junts                          1,3
+    EH Bildu                       1,5
+    EAJ-PNV                        0,9
+    BNG                            1,2
+    CCa                            0,3
+    UPN                            0,0
+    PACMA                          0,7
+    Otro partido                   2,2
+    En blanco                      2,1
+    Voto nulo                      1,0
+    N.R.                           3,3
+    N.C.                           2,8
+    (N)                        (6.745)
+
+
+
+
+                                                                                                           Pág 17
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                             Noviembre 2026
+
+Pregunta 18aa
+RECUERDO DE PARTICIPACIÓN + RECUERDO DE VOTO EN ELECCIONES GENERALES DE 2023.
+   PP                                  17,1
+   PSOE                                33,4
+   VOX                                  7,1
+   Sumar                                9,7
+   ERC                                  2,0
+   Junts                                1,1
+   EH Bildu                             1,3
+   EAJ-PNV                              0,8
+   BNG                                  1,0
+   CCa                                  0,3
+   UPN                                  0,0
+   PACMA                                0,5
+   Otro partido                         1,8
+   En blanco                            1,7
+   Nulo                                 0,8
+   No votó                             10,6
+   No tenía edad                        3,9
+   No tenía derecho a voto              1,0
+   N.R.                                 3,2
+   N.C.                                 2,4
+   (N)                              (8.034)
+
+
+                             A TODOS EXCEPTO A QUIENES NO VOTARON EN LAS ELECCIONES GENERALES DE 2023
+                                                    (Todos excepto 2, 3 y 4 en P17)
+                                                              (N=6.787)
+
+Pregunta 19
+Si mañana se celebrasen elecciones generales al Parlamento español, Ud., ¿votaría lo mismo que votó en las pasadas
+elecciones de julio de 2023?
+   Sí                                      65,9
+   No                                      28,0
+   (NO LEER) No votó en 2023                0,0
+   N.S.                                     5,3
+   N.C.                                     0,7
+   (N)                                  (6.787)
+
+
+
+
+                                                                                                               Pág 18
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                    Noviembre 2026
+
+Pregunta 20R
+En todo caso, ¿qué partido considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+   PSOE                                                          29,0
+   PP                                                            18,6
+   VOX                                                           11,2
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)       7,4
+   ERC                                                            2,9
+   Podemos                                                        2,5
+   Se Acabó la Fiesta                                             2,1
+   Adelante Andalucía                                             1,7
+   EH Bildu                                                       1,6
+   IU                                                             1,4
+   BNG                                                            1,1
+   Sumar                                                          0,9
+   Junts                                                          0,8
+   Otros partidos de izquierda, la izquierda                      0,8
+   Compromís: Front Valencià                                      0,7
+   EAJ-PNV                                                        0,5
+   Ciudadanos                                                     0,5
+   PACMA                                                          0,4
+   Frente Obrero                                                  0,3
+   Aliança Catalana                                               0,3
+   Democracia 21                                                  0,3
+   CHA                                                            0,2
+   CCa                                                            0,2
+   CUP                                                            0,2
+   Otros partidos de derecha, la derecha                          0,1
+   Falange Española de las JONS                                   0,1
+   Escaños en Blanco                                              0,1
+   Alhora                                                         0,1
+   Partido Libertario                                             0,1
+   Iustitia Europa                                                0,1
+   Por Andalucía                                                  0,1
+   Compromís                                                      0,1
+   PCTE                                                           0,1
+   Comuns Sumar                                                   0,0
+   MÉS (PSM-Entesa)                                               0,0
+   Unidas Podemos                                                 0,0
+   Aramés-Front Ampli                                             0,0
+   Drago Canarias Verdes                                          0,0
+   Geroa Bai                                                      0,0
+   Más Madrid                                                     0,0
+   Más País                                                       0,0
+   EQUO                                                           0,0
+   MXME (Més per Menorca)                                         0,0
+   Teruel Existe                                                  0,0
+   UPN-PP                                                         0,0
+   Partido Feminista de España                                    0,0
+   Coalición Canaria-Municipalistas Primero Canarias              0,0
+   España Vaciada                                                 0,0
+   Los Verdes                                                     0,0
+   UPC (NC-BC-Podemos, IU, Sumar)                                 0,0
+   Partido Humanista                                              0,0
+   PCPE                                                           0,0
+   Recortes Cero                                                  0,0
+   Coalición PSOE-izquierdas                                      0,0
+   FAC                                                            0,0
+   Otro partido                                                   0,8
+   Ninguno                                                        7,6
+   N.S.                                                           3,1
+   N.C.                                                           1,7
+   (N)                                                        (8.034)
+
+                                                                                       Pág 19
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                               Noviembre 2026
+
+                                        SOLO A QUIENES MENCIONAN UN PARTIDO CONCRETO EN CERCANÍA
+                                                (A todos/as excepto 'Ninguno', 'N.S.' y 'N.C.' en P20R)
+                                                                      (N=7.038)
+
+Pregunta 20Ra
+En todo caso, ¿qué partido considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA). (SOBRE LA POBLACIÓN QUE MENCIONA UN PARTIDO CONCRETO).
+   PSOE                                                             33,0
+   PP                                                               21,2
+   VOX                                                              12,8
+   Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)          8,4
+   ERC                                                               3,3
+   Podemos                                                           2,9
+   Se Acabó la Fiesta                                                2,4
+   Adelante Andalucía                                                1,9
+   EH Bildu                                                          1,9
+   IU                                                                1,7
+   BNG                                                               1,2
+   Sumar                                                             1,0
+   Junts                                                             1,0
+   Otros partidos de izquierda, la izquierda                         0,9
+   Compromís: Front Valencià                                         0,7
+   EAJ-PNV                                                           0,6
+   Ciudadanos                                                        0,5
+   PACMA                                                             0,4
+   Frente Obrero                                                     0,4
+   Aliança Catalana                                                  0,4
+   Democracia 21                                                     0,3
+   CHA                                                               0,2
+   CCa                                                               0,2
+   CUP                                                               0,2
+   Otros partidos de derecha, la derecha                             0,2
+   Falange Española de las JONS                                      0,1
+   Escaños en Blanco                                                 0,1
+   Alhora                                                            0,1
+   Partido Libertario                                                0,1
+   Iustitia Europa                                                   0,1
+   Por Andalucía                                                     0,1
+   Compromís                                                         0,1
+   PCTE                                                              0,1
+   Comuns Sumar                                                      0,1
+   MÉS (PSM-Entesa)                                                  0,1
+   Unidas Podemos                                                    0,1
+   Aramés-Front Ampli                                                0,1
+   Drago Canarias Verdes                                             0,1
+   Geroa Bai                                                         0,1
+   Más Madrid                                                        0,0
+   Más País                                                          0,0
+   EQUO                                                              0,0
+   MXME (Més per Menorca)                                            0,0
+   Teruel Existe                                                     0,0
+   UPN-PP                                                            0,0
+   Partido Feminista de España                                       0,0
+   Coalición Canaria-Municipalistas Primero Canarias                 0,0
+   España Vaciada                                                    0,0
+   Los Verdes                                                        0,0
+   UPC (NC-BC-Podemos, IU, Sumar)                                    0,0
+   Partido Humanista                                                 0,0
+   PCPE                                                              0,0
+   Recortes Cero                                                     0,0
+   Coalición PSOE-izquierdas                                         0,0
+   FAC                                                               0,0
+
+
+                                                                                                                 Pág 20
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                 Noviembre 2026
+
+    Otro partido                                                                  0,9
+    (N)                                                                       (7.038)
+
+Pregunta 21
+Pensando en las próximas elecciones generales... ¿Es Ud. de las personas que votan siempre por el mismo partido, que
+por lo general suelen votar por el mismo partido o según lo que más le convenza en ese momento votan por un partido u
+otro o no votan?
+    Votan siempre por el mismo partido                                                              18,9
+    Por lo general suele votar por el mismo partido                                                 21,3
+    Según lo que más le convenza en ese momento votan por un partido u otro o no                    54,3
+    votan
+    (NO LEER) Votan en blanco o nulo                                                                  0,5
+    (NO LEER) No suelen votar                                                                         2,3
+    (NO LEER) Es la primera vez que votan                                                             1,3
+    N.S.                                                                                              0,4
+    N.C.                                                                                              1,1
+    (N)                                                                                           (8.034)
+
+Pregunta 22
+¿Cuándo suele Ud. decidir por qué partido político o coalición va a votar?
+    Lo decide mucho antes del inicio de la campaña electoral                               63,3
+    Lo decide al comienzo de la campaña electoral                                          11,2
+    Lo decide durante la última semana de la campaña electoral                             12,7
+    Lo decide durante la jornada de reflexión, la víspera de las elecciones                 4,3
+    Lo decide el mismo día de las elecciones                                                4,9
+    (NO LEER) Aún no ha votado en ningunas elecciones                                       0,7
+    N.S.                                                                                    0,8
+    N.C.                                                                                    2,1
+    (N)                                                                                 (8.034)
+
+Pregunta 23R
+Y en unas próximas elecciones a su comunidad autónoma, ¿a qué partido votaría Ud.? (RESPUESTA ESPONTÁNEA).
+(RECODIFICADA).
+    PSOE                                                                        24,5
+    PP                                                                          22,2
+    VOX                                                                          6,7
+    Adelante Andalucía                                                           3,4
+    ERC                                                                          3,4
+    Compromís                                                                    2,4
+    BNG                                                                          2,4
+    EH Bildu                                                                     1,8
+    Frente Amplio (CHA-FA en Aragón y Comuns-FA en Cataluña)                     1,6
+    EAJ-PNV                                                                      1,2
+    Aliança Catalana                                                             1,2
+    Más Madrid                                                                   1,2
+    Podemos                                                                      1,0
+    CCa                                                                          0,9
+    Junts                                                                        0,9
+    Se Acabó la Fiesta                                                           0,9
+    IU                                                                           0,7
+    Sumar                                                                        0,4
+    CUP                                                                          0,4
+    CHA                                                                          0,4
+    Comuns Sumar                                                                 0,3
+    PRC                                                                          0,3
+    PACMA                                                                        0,2
+    UPN-PP                                                                       0,2
+    UPL                                                                          0,2
+    MÉS (PSM-Entesa)                                                             0,2
+
+                                                                                                                   Pág 21
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                      Noviembre 2026
+
+   Nueva Canarias                                          0,1
+   Frente Obrero                                           0,1
+   Por Andalucía                                           0,1
+   Drago Canarias Verdes                                   0,1
+   Geroa Bai                                               0,1
+   Partido Riojano                                         0,1
+   MXME (Més per Menorca)                                  0,1
+   PI (Proposta per les Illes)                             0,1
+   PAR                                                     0,1
+   En Comú Podem                                           0,0
+   Compromís: Front Valencià                               0,0
+   Iustitia Europa                                         0,0
+   Escaños en Blanco                                       0,0
+   Teruel Existe                                           0,0
+   Alhora                                                  0,0
+   Democracia 21                                           0,0
+   UPC (NC-BC-Podemos, IU, Sumar)                          0,0
+   Coalición Canaria-Municipalistas Primero Canarias       0,0
+   Democracia Ourensana                                    0,0
+   Falange Española de las JONS                            0,0
+   CC-PNC                                                  0,0
+   PCTE                                                    0,0
+   PREPAL                                                  0,0
+   FAC                                                     0,0
+   Los Verdes                                              0,0
+   Ahora Decide-España Vaciada                             0,0
+   Unidas Podemos                                          0,0
+   JUNTOS-LEVANTA                                          0,0
+   Bloc                                                    0,0
+   Aramés-Front Ampli                                      0,0
+   Soria Ya                                                0,0
+   Jaén Merece Más                                         0,0
+   Por Ávila                                               0,0
+   Partido Libertario                                      0,0
+   Por un Mundo más Justo (M+J)                            0,0
+   Partido Castellano-Tierra Comunera-Recortes Cero        0,0
+   Vía Burgalesa                                           0,0
+   Coalición por Melilla                                   0,0
+   Otro partido                                            1,4
+   En blanco                                               1,3
+   Voto nulo                                               0,5
+   No votaría                                              3,3
+   No sabe todavía                                        11,5
+   N.C.                                                    1,7
+   (N)                                                 (8.034)
+
+
+
+
+                                                                        Pág 22
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                                Noviembre 2026
+
+Pregunta 24
+En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una
+escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 'lo más a la derecha', ¿dónde se colocaría Ud.?
+    1 Izquierda                                  19,5
+    2                                             6,8
+    3                                            12,7
+    4                                             7,7
+    5                                            18,9
+    6                                             6,5
+    7                                             6,9
+    8                                             6,3
+    9                                             1,6
+    10 Derecha                                    8,9
+    N.S.                                          1,4
+    N.C.                                          2,6
+    (N)                                       (8.034)
+    Media                                        4,57
+    Desviación típica                            2,81
+    (N)                                       (7.708)
+
+Pregunta 25
+¿Ha ido Ud. a la escuela o cursado algún tipo de estudios?
+    No, es analfabeto/a                 0,0
+    No, pero sabe leer y escribir       1,0
+    Sí, ha ido a la escuela            98,9
+    N.C.                                  -
+    (N)                             (8.034)
+
+
+
+
+                                                                                                                     Pág 23
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                              Noviembre 2026
+
+                                                      SOLO A QUIENES HAN IDO A LA ESCUELA
+                                                                   (3 en P25)
+                                                                   (N=7.947)
+
+Pregunta 25a
+¿Cuáles son los estudios de más alto nivel oficial que Ud. ha terminado obteniendo la titulación correspondiente?
+   Menos de 5 años de escolarización o primaria incompleta                                  1,7
+   Educación Primaria (Educación Primaria de LOGSE, 5º curso de EGB, enseñanza              9,5
+   primaria antigua)
+   FP Básica (FPB). Cualificación profesional grado inicial (FP grado inicial). PCPI        0,4
+   (Programas de Cualificación Profesional Inicial, que no precisan de titulación
+   académica de la primera etapa de secundaria para su realización). Programas de
+   Garantía Social
+   Educación secundaria (ESO, EGB. Graduado Escolar. Certificado de Escolaridad,           28,3
+   Bachillerato Elemental)
+   FP de Grado Medio (ciclo/módulo formativo de FP (grado medio), de Artes Plásticas        7,0
+   y Diseño, Música y Danza, enseñanzas deportivas, FP I, Bachiller Laboral Elemental.
+   Oficialía Industrial; Bachillerato Comercial)
+   Bachillerato (Bachillerato LOGSE, BUP, Bachillerato Superior (6º), Bachillerato         15,8
+   Universitario (7º), incluidos COU y PREU)
+   FP de Grado Superior (ciclo/módulo formativo de FP (grado superior) de Artes             9,1
+   Plásticas, Diseño, Música y Danza, Deporte, FP II, Bachillerato Laboral Superior,
+   Maestría industrial, perito/a mercantil; Secretariado de 2º grado; Grado Medio
+   conservatorio)
+   Arquitectura/Ingeniería Técnica (aparejador/a; peritos/as)                               1,0
+   Diplomatura (ATENCIÓN: sólo diplomaturas oficiales, no codificar aquí los tres           3,9
+   primeros años de una licenciatura o grado con mayor duración)
+   Grado (estudios de grado, enseñanzas artísticas equivalentes (desde 2006))               4,9
+   Licenciatura (titulaciones con equivalencia oficial: 2º ciclo INEF; Danza y Arte         7,7
+   Dramático (desde 1992); Grado Superior de Música)
+   Arquitectura/Ingeniería                                                                   1,4
+   Máster oficial universitario (especialidades médicas o equivalente)                       6,6
+   Doctorado                                                                                 1,3
+   Títulos propios de posgrado (máster no oficial, etc.)                                     0,9
+   Otros estudios                                                                            0,4
+   N.S./N.R.                                                                                 0,1
+   (N)                                                                                   (7.947)
+
+Pregunta 25aa
+ESTUDIOS.
+   Sin estudios                         2,7
+   Primaria                             9,4
+   Secundaria 1ª etapa                 28,0
+   Secundaria 2ª etapa                 15,6
+   F.P.                                16,3
+   Superiores                          27,4
+   Otros                                0,4
+   N.C.                                 0,1
+   (N)                              (8.034)
+
+
+
+
+                                                                                                                    Pág 24
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                               Noviembre 2026
+
+Pregunta 26
+¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión,
+agnóstico/a, indiferente o no creyente, o ateo/a?
+   Católico/a practicante                       16,8
+   Católico/a no practicante                    36,6
+   Creyente de otra religión                     2,9
+   Agnóstico/a                                  13,0
+   Indiferente, no creyente                     12,8
+   Ateo/a                                       16,5
+   N.C.                                          1,5
+   (N)                                       (8.034)
+
+
+                               SOLO A QUIENES SE DEFINEN COMO CATÓLICOS/AS O CREYENTES DE OTRA RELIGIÓN
+                                                            (1, 2 o 3 en P26)
+                                                                (N=4.521)
+
+Pregunta 26a
+¿Con qué frecuencia asiste Ud. a misa u otros oficios religiosos, sin contar las ocasiones relacionadas con ceremonias de
+tipo social, por ejemplo, bodas, comuniones o funerales?
+   Nunca                                             27,4
+   Casi nunca                                        23,8
+   Varias veces al año                               22,2
+   Dos o tres veces al mes                           10,4
+   Todos los domingos y festivos                     10,8
+   Varias veces a la semana                           3,5
+   N.C.                                               1,9
+   (N)                                            (4.521)
+
+Pregunta 27
+¿Cuál es su estado civil?
+   Casado/a                           49,7
+   Soltero/a                          33,3
+   Viudo/a                             6,8
+   Separado/a                          2,2
+   Divorciado/a                        7,8
+   N.C.                                0,1
+   (N)                             (8.034)
+
+Pregunta 28
+¿En qué situación laboral se encuentra Ud. actualmente?
+   Trabaja                                                     53,8
+   Jubilado/a o pensionista (anteriormente ha trabajado)       23,2
+   Pensionista (anteriormente no ha trabajado)                  3,1
+   En paro y ha trabajado antes                                 8,4
+   En paro y busca su primer empleo                             0,2
+   Estudiante                                                   4,5
+   Trabajo doméstico no remunerado                              4,5
+   Otra situación                                               2,2
+   N.C.                                                         0,0
+   (N)                                                      (8.034)
+
+
+
+
+                                                                                                                 Pág 25
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                       Noviembre 2026
+
+                                                      SOLO A QUIENES ACTUALMENTE TRABAJAN
+                                                                    (1 en P28)
+                                                                     (N=4.324)
+
+Pregunta 28a
+¿Ud. trabaja como...?
+   Asalariado/a por cuenta ajena                                                          82,0
+   Empresario/a o profesional con asalariados/as                                           6,0
+   Profesional o trabajador/a autónomo/a (sin asalariados/as)                             10,8
+   Ayuda familiar (sin remuneración reglamentada en la empresa o negocio de un/a           0,1
+   familiar)
+   Miembro de una cooperativa                                                               0,7
+   Otra situación                                                                           0,2
+   N.C.                                                                                     0,3
+   (N)                                                                                  (4.324)
+
+
+                                                      SOLO A QUIENES ACTUALMENTE TRABAJAN
+                                                                    (1 en P28)
+                                                                     (N=4.324)
+
+Pregunta 28b
+¿Me puede decir cuál es su ocupación actual? (RESPUESTA ESPONTÁNEA).
+   Directores/as y gerentes                                                                7,5
+   Profesionales, científicos/as e intelectuales                                          24,8
+   Técnicos/as y profesionales de nivel medio                                             14,6
+   Personal de apoyo administrativo                                                        8,2
+   Trabajadores/as de los servicios y vendedores/as de comercios y mercados               16,6
+   Agricultores/as y trabajadores/as cualificados/as agropecuarios, forestales y           2,6
+   pesqueros/as
+   Oficiales/as, operarios/as, artesanos/as y trabajadores/as de artes mecánicas y de      9,0
+   otros oficios
+   Operadores/as de instalaciones y máquinas y ensambladores/as                             6,4
+   Ocupaciones elementales                                                                  7,0
+   Ocupaciones militares y cuerpos policiales                                               2,4
+   Otra/o                                                                                   0,2
+   N.C.                                                                                     0,8
+   (N)                                                                                  (4.324)
+
+
+
+
+                                                                                                         Pág 26
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026                                                           Noviembre 2026
+
+Pregunta 28ba
+POBLACIÓN ACTIVA E INACTIVA.
+   Directores/as y gerentes                                                            4,0
+   Profesionales, científicos/as e intelectuales                                      13,4
+   Técnicos/as y profesionales de nivel medio                                          7,8
+   Personal de apoyo administrativo                                                    4,4
+   Trabajadores/as de los servicios y vendedores/as de comercios y mercados            8,9
+   Agricultores/as y trabajadores/as agropecuarios/as, forestales y pesqueros/as       1,4
+   Oficiales/as, operarios/as y artesanos/as                                           4,8
+   Operadores/as de instalaciones y máquinas y ensambladores/as                        3,4
+   Ocupaciones elementales                                                             3,8
+   Ocupaciones militares y cuerpos policiales                                          1,3
+   Otra ocupación                                                                      0,1
+   Jubilado o pensionista (anteriormente ha trabajado)                                23,2
+   Estudiante                                                                          4,5
+   Trabajo doméstico no remunerado                                                     4,5
+   Otra situación inactiva                                                             5,3
+   Parados/as                                                                          8,7
+   N.C.                                                                                0,5
+   (N)                                                                             (8.034)
+
+Pregunta 29
+Actualmente, entre todos/as los/as miembros del hogar (incluido Ud.) y por todos los conceptos, ¿de cuántos ingresos al
+mes disponen en su hogar, después de la deducción de impuestos (o sea, ingresos netos)? No le pido la cantidad exacta,
+sino que me diga en qué tramos de la escala que voy a leerle están los ingresos de su hogar.
+   Más de 5.000 €                      8,1
+   De 3.901 a 5.000 €                 13,6
+   De 2.701 a 3.900 €                 20,6
+   De 1.801 a 2.700 €                 23,3
+   De 1.100 a 1.800 €                 22,1
+   Menos de 1.100 €                    8,9
+   N.S.                                1,4
+   N.C.                                1,9
+   (N)                             (8.034)
+
+Pregunta 30
+¿A qué clase social diría Ud. que pertenece? (RESPUESTA ESPONTÁNEA).
+   Clase alta                                 0,5
+   Clase media-alta                           3,5
+   Clase media-media                         37,8
+   Clase media-baja                          13,6
+   Clase trabajadora/obrera                  17,3
+   Clase baja                                14,9
+   Clase pobre                                3,4
+   Proletariado                               0,3
+   A los/as de abajo                          0,2
+   Excluidos/as                               0,1
+   A la gente común                           1,9
+   Otras                                      1,6
+   No cree en las clases                      0,6
+   No sabe, duda                              3,7
+   N.C.                                       0,5
+   (N)                                    (8.034)
+
+
+
+
+                                                                                                               Pág 27
+Estudio nº3587. BARÓMETRO DE NOVIEMBRE 2026          Noviembre 2026
+
+Pregunta 30a
+IDENTIFICACIÓN SUBJETIVA DE CLASE.
+   Clase alta y media alta                     4,0
+   Clase media-media                          37,8
+   Clase media-baja                           13,6
+   Clase trabajadora/obrera/proletariado      17,6
+   Clase baja/pobre                           18,3
+   Otras                                       4,5
+   N.S.                                        3,7
+   N.C.                                        0,5
+   (N)                                     (8.034)
+
+
+
+
+                                                            Pág 28
+   ESTIMACIÓN DE VOTO
+      Estudio nº 3587
+Barómetro de noviembre 2026
+CIS
+Estudio nº 3587 Barómetro de noviembre 2026                                                          ESTIMACIÓN DE VOTO
+
+
+
+
+                                                   NOTA METODOLÓGICA
+
+                              Ficha técnica estimación Barómetro de noviembre E3587
+
+El Centro de Investigaciones Sociológicas aplica desde hace años una metodología de estimación de apoyo electoral
+basada en la especificación de escenarios. Una medición por escenarios que no posee intención prospectiva y se
+encuentra referida al periodo de recolección de los datos. Desde inicios de 2019 1 se procede a una sistematización
+teórica y metodológica de los modelos dando lugar a una ampliación del número y diversidad de escenarios con la
+finalidad de ampliar el rango de configuraciones posibles. En una situación con una volatilidad elevada de aparición y
+desaparición de organizaciones políticas es conveniente conocer las probabilidades de realización empírica
+(estimación) de cada una de ellas en diferentes presupuestos. El resultado de dicha labor desarrolla teórica y
+empíricamente el “modelo bidimensional inercia-incertidumbre Alaminos-Tezanos” 2 que se utiliza como referencia de
+medición de apoyo electoral estructural (coyuntural) a partidos políticos.
+
+El CIS pone a disposición sus matrices de datos con los microdatos en abierto de todos los estudios que realiza. De
+esta manera, cualquiera puede aplicar sus propios modelos para el cálculo de estimaciones de voto, modelos que
+pueden dar lugar a estimaciones diferentes a las del CIS.
+
+Una información más detallada de los análisis efectuados para la estimación electoral de este estudio puede
+consultarse en el documento ‘Informe técnico de la estimación del Estudio 3587: Barómetro de noviembre 2026’. Puede
+accederse a él a través de este enlace https://www.cis.es/es/estudios/preguntas-frecuentes/informes-tecnicos
+
+                                                        Ficha técnica
+
+Datos: encuesta de opinión pública. Barómetro de noviembre ES3587
+Fuente: Centro de Investigaciones Sociológicas
+Objetivo: medición de la probabilidad de apoyo electoral a partidos políticos
+Temporalidad: sincrónica estructural
+Método: escenarios
+Modelo: modelo bidimensional inercia-incertidumbre Alaminos-Tezanos
+
+
+
+
+1
+  Departamento de Investigación (2019a). Nota metodológica de las elecciones de abril de 2019. Madrid: CIS.
+Departamento de Investigación (2019b). Nota metodológica de las elecciones de noviembre de 2019. Madrid: CIS.
+2
+  La lógica del modelo bidimensional inercia-incertidumbre Alaminos-Tezanos, así como la diferencia entre métodos de medición
+y métodos prospectivos se desarrolla más ampliamente en Alaminos, A (2022) El método de escenarios en la estimación de
+resultados electorales. Una aplicación al caso de Castilla y León. Revista Española de Investigaciones Sociológicas. Número 178.
+Páginas 173-182. Alaminos, A. y Alaminos-Fernández A.F. (2023) Modelo Bifactorial Inercia-Incertidumbre Alaminos-Tezanos.
+Aplicación al diagnóstico preelectoral y evaluación del impacto de campaña. Centro de Investigaciones Sociológicas. Cuadernos
+metodológicos, 63.
+CIS
+Estudio nº 3587 Barómetro de noviembre 2026                                           ESTIMACIÓN DE VOTO
+
+
+
+
+                                                          Barómetro CIS de noviembre 2026
+
+
+                                                  Voto                        Estimación
+                                               directo en      Margen        de voto CIS        Intervalo
+                                              la encuesta      teórico       (en % sobre      (en % sobre
+                                              (en % sobre      de error*        el voto          el voto
+                                                 censo)                         válido)          válido)
+PSOE                                             28,4             ±1,0            34,4         33,7 – 35,1
+PP                                               18,2             ±0,8            24,7         24,1 – 24,9
+VOX                                              11,6             ±0,7            15,6         15,2 – 16,0
+Frente Amplio                                     4,1             ±0,4            5,7           5,6 – 5,9
+ERC-Podemos **                                    2,1             ±0,3            2,7           2,6 – 2,8
+EH-Bildu                                          1,5             ±0,3            1,8           1,8 – 1,9
+Compromís: Front Valencià                         1,5             ±0,3            1,8           1,7 – 1,8
+Se Acabó la Fiesta                                1,3             ±0,2            1,8           1,7 – 1,8
+Adelante Andalucía                                1,4             ±0,3            1,7           1,7 – 1,8
+BNG                                               1,0             ±0,2            1,1           1,1 – 1,2
+Junts                                             0,8             ±0,2            1,0           1,0 – 1,0
+Podemos                                           0,5             ±0,2            0,8           0,8 – 0,8
+EAJ-PNV                                           0,5             ±0,2            0,7           0,7 – 0,7
+UPC (Unidad del Pueblo Canario)                   0,2             ±0,1            0,4           0,3 – 0,4
+Aramés-Front Ampli                                0,3             ±0,1            0,3           0,3 – 0,3
+CC-Municipalistas Primero Canarias                0,2             ±0,1            0,3           0,3 – 0,3
+Democracia 21                                     0,1             ±0,1            0,1           0,1 – 0,1
+Otros partidos                                    2,3             ±0,3            4,4           3,9 – 4,7
+En blanco                                         2,2             ±0,3            0,7                -
+Voto Nulo                                         0,9             ±0,2
+Abstención (“No votaría”)                         3,8             ±0,4
+No sabe                                          13,8             ±0,8
+No contesta                                       3,0             ±0,4
+(N)                                             (8.034)
+
+
+       Como consecuencia del efecto de redondeo del segundo decimal el sumatorio puede no ser exactamente 100.
+
+       * Intervalo de confianza (95%).
+       ** Aunque ERC y Podemos no concurren formalmente en coalición electoral, ambas formaciones
+       realizan una campaña conjunta en Cataluña
+

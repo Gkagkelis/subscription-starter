@@ -1,0 +1,5 @@
+#REDIRECT [[2026 Spanish general election]]
+
+{{Redirect category shell|
+{{R from move}}
+}}

@@ -1,0 +1,2386 @@
+{{Short description|Electoral constituency in Spain}}
+{{Infobox constituency
+| name           = Las Palmas
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(LasPalmas).png
+| image_size     = 400px
+| caption        = Location of Las Palmas within [[Spain]]
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Province of Las Palmas|Las Palmas]]
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Canary Islands]]
+| population     = {{increase|size=10px}} 1,154,453 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{increase|size=10px}} 898,882 (2023)
+| towns          = [[Las Palmas]], [[Telde]], [[Santa Lucía de Tirajana]], [[Arrecife]], [[San Bartolomé de Tirajana]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 6 (1977–1986)<br/>7 (1986–2004)<br/>8 (2004–present)
+| members        = {{unbulleted list
+ | {{Color box|{{party color|Spanish Socialist Workers' Party}}|border=darkgray}} [[Spanish Socialist Workers' Party|PSOE]] (3)
+ | {{Color box|{{party color|People's Party (Spain)}}|border=darkgray}} [[People's Party (Spain)|PP]] (3)
+ | {{Color box|{{party color|Vox (political party)}}|border=darkgray}} [[Vox (political party)|Vox]] (1)
+ | {{Color box|{{party color|Podemos (Spanish political party, 2022)}}|border=darkgray}} [[Podemos (Spanish political party)|Podemos]] (1)
+}}
+}}
+'''Las Palmas''' is one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond to those of the [[Province of Las Palmas|homonymous province]]) currently elects eight [[Deputy (legislator)|deputies]]. The [[electoral system]] uses the [[D'Hondt method]] and [[Closed list|closed-list]] [[proportional voting]], with a minimum threshold of three percent.
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=7.5em}}
+{{legend|{{party color|Canarian People's Union}}|[[Canarian People's Union|UPC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Unidas Podemos}}|[[Unidas Podemos|U.Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Podemos (Spanish political party)}}|[[Podemos (Spanish political party)|Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Sumar (electoral alliance)}}|[[Sumar (electoral alliance)|Sumar]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Spanish Socialist Workers' Party}}|[[Spanish Socialist Workers' Party|PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic and Social Centre (Spain)}}|[[Democratic and Social Centre (Spain)|CDS]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Canarian Coalition–New Canaries}}|[[Canarian Coalition–New Canaries|NC–CCa]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Citizens (Spanish political party)}}|[[Citizens (Spanish political party)|Cs]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Canarian Coalition}}|[[Canarian Coalition|CCa]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Coalition (Spain)}}|[[People's Coalition (Spain)|CP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Alliance (Spain)}}|[[People's Alliance (Spain)|AP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Vox (political party)}}|[[Vox (political party)|Vox]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:83.33%; color:white;"| 5
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Canarian People's Union}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:66.67%; color:white;"| 4
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:7.5em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 3
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:16.67%; color:white;"| 1
+| style="background:{{party color|People's Alliance (Spain)}}; width:33.33%; color:white;"| 2
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Coalition (Spain)}}; width:28.57%; color:white;"| 2
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:42.86%; color:white;"| 3
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:28.57%; color:white;"| 2
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Canarian Coalition}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:42.86%; color:white;"| 3
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|Canarian Coalition}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:42.86%; color:white;"| 3
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:8.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:14.29%; color:white;"| 1
+| style="background:{{party color|Canarian Coalition}}; width:28.57%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:57.14%; color:white;"| 4
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Canarian Coalition}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 4
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 4
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Canarian Coalition–New Canaries}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:62.50%; color:white;"| 5
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Podemos (Spanish political party)}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidos Podemos}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:25.00%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:25.0%; color:white;"| 2
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Canarian Coalition–New Canaries}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:25.0%; color:white;"| 2
+| style="background:{{party color|Vox (political party)}}; width:12.50%; color:white;"| 1
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:10em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Sumar (electoral alliance)}}; width:12.50%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 3
+| style="background:{{party color|Vox (political party)}}; width:12.50%; color:white;"| 1
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Canarian People's Unity}}"|
+| align="left"| [[Canarian People's Unity|Canarian People's Unity–UPC]] ([[New Canaries|NC–BC]], [[Podemos (Spanish political party)|Podemos]], [[Canarian United Left|IU]], [[Sumar (political party)|Sumar]])<sup>1</sup>
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Municipalists Canaries First}}"|
+| align="left"| [[Municipalists Canaries First]]–[[Canarian Coalition]] (1º CAN–CCa)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)<sup>2</sup>
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (M+J)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Canarian Liberation}}"|
+| align="left"| Canarian Liberation (LIB)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Drago Canarias}}"|
+| align="left"| [[Drago Canarias|Drago Canaries Party]] (DRG)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Se Acabó La Fiesta}}"|
+| align="left"| [[Se Acabó La Fiesta|The Party is Over]] (SALF)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+|  ||  || ''New''
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 939,211 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Canarian People's Unity]] results are compared to the combined totals of [[Sumar (electoral alliance)|Unite Canaries]], [[New Canaries|New Canaries–Canarian Bloc]] and [[Zero Cuts]] in the 2023 election.
+| <sup>2</sup> [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] results are compared to [[Ahora Canarias|Canaries Now–Communist Party of the Canarian People]] totals in the 2023 election.}}}}
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 175,671 || 33.19 || style="color:green;"| +4.04
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 136,857 || 25.85 || style="color:green;"| +4.49
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 77,343 || 14.61 || style="color:green;"| +1.28
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite Canaries]] (Sumar)<sup>1</sup>
+| 54,369 || 10.27 || style="color:red;"| –6.89
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|New Canaries}}"|
+| align="left"| [[New Canaries|New Canaries–Canarian Bloc]] (NC–BC)<sup>2</sup>
+| 42,430 || 8.02 || ''[[n/a]]''
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CCa)<sup>2</sup>
+| 33,558 || 6.34 || ''n/a''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 3,570 || 0.67 || style="color:red;"| –0.53
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]]–[[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]]–[[Communist Party of the Peoples of Spain|PCPC]])<sup>4</sup>
+| 883 || 0.17 || style="color:red;"| –0.21
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 635 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 563 || 0.11 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 396 || 0.07 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,062 || 0.58 || style="color:red;"| –0.24
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 529,337 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 529,337 || 98.96 || style="color:green;"| +0.07
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,575 || 1.04 || style="color:red;"| –0.07
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 534,912 || 59.51 || style="color:green;"| +3.37
+|-
+| align="left" colspan="2"| Abstentions
+| 363,970 || 40.49 || style="color:red;"| –3.37
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 898,882 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite Canaries]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>2</sup> Within the [[Canarian Coalition–New Canaries|New Canaries–Canarian Coalition]] alliance in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.
+| <sup>4</sup> [[Ahora Canarias|Canaries Now–Communist Party of the Canarian People]] results are compared to the combined totals of Canaries Now and [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 141,078 || 29.15 || style="color:green;"| +0.83
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 103,375 || 21.36 || style="color:green;"| +5.16
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]])
+| 74,648 || 15.43 || style="color:red;"| –1.31
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 64,515 || 13.33 || style="color:green;"| +6.32
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition–New Canaries}}"|
+| align="left"| [[Canarian Coalition–New Canaries|New Canaries–Canarian Coalition]] ([[New Canaries|NC]]–[[Canarian Coalition|CCa]]–[[Canarian Nationalist Party|PNC]])<sup>1</sup>
+| 48,028 || 9.92 || style="color:red;"| –3.12
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 28,018 || 5.79 || style="color:red;"| –9.62
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Más País}}"|
+| align="left"| [[Más País|More Country]]–[[Equo]] (Más País–Equo)
+| 8,389 || 1.73 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 5,796 || 1.20 || style="color:red;"| –0.39
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Verdes)
+| 1,864 || 0.39 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]])
+| 1,110 || 0.23 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 728 || 0.15 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Retirees Social Democratic Party}}"|
+| align="left"| European Retirees Social Democratic Party (PDSJE)
+| 713 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 552 || 0.11 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 505 || 0.10 || style="color:red;"| –0.16
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Contigo Somos Democracia}}"|
+| align="left"| With You, We Are Democracy (Contigo)
+| 358 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 276 || 0.06 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,975 || 0.82 || style="color:green;"| +0.04
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 483,928 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 483,928 || 98.89 || style="color:green;"| +0.24
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,426 || 1.11 || style="color:red;"| –0.24
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 489,354 || 56.14 || style="color:red;"| –7.50
+|-
+| align="left" colspan="2"| Abstentions
+| 382,374 || 43.86 || style="color:green;"| +7.50
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 871,728 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Canarian Coalition–New Canaries|New Canaries–Canarian Coalition]] results are compared to the combined totals of [[New Canaries]] and [[Canarian Coalition]]–[[Canarian Nationalist Party]] in the April 2019 election.}}}}
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 154,342 || 28.32 || style="color:green;"| +4.57
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]]–[[Equo]])
+| 91,216 || 16.74 || style="color:red;"| –5.80
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 88,313 || 16.20 || style="color:red;"| –17.69
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 84,015 || 15.41 || style="color:green;"| +2.44
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 38,229 || 7.01 || style="color:green;"| +6.83
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Canaries}}"|
+| align="left"| [[New Canaries]] (NCa)
+| 36,225 || 6.65 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Agreement of Nationalist Unity}}"|
+| align="left"| [[Agreement of Nationalist Unity|Canarian Coalition–Canarian Nationalist Party]] ([[Canarian Coalition|CCa]]–[[Canarian Nationalist Party|PNC]])
+| 34,853 || 6.39 || style="color:green;"| +2.81
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 8,669 || 1.59 || style="color:green;"| +0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,439 || 0.26 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]])<sup>1</sup>
+| 1,263 || 0.23 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 837 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 831 || 0.15 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 559 || 0.10 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,261 || 0.78 || style="color:green;"| +0.08
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 545,052 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 545,052 || 98.65 || style="color:red;"| –0.08
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,439 || 1.35 || style="color:green;"| +0.08
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 552,491 || 63.64 || style="color:green;"| +3.26
+|-
+| align="left" colspan="2"| Abstentions
+| 315,695 || 36.36 || style="color:red;"| –3.26
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 868,186 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Ahora Canarias|Canaries Now]] results are compared to [[Unity of the People]] totals in the 2016 election.}}}}
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 170,316 || 33.89 || style="color:green;"| +5.72
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[New Canaries]] (PSOE–NCa)
+| 119,351 || 23.75 || style="color:green;"| +1.37
+| '''2''' || ±0
+|-
+| width="1" style="color:inherit;background:{{party color|Unidos Podemos}}"|
+| align="left"| [[Unidos Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left (Spain)|IU]]–[[Equo]])<sup>1</sup>
+| 113,256 || 22.54 || style="color:red;"| –6.88
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 65,172 || 12.97 || style="color:green;"| +0.69
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Agreement of Nationalist Unity}}"|
+| align="left"| [[Agreement of Nationalist Unity|Canarian Coalition–Canarian Nationalist Party]] ([[Canarian Coalition|CCa]]–[[Canarian Nationalist Party|PNC]])
+| 17,982 || 3.58 || style="color:red;"| –0.64
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 6,730 || 1.34 || style="color:green;"| +0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,552 || 0.31 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 978 || 0.19 || style="color:red;"| –0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 900 || 0.18 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 882 || 0.18 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unity of the People}}"|
+| align="left"| [[Unity of the People]] (UP)<sup>2</sup>
+| 686 || 0.14 || style="color:red;"| –0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Together for Canaries}}"|
+| align="left"| Together for Canaries (JxC)
+| 537 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 450 || 0.09 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 212 || 0.04 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,502 || 0.70 || style="color:red;"| –0.10
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 502,506 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 502,506 || 98.73 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,451 || 1.27 || style="color:red;"| –0.17
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 508,957 || 60.38 || style="color:red;"| –2.07
+|-
+| align="left" colspan="2"| Abstentions
+| 333,959 || 39.62 || style="color:green;"| +2.07
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 842,916 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Unidos Podemos|United We Can]] results are compared to the combined totals of [[Podemos (Spanish political party)|We Can]] and [[Canarian United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] in the 2015 election.
+| <sup>2</sup> [[Unity of the People]] results are compared to [[Canaries Decides]] totals in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 145,372 || 28.17 || style="color:red;"| –22.86
+| '''3''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Podemos (Spanish political party)}}"|
+| align="left"| [[Podemos (Spanish political party)|We Can]] (Podemos)
+| 136,583 || 26.46 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[New Canaries]] (PSOE–NCa)
+| 115,521 || 22.38 || style="color:red;"| –3.78
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 63,385 || 12.28 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Agreement of Nationalist Unity}}"|
+| align="left"| [[Agreement of Nationalist Unity|Canarian Coalition–Canarian Nationalist Party]] ([[Canarian Coalition|CCa]]–[[Canarian Nationalist Party|PNC]])<sup>1</sup>
+| 21,788 || 4.22 || style="color:red;"| –7.08
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Canarian United Left}}"|
+| align="left"| [[Canarian United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] (IUC–UPeC)<sup>2</sup>
+| 15,262 || 2.96 || style="color:red;"| –1.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 5,351 || 1.04 || style="color:green;"| +0.61
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 2,564 || 0.50 || style="color:red;"| –2.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canaries Decides}}"|
+| align="left"| [[Canaries Decides]] ([[Confederation of the Greens|LV]]–[[Unity of the People|UP]]–[[Republican Alternative (Spain)|ALTER]])<sup>3</sup>
+| 1,605 || 0.31 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,478 || 0.29 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 953 || 0.18 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 774 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 616 || 0.12 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 439 || 0.09 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 300 || 0.06 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,111 || 0.80 || style="color:red;"| –0.68
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 516,102 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 516,102 || 98.56 || style="color:green;"| +0.33
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,535 || 1.44 || style="color:red;"| –0.33
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 523,637 || 62.45 || style="color:green;"| +1.96
+|-
+| align="left" colspan="2"| Abstentions
+| 314,906 || 37.55 || style="color:red;"| –1.96
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 838,543 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Agreement of Nationalist Unity|Canarian Coalition–Canarian Nationalist Party]] results are compared to [[Canarian Coalition]]–[[New Canaries]] totals in the 2011 election.
+| <sup>2</sup> [[Canarian United Left]]–[[Popular Unity (Spain)|Popular Unity in Common]] results are compared to [[Green and Red Canaries]] totals in the 2011 election.
+| <sup>3</sup> [[Canaries Decides]] results are compared to [[Unity of the People]] totals in the 2011 election.}}}}
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 240,897 || 51.03 || style="color:green;"| +11.33
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 123,486 || 26.16 || style="color:red;"| –16.40
+| '''2''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition–New Canaries}}"|
+| align="left"| [[Canarian Coalition–New Canaries]] ([[Canarian Coalition|CC]]–[[New Canaries|NC]]–[[Canarian Nationalist Party|PNC]])<sup>1</sup>
+| 53,329 || 11.30 || style="color:red;"| –2.35
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Green and Red Canaries}}"|
+| align="left"| [[Green and Red Canaries]]: [[Plural Left (Spain, 2011)|Plural Left]] ([[Canarian United Left|IUC]]–CxI–PSyEP)<sup>2</sup>
+| 19,971 || 4.23 || style="color:green;"| +3.14
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 13,208 || 2.80 || style="color:green;"| +2.44
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Equo}}"|
+| align="left"| [[Equo]] (Equo)
+| 5,414 || 1.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 2,012 || 0.43 || style="color:green;"| +0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,460 || 0.31 || style="color:green;"| +0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,288 || 0.27 || style="color:green;"| +0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unity of the People}}"|
+| align="left"| [[Unity of the People]] (UP)
+| 1,138 || 0.24 || style="color:green;"| +0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,051 || 0.22 || style="color:green;"| +0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Nationalist Alternative}}"|
+| align="left"| [[Canarian Nationalist Alternative]] (ANC)
+| 987 || 0.21 || style="color:green;"| +0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 541 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 316 || 0.07 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,990 || 1.48 || style="color:green;"| +0.67
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 472,088 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 472,088 || 98.23 || style="color:red;"| –1.00
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 8,515 || 1.77 || style="color:green;"| +1.00
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 480,603 || 60.49 || style="color:red;"| –6.32
+|-
+| align="left" colspan="2"| Abstentions
+| 313,919 || 39.51 || style="color:green;"| +6.32
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 794,522 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Canarian Coalition–New Canaries]] results are compared to the combined totals of [[Canarian Coalition]]–[[Canarian Nationalist Party]]–[[Lanzarote Independents Party|Lanzarote Independents]] and [[New Canaries]]–[[Nationalist Canarian Centre|Canarian Centre]] in the 2008 election.
+| <sup>2</sup> [[Green and Red Canaries]] results are compared to [[Canarian United Left]] totals in the 2008 election.}}}}
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 215,560 || 42.56 || style="color:green;"| +8.64
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 201,067 || 39.70 || style="color:red;"| –2.51
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|New Canaries}}"|
+| align="left"| [[New Canaries]]–[[Nationalist Canarian Centre|Canarian Centre]] (NC–CCN)
+| 38,024 || 7.51 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Agreement of Nationalist Unity}}"|
+| align="left"| [[Agreement of Nationalist Unity|Canarian Coalition–Nationalist Party]]–[[Lanzarote Independents Party|Lanzarote Independents]] ([[Canarian Coalition|CC]]–[[Canarian Nationalist Party|PNC]]–PIL)
+| 31,103 || 6.14 || style="color:red;"| –11.92
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Canarian United Left}}"|
+| align="left"| [[Canarian United Left|Canarian United Left–Alternative]] (IUC)
+| 5,532 || 1.09 || style="color:red;"| –0.90
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Verdes)
+| 2,886 || 0.57 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 1,827 || 0.36 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 1,231 || 0.24 || style="color:red;"| –1.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 712 || 0.14 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 631 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unity of the People}}"|
+| align="left"| [[Unity of the People]] (UP)
+| 454 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 429 || 0.08 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 411 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party (Spain)}}"|
+| align="left"| [[Social Democratic Party (Spain)|Social Democratic Party]] (PSD)
+| 387 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Nationalist Alternative}}"|
+| align="left"| [[Canarian Nationalist Alternative]] (ANC)
+| 376 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 235 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 219 || 0.04 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Movement for the Unity of the Canarian People}}"|
+| align="left"| Movement for the Unity of the Canarian People (MUPC)
+| 211 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 207 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 207 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 195 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 191 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 174 || 0.03 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 109 || 0.02 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,078 || 0.81 || style="color:red;"| –0.41
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 506,456 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 506,456 || 99.23 || style="color:red;"| –0.10
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,935 || 0.77 || style="color:green;"| +0.10
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 510,391 || 66.81 || style="color:red;"| –0.91
+|-
+| align="left" colspan="2"| Abstentions
+| 253,566 || 33.19 || style="color:green;"| +0.91
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 763,957 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 208,995 || 42.21 || style="color:red;"| –5.84
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 167,926 || 33.92 || style="color:green;"| +15.52
+| '''3''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CC)
+| 89,420 || 18.06 || style="color:red;"| –7.72
+| '''1''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Canarian United Left}}"|
+| align="left"| [[Confederation of the Greens|The Greens]]–[[Canarian United Left|United Left–Citizens' Alternative Initiative]] (LV–IU–AC25M)
+| 9,876 || 1.99 || style="color:red;"| –0.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 6,301 || 1.27 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Popular Alternative}}"|
+| align="left"| [[Canarian Popular Alternative]] (APCa)
+| 1,204 || 0.24 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 1,044 || 0.21 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alternative for Gran Canaria}}"|
+| align="left"| Alternative for Gran Canaria (AxGC)
+| 957 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 788 || 0.16 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 554 || 0.11 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Nationalist Maga Alternative}}"|
+| align="left"| Nationalist Maga Alternative (AMAGA)
+| 468 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 337 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 307 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 288 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 248 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 220 || 0.04 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Social Movement}}"|
+| align="left"| [[Republican Social Movement]] (MSR)
+| 155 || 0.03 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,049 || 1.22 || style="color:green;"| +0.32
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 495,137 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 495,137 || 99.33 || style="color:green;"| +0.10
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,355 || 0.67 || style="color:red;"| –0.10
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 498,492 || 67.72 || style="color:green;"| +6.14
+|-
+| align="left" colspan="2"| Abstentions
+| 237,665 || 32.28 || style="color:red;"| –6.14
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 736,157 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 210,774 || 48.05 || style="color:green;"| +5.64
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CC)
+| 113,075 || 25.78 || style="color:green;"| +1.76
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[Democratic Party of the New Left|Progressives]] (PSOE–p)
+| 80,695 || 18.40 || style="color:red;"| –7.45
+| '''1''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Canarian United Left}}"|
+| align="left"| [[Canarian United Left]] (IUC)
+| 10,941 || 2.49 || style="color:red;"| –3.24
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Lanzarote Independents Party}}"|
+| align="left"| [[Lanzarote Independents Party]] (PIL)
+| 10,323 || 2.35 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of Canaries]] (Verdes)
+| 4,982 || 1.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Progressives of Canaries Unity (UP–CAN)
+| 980 || 0.22 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 752 || 0.17 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 630 || 0.14 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 478 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union–Democratic and Social Centre]] (UC–CDS)
+| 437 || 0.10 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Pensionist Assembly of the Canaries}}"|
+| align="left"| Pensionist Assembly of the Canaries (TPC)
+| 319 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 301 || 0.07 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,969 || 0.90 || style="color:green;"| +0.26
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 438,656 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 438,656 || 99.23 || style="color:red;"| –0.29
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,390 || 0.77 || style="color:green;"| +0.29
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 442,046 || 61.58 || style="color:red;"| –9.65
+|-
+| align="left" colspan="2"| Abstentions
+| 275,834 || 38.42 || style="color:green;"| +9.65
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 717,880 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 194,812 || 42.41 || style="color:green;"| +4.30
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 118,769 || 25.85 || style="color:green;"| +1.01
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CC)
+| 110,338 || 24.02 || style="color:red;"| –0.47
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian United Left}}"|
+| align="left"| [[Canarian United Left]] (IUC)
+| 26,305 || 5.73 || style="color:green;"| +0.40
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 1,823 || 0.40 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Popular Front of the Canary Islands}}"|
+| align="left"| [[Popular Front of the Canary Islands]] (FREPIC)
+| 1,496 || 0.33 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 765 || 0.17 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Nationalist Canarian Party (PCN)
+| 722 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Green Left of the Canary Islands (Izegzawen)
+| 609 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 473 || 0.10 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union]] (UC)
+| 362 || 0.08 || style="color:red;"| –0.89
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,919 || 0.64 || style="color:red;"| –0.08
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 459,393 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 459,393 || 99.52 || style="color:green;"| +0.34
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,205 || 0.48 || style="color:red;"| –0.34
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 461,598 || 71.23 || style="color:green;"| +0.26
+|-
+| align="left" colspan="2"| Abstentions
+| 186,449 || 28.77 || style="color:red;"| –0.26
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 648,047 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 160,131 || 38.11 || style="color:green;"| +17.41
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 104,367 || 24.84 || style="color:red;"| –7.21
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CC)<sup>1</sup>
+| 102,913 || 24.49 || style="color:green;"| +22.70
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Canarian United Left}}"|
+| align="left"| [[Canarian United Left]] (IUC)
+| 22,382 || 5.33 || style="color:red;"| –4.77
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Gran Canaria}}"|
+| align="left"| Party of Gran Canaria (PGC)
+| 15,246 || 3.63 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 4,064 || 0.97 || style="color:red;"| –23.31
+| 0 || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (Verdes)<sup>2</sup>
+| 2,452 || 0.58 || style="color:red;"| –0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologists]] (LE)
+| 1,460 || 0.35 || style="color:red;"| –0.38
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Insular Group of Gran Canaria}}"|
+| align="left"| Insular Group of Gran Canaria (AIGRANC)
+| 1,009 || 0.24 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 884 || 0.21 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]]–[[European Democratic Alliance]] (ARM–ADE)
+| 634 || 0.15 || style="color:red;"| –1.60
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 563 || 0.13 || style="color:red;"| –0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for a New Socialist Party}}"|
+| align="left"| [[Coalition for a New Socialist Party]] (CNPS)
+| 326 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Tagoror Party (Tagoror)
+| 278 || 0.07 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 262 || 0.06 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 189 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Coalition for Free Canaries (CCL)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,029 || 0.72 || style="color:green;"| +0.22
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 420,189 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 420,189 || 99.18 || style="color:red;"| –0.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,462 || 0.82 || style="color:green;"| +0.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 423,651 || 70.97 || style="color:green;"| +7.43
+|-
+| align="left" colspan="2"| Abstentions
+| 173,333 || 29.03 || style="color:red;"| –7.43
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 596,984 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Canarian Coalition]] results are compared to [[Canarian Independent Groups]] totals in the 1989 election.
+| <sup>2</sup> [[Confederation of the Greens|The Greens]] results are compared to [[Green List (Spain)|The Greens–Green List]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 113,675 || 32.05 || style="color:red;"| –0.55
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 86,121 || 24.28 || style="color:green;"| +3.14
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 73,443 || 20.70 || style="color:red;"| –7.40
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left–United Canarian Left]] (IU–ICU)
+| 35,818 || 10.10 || style="color:green;"| +4.52
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Nationalist Assembly}}"|
+| align="left"| [[Canarian Nationalist Assembly]] (ACN)<sup>2</sup>
+| 13,244 || 3.73 || style="color:red;"| –2.39
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Independent Candidacy}}"|
+| align="left"| Independents of Gran Canaria (IGC)
+| 6,371 || 1.80 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Independent Groups}}"|
+| align="left"| [[Canarian Independent Groups]] (AIC)
+| 6,333 || 1.79 || style="color:red;"| –0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 6,211 || 1.75 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Green List (Spain)}}"|
+| align="left"| [[Green List (Spain)|The Greens–Green List]] (LV–LV)
+| 2,999 || 0.85 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologist Greens]] (LVE)
+| 2,576 || 0.73 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,523 || 0.43 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Seven Green Stars (SEV)
+| 1,411 || 0.40 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] (PCPC)
+| 979 || 0.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Party of Spain–Communist Unity}}"|
+| align="left"| [[Workers' Party of Spain–Communist Unity]] (PTE–UC)
+| 810 || 0.23 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 574 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Lanzarote Assembly (Tagoror)
+| 472 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 391 || 0.11 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))<sup>3</sup>
+| 0 || 0.00 || style="color:red;"| –0.28
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,782 || 0.50 || style="color:green;"| +0.07
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 354,733 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 354,733 || 99.19 || style="color:green;"| +1.56
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,884 || 0.81 || style="color:red;"| –1.56
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 357,617 || 63.54 || style="color:red;"| –7.41
+|-
+| align="left" colspan="2"| Abstentions
+| 205,188 || 36.46 || style="color:green;"| +7.41
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 562,805 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.
+| <sup>2</sup> [[Canarian Nationalist Assembly]] results are compared to [[Canarian Assembly]]–[[Canarian Nationalist Left]] totals in the 1986 election.
+| <sup>3</sup> [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] results are compared to [[Republican Popular Unity]] totals in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 113,905 || 32.60 || style="color:red;"| –0.02
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 98,173 || 28.10 || style="color:red;"| –1.04
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 73,842 || 21.14 || style="color:green;"| +15.26
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Canarian Assembly}}"|
+| align="left"| [[Canarian Assembly]]–[[Canarian Nationalist Left]] (AC–INC)
+| 21,393 || 6.12 || style="color:green;"| +2.35
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Canarian Left]] (ICU)
+| 19,508 || 5.58 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic Reformist Party}}"|
+| align="left"| [[Democratic Reformist Party]] (PRD)
+| 7,793 || 2.23 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Independent Groups}}"|
+| align="left"| [[Canarian Independent Groups]] (AIC)
+| 6,927 || 1.98 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,851 || 0.53 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 1,415 || 0.41 || style="color:green;"| +0.23
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 1,389 || 0.40 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Popular Unity}}"|
+| align="left"| [[Republican Popular Unity]] (UPR)<sup>2</sup>
+| 967 || 0.28 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 692 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| ''[[n/a]]'' || ''n/a'' || style="color:red;"| –13.69
+| 0 || style="color:red;"| –1
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,519 || 0.43 || style="color:red;"| –0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 349,374 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 349,374 || 97.63 || style="color:green;"| +0.97
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 8,469 || 2.37 || style="color:red;"| –0.97
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 357,843 || 70.95 || style="color:red;"| –5.86
+|-
+| align="left" colspan="2"| Abstentions
+| 146,504 || 29.05 || style="color:green;"| +5.86
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 504,347 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[People's Alliance–People's Democratic Party]] totals in the 1982 election.
+| <sup>2</sup> [[Republican Popular Unity]] results are compared to [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 109,366 || 32.62 || style="color:green;"| +18.16
+| '''3''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|People's Alliance–People's Democratic Party}}"|
+| align="left"| [[People's Alliance–People's Democratic Party]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]])<sup>1</sup>
+| 97,701 || 29.14 || style="color:green;"| +26.15
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 45,905 || 13.69 || style="color:red;"| –46.02
+| '''1''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Canarian Nationalist Convergence}}"|
+| align="left"| [[Canarian Convergence]] (CC)
+| 25,792 || 7.69 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 19,705 || 5.88 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian People's Union}}"|
+| align="left"| [[Canarian People's Union]] (UPC)
+| 16,241 || 4.84 || style="color:red;"| –8.47
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Canarian Assembly}}"|
+| align="left"| [[Canarian Assembly|Canarian Assembly–Canarian Coordinator]] (AC–CC)
+| 12,625 || 3.77 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,746 || 0.52 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Nationalist Party}}"|
+| align="left"| [[Canarian Nationalist Party]] (PNC)
+| 1,051 || 0.31 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>2</sup>
+| 758 || 0.23 || style="color:red;"| –0.54
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m-l))
+| 625 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 602 || 0.18 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Solidarity}}"|
+| align="left"| [[Spanish Solidarity]] (SE)
+| 574 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)
+| 443 || 0.13 || style="color:red;"| –0.16
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist League–Internationalist Socialist Workers' Coalition]] (LC (COSI))
+| 417 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Canarian People}}"|
+| align="left"| United Canarian People (PCU)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Socialist Party]] (PS)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,748 || 0.52 || style="color:green;"| +0.16
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 335,299 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 335,299 || 96.66 || style="color:red;"| –0.31
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 11,574 || 3.34 || style="color:green;"| +0.31
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 346,873 || 76.81 || style="color:green;"| +6.32
+|-
+| align="left" colspan="2"| Abstentions
+| 104,707 || 23.19 || style="color:red;"| –6.32
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 451,580 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Alliance–People's Democratic Party]] results are compared to [[Democratic Coalition (Spain)|Democratic Coalition]] totals in the 1979 election.
+| <sup>2</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 171,842 || 59.71 || style="color:red;"| –6.29
+| '''4''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)<sup>1</sup>
+| 41,616 || 14.46 || style="color:red;"| –2.01
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian People's Union}}"|
+| align="left"| [[Canarian People's Union]] (UPC)
+| 38,304 || 13.31 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Party of the Canarian Country}}"|
+| align="left"| Party of the Canarian Country (PPC)
+| 10,099 || 3.51 || ''New''
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic Coalition (Spain)}}"|
+| align="left"| [[Democratic Coalition (Spain)|Democratic Coalition]] (CD)<sup>2</sup>
+| 8,607 || 2.99 || style="color:red;"| –2.63
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Canaries}}"|
+| align="left"| [[Communist Party of the Canaries]] (PCC–PCE)
+| 8,245 || 2.86 || style="color:green;"| +0.23
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)
+| 2,218 || 0.77 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Labour of Spain}}"|
+| align="left"| [[Party of Labour of Spain]] (PTE)<sup>3</sup>
+| 1,315 || 0.46 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)
+| 1,165 || 0.40 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 1,019 || 0.35 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)
+| 826 || 0.29 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 774 || 0.27 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union for the Freedom of Speech (ULE)
+| 736 || 0.26 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,024 || 0.36 || style="color:green;"| +0.06
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 287,790 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 287,790 || 96.97 || style="color:red;"| –1.11
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 8,993 || 3.03 || style="color:green;"| +1.11
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 296,783 || 70.49 || style="color:red;"| –8.75
+|-
+| align="left" colspan="2"| Abstentions
+| 124,220 || 29.51 || style="color:green;"| +8.75
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 421,003 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Spanish Socialist Workers' Party]] results are compared to the combined totals of Spanish Socialist Workers' Party and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Democratic Coalition (Spain)|Democratic Coalition]] results are compared to [[People's Alliance (Spain)|People's Alliance]] totals in the 1977 election.
+| <sup>3</sup> [[Party of Labour of Spain]] results are compared to [[Democratic Left Front (Spain)|Democratic Left Front]] totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in Las Palmas
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 187,254 || 66.00 || ''[[n/a]]''
+| '''5''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 39,616 || 13.96 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|United Canarian People}}"|
+| align="left"| [[United Canarian People]] (PCU)
+| 17,717 || 6.25 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Alliance (Spain)}}"|
+| align="left"| [[People's Alliance (Spain)|People's Alliance]] (AP)
+| 15,944 || 5.62 || ''n/a''
+| 0 || ''n/a''
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Canaries}}"|
+| align="left"| [[Communist Party of the Canaries]] (PCC–PCE)
+| 7,467 || 2.63 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 7,130 || 2.51 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:white"|
+| align="left"| Socialist Party of Canaries (PSCan)
+| 2,384 || 0.84 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:white"|
+| align="left"| Canarian People's Party (PPCan)
+| 1,882 || 0.66 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Left Front (Spain)}}"|
+| align="left"| [[Democratic Left Front (Spain)|Democratic Left Front]] (FDI)
+| 1,476 || 0.52 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Social Reform}}"|
+| align="left"| [[Spanish Social Reform]] (RSE)
+| 1,154 || 0.41 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 817 || 0.29 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 857 || 0.30 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 283,698 || bgcolor="#E9E9E9" colspan="2"|
+| 6 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 283,698 || 98.08 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,562 || 1.92 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 289,260 || 79.24 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 75,803 || 20.76 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 365,063 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Congress of Deputies constituencies in Spain}}
+
+{{Coord|28|20|N|14|20|W|display=title}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Province of Las Palmas]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]
+[[Category:Politics of the Canary Islands]]

@@ -1,0 +1,2731 @@
+{{Short description|Electoral constituency in Spain}}
+{{About||the [[Parliament of Catalonia]] constituency|Barcelona (Parliament of Catalonia constituency)|the [[Senate of Spain|Senate]] constituency|Barcelona (Senate constituency)}}
+{{Infobox constituency
+| name           = Barcelona
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(Barcelona).png
+| image_size     = 400px
+| caption        = Location of Barcelona within [[Spain]]
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Province of Barcelona|Barcelona]]
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Catalonia]]
+| population     = {{increase|size=10px}} 5,899,063 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{increase|size=10px}} 4,243,500 (2023)
+| towns          = [[Barcelona]], [[Hospitalet de Llobregat]], [[Badalona]], [[Terrassa]], [[Sabadell]], [[Mataró]], [[Santa Coloma de Gramenet]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 33 (1977–1989)<br/>32 (1989–1996)<br/>31 (1996–2019)<br/>32 (2019–present)
+| members        = {{unbulleted list
+ | {{Color box|{{party color|Socialists' Party of Catalonia}}|border=darkgray}} [[Socialists' Party of Catalonia|PSC]] (13)
+ | {{Color box|{{party color|Sumar (electoral alliance)}}|border=darkgray}} [[Sumar (electoral alliance)|Sumar]]−[[En Comú Podem|ECP]] (5)
+ | {{Color box|{{party color|People's Party (Spain)}}|border=darkgray}} [[People's Party (Spain)|PP]] (5)
+ | {{Color box|{{party color|Republican Left of Catalonia}}|border=darkgray}} [[Republican Left of Catalonia|ERC]] (4)
+ | {{Color box|{{party color|Together for Catalonia (2020)}}|border=darkgray}} [[Together for Catalonia (2020)|Junts]] (3)
+ | {{Color box|{{party color|Vox (political party)}}|border=darkgray}} [[Vox (political party)|Vox]] (2)
+}}
+}}
+'''Barcelona''' is one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond to those of the [[Province of Barcelona|homonymous province]]) currently elects 32 [[Deputy (legislator)|deputies]]. The [[electoral system]] uses the [[D'Hondt method]] and [[Closed list|closed-list]] [[proportional voting]], with a minimum threshold of three percent.
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=12.5em}}
+{{legend|{{party color|Popular Unity Candidacy}}|[[Popular Unity Candidacy|CUP–PR]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Unified Socialist Party of Catalonia}}|[[Unified Socialist Party of Catalonia|PSUC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Catalan Left}}|UEC|border=1px solid #AAAAAA}}
+{{legend|{{party color|ICV–EUiA}}|[[Initiative for Catalonia Greens|ICV]]/[[ICV–EUiA]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|En Comú Podem}}|[[En Comú Podem|ECP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Sumar (electoral alliance)}}|[[Sumar (electoral alliance)|Sumar]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Left of Catalonia–Democratic Electoral Front}}|[[Left of Catalonia–Democratic Electoral Front|EC–FED]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Republican Left of Catalonia}}|[[Republican Left of Catalonia|ERC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Socialists of Catalonia}}|[[Socialists of Catalonia|SC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Socialists' Party of Catalonia}}|[[Socialists' Party of Catalonia|PSC–PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Together for Catalonia (2020)}}|[[Together for Catalonia (2020)|Junts]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Together for Catalonia (2017)}}|[[Together for Catalonia (2017)|JxCat–Junts]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic and Social Centre (Spain)}}|[[Democratic and Social Centre (Spain)|CDS]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Citizens (Spanish political party)}}|[[Citizens (Spanish political party)|Cs]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic Pact for Catalonia}}|[[Democratic Pact for Catalonia|PDC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic Convergence of Catalonia}}|[[Democratic Convergence of Catalonia|CDC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democracy and Freedom}}|[[Democracy and Freedom|DiL]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Convergence and Union}}|[[Convergence and Union|CiU]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Centre and Christian Democracy of Catalonia}}|[[Union of the Centre and Christian Democracy of Catalonia|UCiDCC]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]/[[Centrists of Catalonia|CC–UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Coalition (Spain)}}|[[People's Coalition (Spain)|CP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic Coalition (Spain)}}|[[Democratic Coalition (Spain)|CD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Alliance (Spain)}}|[[People's Alliance (Spain)|AP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Catalan Coexistence}}|[[Catalan Coexistence|CC–AP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Vox (political party)}}|[[Vox (political party)|Vox]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:41.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unified Socialist Party of Catalonia}}; width:21.21%; color:white;"| 7
+| style="background:{{party color|Left of Catalonia–Democratic Electoral Front}}; width:3.03%; color:white;"| 1
+| style="background:{{party color|Socialists of Catalonia}}; width:33.33%; color:white;"| 11
+| style="background:{{party color|Democratic Pact for Catalonia}}; width:18.18%; color:white;"| 6
+| style="background:{{party color|Union of the Centre and Christian Democracy of Catalonia}}; width:6.06%; color:white;"| 2
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:15.15%; color:white;"| 5
+| style="background:{{party color|Catalan Coexistence}}; width:3.03%; color:white;"| 1
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:41.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unified Socialist Party of Catalonia}}; width:21.21%; color:white;"| 7
+| style="background:{{party color|Republican Left of Catalonia}}; width:3.03%; color:white;"| 1
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:36.36%; color:white;"| 12
+| style="background:{{party color|Convergence and Union}}; width:18.18%; color:white;"| 6
+| style="background:{{party color|Centrists of Catalonia}}; width:18.18%; color:white;"| 6
+| style="background:{{party color|Democratic Coalition (Spain)}}; width:3.03%; color:white;"| 1
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:41.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unified Socialist Party of Catalonia}}; width:3.03%; color:white;"| 1
+| style="background:{{party color|Republican Left of Catalonia}}; width:3.03%; color:white;"| 1
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:54.55%; color:white;"| 18
+| style="background:{{party color|Convergence and Union}}; width:24.24%; color:white;"| 8
+| style="background:{{party color|People's Alliance (Spain)}}; width:15.15%; color:white;"| 5
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:41.25em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Union of the Catalan Left}}; width:3.03%; color:white;"| 1
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:48.48%; color:white;"| 16
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:3.03%; color:white;"| 1
+| style="background:{{party color|Convergence and Union}}; width:33.33%; color:white;"| 11
+| style="background:{{party color|People's Coalition (Spain)}}; width:12.12%; color:white;"| 4
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:40em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Initiative for Catalonia}}; width:9.38%; color:white;"| 3
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:43.75%; color:white;"| 14
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:3.13%; color:white;"| 1
+| style="background:{{party color|Convergence and Union}}; width:34.38%; color:white;"| 11
+| style="background:{{party color|People's Party (Spain)}}; width:9.38%; color:white;"| 3
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:40em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Initiative for Catalonia}}; width:9.38%; color:white;"| 3
+| style="background:{{party color|Republican Left of Catalonia}}; width:3.13%; color:white;"| 1
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:37.50%; color:white;"| 12
+| style="background:{{party color|Convergence and Union}}; width:31.25%; color:white;"| 10
+| style="background:{{party color|People's Party (Spain)}}; width:18.75%; color:white;"| 6
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|ICV–EUiA}}; width:6.45%; color:white;"| 2
+| style="background:{{party color|Republican Left of Catalonia}}; width:3.23%; color:white;"| 1
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:41.94%; color:white;"| 13
+| style="background:{{party color|Convergence and Union}}; width:29.03%; color:white;"| 9
+| style="background:{{party color|People's Party (Spain)}}; width:19.35%; color:white;"| 6
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|ICV–EUiA}}; width:3.23%; color:white;"| 1
+| style="background:{{party color|Republican Left of Catalonia}}; width:3.23%; color:white;"| 1
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:38.71%; color:white;"| 12
+| style="background:{{party color|Convergence and Union}}; width:29.03%; color:white;"| 9
+| style="background:{{party color|People's Party (Spain)}}; width:25.81%; color:white;"| 8
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|ICV–EUiA}}; width:6.45%; color:white;"| 2
+| style="background:{{party color|Republican Left of Catalonia}}; width:12.90%; color:white;"| 4
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:45.16%; color:white;"| 14
+| style="background:{{party color|Convergence and Union}}; width:19.35%; color:white;"| 6
+| style="background:{{party color|People's Party (Spain)}}; width:16.13%; color:white;"| 5
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|ICV–EUiA}}; width:3.23%; color:white;"| 1
+| style="background:{{party color|Republican Left of Catalonia}}; width:6.45%; color:white;"| 2
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:51.61%; color:white;"| 16
+| style="background:{{party color|Convergence and Union}}; width:19.35%; color:white;"| 6
+| style="background:{{party color|People's Party (Spain)}}; width:19.35%; color:white;"| 6
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|ICV–EUiA}}; width:9.68%; color:white;"| 3
+| style="background:{{party color|Republican Left of Catalonia}}; width:6.45%; color:white;"| 2
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:32.26%; color:white;"| 10
+| style="background:{{party color|Convergence and Union}}; width:29.03%; color:white;"| 9
+| style="background:{{party color|People's Party (Spain)}}; width:22.58%; color:white;"| 7
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|En Comú Podem}}; width:29.03%; color:white;"| 9
+| style="background:{{party color|Republican Left of Catalonia–Catalonia Yes}}; width:16.13%; color:white;"| 5
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:16.13%; color:white;"| 5
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.90%; color:white;"| 4
+| style="background:{{party color|Democracy and Freedom}}; width:12.90%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:12.90%; color:white;"| 4
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:38.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|En Comú Podem}}; width:29.03%; color:white;"| 9
+| style="background:{{party color|Republican Left of Catalonia–Catalonia Yes}}; width:16.13%; color:white;"| 5
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:16.13%; color:white;"| 5
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.90%; color:white;"| 4
+| style="background:{{party color|Democratic Convergence of Catalonia}}; width:12.90%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:12.90%; color:white;"| 4
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:40em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|En Comú Podem}}; width:18.75%; color:white;"| 6
+| style="background:{{party color|Republican Left of Catalonia–Sovereigntists}}; width:25.00%; color:white;"| 8
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:28.13%; color:white;"| 9
+| style="background:{{party color|Together for Catalonia (2017)}}; width:9.38%; color:white;"| 3
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 4
+| style="background:{{party color|People's Party (Spain)}}; width:3.13%; color:white;"| 1
+| style="background:{{party color|Vox (political party)}}; width:3.13%; color:white;"| 1
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:40em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Popular Unity Candidacy}}; width:6.25%; color:white;"| 2
+| style="background:{{party color|En Comú Podem}}; width:15.63%; color:white;"| 5
+| style="background:{{party color|Republican Left of Catalonia–Sovereigntists}}; width:21.88%; color:white;"| 7
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:25.00%; color:white;"| 8
+| style="background:{{party color|Together for Catalonia (2017)}}; width:12.50%; color:white;"| 4
+| style="background:{{party color|Citizens (Spanish political party)}}; width:6.25%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:6.25%; color:white;"| 2
+| style="background:{{party color|Vox (political party)}}; width:6.25%; color:white;"| 2
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:40em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Sumar (electoral alliance)}}; width:15.63%; color:white;"| 5
+| style="background:{{party color|Republican Left of Catalonia}}; width:12.50%; color:white;"| 4
+| style="background:{{party color|Socialists' Party of Catalonia}}; width:40.63%; color:white;"| 13
+| style="background:{{party color|Together for Catalonia (2020)}}; width:9.38%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:15.63%; color:white;"| 5
+| style="background:{{party color|Vox (political party)}}; width:6.25%; color:white;"| 2
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Catalunya en Comú}}"|
+| align="left"| [[Catalunya en Comú|Commons]]–[[Broad Front (Spain)|Broad Front]] (Comuns–Front Ampli)<sup>1</sup>
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2020)}}"|
+| align="left"| [[Together for Catalonia (2020)|Together for Catalonia]] (JxCat)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of Catalonia]] (PCTC)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Se Acabó La Fiesta}}"|
+| align="left"| [[Se Acabó La Fiesta|The Party is Over]] (SALF)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Democracia 21}}"|
+| align="left"| [[Democracia 21|Democracy for the 21st Century]] (D21)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Alhora}}"|
+| align="left"| [[Alhora|At the Same Time]] (Alhora)
+|  ||  || ''New''
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 32 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,398,757 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Catalunya en Comú|Commons]]–[[Broad Front (Spain)|Broad Front]] results are compared to the combined totals of [[Sumar (electoral alliance)|Unite]]–[[En Comú Podem|In Common We Can]] and [[Zero Cuts]] in the 2023 election.}}}}
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 952,347 || 35.70 || style="color:green;"| +13.90
+| '''13''' || style="color:green;"| +5
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]]–[[En Comú Podem|In Common We Can]] (Sumar–ECP)<sup>1</sup>
+| 405,993 || 15.22 || style="color:red;"| –1.66
+| '''5''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 367,519 || 13.78 || style="color:green;"| +6.07
+| '''5''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 328,697 || 12.32 || style="color:red;"| –8.82
+| '''4''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2020)}}"|
+| align="left"| [[Together for Catalonia (2020)|Together for Catalonia]] (Junts)<sup>2</sup>
+| 258,159 || 9.68 || ''[[n/a]]''
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 201,775 || 7.56 || style="color:green;"| +1.25
+| '''2''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| align="left"| [[Popular Unity Candidacy–For Rupture]] (CUP–PR)
+| 67,266 || 2.52 || style="color:red;"| –3.60
+| 0 || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 28,201 || 1.06 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Catalan European Democratic Party}}"|
+| align="left"| [[Catalan European Democratic Party|Catalan European Democratic Party–CiU Space]] (PDeCAT–E–CiU)<sup>2</sup>
+| 24,452 || 0.92 || ''n/a''
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 6,048 || 0.23 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 3,104 || 0.12 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of Catalonia]] (PCTC)
+| 2,858 || 0.11 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''n/a'' || ''n/a'' || style="color:red;"| –5.95
+| 0 || style="color:red;"| –2
+|-
+| align="left" colspan="2"| Blank ballots
+| 21,059 || 0.79 || style="color:green;"| +0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,667,478 || bgcolor="#E9E9E9" colspan="2"|
+| 32 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,667,478 || 99.21 || style="color:red;"| –0.29
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 21,242 || 0.79 || style="color:green;"| +0.29
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,688,720 || 63.36 || style="color:red;"| –6.68
+|-
+| align="left" colspan="2"| Abstentions
+| 1,554,780 || 36.64 || style="color:green;"| +6.68
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,243,500 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite–In Common We Can]] results are compared to the combined totals of [[En Comú Podem|In Common We Can–Let's Win the Change]] and [[Más País|More Country]] in the November 2019 election.
+| <sup>2</sup> Within the [[Together for Catalonia (2017)|Together for Catalonia–Together]] alliance in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 638,319 || 21.80 || style="color:red;"| –2.86
+| '''8''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| align="left"| [[Republican Left of Catalonia–Sovereigntists]] ([[Republican Left of Catalonia|ERC]]–[[Sobiranistes]])
+| 618,909 || 21.14 || style="color:red;"| –1.83
+| '''7''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|En Comú Podem}}"|
+| align="left"| [[En Comú Podem|In Common We Can–Let's Win the Change]] (ECP–Guanyem el Canvi)
+| 452,482 || 15.45 || style="color:red;"| –0.86
+| '''5''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| align="left"| [[Together for Catalonia (2017)|Together for Catalonia–Together]] (JxCat–Junts)
+| 343,931 || 11.75 || style="color:green;"| +1.59
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 225,645 || 7.71 || style="color:green;"| +2.71
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 184,715 || 6.31 || style="color:green;"| +2.72
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| align="left"| [[Popular Unity Candidacy|Popular Unity Candidacy–For Rupture]] (CUP–PR)
+| 179,041 || 6.12 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 174,124 || 5.95 || style="color:red;"| –6.03
+| '''2''' || style="color:red;"| –2
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Más País}}"|
+| align="left"| [[Más País|More Country]] (Más País)
+| 41,826 || 1.43 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 34,752 || 1.19 || style="color:red;"| –0.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 4,698 || 0.16 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Feminist Initiative (Spain)}}"|
+| align="left"| Feminist Initiative (IFem)
+| 3,005 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of Catalonia]] (PCTC)
+| 1,587 || 0.05 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,577 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Catalan People}}"|
+| align="left"| [[Communist Party of the Catalan People]] (PCPC)
+| 1,509 || 0.05 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Left in Positive}}"|
+| align="left"| Left in Positive (IZQP)
+| 1,178 || 0.04 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 20,457 || 0.70 || style="color:green;"| +0.16
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,927,755 || bgcolor="#E9E9E9" colspan="2"|
+| 32 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,927,755 || 99.50 || style="color:red;"| –0.04
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 14,599 || 0.50 || style="color:green;"| +0.04
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,942,354 || 70.04 || style="color:red;"| –4.98
+|-
+| align="left" colspan="2"| Abstentions
+| 1,258,797 || 29.96 || style="color:green;"| +4.98
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,201,151 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 769,548 || 24.66 || style="color:green;"| +7.84
+| '''9''' || style="color:green;"| +4
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Sovereigntists}}"|
+| align="left"| [[Republican Left of Catalonia–Sovereigntists]] ([[Republican Left of Catalonia|ERC]]–[[Sobiranistes]])
+| 716,714 || 22.97 || style="color:green;"| +6.40
+| '''8''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|En Comú Podem}}"|
+| align="left"| [[En Comú Podem|In Common We Can–Let's Win the Change]] (ECP–Guanyem el Canvi)
+| 509,016 || 16.31 || style="color:red;"| –9.95
+| '''6''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 373,820 || 11.98 || style="color:green;"| +0.44
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2017)}}"|
+| align="left"| [[Together for Catalonia (2017)|Together for Catalonia–Together]] (JxCat–Junts)<sup>1</sup>
+| 316,904 || 10.16 || style="color:red;"| –2.09
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 155,935 || 5.00 || style="color:red;"| –8.53
+| '''1''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 112,019 || 3.59 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Republican Front (Catalonia)}}"|
+| align="left"| [[Poble Lliure|Free People]]–[[Som Alternativa|We Are Alternative]]–[[Pirate Party of Catalonia|Pirates]]: [[Republican Front (Catalonia)|Republican Front]] (Front Republicà)
+| 84,945 || 2.72 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 50,505 || 1.62 || style="color:red;"| –0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 5,845 || 0.19 || style="color:red;"| –0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Catalan People}}"|
+| align="left"| [[Communist Party of the Catalan People]] (PCPC)
+| 2,555 || 0.08 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Left in Positive}}"|
+| align="left"| Left in Positive (IZQP)
+| 2,213 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of Catalonia]] (PCTC)
+| 1,882 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Convergents}}"|
+| align="left" | [[Convergents (political party)|Convergents]] (CNV)
+| 1,793 || 0.06 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 16,747 || 0.54 || style="color:red;"| –0.26
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 3,120,441 || bgcolor="#E9E9E9" colspan="2"|
+| 32 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 3,120,441 || 99.54 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 14,440 || 0.46 || style="color:red;"| –0.14
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 3,134,881 || 75.02 || style="color:green;"| +10.64
+|-
+| align="left" colspan="2"| Abstentions
+| 1,044,046 || 24.98 || style="color:red;"| –10.64
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,178,927 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Together for Catalonia (2017)|Together for Catalonia–Together]] results are compared to [[Democratic Convergence of Catalonia]] totals in the 2016 election.}}}}
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|En Comú Podem}}"|
+| align="left"| [[En Comú Podem|In Common We Can–Let's Win the Change]] (ECP)
+| 694,315 || 26.26 || style="color:red;"| –0.62
+| '''9''' || ±0
+|-
+| style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 444,812 || 16.82 || style="color:green;"| +0.57
+| '''5''' || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Catalonia Yes}}"|
+| align="left"| [[Republican Left of Catalonia–Catalonia Yes|Republican Left–Catalonia Yes]] (ERC–CatSí)
+| 438,126 || 16.57 || style="color:green;"| +2.08
+| '''5''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 357,759 || 13.53 || style="color:green;"| +2.27
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Convergence of Catalonia}}"|
+| align="left"| [[Democratic Convergence of Catalonia]] (CDC)<sup>1</sup>
+| 323,824 || 12.25 || style="color:red;"| –1.00
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 305,075 || 11.54 || style="color:red;"| –2.00
+| '''4''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 47,660 || 1.80 || style="color:green;"| +0.60
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 8,006 || 0.30 || style="color:red;"| –0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Catalan People}}"|
+| align="left"| [[Communist Party of the Catalan People]] (PCPC)
+| 3,275 || 0.12 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 21,081 || 0.80 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,643,933 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,643,933 || 99.40 || style="color:red;"| –0.08
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,885 || 0.60 || style="color:green;"| +0.08
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,659,818 || 64.38 || style="color:red;"| –5.22
+|-
+| align="left" colspan="2"| Abstentions
+| 1,471,501 || 35.62 || style="color:green;"| +5.22
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,131,319 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Democratic Convergence of Catalonia]] results are compared to [[Democracy and Freedom]] totals in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|En Comú Podem}}"|
+| align="left"| [[En Comú Podem|In Common We Can]] (En Comú)<sup>1</sup>
+| 768,235 || 26.88 || style="color:green;"| +17.81
+| '''9''' || style="color:green;"| +6
+|-
+| style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 464,588 || 16.25 || style="color:red;"| –11.55
+| '''5''' || style="color:red;"| –5
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Catalonia Yes}}"|
+| align="left"| [[Republican Left of Catalonia–Catalonia Yes]] (ERC–CatSí)
+| 414,163 || 14.49 || style="color:green;"| +8.01
+| '''5''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 387,061 || 13.54 || ''New''
+| '''4''' || style="color:green;"| +4
+|-
+| style="color:inherit;background:{{party color|Democracy and Freedom}}"|
+| align="left"| [[Democracy and Freedom]] (DiL)<sup>2</sup>
+| 378,723 || 13.25 || style="color:red;"| –13.90
+| '''4''' || style="color:red;"| –5
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 321,980 || 11.26 || style="color:red;"| –9.67
+| '''4''' || style="color:red;"| –3
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic Union of Catalonia}}"|
+| align="left"| [[Democratic Union of Catalonia]] (unio.cat)
+| 48,326 || 1.69 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 34,394 || 1.20 || style="color:green;"| +0.49
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 10,730 || 0.38 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 6,595 || 0.23 || style="color:red;"| –1.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Catalan People}}"|
+| align="left"| [[Communist Party of the Catalan People]] (PCPC)
+| 5,493 || 0.19 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 18,119 || 0.63 || style="color:red;"| –1.16
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,858,407 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,858,407 || 99.48 || style="color:green;"| +0.97
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 14,976 || 0.52 || style="color:red;"| –0.97
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,873,383 || 69.60 || style="color:green;"| +3.69
+|-
+| align="left" colspan="2"| Abstentions
+| 1,254,798 || 30.40 || style="color:red;"| –3.69
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,128,181 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[En Comú Podem|In Common We Can]] results are compared to [[Initiative for Catalonia Greens–United and Alternative Left]]: [[Plural Left (Spain, 2011)|Plural L.]] totals in the 2011 election.
+| <sup>2</sup> [[Democracy and Freedom]] results are compared to [[Convergence and Union]] totals in the 2011 election.}}}}
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 727,220 || 27.80 || style="color:red;"| –18.97
+| '''10''' || style="color:red;"| –6
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 710,178 || 27.15 || style="color:green;"| +7.57
+| '''9''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 547,376 || 20.93 || style="color:green;"| +4.12
+| '''7''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|ICV–EUiA}}"|
+| align="left"| [[Initiative for Catalonia Greens–United and Alternative Left]]: [[Plural Left (Spain, 2011)|Plural L.]] (ICV–EUiA)
+| 237,327 || 9.07 || style="color:green;"| +3.51
+| '''3''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia–Catalonia Yes}}"|
+| align="left"| [[Republican Left of Catalonia]]–[[Reagrupament|Rally]]–[[Republican Left of Catalonia–Catalonia Yes|Catalonia Yes]] (ERC–RI.cat)
+| 169,601 || 6.48 || style="color:red;"| –0.11
+| '''2''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Platform for Catalonia}}"|
+| align="left"| [[Platform for Catalonia]] (PxC)
+| 53,142 || 2.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 40,054 || 1.53 || style="color:green;"| +1.40
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 33,111 || 1.27 || style="color:green;"| +1.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 18,638 || 0.71 || style="color:green;"| +0.42
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Pirates of Catalonia}}"|
+| align="left"| [[Pirates of Catalonia]] (Pirata.cat)
+| 17,393 || 0.67 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Anti-capitalists}}"|
+| align="left"| [[Anticapitalistas|Anti-capitalists]] (Anticapitalistas)
+| 11,346 || 0.43 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 3,341 || 0.13 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 46,738 || 1.79 || style="color:green;"| +0.27
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,615,465 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,615,465 || 98.51 || style="color:red;"| –1.03
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 39,462 || 1.49 || style="color:green;"| +1.03
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,654,927 || 65.91 || style="color:red;"| –4.74
+|-
+| align="left" colspan="2"| Abstentions
+| 1,373,190 || 34.09 || style="color:green;"| +4.74
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,028,117 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,309,171 || 46.77 || style="color:green;"| +5.11
+| '''16''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 547,993 || 19.58 || style="color:green;"| +0.30
+| '''6''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 470,677 || 16.81 || style="color:green;"| +0.86
+| '''6''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (esquerra)
+| 184,558 || 6.59 || style="color:red;"| –7.50
+| '''2''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|ICV–EUiA}}"|
+| align="left"| [[Initiative for Catalonia Greens–United and Alternative Left]] (ICV–EUiA)
+| 155,674 || 5.56 || style="color:red;"| –0.95
+| '''1''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 24,220 || 0.87 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–The Ecologist Alternative}}"|
+| align="left"| [[The Greens–The Ecologist Alternative]] (EV–AE)
+| 12,561 || 0.45 || style="color:red;"| –0.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 8,153 || 0.29 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (EV–LV)
+| 7,324 || 0.26 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 5,179 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Catalan Republican Party}}"|
+| align="left"| Catalan Republican Party (RC)
+| 4,250 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Unsubmissive Seats–Alternative of Discontented Democrats]] (Ei–ADD)
+| 3,733 || 0.13 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Catalan People}}"|
+| align="left"| [[Communist Party of the Catalan People]] (PCPC)
+| 3,100 || 0.11 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Pensioners in Action Party}}"|
+| align="left"| Pensioners in Action Party (PDLPEA)
+| 3,050 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 2,851 || 0.10 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,525 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 1,486 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left–Left Republican Party]] (IR–PRE)
+| 1,387 || 0.05 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 1,326 || 0.05 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFiV)
+| 1,279 || 0.05 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 1,102 || 0.04 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Engine and Sports Alternative}}"|
+| align="left"| Engine and Sports Alternative (AMD)
+| 1,079 || 0.04 || ''New''
+| 0 || ±0
+|-
+| bgcolor="black"|
+| align="left"| Party for Catalonia (PxCat)
+| 823 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 627 || 0.02 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Civil Liberties Party}}"|
+| align="left"| Civil Liberties Party (PLCI)
+| 594 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000]] (E–2000)
+| 527 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 524 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 509 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Alliance (Spain)}}"|
+| align="left"| [[National Alliance (Spain)|National Alliance]] (AN)
+| 359 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Struggle}}"|
+| align="left"| Internationalist Struggle (LI (LIT–CI))
+| 321 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party of Catalonia]] (PCdeC)
+| 301 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Solidarity and Self-Management}}"|
+| align="left"| Internationalist Solidarity and Self-Management (SAIn)
+| 293 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 42,672 || 1.52 || style="color:green;"| +0.60
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,799,228 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,799,228 || 99.54 || style="color:red;"| –0.18
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 12,834 || 0.46 || style="color:green;"| +0.18
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,812,062 || 70.65 || style="color:red;"| –5.52
+|-
+| align="left" colspan="2"| Abstentions
+| 1,168,119 || 29.35 || style="color:green;"| +5.52
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,980,181 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,268,028 || 41.66 || style="color:green;"| +6.15
+| '''14''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 586,854 || 19.28 || style="color:red;"| –7.02
+| '''6''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 485,504 || 15.95 || style="color:red;"| –7.58
+| '''5''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 428,986 || 14.09 || style="color:green;"| +8.97
+| '''4''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|ICV–EUiA}}"|
+| align="left"| [[Initiative for Catalonia Greens–United and Alternative Left]] (ICV–EUiA)<sup>1</sup>
+| 198,116 || 6.51 || style="color:red;"| –0.04
+| '''2''' || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|The Greens–The Ecologist Alternative}}"|
+| align="left"| [[The Greens–The Ecologist Alternative]] (EV–AE)
+| 26,739 || 0.88 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 2,691 || 0.09 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 2,686 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 2,113 || 0.07 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left–Left Republican Party]] (IR–PRE)
+| 1,889 || 0.06 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Unsubmissive Seats–Alternative of Discontented Democrats]] (Ei–ADD)
+| 1,812 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFiV)
+| 1,586 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Catalan People}}"|
+| align="left"| [[Communist Party of the Catalan People]] (PCPC)
+| 1,534 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)<sup>2</sup>
+| 1,359 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,141 || 0.04 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 1,029 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 999 || 0.03 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 591 || 0.02 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caló Nationalist Party}}"|
+| align="left"| Caló Nationalist Party (PNCA)
+| 566 || 0.02 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Social Movement}}"|
+| align="left"| [[Republican Social Movement]] (MSR)
+| 522 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Nation State}}"|
+| align="left"| [[European Nation State]] (N)
+| 410 || 0.01 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Front}}"|
+| align="left"| Spanish Democratic Front (FDE)
+| 377 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Struggle}}"|
+| align="left"| Internationalist Struggle (LI (LIT–CI))
+| 324 || 0.01 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 27,979 || 0.92 || style="color:red;"| –0.50
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 3,043,835 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 3,043,835 || 99.72 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 8,475 || 0.28 || style="color:red;"| –0.14
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 3,052,310 || 76.17 || style="color:green;"| +12.39
+|-
+| align="left" colspan="2"| Abstentions
+| 955,020 || 23.83 || style="color:red;"| –12.39
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,007,330 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Initiative for Catalonia Greens–United and Alternative Left]] results are compared to the combined totals of [[Initiative for Catalonia Greens|Initiative for Catalonia–Greens]] and [[United and Alternative Left]] in the 2000 election.
+| <sup>2</sup> [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] results are compared to [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] totals in the 2000 election.}}}}
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 909,601 || 35.51 || style="color:red;"| –4.81
+| '''12''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 673,558 || 26.30 || style="color:red;"| –1.13
+| '''9''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 602,777 || 23.53 || style="color:green;"| +5.16
+| '''8''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 131,114 || 5.12 || style="color:green;"| +1.29
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Initiative for Catalonia Greens}}"|
+| align="left"| [[Initiative for Catalonia Greens|Initiative for Catalonia–Greens]] (IC–V)
+| 103,778 || 4.05 || style="color:red;"| –4.69
+| '''1''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|United and Alternative Left}}"|
+| align="left"| [[United and Alternative Left]] (EUiA)
+| 64,111 || 2.50 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (EV–GV)
+| 14,922 || 0.58 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Alternative}}"|
+| align="left"| [[The Greens–Green Alternative]] (EV–AV)
+| 7,685 || 0.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 3,501 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Independent Group}}"|
+| align="left"| [[Liberal Independent Group]] (GIL)
+| 2,547 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Estat Català}}"|
+| align="left"| [[Estat Català|Catalan State]] (EC)
+| 1,538 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union–Democratic and Social Centre]] (UC–CDS)
+| 1,450 || 0.06 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,333 || 0.05 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left–Left Republican Party]] (IR–PRE)
+| 1,275 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 1,048 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caló Nationalist Party}}"|
+| align="left"| Caló Nationalist Party (PNCA)
+| 861 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] (FEI–FE 2000)
+| 826 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 826 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Nation State}}"|
+| align="left"| [[European Nation State]] (N)
+| 710 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000 Platform]] (ES2000)
+| 613 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Struggle}}"|
+| align="left"| Internationalist Struggle (LI (LIT–CI))
+| 518 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 430 || 0.02 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 36,486 || 1.42 || style="color:green;"| +0.74
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,561,508 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,561,508 || 99.58 || style="color:red;"| –0.13
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 10,920 || 0.42 || style="color:green;"| +0.13
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,572,428 || 63.78 || style="color:red;"| –12.87
+|-
+| align="left" colspan="2"| Abstentions
+| 1,460,589 || 36.22 || style="color:green;"| +12.87
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 4,033,017 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,203,339 || 40.32 || style="color:green;"| +3.95
+| '''13''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 818,832 || 27.43 || style="color:red;"| –2.62
+| '''9''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 548,323 || 18.37 || style="color:green;"| +1.42
+| '''6''' || ±0
+|-
+| style="color:inherit;background:{{party color|Initiative for Catalonia}}"|
+| align="left"| [[Initiative for Catalonia]]–[[The Greens–Ecologist Confederation of Catalonia|The Greens]] (IC–EV)
+| 260,881 || 8.74 || style="color:green;"| +0.27
+| '''2''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 114,195 || 3.83 || style="color:red;"| –0.50
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The European Greens–Ecologist Alternative of Catalonia]] (EVE–AEC)<sup>1</sup>
+| 6,241 || 0.21 || style="color:red;"| –0.86
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ecologist Party of Catalonia}}"|
+| align="left"| Ecologist Party of Catalonia (PEC)
+| 3,980 || 0.13 || style="color:red;"| –0.16
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union]] (UC)
+| 2,221 || 0.07 || style="color:red;"| –0.72
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Party (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] (PRT)<sup>2</sup>
+| 1,936 || 0.06 || style="color:red;"| –0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Auténtica}}"|
+| align="left"| [[Falange Española Auténtica|Authentic Spanish Phalanx]] (FEA)
+| 1,296 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,060 || 0.04 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Platform of Independents of Spain}}"|
+| align="left"| Citizen Independent Platform of Catalonia (PICC)
+| 895 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Coalition (Spain, 1996)}}"|
+| align="left"| [[Republican Coalition (Spain, 1996)|Republican Coalition]] (CR)<sup>3</sup>
+| 655 || 0.02 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|European Nation State}}"|
+| align="left"| [[European Nation State]] (N)
+| 495 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party]] (POR)
+| 0 || 0.00 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 20,365 || 0.68 || style="color:green;"| +0.04
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,984,714 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,984,714 || 99.71 || style="color:green;"| +0.07
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 8,710 || 0.29 || style="color:red;"| –0.07
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,993,424 || 76.65 || style="color:green;"| +0.90
+|-
+| align="left" colspan="2"| Abstentions
+| 911,831 || 23.35 || style="color:red;"| –0.90
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,905,255 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Confederation of the Greens|The European Greens–Ecologist Alternative of Catalonia]] results are compared to [[The Greens–Ecologist Confederation of Catalonia]] totals in the 1993 election.
+| <sup>2</sup> [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] results are compared to [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] totals in the 1993 election.
+| <sup>3</sup> [[Republican Coalition (Spain, 1996)|Republican Coalition]] results are compared to [[Coalition for a New Socialist Party]] totals in the 1993 election.}}}}
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,030,053 || 36.37 || style="color:red;"| –0.61
+| '''12''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 851,105 || 30.05 || style="color:red;"| –0.30
+| '''10''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 480,204 || 16.95 || style="color:green;"| +6.43
+| '''6''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Initiative for Catalonia}}"|
+| align="left"| [[Initiative for Catalonia]] (IC)
+| 240,019 || 8.47 || style="color:green;"| +0.28
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 122,530 || 4.33 || style="color:green;"| +1.85
+| '''1''' || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|The Greens–Ecologist Confederation of Catalonia}}"|
+| align="left"| [[The Greens–Ecologist Confederation of Catalonia]] (EV–CEC)<sup>1</sup>
+| 30,188 || 1.07 || style="color:red;"| –0.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 22,446 || 0.79 || style="color:red;"| –3.74
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologists]] (LE)
+| 9,495 || 0.34 || style="color:red;"| –0.46
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ecologist Party of Catalonia}}"|
+| align="left"| Ecologist Party of Catalonia–VERDE (PEC–VERDE)
+| 8,179 || 0.29 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 6,813 || 0.24 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]]–[[European Democratic Alliance]] (ARM–ADE)
+| 4,958 || 0.18 || style="color:red;"| –1.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party]] (POR)
+| 2,557 || 0.09 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,181 || 0.04 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 1,132 || 0.04 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 1,118 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Auténtica}}"|
+| align="left"| [[Falange Española Auténtica|Authentic Spanish Phalanx]] (FEA)
+| 747 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for a New Socialist Party}}"|
+| align="left"| [[Coalition for a New Socialist Party]] (CNPS)<sup>2</sup>
+| 712 || 0.03 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union of Autonomies (UDLA)
+| 594 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 18,229 || 0.64 || style="color:green;"| +0.06
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,832,260 || bgcolor="#E9E9E9" colspan="2"|
+| 32 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,832,260 || 99.64 || style="color:green;"| +0.18
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 10,291 || 0.36 || style="color:red;"| –0.18
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,842,551 || 75.75 || style="color:green;"| +7.84
+|-
+| align="left" colspan="2"| Abstentions
+| 909,910 || 24.25 || style="color:red;"| –7.84
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,752,461 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[The Greens–Ecologist Confederation of Catalonia]] results are compared to the combined totals of [[Green Alternative–Ecologist Movement of Catalonia]] and [[Green List (Spain)|The Greens–Green List]] in the 1989 election.
+| <sup>2</sup> [[Coalition for a New Socialist Party]] results are compared to [[Alliance for the Republic (Spain)|Alliance for the Republic]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 903,546 || 36.98 || style="color:red;"| –6.23
+| '''14''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 741,682 || 30.35 || style="color:green;"| +0.50
+| '''11''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 257,021 || 10.52 || style="color:red;"| –0.18
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Initiative for Catalonia}}"|
+| align="left"| [[Initiative for Catalonia]] (IC)<sup>2</sup>
+| 200,050 || 8.19 || style="color:green;"| +4.02
+| '''3''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 110,681 || 4.53 || style="color:green;"| +0.17
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 60,642 || 2.48 || style="color:red;"| –0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 29,187 || 1.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 27,746 || 1.14 || style="color:red;"| –0.69
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologist Greens]] (EVE)
+| 19,573 || 0.80 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Green Alternative–Ecologist Movement of Catalonia}}"|
+| align="left"| [[Green Alternative–Ecologist Movement of Catalonia]] (AV–MEC)<sup>3</sup>
+| 18,518 || 0.76 || style="color:green;"| +0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Green List (Spain)}}"|
+| align="left"| [[Green List (Spain)|The Greens–Green List]] (EV–LV)
+| 18,089 || 0.74 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Party of Spain–Communist Unity}}"|
+| align="left"| [[Workers' Party of Spain–Communist Unity]] (PTE–UC)<sup>4</sup>
+| 10,782 || 0.44 || style="color:red;"| –0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 9,270 || 0.38 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ecologist Party of Catalonia}}"|
+| align="left"| Ecologist Party of Catalonia–VERDE (PEC–VERDE)
+| 8,110 || 0.33 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party of Catalonia}}"|
+| align="left"| Social Democratic Coalition (CSD)<sup>5</sup>
+| 4,996 || 0.20 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party of Spain]] (PORE)
+| 2,276 || 0.09 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party of Catalonia]] (PHC)
+| 2,223 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 2,087 || 0.09 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Centrist Unity–Democratic Spanish Party (PED)
+| 1,200 || 0.05 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alliance for the Republic (Spain)}}"|
+| align="left"| [[Alliance for the Republic (Spain)|Alliance for the Republic]] (AxR)<sup>6</sup>
+| 1,127 || 0.05 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]]–[[Valencian Regional Union]] (ENV–URV)
+| 596 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))<sup>7</sup>
+| 0 || 0.00 || style="color:red;"| –0.11
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 14,241 || 0.58 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,443,643 || bgcolor="#E9E9E9" colspan="2"|
+| 32 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,443,643 || 99.46 || style="color:green;"| +0.27
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 13,323 || 0.54 || style="color:red;"| –0.27
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,456,966 || 67.91 || style="color:red;"| –0.87
+|-
+| align="left" colspan="2"| Abstentions
+| 1,160,982 || 32.09 || style="color:green;"| +0.87
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,617,948 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.
+| <sup>2</sup> [[Initiative for Catalonia]] results are compared to [[Union of the Catalan Left]] totals in the 1986 election.
+| <sup>3</sup> [[Green Alternative–Ecologist Movement of Catalonia]] results are compared to Green Alternative List totals in the 1986 election.
+| <sup>4</sup> [[Workers' Party of Spain–Communist Unity]] results are compared to [[Communists' Unity Board]] totals in the 1986 election.
+| <sup>5</sup> Social Democratic Coalition results are compared to [[Social Democratic Party of Catalonia]] totals in the 1986 election.
+| <sup>6</sup> [[Alliance for the Republic (Spain)|Alliance for the Republic]] results are compared to [[Internationalist Socialist Workers' Party]] totals in the 1986 election.
+| <sup>7</sup> [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] results are compared to [[Republican Popular Unity]] totals in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,054,135 || 43.21 || style="color:red;"| –4.98
+| '''16''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 728,372 || 29.85 || style="color:green;"| +8.95
+| '''11''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 261,166 || 10.70 || style="color:red;"| –3.69
+| '''4''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 106,434 || 4.36 || style="color:green;"| +2.50
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Union of the Catalan Left}}"|
+| align="left"| [[Union of the Catalan Left]] ([[Unified Socialist Party of Catalonia|PSUC]]–[[Agreement of Left Nationalists|ENE]])<sup>2</sup>
+| 101,654 || 4.17 || style="color:red;"| –1.64
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 62,390 || 2.56 || style="color:red;"| –1.16
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 44,757 || 1.83 || style="color:green;"| +0.29
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communists' Unity Board}}"|
+| align="left"| [[Communists' Unity Board]] (MUC)
+| 15,390 || 0.63 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Green Alternative–Ecologist Movement of Catalonia}}"|
+| align="left"| [[Green Alternative–Ecologist Movement of Catalonia|Green Alternative List]] (LAV)
+| 14,788 || 0.61 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ecologist Party of Catalonia}}"|
+| align="left"| Ecologist Party of Catalonia–VERDE (PEC–VERDE)
+| 11,746 || 0.48 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 7,964 || 0.33 || style="color:red;"| –0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 4,411 || 0.18 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party of Catalonia}}"|
+| align="left"| [[Social Democratic Party of Catalonia]] (PSDC)
+| 3,137 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 2,999 || 0.12 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Popular Unity}}"|
+| align="left"| [[Republican Popular Unity]] (UPR)<sup>3</sup>
+| 2,658 || 0.11 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 2,386 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist Workers' League]] (LOC)
+| 1,952 || 0.08 || style="color:green;"| +0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party of Spain]] (PORE)
+| 1,626 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Democratic Spanish Party (PED)
+| 1,169 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Proverist Party}}"|
+| align="left"| Proverist Party (PPr)
+| 756 || 0.03 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 9,905 || 0.41 || style="color:green;"| +0.01
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,439,795 || bgcolor="#E9E9E9" colspan="2"|
+| 33 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,439,795 || 99.19 || style="color:green;"| +0.44
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 19,897 || 0.81 || style="color:red;"| –0.44
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,459,692 || 68.78 || style="color:red;"| –12.75
+|-
+| align="left" colspan="2"| Abstentions
+| 1,116,712 || 31.22 || style="color:green;"| +12.75
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,576,404 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[People's Alliance–People's Democratic Party]] totals in the 1982 election.
+| <sup>2</sup> [[Union of the Catalan Left]] results are compared to the combined totals of [[Unified Socialist Party of Catalonia]] and [[Left Nationalists]] in the 1982 election.
+| <sup>3</sup> [[Republican Popular Unity]] results are compared to [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,292,672 || 48.19 || style="color:green;"| +17.91
+| '''18''' || style="color:green;"| +6
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)
+| 560,555 || 20.90 || style="color:green;"| +5.10
+| '''8''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|People's Alliance–People's Democratic Party}}"|
+| align="left"| [[People's Alliance–People's Democratic Party]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]])<sup>1</sup>
+| 385,967 || 14.39 || style="color:green;"| +10.72
+| '''5''' || style="color:green;"| +4
+|-
+| style="color:inherit;background:{{party color|Unified Socialist Party of Catalonia}}"|
+| align="left"| [[Unified Socialist Party of Catalonia]] (PSUC–PCE)
+| 131,314 || 4.90 || style="color:red;"| –14.14
+| '''1''' || style="color:red;"| –6
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 99,852 || 3.72 || style="color:red;"| –0.15
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 49,772 || 1.86 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 41,371 || 1.54 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Centrists of Catalonia}}"|
+| align="left"| [[Centrists of Catalonia]] (CC–UCD)
+| 40,222 || 1.50 || style="color:red;"| –15.39
+| 0 || style="color:red;"| –6
+|-
+| style="color:inherit;background:{{party color|Left Nationalists}}"|
+| align="left"| [[Left Nationalists]] (NE)
+| 24,382 || 0.91 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 15,462 || 0.58 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>2</sup>
+| 8,724 || 0.33 || style="color:red;"| –0.57
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Andalusian Party}}"|
+| align="left"| [[Andalusian Party|Socialist Party of Andalusia–Andalusian Party]] (PSA–PA)
+| 6,687 || 0.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Communist Front of Catalonia]] (FCC)<sup>3</sup>
+| 3,937 || 0.15 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers' Party of Catalonia}}"|
+| align="left"| [[Communist Workers Party of Catalonia|Communist Workers' Party of Catalonia]] (PCOC)
+| 2,699 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Solidarity}}"|
+| align="left"| [[Spanish Solidarity]] (SE)
+| 2,391 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))
+| 2,011 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Conservatives of Catalonia}}"|
+| align="left"| [[Conservatives of Catalonia]] (CiC)
+| 1,889 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 1,689 || 0.06 || style="color:red;"| –0.22
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist League–Internationalist Socialist Workers' Coalition]] (LC (COSI))
+| 0 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Socialist Party]] (PS)<sup>4</sup>
+| 0 || 0.00 || style="color:red;"| –1.30
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 10,818 || 0.40 || style="color:red;"| –0.02
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,682,414 || bgcolor="#E9E9E9" colspan="2"|
+| 33 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,682,414 || 98.75 || style="color:green;"| +0.58
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 33,875 || 1.25 || style="color:red;"| –0.58
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,716,289 || 81.53 || style="color:green;"| +14.11
+|-
+| align="left" colspan="2"| Abstentions
+| 615,322 || 18.47 || style="color:red;"| –14.11
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,331,611 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Alliance–People's Democratic Party]] results are compared to [[Democratic Coalition (Spain)|Democratic Coalition]] totals in the 1979 election.
+| <sup>2</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.
+| <sup>3</sup> Communist Front of Catalonia results are compared to [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] totals in the 1979 election.
+| <sup>4</sup> [[Socialist Action Party (Spain)|Socialist Party]] results are compared to Spanish Socialist Workers' Party (historical) totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)<sup>1</sup>
+| 694,847 || 30.28 || style="color:red;"| –2.02
+| '''12''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unified Socialist Party of Catalonia}}"|
+| align="left"| [[Unified Socialist Party of Catalonia]] (PSUC–PCE)
+| 436,908 || 19.04 || style="color:red;"| –0.82
+| '''7''' || ±0
+|-
+| style="color:inherit;background:{{party color|Centrists of Catalonia}}"|
+| align="left"| [[Centrists of Catalonia]] (CC–UCD)<sup>2</sup>
+| 387,543 || 16.89 || style="color:green;"| +1.83
+| '''6''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Convergence and Union}}"|
+| align="left"| [[Convergence and Union]] (CiU)<sup>3</sup>
+| 362,427 || 15.80 || style="color:red;"| –5.04
+| '''6''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]]–[[National Front of Catalonia]] (ERC–FNC)<sup>4</sup>
+| 88,770 || 3.87 || style="color:red;"| –0.90
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Coalition (Spain)}}"|
+| align="left"| [[Democratic Coalition (Spain)|Democratic Coalition]] (CD)<sup>5</sup>
+| 84,195 || 3.67 || style="color:green;"| +0.49
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Left Bloc for National Liberation}}"|
+| align="left"| [[Left Bloc for National Liberation]] (BEAN)
+| 41,430 || 1.81 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Labour of Catalonia}}"|
+| align="left"| [[Party of Labour of Catalonia]] (PTC–PTE)
+| 36,001 || 1.57 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Spanish Socialist Workers' Party (historical)]] (PSOEh)<sup>6</sup>
+| 29,868 || 1.30 || style="color:green;"| +0.93
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)<sup>7</sup>
+| 20,743 || 0.90 || style="color:green;"| +0.52
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 15,019 || 0.65 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)<sup>8</sup>
+| 11,122 || 0.48 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]]–[[Organization of Communist Left]] (MC–OIC)<sup>9</sup>
+| 10,714 || 0.47 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Communist Party (Spain)}}"|
+| align="left"| [[Workers' Communist Party (Spain)|Workers' Communist Party]] (PCT)
+| 10,022 || 0.44 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Organization of Spain (Red Flag)}}"|
+| align="left"| [[Communist Organization of Spain (Red Flag)]] (OCE–BR)
+| 8,120 || 0.35 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 6,515 || 0.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Syndicalist Party}}"|
+| align="left"| [[Syndicalist Party]] (PSIN)
+| 5,932 || 0.26 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)<sup>10</sup>
+| 5,775 || 0.25 || style="color:red;"| –0.32
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Estat Català}}"|
+| align="left"| [[Estat Català|Catalan State]] (EC)
+| 5,767 || 0.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Christian Democracy of Catalonia}}"|
+| align="left"| Social Christian Democracy of Catalonia (DSCC)
+| 4,976 || 0.22 || style="color:red;"| –0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 3,908 || 0.17 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Party (Spain, 1976)}}"|
+| align="left"| [[Liberal Party (Spain, 1976)|Liberal Party of Catalonia]] (PLC)
+| 3,267 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 2,554 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Euskadiko Ezkerra}}"|
+| align="left"| [[Euskadiko Ezkerra|Basque Country Left]] (EE)
+| 2,550 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Pro-Austerity Policy Political Party (PIPPA)
+| 2,409 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union for the Freedom of Speech (ULE)
+| 1,838 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Proverist Party}}"|
+| align="left"| Proverist Party (PPr)
+| 1,622 || 0.07 || style="color:red;"| –0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist League]] (LC)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falangist Mountain Unity}}"|
+| align="left"| [[Falangist Mountain Unity|Spanish Phalanx–Falangist Unity]] (FE–UF)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 9,714 || 0.42 || style="color:green;"| +0.24
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,294,556 || bgcolor="#E9E9E9" colspan="2"|
+| 33 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,294,556 || 98.17 || style="color:red;"| –0.59
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 42,753 || 1.83 || style="color:green;"| +0.59
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,337,309 || 67.42 || style="color:red;"| –12.21
+|-
+| align="left" colspan="2"| Abstentions
+| 1,129,224 || 32.58 || style="color:green;"| +12.21
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,466,533 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Socialists' Party of Catalonia]] results are compared to the combined totals of [[Socialists of Catalonia]] and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Centrists of Catalonia]] results are compared to [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] totals in the 1977 election.
+| <sup>3</sup> [[Convergence and Union]] results are compared to the combined totals of [[Democratic Pact for Catalonia]] and [[Union of the Centre and Christian Democracy of Catalonia]] in the 1977 election.
+| <sup>4</sup> [[Republican Left of Catalonia]]–[[National Front of Catalonia]] results are compared to [[Left of Catalonia–Democratic Electoral Front]] totals in the 1977 election.
+| <sup>5</sup> [[Democratic Coalition (Spain)|Democratic Coalition]] results are compared to [[Catalan Coexistence]]–[[People's Alliance (Spain)|People's Alliance]] totals in the 1977 election.
+| <sup>6</sup> [[Socialist Action Party (Spain)|Spanish Socialist Workers' Party (historical)]] results are compared to [[Democratic Socialist Alliance (Spain)|Democratic Socialist Alliance]] totals in the 1977 election.
+| <sup>7</sup> [[National Union (Spain)|National Union]] results are compared to [[National Alliance July 18]] totals in the 1977 election.
+| <sup>8</sup> [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] results are compared to Workers' Electoral Group totals in the 1977 election.
+| <sup>9</sup> [[Communist Movement]]–[[Organization of Communist Left]] results are compared to Popular Unity for Socialism Candidacy totals in the 1977 election.
+| <sup>10</sup> [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] results are compared to [[Front for Workers' Unity]] totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in Barcelona
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists of Catalonia}}"|
+| align="left"| [[Socialists of Catalonia]] ([[Socialist Party of Catalonia–Congress|PSC]]–[[Catalan Federation of the PSOE|PSOE]])
+| 721,880 || 30.55 || ''[[n/a]]''
+| '''11''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Unified Socialist Party of Catalonia}}"|
+| align="left"| [[Unified Socialist Party of Catalonia]] (PSUC–PCE)
+| 469,361 || 19.86 || ''n/a''
+| '''7''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Pact for Catalonia}}"|
+| align="left"| [[Democratic Pact for Catalonia]] (PDC)
+| 364,798 || 15.44 || ''n/a''
+| '''6''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 355,857 || 15.06 || ''n/a''
+| '''5''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Union of the Centre and Christian Democracy of Catalonia}}"|
+| align="left"| [[Union of the Centre and Christian Democracy of Catalonia]] (UCiDCC)
+| 127,679 || 5.40 || ''n/a''
+| '''2''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Left of Catalonia–Democratic Electoral Front}}"|
+| align="left"| [[Left of Catalonia–Democratic Electoral Front]] (EC–FED)
+| 112,794 || 4.77 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Catalan Coexistence}}"|
+| align="left"| [[Catalan Coexistence]]–[[People's Alliance (Spain)|People's Alliance]] (CC–AP)
+| 75,097 || 3.18 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 41,356 || 1.75 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Front for Workers' Unity}}"|
+| align="left"| [[Front for Workers' Unity]] (FUT)
+| 13,559 || 0.57 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Popular Unity for Socialism Candidacy}}"|
+| align="left"| Popular Unity for Socialism Candidacy (CUPS)
+| 12,040 || 0.51 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Electoral Group]] (AET)
+| 10,017 || 0.42 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|League of Catalonia–Catalan Liberal Party}}"|
+| align="left"| [[League of Catalonia–Catalan Liberal Party]] (LC–PLC)
+| 9,203 || 0.39 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Social Christian Democracy of Catalonia}}"|
+| align="left"| Social Christian Democracy of Catalonia (DSCC)
+| 9,157 || 0.39 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|National Alliance July 18}}"|
+| align="left"| [[National Alliance July 18]] (AN18)
+| 8,895 || 0.38 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Socialist Alliance (Spain)}}"|
+| align="left"| [[Democratic Socialist Alliance (Spain)|Democratic Socialist Alliance]] (ASDCI)
+| 8,738 || 0.37 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Social Reform}}"|
+| align="left"| [[Spanish Social Reform|Catalan Social Reform]] (RSC)
+| 7,900 || 0.33 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 6,395 || 0.27 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Proverist Party}}"|
+| align="left"| Proverist Party (PPr)
+| 4,112 || 0.17 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,279 || 0.18 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,363,117 || bgcolor="#E9E9E9" colspan="2"|
+| 33 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,363,117 || 98.76 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 29,657 || 1.24 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,392,774 || 79.63 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 612,214 || 20.37 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,004,988 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Congress of Deputies constituencies in Spain}}
+
+{{Coord|41|27|N|2|5|E|dim:100000|display=title}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Politics of the Province of Barcelona]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]

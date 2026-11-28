@@ -1,0 +1,2702 @@
+{{Short description|Electoral constituency in Spain}}
+{{About||the [[Corts Valencianes]] constituency|Valencia (Corts Valencianes constituency)|the [[Senate of Spain|Senate]] constituency|Valencia (Senate constituency)}}
+{{Infobox constituency
+| name           = Valencia
+| type           = [[Congress of Deputies]]<br/>Electoral
+| image          = SpanishCongressDistricts(Valencia).png
+| image_size     = 400px
+| caption        = Location of Valencia within [[Spain]]
+| district_label = [[Provinces of Spain|Province]]
+| district       = [[Province of Valencia|Valencia]]
+| region_label   = [[Autonomous communities of Spain|Autonomous community]]
+| region         = [[Valencian Community]]
+| population     = {{increase|size=10px}} 2,709,433 (2024)<ref>{{cite web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-25973 |title=Real Decreto 1210/2024, de 28 de noviembre, por el que se declaran oficiales las cifras de población resultantes de la revisión del Padrón municipal referidas al 1 de enero de 2024 |language=es |website=[[Boletín Oficial del Estado]] |access-date=23 December 2024}}</ref>
+| electorate     = {{increase|size=10px}} 1,999,340 (2023)
+| towns          = [[Valencia]], [[Torrent, Valencia|Torrent]], [[Gandía]], [[Paterna]], [[Sagunto]]
+| year           = [[1977 Spanish general election|1977]]
+| seats          = 15 (1977–1986)<br/>16 (1986–2015)<br/>15 (2015–2016)<br/>16 (2016–2019)<br/>15 (2019–2023)<br/>16 (2023–present)
+| members        = {{unbulleted list
+ | {{Color box|{{party color|People's Party (Spain)}}|border=darkgray}} [[People's Party (Spain)|PP]] (6)
+ | {{Color box|{{party color|Spanish Socialist Workers' Party}}|border=darkgray}} [[Spanish Socialist Workers' Party|PSOE]] (5)
+ | {{Color box|{{party color|Sumem per Guanyar}}|border=darkgray}} [[Sumem per Guanyar|SPG]] (3)
+ | {{Color box|{{party color|Vox (political party)}}|border=darkgray}} [[Vox (political party)|Vox]] (2)
+}}
+}}
+'''Valencia''' ({{langx|ca-valencia|València}}) is one of the 52 constituencies represented in the [[Congress of Deputies]], the lower chamber of the Spanish parliament, the {{lang|es|[[Cortes Generales]]|italic=no}}. The constituency (whose boundaries correspond to those of the [[Province of Valencia|homonymous province]]) currently elects 16 [[Deputy (legislator)|deputies]]. The [[electoral system]] uses the [[D'Hondt method]] and [[Closed list|closed-list]] [[proportional voting]], with a minimum threshold of three percent.
+
+==Electoral system==
+The constituency was created as per the [[Political Reform Law]] and was first contested in the [[1977 Spanish general election|1977 general election]]. The Law provided for the [[provinces of Spain]] to be established as multi-member districts in the [[Congress of Deputies]],<ref name="PRL">{{harvp|Law 1/1977|1977|loc=trans. prov. 1}}.</ref> with this regulation being maintained under the [[Spanish Constitution of 1978]].<ref name="Cons">{{harvp|Constitution|1978|loc=art. 68}}.</ref> Additionally, the Constitution requires for any modification of the provincial limits to be approved under an [[Organic Law (Spain)|organic law]], needing an [[absolute majority]] in the [[Cortes Generales]].<ref>{{harvp|Constitution|1978|loc=art. 141}}.</ref>
+
+Voting is based on [[universal suffrage]], comprising all [[Spanish national]]s over 18 years of age with full [[political rights]], provided that they have not been [[Disfranchisement|deprived of the right to vote]] by a final [[Sentence (law)|sentence]].<ref>{{harvp|LOREG|1985|loc=arts. 2–3}}.</ref> The only exception was in 1977, when this was limited to nationals ''over 21 years of age'' and in full enjoyment of their political ''and'' civil rights.<ref>{{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=art. 2}}.</ref>{{sfn|Carreras de Odriozola|Tafunell Sambola|2005|p=1077}} Amendments in 2011 required [[Non-resident citizen voting|non-resident citizens]] to [[Voter registration|apply for voting]], a system known as "begged" voting ({{langx|es|Voto rogado}}).<ref>{{harvp|LOREG|1985|loc=art. 75}}.</ref><ref>{{cite web |last=Reig Pellicer |first=Naiara |date=16 December 2015 |url=http://www.cafebabel.co.uk/politics/article/spanish-elections-begging-for-the-right-to-vote.html |title=Spanish elections: Begging for the right to vote |website=cafebabel.co.uk |access-date=17 July 2017 |archive-date=31 August 2021 |archive-url=https://web.archive.org/web/20210831202218/https://cafebabel.com/en/article/spanish-elections-begging-for-the-right-to-vote-5ae00a98f723b35a145e6867/ |url-status=usurped}}</ref> which was abolished in 2022.<ref>{{cite news |last=Araque Conde |first=Pilar |date=8 June 2022 |title=El Congreso acaba con el voto rogado: diez años de trabas burocráticas para los residentes en el extranjero |url=https://www.publico.es/politica/congreso-acaba-voto-rogado-diez-anos-trabas-burocraticas-residentes-extranjero.html |language=es |newspaper=[[Público (Spain)|Público]] |location=Madrid |access-date=31 July 2022}}</ref> Further, amendments in 2018 granted the [[right to vote]] to those [[Capacity (law)|legally incapacitated]].<ref>{{cite news |last=Marcos |first=José |date=18 October 2018 |url=https://elpais.com/politica/2018/10/17/actualidad/1539804297_438797.html |title=El Congreso reconoce el derecho a votar de 100.000 discapacitados intelectuales |language=es |newspaper=[[El País]] |location=Madrid |access-date=13 March 2026}}</ref> The Congress of Deputies has a minimum of 300 and a maximum of 400 seats, with electoral provisions fixing its size at 350. Of these, 348 are elected in 50 [[Multi-member district|multi-member constituencies]] corresponding to the [[provinces of Spain]]—each of which is assigned an initial minimum of two seats and the remaining 248 distributed in proportion to population—using the [[D'Hondt method]] and [[closed-list]] [[proportional voting]], with a three percent-[[Electoral threshold|threshold]] of valid votes (including [[blank ballot]]s) in each constituency. The remaining two seats are allocated to [[Ceuta]] and [[Melilla]] as [[single-member district]]s elected by [[plurality voting]].<ref>{{harvp|Constitution|1978|loc=art. 68}}; {{harvp|Law 1/1977|1977|loc=art. 2 & trans. prov. 1}}; {{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 19–20}}; {{harvp|LOREG|1985|loc=arts. 162–164}}.</ref> The use of this electoral method may result in a higher [[Electoral threshold#Natural threshold|effective threshold]] depending on [[district magnitude]] and vote distribution.<ref>{{cite web |last=Gallagher |first=Michael |date=30 July 2012 |url=http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |title=Effective threshold in electoral systems |publisher=[[Trinity College Dublin]] |location=Dublin |archive-url=https://web.archive.org/web/20170730092518/http://www.tcd.ie/Political_Science/staff/michael_gallagher/ElSystems/Docts/effthresh.php |access-date=22 July 2017 |archive-date=30 July 2017}}</ref> The law does not provide for [[by-election]]s to fill [[Casual vacancy|vacant seats]]; instead, any vacancies arising after the proclamation of candidates and during the legislative term are filled by the next candidates on the [[Electoral list|party lists]] or, when required, by designated [[Substitute (elections)|substitutes]].<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 20 & 29–30}}; {{harvp|LOREG|1985|loc=arts. 46, 48 & 164}}.</ref>
+
+The electoral law allows for [[Political party|parties]] and [[Political alliance|federations]] registered in the [[Ministry of the Interior (Spain)|interior ministry]], [[Electoral alliance|alliances]] and [[Grouping of electors (Spain)|groupings of electors]] to present [[Electoral list|lists of candidates]]. Parties and federations intending to form an alliance are required to inform the relevant electoral commission within 10 days of the election call—15 before 1985—whereas groupings of electors need to secure the signature of at least one percent of the electorate in the constituencies for which they seek election—one permille of the electorate, with a compulsory minimum of 500 signatures, until 1985—disallowing electors from signing for more than one list. Also since 2011, parties, federations or alliances that have not obtained a mandate in either chamber of the {{lang|es|Cortes|italic=no}} at the preceding election are required to secure the signature of at least 0.1 percent of electors in the aforementioned constituencies.<ref>{{harvp|Royal Decree-Law 20/1977|1977|loc=arts. 30–31 & 34}}; {{harvp|LOREG|1985|loc=arts. 44 & 169}}.</ref> Amendments in 2007 required a balanced composition of men and women in the electoral lists, so that candidates of either sex made up at least 40 percent of the total composition; further amendments in 2024 required the use of a [[zipper system]].<ref>{{harvp|LOREG|1985|loc=art. 44 bis}}.</ref>
+
+==Deputies==
+{| class="wikitable" style="font-size:95%;"
+|- bgcolor="#CCCCCC"
+! colspan="3"| [[Deputy (legislator)|Deputies]] 1977–present
+|-
+| colspan="3"| {{hidden begin|title=''Key to parties''|contentstyle=font-size:95%; border:solid 1px silver; padding:8px; background:white;}}
+{{colbegin|colwidth=7.5em}}
+{{legend|{{party color|Communist Party of Spain}}|[[Communist Party of Spain|PCE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|United Left (Spain)}}|[[United Left (Spain)|IU]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Unidas Podemos}}|[[Unidas Podemos|U.Podemos]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|A la valenciana}}|[[A la valenciana|ALV]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|És el moment}}|[[És el moment|EEM]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Sumem per Guanyar}}|[[Sumem per Guanyar|SPG]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Més Compromís}}|[[Més Compromís|M.Compromís]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Coalició Compromís}}|[[Coalició Compromís|Compromís]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Socialist Party (Spain)}}|[[People's Socialist Party (Spain)|PSP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Spanish Socialist Workers' Party}}|[[Spanish Socialist Workers' Party|PSOE]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union, Progress and Democracy}}|[[Union, Progress and Democracy|UPyD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Democratic and Social Centre (Spain)}}|[[Democratic and Social Centre (Spain)|CDS]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Citizens (Spanish political party)}}|[[Citizens (Spanish political party)|Cs]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Union of the Democratic Centre (Spain)}}|[[Union of the Democratic Centre (Spain)|UCD]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Valencian Union}}|[[Valencian Union|UV]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Party (Spain)}}|[[People's Party (Spain)|PP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Coalition (Spain)}}|[[People's Coalition (Spain)|CP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|People's Alliance (Spain)}}|[[People's Alliance (Spain)|AP]]|border=1px solid #AAAAAA}}
+{{legend|{{party color|Vox (political party)}}|[[Vox (political party)|Vox]]|border=1px solid #AAAAAA}}
+{{colend}}
+{{hidden end}}
+|- bgcolor="#CCCCCC"
+! Legislature
+! Election
+! Distribution
+|-
+| Constituent
+| [[#1977|1977]]
+|
+{| style="width:18.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Communist Party of Spain}}; width:6.67%; color:white;"| 1
+| style="background:{{party color|People's Socialist Party (Spain)}}; width:6.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:46.67%; color:white;"| 7
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:33.33%; color:white;"| 5
+| style="background:{{party color|People's Alliance (Spain)}}; width:6.67%; color:white;"| 1
+|}
+|-
+| [[1st Congress of Deputies|1st]]
+| [[#1979|1979]]
+|
+{| style="width:18.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Communist Party of Spain}}; width:13.33%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:46.67%; color:white;"| 7
+| style="background:{{party color|Union of the Democratic Centre (Spain)}}; width:40.00%; color:white;"| 6
+|}
+|-
+| [[2nd Congress of Deputies|2nd]]
+| [[#1982|1982]]
+|
+{| style="width:18.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:66.67%; color:white;"| 10
+| style="background:{{party color|People's Alliance (Spain)}}; width:33.33%; color:white;"| 5
+|}
+|-
+| 3rd
+| [[#1986|1986]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:56.25%; color:white;"| 9
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Valencian Union}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|People's Coalition (Spain)}}; width:31.25%; color:white;"| 5
+|}
+|-
+| 4th
+| [[#1989|1989]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:50.00%; color:white;"| 8
+| style="background:{{party color|Democratic and Social Centre (Spain)}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Valencian Union}}; width:12.50%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:25.00%; color:white;"| 4
+|}
+|-
+| 5th
+| [[#1993|1993]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:12.50%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 6
+| style="background:{{party color|Valencian Union}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:43.75%; color:white;"| 7
+|}
+|-
+| 6th
+| [[#1996|1996]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:12.50%; color:white;"| 2
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 6
+| style="background:{{party color|Valencian Union}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:43.75%; color:white;"| 7
+|}
+|-
+| 7th
+| [[#2000|2000]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:37.50%; color:white;"| 6
+| style="background:{{party color|People's Party (Spain)}}; width:56.25%; color:white;"| 9
+|}
+|-
+| [[8th Congress of Deputies|8th]]
+| [[#2004|2004]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:43.75%; color:white;"| 7
+| style="background:{{party color|People's Party (Spain)}}; width:50.00%; color:white;"| 8
+|}
+|-
+| [[9th Congress of Deputies|9th]]
+| [[#2008|2008]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:43.75%; color:white;"| 7
+| style="background:{{party color|People's Party (Spain)}}; width:56.25%; color:white;"| 9
+|}
+|-
+| 10th
+| [[#2011|2011]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|United Left (Spain)}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Coalició Compromís}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:25.00%; color:white;"| 4
+| style="background:{{party color|Union, Progress and Democracy}}; width:6.25%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:56.25%; color:white;"| 9
+|}
+|-
+| 11th
+| [[#2015|2015]]
+|
+{| style="width:18.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|És el moment}}; width:33.33%; color:white;"| 5
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:20.00%; color:white;"| 3
+| style="background:{{party color|Citizens (Spanish political party)}}; width:13.33%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:33.33%; color:white;"| 5
+|}
+|-
+| [[12th Congress of Deputies|12th]]
+| [[#2016|2016]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|A la valenciana}}; width:31.25%; color:white;"| 5
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:18.75%; color:white;"| 3
+| style="background:{{party color|Citizens (Spanish political party)}}; width:12.50%; color:white;"| 2
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 6
+|}
+|-
+| [[13th Congress of Deputies|13th]]
+| [[#April 2019|2019 (Apr)]]
+|
+{| style="width:18.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:13.33%; color:white;"| 2
+| style="background:{{party color|Coalició Compromís}}; width:6.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:26.67%; color:white;"| 4
+| style="background:{{party color|Citizens (Spanish political party)}}; width:20.00%; color:white;"| 3
+| style="background:{{party color|People's Party (Spain)}}; width:20.00%; color:white;"| 3
+| style="background:{{party color|Vox (political party)}}; width:13.33%; color:white;"| 2
+|}
+|-
+| [[14th Congress of Deputies|14th]]
+| [[#November 2019|2019 (Nov)]]
+|
+{| style="width:18.75em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Unidas Podemos}}; width:13.33%; color:white;"| 2
+| style="background:{{party color|Més Compromís}}; width:6.67%; color:white;"| 1
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:26.67%; color:white;"| 4
+| style="background:{{party color|Citizens (Spanish political party)}}; width:6.67%; color:white;"| 1
+| style="background:{{party color|People's Party (Spain)}}; width:26.67%; color:white;"| 4
+| style="background:{{party color|Vox (political party)}}; width:20.00%; color:white;"| 3
+|}
+|-
+| [[15th Congress of Deputies|15th]]
+| [[#2023|2023]]
+|
+{| style="width:20em; font-size:90%; text-align:center; font-family:Courier New;"
+|- style="font-weight:bold"
+| style="background:{{party color|Sumem per Guanyar}}; width:18.75%; color:white;"| 3
+| style="background:{{party color|Spanish Socialist Workers' Party}}; width:31.25%; color:white;"| 5
+| style="background:{{party color|People's Party (Spain)}}; width:37.50%; color:white;"| 6
+| style="background:{{party color|Vox (political party)}}; width:12.50%; color:white;"| 2
+|}
+|}
+
+==General elections==
+===2026===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 November 2026 [[Congress of Deputies]] [[2026 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Valencian Front}}"|
+| align="left"| [[Valencian Front|Commitment: Valencian Front]] ([[Coalició Compromís|Compromís]]–[[United Left of the Valencian Country|EUPV]]–[[Podemos (Spanish political party)|Podem]]–[[Republican Left of the Valencian Country|ERPV]])<sup>1</sup>
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (M+J)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+|  ||  || 
+|  || 
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Se Acabó La Fiesta}}"|
+| align="left"| [[Se Acabó La Fiesta|The Party is Over]] (SALF)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|United Valencia}}"|
+| align="left"| United Valencia (VLC)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:{{party color|Rebirth}}"|
+| align="left"| Rebirth (RRB)
+|  ||  || ''New''
+|  || 
+|-
+| style="color:inherit;background:white"|
+| align="left"| Valencian Agenda (Agenda Valenciana)
+|  ||  || ''New''
+|  || 
+|-
+| align="left" colspan="2"| Blank ballots
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+|  || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+|  ||  || 
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+|  ||  || 
+|-
+| align="left" colspan="2"| Abstentions
+|  ||  || 
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 2,067,797 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Valencian Front|Commitment: Valencian Front]] results are compared to the combined totals of [[Sumem per Guanyar|We Unite to Win]] and [[Zero Cuts]] in the 2023 election.}}}}
+|}
+
+===2023===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 23 July 2023 [[Congress of Deputies]] [[2023 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 483,469 || 33.64 || style="color:green;"| +11.56
+| '''6''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 461,353 || 32.10 || style="color:green;"| +5.06
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Sumem per Guanyar}}"|
+| align="left"| [[Sumem per Guanyar|Commitment–Unite: We Unite to Win]] (Sumar–Compromís)<sup>1</sup>
+| 242,839 || 16.90 || style="color:red;"| –5.71
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 218,657 || 15.21 || style="color:red;"| –2.48
+| '''2''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 10,334 || 0.72 || style="color:red;"| –0.39
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 2,919 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,778 || 0.12 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 1,773 || 0.12 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Welfare State}}"|
+| align="left"| Valencian Welfare State (EVB)
+| 1,442 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caminando Juntos}}"|
+| align="left"| [[Caminando Juntos|Walking Together]] (CJ)
+| 1,056 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 731 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''[[n/a]]'' || ''n/a'' || style="color:red;"| –7.68
+| 0 || style="color:red;"| –1
+|-
+| align="left" colspan="2"| Blank ballots
+| 10,810 || 0.75 || style="color:red;"| –0.03
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,437,161 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,437,161 || 99.03 || style="color:red;"| –0.10
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 14,026 || 0.97 || style="color:green;"| +0.10
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,451,187 || 72.58 || style="color:green;"| +1.40
+|-
+| align="left" colspan="2"| Abstentions
+| 548,153 || 27.42 || style="color:red;"| –1.40
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,999,340 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=24 December 2024}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumem per Guanyar|Commitment–Unite: We Unite to Win]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Més Compromís|More Commitment]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===November 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 10 November 2019 [[Congress of Deputies]] [[November 2019 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 375,879 || 27.04 || style="color:red;"| –0.06
+| '''4''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 306,929 || 22.08 || style="color:green;"| +4.51
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 245,890 || 17.69 || style="color:green;"| +6.01
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of the Valencian Country|EUPV]])
+| 191,812 || 13.80 || style="color:red;"| –0.72
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Més Compromís}}"|
+| align="left"| [[Més Compromís|More Commitment]] (Més Compromís)<sup>1</sup>
+| 122,535 || 8.81 || style="color:green;"| +0.15
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 106,820 || 7.68 || style="color:red;"| –9.78
+| '''1''' || style="color:red;"| –2
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 15,395 || 1.11 || style="color:red;"| –0.33
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of the Valencian Country}}"|
+| align="left"| [[Republican Left of the Valencian Country]] (ERPV)
+| 3,086 || 0.22 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Eco-pacifist Greens}}"|
+| align="left"| [[The Eco-pacifist Greens]]–Forward (Avant/Adelante–LVEP)
+| 2,674 || 0.19 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|We Are Valencian}}"|
+| align="left"| We Are Valencian in Movement (UiG–Som–CUIDES)
+| 2,339 || 0.17 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 1,540 || 0.11 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,142 || 0.08 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United for the Future (Spain)}}"|
+| align="left"| United–Acting for Democracy (Unidos SI–ACPS–DEf)
+| 1,067 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,009 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Contigo Somos Democracia}}"|
+| align="left"| With You, We Are Democracy (Contigo)
+| 875 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|AUna Comunitat Valenciana}}"|
+| align="left"| At Once Valencian Community (aUna CV)
+| 468 || 0.03 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 10,798 || 0.78 || style="color:green;"| +0.15
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,390,258 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,390,258 || 99.13 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 12,147 || 0.87 || style="color:red;"| –0.17
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,402,405 || 71.18 || style="color:red;"| –3.74
+|-
+| align="left" colspan="2"| Abstentions
+| 567,791 || 28.82 || style="color:green;"| +3.74
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,970,196 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Més Compromís|More Commitment]] results are compared to [[Coalició Compromís|Commitment]]: [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[Greens Equo of the Valencian Country|Greens Equo]] totals in the April 2019 election.}}}}
+|}
+
+===April 2019===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 April 2019 [[Congress of Deputies]] [[April 2019 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 394,703 || 27.10 || style="color:green;"| +6.97
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 255,868 || 17.57 || style="color:red;"| –16.45
+| '''3''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| 254,360 || 17.46 || style="color:green;"| +2.98
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Unidas Podemos}}"|
+| align="left"| [[Unidas Podemos|United We Can]] ([[Podemos (Spanish political party)|Podemos]]–[[United Left of the Valencian Country|EUPV]])<sup>1</sup>
+| 211,527 || 14.52 || style="color:red;"| –13.25
+| '''2''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 170,070 || 11.68 || style="color:green;"| +11.44
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Coalició Compromís}}"|
+| align="left"| [[Coalició Compromís|Commitment]]: [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[Greens Equo of the Valencian Country|Greens Equo]] (Compromís 2019)
+| 126,078 || 8.66 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 20,923 || 1.44 || style="color:green;"| +0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|We Are Valencian}}"|
+| align="left"| We Are Valencian in Movement (UiG–Som–CUIDES)
+| 4,473 || 0.31 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Avant}}"|
+| align="left"| Forward–[[The Eco-pacifist Greens|The Greens]] (Avant/Adelante–LV)
+| 3,563 || 0.24 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of the Valencian Country}}"|
+| align="left"| [[Republican Left of the Valencian Country]] (ERPV)
+| 2,156 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 2,108 || 0.14 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,542 || 0.11 || ±0.00
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 9,156 || 0.63 || style="color:green;"| +0.03
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,456,527 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,456,527 || 98.96 || style="color:red;"| –0.18
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,298 || 1.04 || style="color:green;"| +0.18
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,471,825 || 74.92 || style="color:green;"| +1.34
+|-
+| align="left" colspan="2"| Abstentions
+| 492,731 || 25.08 || style="color:red;"| –1.34
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,964,556 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Unidas Podemos|United We Can]] results are compared to [[A la valenciana|The Valencian Way]] totals in the 2016 election.}}}}
+|}
+
+===2016===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the 2015 Spanish general election#Valencian Community|←]] Summary of the 26 June 2016 [[Congress of Deputies]] [[2016 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 482,855 || 34.02 || style="color:green;"| +3.83
+| '''6''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|A la valenciana}}"|
+| align="left"| [[A la valenciana|The Valencian Way]] ([[Podemos (Spanish political party)|Podemos]]–[[Coalició Compromís|Compromís]]–[[United Left of the Valencian Country|EUPV]])<sup>1</sup>
+| 394,227 || 27.77 || style="color:red;"| –4.02
+| '''5''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 285,732 || 20.13 || style="color:green;"| +1.29
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 205,489 || 14.48 || style="color:red;"| –0.65
+| '''2''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 18,994 || 1.34 || style="color:green;"| +0.35
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|We Are Valencian}}"|
+| align="left"| We Are Valencian (SOMVAL)
+| 5,678 || 0.40 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens of Democratic Centre}}"|
+| align="left"| [[Citizens of Democratic Centre]] (CCD)
+| 4,561 || 0.32 || style="color:red;"| –0.17
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 3,381 || 0.24 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 2,962 || 0.21 || style="color:red;"| –0.47
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 2,944 || 0.21 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,566 || 0.11 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 1,465 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Libertarian Party (Spain)}}"|
+| align="left"| Libertarian Party (P–LIB)
+| 589 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Political Renovation (Spain)}}"|
+| align="left"| Political Renovation (RePo)
+| 570 || 0.04 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,508 || 0.60 || ±0.00
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,419,521 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,419,521 || 99.14 || style="color:red;"| –0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 12,322 || 0.86 || style="color:green;"| +0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,431,843 || 73.58 || style="color:red;"| –2.37
+|-
+| align="left" colspan="2"| Abstentions
+| 514,203 || 26.42 || style="color:green;"| +2.37
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,946,046 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[A la valenciana|The Valencian Way]] results are compared to the combined totals of [[És el moment|It is Time]] and [[United Left of the Valencian Country]]–[[Popular Unity (Spain)|Popular Unity in Common]] in the 2015 election.}}}}
+|}
+
+===2015===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 December 2015 [[Congress of Deputies]] [[2015 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 442,578 || 30.19 || style="color:red;"| –22.05
+| '''5''' || style="color:red;"| –4
+|-
+| style="color:inherit;background:{{party color|És el moment}}"|
+| align="left"| [[És el moment|It is Time]] ([[Podemos (Spanish political party)|Podemos]]–[[Coalició Compromís|Compromís]])<sup>1</sup>
+| 397,207 || 27.09 || style="color:green;"| +21.06
+| '''5''' || style="color:green;"| +4
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 276,188 || 18.84 || style="color:red;"| –7.19
+| '''3''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 221,896 || 15.13 || ''New''
+| '''2''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|United Left of the Valencian Country}}"|
+| align="left"| [[United Left of the Valencian Country]]–[[Popular Unity (Spain)|Popular Unity in Common]] (EUPV–UPeC)
+| 68,961 || 4.70 || style="color:red;"| –2.07
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 14,494 || 0.99 || style="color:green;"| +0.54
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 9,990 || 0.68 || style="color:red;"| –5.25
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Citizens of Democratic Centre}}"|
+| align="left"| [[Citizens of Democratic Centre]] (CCD)
+| 7,111 || 0.49 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|We Are Valencian}}"|
+| align="left"| We Are Valencian (SOMVAL)
+| 5,232 || 0.36 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 4,135 || 0.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]]–[[The Greens–Green Group|Green Group]] (Recortes Cero–GV)
+| 2,761 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 2,091 || 0.14 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Country Now}}"|
+| align="left"| [[Republican Left of the Valencian Country|Valencian Country Now]] (Ara PV)<sup>2</sup>
+| 1,482 || 0.10 || style="color:red;"| –0.16
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|En Positiu}}"|
+| align="left"| In Positive (En Positiu)
+| 1,276 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Avant}}"|
+| align="left"| Forward Valencians (Avant)
+| 1,003 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Feminist Initiative (Spain)}}"|
+| align="left"| Feminist Initiative (IFem)
+| 1,002 || 0.07 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,747 || 0.60 || style="color:red;"| –0.42
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,466,154 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,466,154 || 99.20 || style="color:green;"| +0.29
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 11,888 || 0.80 || style="color:red;"| –0.29
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,478,042 || 75.95 || style="color:green;"| +1.04
+|-
+| align="left" colspan="2"| Abstentions
+| 468,102 || 24.05 || style="color:red;"| –1.04
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,946,144 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[És el moment|It is Time]] results are compared to [[Coalició Compromís|Commitment Coalition]]–[[Equo]] totals in the 2011 election.
+| <sup>2</sup> Valencian Country Now results are compared to [[Republican Left of the Valencian Country]] totals in the 2011 election.}}}}
+|}
+
+===2011===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 20 November 2011 [[Congress of Deputies]] [[2011 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 743,604 || 52.24 || style="color:green;"| +0.62
+| '''9''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 370,499 || 26.03 || style="color:red;"| –14.17
+| '''4''' || style="color:red;"| –3
+|-
+| style="color:inherit;background:{{party color|Plural Left (Spain, 2011)}}"|
+| align="left"| [[United Left of the Valencian Country]]–[[The Greens of the Valencian Country|The Greens]]: [[Plural Left (Spain, 2011)|Plural Left]] (EUPV–EV)
+| 96,417 || 6.77 || style="color:green;"| +3.64
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Coalició Compromís}}"|
+| align="left"| [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[The Greens–Ecologist Left of the Valencian Country|Greens]]–[[Equo]]: [[Coalició Compromís|Commitment Coalition]] (Compromís–Q)<sup>1</sup>
+| 85,797 || 6.03 || style="color:green;"| +4.70
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 84,394 || 5.93 || style="color:green;"| +5.20
+| '''1''' || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals]] (PACMA)
+| 6,381 || 0.45 || style="color:green;"| +0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000]] (E–2000)
+| 5,579 || 0.39 || style="color:green;"| +0.24
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats]] (EB)
+| 3,972 || 0.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of the Valencian Country}}"|
+| align="left"| [[Republican Left of the Valencian Country]] (ERPV)
+| 3,648 || 0.26 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United for Valencia}}"|
+| align="left"| [[United for Valencia]] (UxV)<sup>2</sup>
+| 2,210 || 0.16 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,742 || 0.12 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Democratic Centre}}"|
+| align="left"| [[Liberal Democratic Centre]] (CDL)
+| 1,543 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 1,221 || 0.09 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republicans}}"|
+| align="left"| Republicans (RPS)
+| 958 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 906 || 0.06 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 14,515 || 1.02 || style="color:green;"| +0.20
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,423,386 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,423,386 || 98.91 || style="color:red;"| –0.40
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,754 || 1.09 || style="color:green;"| +0.40
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,439,140 || 74.91 || style="color:red;"| –4.22
+|-
+| align="left" colspan="2"| Abstentions
+| 482,018 || 25.09 || style="color:green;"| +4.22
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,921,158 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[The Greens–Ecologist Left of the Valencian Country|Greens]]–[[Equo]]: [[Coalició Compromís|Commitment Coalition]] results are compared to Bloc–Initiative–Greens totals in the 2008 election.
+| <sup>2</sup> [[United for Valencia]] results are compared to Valencian Nationalist Option totals in the 2008 election.}}}}
+|}
+
+===2008===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 9 March 2008 [[Congress of Deputies]] [[2008 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 770,413 || 51.62 || style="color:green;"| +5.87
+| '''9''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 599,954 || 40.20 || style="color:red;"| –1.99
+| '''7''' || ±0
+|-
+| style="color:inherit;background:{{party color|United and Republican Left}}"|
+| align="left"| [[United and Republican Left]] ([[United Left of the Valencian Country|EUPV]]–[[Republican Left (Spain, 1977)|IR]])
+| 46,683 || 3.13 || style="color:red;"| –2.27
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Bloc}}"|
+| align="left"| [[Valencian Nationalist Bloc|Bloc]]–[[Valencian People's Initiative|Initiative]]–[[The Greens–Ecologist Left of the Valencian Country|Greens]] (Bloc–IdPV–EVEE)
+| 19,826 || 1.33 || style="color:red;"| –0.53
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Union, Progress and Democracy}}"|
+| align="left"| [[Union, Progress and Democracy]] (UPyD)
+| 10,890 || 0.73 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Coalition}}"|
+| align="left"| [[Valencian Coalition]] (CVa)
+| 4,906 || 0.33 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Eco-pacifist Greens}}"|
+| align="left"| The Greens (EV–LV)<sup>1</sup>
+| 3,869 || 0.26 || style="color:red;"| –0.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of the Valencian Country}}"|
+| align="left"| [[Republican Left of the Valencian Country]] (esquerra–PV)
+| 3,602 || 0.24 || style="color:red;"| –0.33
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Greens–Green Group}}"|
+| align="left"| [[The Greens–Green Group]] (LV–GV)
+| 2,987 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Cannabis Party (Spain)}}"|
+| align="left"| [[Cannabis Party (Spain)|Navarrese Cannabis Representation]] (RCN/NOK)
+| 2,489 || 0.17 || style="color:red;"| –0.49
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party Against Mistreatment of Animals}}"|
+| align="left"| [[Animalist Party Against Mistreatment of Animals|Anti-Bullfighting Party Against Mistreatment of Animals]] (PACMA)
+| 2,257 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000]] (E–2000)
+| 2,220 || 0.15 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party (Spain)}}"|
+| align="left"| [[Social Democratic Party (Spain)|Social Democratic Party]] (PSD)
+| 1,512 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (C's)
+| 1,177 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Option}}"|
+| align="left"| Valencian Nationalist Option (ONV)
+| 1,077 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,006 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 749 || 0.05 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 729 || 0.05 || style="color:red;"| –0.20
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 525 || 0.04 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 511 || 0.03 || style="color:red;"| –0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 502 || 0.03 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 478 || 0.03 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| For the Valencian Republic (plRV)
+| 429 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 390 || 0.03 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Kingdom of Valencia Identity}}"|
+| align="left"| Kingdom of Valencia Identity (IRV)
+| 387 || 0.03 || style="color:red;"| –0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Alternative}}"|
+| align="left"| [[Spanish Alternative]] (AES)
+| 250 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 230 || 0.02 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Alliance (Spain)}}"|
+| align="left"| [[National Alliance (Spain)|National Alliance]] (AN)
+| 226 || 0.02 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 12,279 || 0.82 || style="color:red;"| –0.65
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,492,553 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,492,553 || 99.31 || style="color:red;"| –0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 10,318 || 0.69 || style="color:green;"| +0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,502,871 || 79.13 || style="color:green;"| +1.45
+|-
+| align="left" colspan="2"| Abstentions
+| 396,392 || 20.87 || style="color:red;"| –1.45
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,899,263 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> The Greens results are compared to [[The Eco-pacifist Greens]] totals in the 2004 election.}}}}
+|}
+
+===2004===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 14 March 2004 [[Congress of Deputies]] [[2004 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 665,526 || 45.75 || style="color:red;"| –4.72
+| '''8''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 613,833 || 42.19 || style="color:green;"| +8.96
+| '''7''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Esquerra Unida–L'Entesa}}"|
+| align="left"| [[Esquerra Unida–L'Entesa|United Left–The Agreement]]+[[Republican Left (Spain, 1977)|Republican Left]] (Entesa+IR)
+| 78,515 || 5.40 || style="color:red;"| –1.12
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Bloc}}"|
+| align="left"| [[Valencian Nationalist Bloc]]–[[Green Left–Initiative for the Valencian Country|Green Left]] (Bloc–EV)
+| 27,050 || 1.86 || style="color:red;"| –1.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Eco-pacifist Greens}}"|
+| align="left"| [[The Eco-pacifist Greens]] (LVEP)
+| 11,127 || 0.76 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Cannabis Party (Spain)}}"|
+| align="left"| [[Cannabis Party (Spain)|Cannabis Party for Legalization and Normalization]] (PCLyN)
+| 9,604 || 0.66 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of the Valencian Country}}"|
+| align="left"| [[Republican Left of the Valencian Country]] (ERPV)
+| 8,293 || 0.57 || style="color:green;"| +0.46
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens for Blank Votes}}"|
+| align="left"| [[Citizens for Blank Votes]] (CenB)
+| 3,628 || 0.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 2,539 || 0.17 || style="color:green;"| +0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Kingdom of Valencia Identity}}"|
+| align="left"| Kingdom of Valencia Identity (IRV)
+| 2,111 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Family and Life Party}}"|
+| align="left"| Family and Life Party (PFyV)
+| 1,991 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000]] (E–2000)
+| 1,644 || 0.11 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,111 || 0.08 || style="color:red;"| –0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Independent Social Democratic Party of the Valencian Community}}"|
+| align="left"| Independent Social Democratic Party of the Valencian Community (PSICV)
+| 1,096 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 905 || 0.06 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Democracy (Spain)}}"|
+| align="left"| [[National Democracy (Spain)|National Democracy]] (DN)
+| 801 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 741 || 0.05 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Party (Spain)}}"|
+| align="left"| Republican Party (PRF)
+| 610 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)<sup>1</sup>
+| 563 || 0.04 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 539 || 0.04 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Auténtica}}"|
+| align="left"| [[Falange Auténtica|Authentic Phalanx]] (FA)
+| 366 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 322 || 0.02 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Social Movement}}"|
+| align="left"| [[Republican Social Movement]] (MSR)
+| 261 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Front}}"|
+| align="left"| Spanish Democratic Front (FDE)
+| 242 || 0.02 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 21,438 || 1.47 || style="color:green;"| +0.27
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,454,856 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,454,856 || 99.37 || style="color:red;"| –0.02
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 9,164 || 0.63 || style="color:green;"| +0.02
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,464,020 || 77.68 || style="color:green;"| +5.01
+|-
+| align="left" colspan="2"| Abstentions
+| 420,584 || 22.32 || style="color:red;"| –5.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,884,604 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] results are compared to [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] totals in the 2000 election.}}}}
+|}
+
+===2000===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 12 March 2000 [[Congress of Deputies]] [[2000 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 677,860 || 50.47 || style="color:green;"| +8.44
+| '''9''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]]–[[Democratic Party of the New Left|Progressives]] (PSOE–p)
+| 446,333 || 33.23 || style="color:red;"| –3.75
+| '''6''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left of the Valencian Country}}"|
+| align="left"| [[United Left of the Valencian Country]] (EUPV)
+| 87,633 || 6.52 || style="color:red;"| –5.57
+| '''1''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Valencian Union}}"|
+| align="left"| [[Valencian Union]] (UV)
+| 51,927 || 3.87 || style="color:red;"| –1.75
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Bloc}}"|
+| align="left"| [[Valencian Nationalist Bloc]]–[[Confederation of the Greens|The Greens–Valencians for Change]] (BNV–EV)<sup>1</sup>
+| 39,520 || 2.94 || style="color:green;"| +1.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Eco-pacifist Greens}}"|
+| align="left"| [[The Eco-pacifist Greens]] (LVEP)
+| 11,438 || 0.85 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Independent Group}}"|
+| align="left"| [[Liberal Independent Group]] (GIL)
+| 2,049 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,620 || 0.12 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of the Valencian Country|Front for the Valencian Country]]–[[Republican Left of Catalonia]] (Front–ERC)
+| 1,448 || 0.11 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union–Democratic and Social Centre]] (UC–CDS)
+| 789 || 0.06 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 766 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 718 || 0.05 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Republican Action}}"|
+| align="left"| Republican Action (AR)
+| 636 || 0.05 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]] (ENV)
+| 574 || 0.04 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|La Falange (1999)}}"|
+| align="left"| [[La Falange (1999)|The Phalanx]] (FE)
+| 543 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 524 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spain 2000}}"|
+| align="left"| [[España 2000|Spain 2000 Platform]] (ES2000)
+| 512 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Independent Spanish Phalanx–Phalanx 2000]] (FEI–FE 2000)
+| 459 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| New Force (FN)
+| 343 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Social and Autonomist Liberal Group (ALAS)
+| 339 || 0.03 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Party}}"|
+| align="left"| [[Spanish Democratic Party]] (PADE)
+| 262 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 236 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Estat Català}}"|
+| align="left"| [[Estat Català|Catalan State]] (EC)
+| 196 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caló Nationalist Party}}"|
+| align="left"| Caló Nationalist Party (PNCA)
+| 189 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 16,128 || 1.20 || style="color:green;"| +0.43
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,343,042 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,343,042 || 99.39 || style="color:red;"| –0.15
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 8,177 || 0.61 || style="color:green;"| +0.15
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,351,219 || 72.12 || style="color:red;"| –9.44
+|-
+| align="left" colspan="2"| Abstentions
+| 522,228 || 27.88 || style="color:green;"| +9.44
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,873,447 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Valencian Nationalist Bloc]]–[[Confederation of the Greens|The Greens–Valencians for Change]] results are compared to the combined totals of [[Valencian People's Union]]–[[Nationalist Valencian Party|Nationalist Bloc]] and [[Confederation of the Greens|The Greens of the Valencian Country]] in the 1996 election.}}}}
+|}
+
+===1996===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 3 March 1996 [[Congress of Deputies]] [[1996 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 607,914 || 42.03 || style="color:green;"| +4.18
+| '''7''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 534,847 || 36.98 || style="color:red;"| –0.19
+| '''6''' || ±0
+|-
+| style="color:inherit;background:{{party color|United Left of the Valencian Country}}"|
+| align="left"| [[United Left of the Valencian Country]] (EUPV)
+| 174,807 || 12.09 || style="color:green;"| +0.67
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Union}}"|
+| align="left"| [[Valencian Union]] (UV)
+| 81,350 || 5.62 || style="color:red;"| –1.91
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian People's Union}}"|
+| align="left"| [[Valencian People's Union]]–[[Nationalist Valencian Party|Nationalist Bloc]] (UPV–BN)
+| 16,850 || 1.16 || style="color:red;"| –0.84
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens of the Valencian Country]] (EV)
+| 11,249 || 0.78 || style="color:red;"| –0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Centrist Union]] (UC)
+| 1,599 || 0.11 || style="color:red;"| –1.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 1,420 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,415 || 0.10 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Auténtica}}"|
+| align="left"| [[Falange Española Auténtica|Authentic Spanish Phalanx]] (FEA)
+| 621 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]] (ENV)
+| 574 || 0.04 || style="color:red;"| –0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 486 || 0.03 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Coalition (Spain, 1996)}}"|
+| align="left"| [[Republican Coalition (Spain, 1996)|Republican Coalition]] (CR)<sup>1</sup>
+| 482 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Party (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] (PRT)<sup>2</sup>
+| 475 || 0.03 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|National Alliance (Spain)}}"|
+| align="left"| [[National Alliance (Spain)|Alliance for National Unity]] (AUN)
+| 428 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Social and Autonomist Liberal Group (ALAS)
+| 402 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Spanish Autonomous League (LAE)
+| 296 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Centrists of the Valencian Community}}"|
+| align="left"| Centrists of the Valencian Community (CCV)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 11,175 || 0.77 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,446,390 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,446,390 || 99.54 || style="color:green;"| +0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,731 || 0.46 || style="color:red;"| –0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,453,121 || 81.56 || style="color:red;"| –0.25
+|-
+| align="left" colspan="2"| Abstentions
+| 328,598 || 18.44 || style="color:green;"| +0.25
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,781,719 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Republican Coalition (Spain, 1996)|Republican Coalition]] results are compared to [[Coalition for a New Socialist Party]] totals in the 1993 election.
+| <sup>2</sup> [[Workers' Revolutionary Party (Spain)|Workers' Revolutionary Party]] results are compared to [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] totals in the 1993 election.}}}}
+|}
+
+===1993===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 6 June 1993 [[Congress of Deputies]] [[1993 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 518,089 || 37.85 || style="color:green;"| +13.62
+| '''7''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 508,819 || 37.17 || style="color:red;"| –2.94
+| '''6''' || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|United Left of the Valencian Country}}"|
+| align="left"| [[United Left of the Valencian Country]] (EU–PV)
+| 156,340 || 11.42 || style="color:green;"| +1.53
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Valencian Union}}"|
+| align="left"| [[Valencian Union]] (UV)
+| 102,999 || 7.53 || style="color:red;"| –3.95
+| '''1''' || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian People's Union}}"|
+| align="left"| [[Valencian People's Union]] (UPV)
+| 27,429 || 2.00 || style="color:red;"| –0.29
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 18,844 || 1.38 || style="color:red;"| –5.09
+| 0 || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (LV)<sup>1</sup>
+| 14,403 || 1.05 || style="color:red;"| –0.76
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologists]] (LE)
+| 3,760 || 0.27 || style="color:red;"| –0.33
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]]–[[European Democratic Alliance]] (ARM–ADE)
+| 3,111 || 0.23 || style="color:red;"| –0.70
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 1,631 || 0.12 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]] (ENV)
+| 1,026 || 0.07 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Workers' Party (Spain)}}"|
+| align="left"| [[Revolutionary Workers' Party (Spain)|Revolutionary Workers' Party]] (POR)
+| 873 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Republican Action}}"|
+| align="left"| Spanish Democratic Republican Action (ARDE)
+| 843 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 652 || 0.05 || style="color:red;"| –0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Natural Law Party (Spain)}}"|
+| align="left"| [[Natural Law Party]] (PLN)
+| 533 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Cantonal Party}}"|
+| align="left"| [[Cantonal Party]] (PCAN)
+| 457 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 421 || 0.03 || style="color:red;"| –0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for a New Socialist Party}}"|
+| align="left"| [[Coalition for a New Socialist Party]] (CNPS)<sup>2</sup>
+| 339 || 0.02 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,144 || 0.60 || style="color:green;"| +0.10
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,368,713 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,368,713 || 99.48 || style="color:red;"| –0.07
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,124 || 0.52 || style="color:green;"| +0.07
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,375,837 || 81.81 || style="color:green;"| +6.71
+|-
+| align="left" colspan="2"| Abstentions
+| 305,926 || 18.19 || style="color:red;"| –6.71
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,681,763 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Confederation of the Greens|The Greens]] results are compared to [[Green List (Spain)|The Greens–Green List]] totals in the 1989 election.
+| <sup>2</sup> [[Coalition for a New Socialist Party]] results are compared to [[Alliance for the Republic (Spain)|Alliance for the Republic]] totals in the 1989 election.}}}}
+|}
+
+===1989===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 29 October 1989 [[Congress of Deputies]] [[1989 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 481,268 || 40.11 || style="color:red;"| –6.67
+| '''8''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 290,711 || 24.23 || style="color:red;"| –3.27
+| '''4''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Valencian Union}}"|
+| align="left"| [[Valencian Union]] (UV)
+| 137,710 || 11.48 || style="color:green;"| +6.36
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]]–[[United Left of the Valencian Country]] (IU–EU)
+| 118,706 || 9.89 || style="color:green;"| +4.80
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 77,573 || 6.47 || style="color:red;"| –1.82
+| '''1''' || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian People's Union}}"|
+| align="left"| [[Valencian People's Union]] (UPV)
+| 27,515 || 2.29 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Green List (Spain)}}"|
+| align="left"| [[Green List (Spain)|The Greens–Green List]] (LV–LV)
+| 21,748 || 1.81 || style="color:green;"| +1.41
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ruiz-Mateos Group}}"|
+| align="left"| [[Ruiz-Mateos Group]] (Ruiz-Mateos)
+| 11,099 || 0.93 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Party of Spain–Communist Unity}}"|
+| align="left"| [[Workers' Party of Spain–Communist Unity]] (PTE–UC)<sup>2</sup>
+| 7,787 || 0.65 || style="color:red;"| –1.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|The Ecologist Greens (Spain)}}"|
+| align="left"| [[The Ecologist Greens (Spain)|The Ecologist Greens]] (LVE)
+| 7,233 || 0.60 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 3,128 || 0.26 || style="color:red;"| –0.14
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Peoples of Spain}}"|
+| align="left"| [[Communist Party of the Peoples of Spain]] (PCPE)
+| 1,869 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Social Democratic Party of Catalonia}}"|
+| align="left"| Social Democratic Coalition (CSD)
+| 1,763 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]]–[[Valencian Regional Union]] (ENV–URV)
+| 1,460 || 0.12 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 1,420 || 0.12 || style="color:red;"| –0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Green Movement (MV)
+| 1,368 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alliance for the Republic (Spain)}}"|
+| align="left"| [[Alliance for the Republic (Spain)|Alliance for the Republic]] (AxR)<sup>3</sup>
+| 874 || 0.07 || style="color:red;"| –0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 623 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))<sup>4</sup>
+| 0 || 0.00 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,020 || 0.50 || style="color:green;"| +0.03
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,199,875 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,199,875 || 99.55 || style="color:green;"| +1.79
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 5,370 || 0.45 || style="color:red;"| –1.79
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,205,245 || 75.10 || style="color:red;"| –1.85
+|-
+| align="left" colspan="2"| Abstentions
+| 399,670 || 24.90 || style="color:green;"| +1.85
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,604,915 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Party (Spain)|People's Party]] results are compared to [[People's Coalition (Spain)|People's Coalition]] totals in the 1986 election.
+| <sup>2</sup> [[Workers' Party of Spain–Communist Unity]] results are compared to [[Communists' Unity Board]] totals in the 1986 election.
+| <sup>3</sup> [[Alliance for the Republic (Spain)|Alliance for the Republic]] results are compared to [[Internationalist Socialist Workers' Party]] totals in the 1986 election.
+| <sup>4</sup> [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] results are compared to [[Republican Popular Unity]] totals in the 1986 election.}}}}
+|}
+
+===1986===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 22 June 1986 [[Congress of Deputies]] [[1986 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 559,426 || 46.78 || style="color:red;"| –6.54
+| '''9''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|People's Coalition (Spain)}}"|
+| align="left"| [[People's Coalition (Spain)|People's Coalition]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Liberal Party (Spain, 1976)|PL]])<sup>1</sup>
+| 328,800 || 27.50 || style="color:red;"| –1.89
+| '''5''' || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 99,175 || 8.29 || style="color:green;"| +5.93
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Valencian Union}}"|
+| align="left"| [[Valencian Union]] (UV)
+| 61,266 || 5.12 || ''New''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|United Left (Spain)}}"|
+| align="left"| [[United Left (Spain)|United Left]] (IU)<sup>2</sup>
+| 60,857 || 5.09 || style="color:red;"| –0.20
+| 0 || ±0
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Valencian People's Union}}"|
+| align="left"| [[Valencian People's Union]] (UPV)
+| 28,973 || 2.42 || style="color:green;"| +1.20
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communists' Unity Board}}"|
+| align="left"| [[Communists' Unity Board]] (MUC)
+| 20,095 || 1.68 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Democratic Reformist Party}}"|
+| align="left"| [[Democratic Reformist Party]] (PRD)
+| 9,500 || 0.79 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Confederation of the Greens}}"|
+| align="left"| [[Confederation of the Greens|The Greens]] (LV)
+| 4,813 || 0.40 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 4,759 || 0.40 || style="color:red;"| –0.22
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|VERDE}}"|
+| align="left"| Spanish Vertex Ecological Development Revindication (VERDE)
+| 3,025 || 0.25 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 2,537 || 0.21 || style="color:green;"| +0.21
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 2,159 || 0.18 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]] (ENV–URV)
+| 2,116 || 0.18 || style="color:red;"| –0.39
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Popular Unity}}"|
+| align="left"| [[Republican Popular Unity]] (UPR)<sup>3</sup>
+| 1,596 || 0.13 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Internationalist Socialist Workers' Party}}"|
+| align="left"| [[Internationalist Socialist Workers' Party]] (POSI)
+| 1,014 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of the Communists of Catalonia}}"|
+| align="left"| [[Party of the Communists of Catalonia]] (PCC)
+| 102 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 5,637 || 0.47 || style="color:green;"| +0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,195,850 || bgcolor="#E9E9E9" colspan="2"|
+| 16 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,195,850 || 97.76 || style="color:green;"| +0.02
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 27,403 || 2.24 || style="color:red;"| –0.02
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,223,253 || 76.95 || style="color:red;"| –6.44
+|-
+| align="left" colspan="2"| Abstentions
+| 366,337 || 23.05 || style="color:green;"| +6.44
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,589,590 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Coalition (Spain)|People's Coalition]] results are compared to [[People's Alliance–People's Democratic Party|People's Alliance–People's Democratic Party–Valencian Union]] totals in the 1982 election.
+| <sup>2</sup> [[United Left (Spain)|United Left]] results are compared to [[Communist Party of the Valencian Country]] totals in the 1982 election.
+| <sup>3</sup> [[Republican Popular Unity]] results are compared to [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] totals in the 1982 election.}}}}
+|}
+
+===1982===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 28 October 1982 [[Congress of Deputies]] [[1982 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 635,522 || 53.32 || style="color:green;"| +16.71
+| '''10''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|People's Alliance–People's Democratic Party}}"|
+| align="left"| [[People's Alliance–People's Democratic Party|People's Alliance–People's Democratic Party–Valencian Union]] ([[People's Alliance (Spain)|AP]]–[[People's Democratic Party (Spain)|PDP]]–[[Valencian Union|UV]])<sup>1</sup>
+| 350,281 || 29.39 || style="color:green;"| +25.03
+| '''5''' || style="color:green;"| +5
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Valencian Country}}"|
+| align="left"| [[Communist Party of the Valencian Country]] (PCE–PV)
+| 63,026 || 5.29 || style="color:red;"| –8.17
+| 0 || style="color:red;"| –2
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 52,768 || 4.43 || style="color:red;"| –29.34
+| 0 || style="color:red;"| –6
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Democratic and Social Centre (Spain)}}"|
+| align="left"| [[Democratic and Social Centre (Spain)|Democratic and Social Centre]] (CDS)
+| 28,111 || 2.36 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian People's Union}}"|
+| align="left"| [[Valencian People's Union]] (UPV)<sup>2</sup>
+| 14,513 || 1.22 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Force (Spain)}}"|
+| align="left"| [[New Force (Spain)|New Force]] (FN)<sup>3</sup>
+| 12,431 || 1.04 || style="color:red;"| –1.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Socialist Party (Spain)}}"|
+| align="left"| [[Workers' Socialist Party (Spain)|Workers' Socialist Party]] (PST)
+| 7,396 || 0.62 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Nationalist Left}}"|
+| align="left"| [[Valencian Nationalist Left]] (ENV–URV)<sup>4</sup>
+| 6,738 || 0.57 || style="color:red;"| –0.89
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United Left of the Valencian Country (1978)}}"|
+| align="left"| United Left of the Valencian Country (EUPV)
+| 6,109 || 0.51 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Communist Workers' Party}}"|
+| align="left"| [[Spanish Communist Workers' Party (1973)|Spanish Communist Workers' Party]] (PCOE)
+| 3,579 || 0.30 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Unified Communist Party of Spain}}"|
+| align="left"| [[Unified Communist Party of Spain|Communist Unity Candidacy]] (CUC)<sup>5</sup>
+| 1,468 || 0.12 || style="color:red;"| –0.50
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Solidarity}}"|
+| align="left"| [[Spanish Solidarity]] (SE)
+| 1,305 || 0.11 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Unification of Spain}}"|
+| align="left"| [[Communist Unification of Spain]] (UCE)
+| 1,284 || 0.11 || style="color:red;"| –0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain (Marxist–Leninist) (historical)}}"|
+| align="left"| [[Communist Party of Spain (Marxist–Leninist) (historical)|Communist Party of Spain (Marxist–Leninist)]] (PCE (m–l))
+| 1,057 || 0.09 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falangist Movement of Spain}}"|
+| align="left"| [[Falangist Movement of Spain]] (MFE)
+| 916 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española Independiente}}"|
+| align="left"| [[Falange Española Independiente|Independent Spanish Phalanx]] (FEI)
+| 789 || 0.07 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Workers League (Spain)}}"|
+| align="left"| [[Communist Workers League (Spain)|Communist League–Internationalist Socialist Workers' Coalition]] (LC (COSI))
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE–JONS)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Socialist Party]] (PS)<sup>6</sup>
+| 0 || 0.00 || style="color:red;"| –1.04
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,552 || 0.38 || style="color:green;"| +0.07
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,191,845 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,191,845 || 97.74 || style="color:red;"| –0.98
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 27,549 || 2.26 || style="color:green;"| +0.98
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,219,394 || 83.39 || style="color:green;"| +8.58
+|-
+| align="left" colspan="2"| Abstentions
+| 242,814 || 16.61 || style="color:red;"| –8.58
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,462,208 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[People's Alliance–People's Democratic Party|People's Alliance–People's Democratic Party–Valencian Union]] results are compared to [[Democratic Coalition (Spain)|Democratic Coalition]] totals in the 1979 election.
+| <sup>2</sup> [[Valencian People's Union]] results are compared to [[Nationalist Party of the Valencian Country]] totals in the 1979 election.
+| <sup>3</sup> [[New Force (Spain)|New Force]] results are compared to [[National Union (Spain)|National Union]] totals in the 1979 election.
+| <sup>4</sup> [[Valencian Nationalist Left]] results are compared to [[Valencian Regional Union]] totals in the 1979 election.
+| <sup>5</sup> [[Unified Communist Party of Spain|Communist Unity Candidacy]] results are compared to [[Workers' Communist Party (Spain)|Workers' Communist Party]] totals in the 1979 election.
+| <sup>6</sup> [[Socialist Action Party (Spain)|Socialist Party]] results are compared to Spanish Socialist Workers' Party (historical) totals in the 1979 election.}}}}
+|}
+
+===1979===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 1 March 1979 [[Congress of Deputies]] [[1979 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)<sup>1</sup>
+| 394,813 || 36.61 || style="color:red;"| –5.41
+| '''7''' || style="color:red;"| –1
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 364,175 || 33.77 || style="color:green;"| +2.78
+| '''6''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 145,141 || 13.46 || style="color:green;"| +3.63
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Democratic Coalition (Spain)}}"|
+| align="left"| [[Democratic Coalition (Spain)|Democratic Coalition]] (CD)<sup>2</sup>
+| 47,017 || 4.36 || style="color:red;"| –1.23
+| 0 || style="color:red;"| –1
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|National Union (Spain)}}"|
+| align="left"| [[National Union (Spain)|National Union]] (UN)<sup>3</sup>
+| 27,447 || 2.54 || style="color:green;"| +1.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Regional Union}}"|
+| align="left"| [[Valencian Regional Union]] (URV)
+| 15,694 || 1.46 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Nationalist Party of the Valencian Country}}"|
+| align="left"| [[Nationalist Party of the Valencian Country]] (PNPV)
+| 13,828 || 1.28 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Socialist Action Party (Spain)}}"|
+| align="left"| [[Socialist Action Party (Spain)|Spanish Socialist Workers' Party (historical)]] (PSOEh)<sup>4</sup>
+| 11,774 || 1.09 || style="color:green;"| +0.59
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Movement (Spain)}}"|
+| align="left"| [[Communist Movement]]–[[Organization of Communist Left]] (MCPV–OIC)
+| 8,900 || 0.83 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Communist Party (Spain)}}"|
+| align="left"| [[Workers' Communist Party (Spain)|Workers' Communist Party]] (PCT)
+| 6,657 || 0.62 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] (ORT)<sup>5</sup>
+| 6,636 || 0.62 || style="color:green;"| +0.34
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Republican Left (Spain, 1977)}}"|
+| align="left"| [[Republican Left (Spain, 1977)|Republican Left]] (IR)
+| 6,350 || 0.59 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Left Bloc for National Liberation}}"|
+| align="left"| [[Left Bloc for National Liberation]] (BEAN)
+| 5,992 || 0.56 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Party of Labour of Spain}}"|
+| align="left"| [[Party of Labour of Spain]] (PTE)<sup>6</sup>
+| 5,076 || 0.47 || style="color:red;"| –0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Democratic Republican Action}}"|
+| align="left"| Republican Alliance–Valencian Front (IRA–ARDE)
+| 4,119 || 0.38 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Liberal Party (Spain, 1976)}}"|
+| align="left"| [[Liberal Party (Spain, 1976)|Liberal Party]] (PL)
+| 2,947 || 0.27 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Carlist Party (1970)}}"|
+| align="left"| [[Carlist Party (1970)|Carlist Party]] (PC)
+| 2,329 || 0.22 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 2,324 || 0.22 || style="color:red;"| –0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Revolutionary Communist League (Spain)}}"|
+| align="left"| [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] (LCR)<sup>7</sup>
+| 2,119 || 0.20 || style="color:red;"| –0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Organization of Spain (Red Flag)}}"|
+| align="left"| [[Communist Organization of Spain (Red Flag)|Communist Organization]]–[[Communist Unification of Spain|Communist Unification]] (OCEBR–UCE)
+| 1,832 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Union for the Freedom of Speech (ULE)
+| 0 || 0.00 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,308 || 0.31 || style="color:green;"| +0.14
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,078,478 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,078,478 || 98.72 || style="color:red;"| –0.26
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 13,991 || 1.28 || style="color:green;"| +0.26
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,092,469 || 74.81 || style="color:red;"| –9.91
+|-
+| align="left" colspan="2"| Abstentions
+| 367,815 || 25.19 || style="color:green;"| +9.91
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,460,284 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Spanish Socialist Workers' Party]] results are compared to the combined totals of Spanish Socialist Workers' Party and [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] in the 1977 election.
+| <sup>2</sup> [[Democratic Coalition (Spain)|Democratic Coalition]] results are compared to [[People's Alliance (Spain)|People's Alliance]] totals in the 1977 election.
+| <sup>3</sup> [[National Union (Spain)|National Union]] results are compared to the combined totals of [[National Alliance July 18]] and José Antonio Circles in the 1977 election.
+| <sup>4</sup> [[Socialist Action Party (Spain)|Spanish Socialist Workers' Party (historical)]] results are compared to [[Democratic Socialist Alliance (Spain)|Democratic Socialist Alliance]] totals in the 1977 election.
+| <sup>5</sup> [[Workers' Revolutionary Organization (Spain)|Workers' Revolutionary Organization]] results are compared to Workers' Electoral Group totals in the 1977 election.
+| <sup>6</sup> [[Party of Labour of Spain]] results are compared to [[Democratic Left Front (Spain)|Democratic Left Front]] totals in the 1977 election.
+| <sup>7</sup> [[Revolutionary Communist League (Spain)|Revolutionary Communist League]] results are compared to [[Front for Workers' Unity]] totals in the 1977 election.}}}}
+|}
+
+===1977===
+{| class="wikitable" style="text-align:right;"
+|+ Summary of the 15 June 1977 [[Congress of Deputies]] [[1977 Spanish general election|election results]] in Valencia
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 395,211 || 36.59 || ''[[n/a]]''
+| '''7''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Union of the Democratic Centre (Spain)}}"|
+| align="left"| [[Union of the Democratic Centre (Spain)|Union of the Democratic Centre]] (UCD)
+| 334,705 || 30.99 || ''n/a''
+| '''5''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Communist Party of Spain}}"|
+| align="left"| [[Communist Party of Spain]] (PCE)
+| 106,133 || 9.83 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Alliance (Spain)}}"|
+| align="left"| [[People's Alliance (Spain)|People's Alliance]] (AP)
+| 60,410 || 5.59 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|People's Socialist Party (Spain)}}"|
+| align="left"| [[People's Socialist Party (Spain)|People's Socialist Party]]–[[Socialist Unity (Spain)|Socialist Unity]] (PSP–US)
+| 58,654 || 5.43 || ''n/a''
+| '''1''' || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Christian Democracy Federation–Christian Democracy Team}}"|
+| align="left"| [[Christian Democratic Team of the Spanish State]] ([[Federation of Christian Democracy|FDC]]–[[Democratic Union of the Valencian Country|UDPV]])
+| 34,788 || 3.22 || ''n/a''
+| 0 || ''n/a''
+|-
+| colspan="7" bgcolor="#C0C0C0"|
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Valencian Country (1974)}}"|
+| align="left"| [[Socialist Party of the Valencian Country (1974)|Socialist Party of the Valencian Country]] (PSPV)
+| 27,411 || 2.54 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|National Alliance July 18}}"|
+| align="left"| [[National Alliance July 18]] (AN18)
+| 14,275 || 1.32 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:white"|
+| align="left"| National Association for the Study of Current Problems (ANEPA–CP)
+| 12,738 || 1.18 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Left Front (Spain)}}"|
+| align="left"| [[Democratic Left Front (Spain)|Democratic Left Front]] (FDI)
+| 6,704 || 0.62 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Democratic Socialist Alliance (Spain)}}"|
+| align="left"| [[Democratic Socialist Alliance (Spain)|Democratic Socialist Alliance]] (ASDCI)
+| 5,434 || 0.50 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Front for Workers' Unity}}"|
+| align="left"| [[Front for Workers' Unity]] (FUT)
+| 3,551 || 0.33 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Spanish Social Reform}}"|
+| align="left"| [[Spanish Social Reform]] (RSE)
+| 3,419 || 0.32 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Workers' Revolutionary Organization (Spain)}}"|
+| align="left"| [[Workers' Revolutionary Organization (Spain)|Workers' Electoral Group]] (AET)
+| 2,995 || 0.28 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (Auténtica)}}"|
+| align="left"| [[Falange Española de las JONS (Auténtica)|Spanish Phalanx of the CNSO (Authentic)]] (FE–JONS(A))
+| 2,937 || 0.27 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|Independent politician}}"|
+| align="left"| [[Independent politician|Independent Candidacy]] (INDEP)
+| 2,737 || 0.25 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:white"|
+| align="left"| Valencia Socialist Radical Party (PRSV)
+| 2,345 || 0.22 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:{{party color|José Antonio Circles}}"|
+| align="left"| José Antonio Circles (CJA)
+| 1,871 || 0.17 || ''n/a''
+| 0 || ''n/a''
+|-
+| style="color:inherit;background:white"|
+| align="left"| Labour Federation (FL)
+| 1,843 || 0.17 || ''n/a''
+| 0 || ''n/a''
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,870 || 0.17 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,080,031 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || ''n/a''
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,080,031 || 98.98 || ''n/a''
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 11,168 || 1.02 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,091,199 || 84.72 || ''n/a''
+|-
+| align="left" colspan="2"| Abstentions
+| 196,782 || 15.28 || ''n/a''
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,287,981 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/>
+|}
+
+==References==
+{{reflist}}
+
+==Bibliography==
+{{refbegin}}
+*{{cite act |italics=y |title=Ley 1/1977, de 4 de enero, para la Reforma Política |type=Fundamental Law |number=1/1977 |date=4 January 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-165 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-165 |access-date=27 December 2016 |ref={{harvid|Law 1/1977|1977}}}}
+*{{cite act |italics=y |title=Real Decreto-ley 20/1977, de 18 de marzo, sobre Normas Electorales |type=Royal Decree-Law |number=20/1977 |date=18 March 1977 |reporter=[[Official State Gazette]] |id=BOE-A-1977-7445 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1977-7445 |access-date=27 December 2016 |ref={{harvid|Royal Decree-Law 20/1977|1977}}}}
+*{{cite act |italics=y |title=Constitución Española |type=Constitution |date=27 December 1978 |reporter=[[Official State Gazette]] |id=BOE-A-1978-31229 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 |access-date=1 June 2026 |ref={{harvid|Constitution|1978}}}}
+*{{cite act |italics=y |title=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |type=Organic Law |number=5/1985 |date=19 June 1985 |reporter=[[Official State Gazette]] |id=BOE-A-1985-11672 |language=es |url=https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672 |access-date=6 August 2026 |ref={{harvid|LOREG|1985}}}}
+*{{cite book |last1=Carreras de Odriozola |first1=Albert |last2=Tafunell Sambola |first2=Xavier |year=2005 |orig-year=1989 |title=Estadísticas históricas de España, siglos XIX-XX |url=http://www.fbbva.es/TLFU/dat/autores.pdf |language=es |volume=1 |location=Bilbao |publisher=Fundación BBVA |pages=1072–1097 |edition=II |isbn=84-96515-00-1 |url-status=dead |archive-url=https://web.archive.org/web/20150924010950/http://www.fbbva.es/TLFU/dat/autores.pdf |archive-date=24 September 2015 |df=dmy-all}}
+{{refend}}
+
+{{Coord|39|20|N|0|50|W|display=title}}
+{{Congress of Deputies constituencies in Spain}}
+{{good article}}
+
+[[Category:Congress of Deputies constituencies (Spain)]]
+[[Category:Province of Valencia]]
+[[Category:1977 establishments in Spain]]
+[[Category:Constituencies established in 1977]]
+[[Category:Politics of the Valencian Community]]

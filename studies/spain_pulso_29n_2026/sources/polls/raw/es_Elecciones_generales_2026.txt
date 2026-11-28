@@ -1,0 +1,1551 @@
+{{evento futuro|elección}}
+{{Ficha de elección
+|país                 = España
+|fecha_elección       = 29 de noviembre de 2026
+|nombre_elección      = Elecciones generales de 2026
+|ancho                = 52
+|elección_anterior    = Elecciones generales de España de 2023
+|fecha_anterior       = 2023
+|campaña              = Desde el 13 al 27 de noviembre de 2026
+|tipo                 = [[Elecciones generales de España|Elecciones generales]]
+|lugar                = [[España]]
+|endisputa            = [[Archivo:Coat_of_Arms_of_the_Congress_of_Spain.svg|Congreso de los Diputados|link=Congreso de los Diputados|45px]] [[Archivo:Coat of Arms of the Senate of Spain.svg|Senado|link=Senado de España|45px]]<br><small>[[Cortes Generales]] para la [[XVI legislatura de España|XVI legislatura]]</small>
+|endisputa2           = 350 [[Congreso de los Diputados|diputados]]<br>209 [[Senado de España|senadores]] <small>(de 267)</small>
+
+<!--Demografía-->
+| habitantes          = 49935642
+| registrados         = 38728356
+| votantes            =
+| participación       = 
+| participación_ant   = 66.59
+| validos             = 
+| blancos             = 
+| nulos               =
+
+|partido1             = [[Grupo Parlamentario Popular|PP]]
+|líder1               = [[Alberto Núñez Feijóo]]
+|color1               = {{color político|PP}}
+|imagen1              = Archivo:Logo_del_PP_(2022).svg
+|votos1_ant           = 8217198
+|diputados1_ant       = 138
+|senadores1_ant       = 121
+|votos1               = 
+|diputados1           = 
+|senadores1           = 
+|partido1_coalición1  = [[Partido Popular]]
+|partido2_coalición1  = [[Unión del Pueblo Navarro]] {{refn|group=nota|name="ppupn"|El [[Partido Popular]] y [[Unión del Pueblo Navarro]] no se presentan en coalición en el conjunto de [[España]], sino que únicamente concurren juntos en la circunscripción de [[Navarra]] bajo la coalición denominada "[[Unión del Pueblo Navarro en coalición con el Partido Popular]]" (UPN-PP).<ref name="coalicionupnpp">{{Cita web |url=https://www.juntaelectoralcentral.es/cs/jec/documentos/Navarra_UPN-PP.pdf |título=Constitución de la coalición "Unión del Pueblo Navarro en coalición con el Partido Popular" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref> En el resto de España, el [[Partido Popular]] concurre como partido político en solitario.}}
+
+|partido2             = [[Grupo Parlamentario Socialista|PSOE]]
+|líder2               = [[Pedro Sánchez]]
+|color2               = {{color político|PSOE}}
+|imagen2              = Archivo:Logotipo electoral del PSOE.png
+|votos2_ant           = 7821718
+|diputados2_ant       = 121
+|senadores2_ant       = 72
+|votos2               = 
+|diputados2           = 
+|senadores2           = 
+|partido1_coalición2  = [[Partido Socialista Obrero Español]]
+|partido2_coalición2  = [[Partido de los Socialistas de Cataluña]] {{refn|group=nota|name="psoepsc"|El [[Partido Socialista Obrero Español]] y el [[Partido de los Socialistas de Cataluña]] no formaron una coalición oficialmente, sino que cada uno de estos partidos presentó una candidatura propia, el [[Partido de los Socialistas de Cataluña|PSC]] en las cuatro provincias de [[Cataluña]] y el [[Partido Socialista Obrero Español|PSOE]] en el resto de [[España]].<ref name="protocolopsoepsc">{{Cita web |url=https://www.psoe.es/media-content/2017/03/Acuerdo-PSOE-PSC.pdf |título=Protocolo para un fortalecimiento de las relaciones PSOE-PSC |sitioweb=https://www.psoe.es/ |autor=Partido Socialista Obrero Español |fechaacceso=24 de julio de 2025|fecha=marzo de 2017}}</ref> A pesar de ser dos candidaturas diferentes a efectos oficiales (conforme a la [[Junta Electoral Central]] y el [[Boletín Oficial del Estado]]),<ref name="coalicionesjec">{{Cita web |url=https://www.juntaelectoralcentral.es/cs/jec/elecciones/coalicionesJEC?fechaeleccion=2023-07-23&tipoeleccion=Elecciones%20Generales |título=Relación de Coaliciones constituidas ante la Junta Electoral Central de cara a las Elecciones Generales de España de 2023|fechaacceso=12 de julio de 2025 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref><ref name="boeresultados">{{Cita web |url=https://www.boe.es/boe/dias/2023/09/01/pdfs/BOE-A-2023-18907.pdf |título=Resolución de 30 de agosto de 2023, de la Presidencia de la Junta Electoral Central, por la que se publica el resumen de los resultados de las elecciones al Congreso de los Diputados y al Senado de las Elecciones Generales de España de 2023|fecha=30 de agosto de 2023|fechaacceso=12 de julio de 2025 |sitioweb=www.boe.es |autor=Boletín Oficial del Estado}}</ref> el [[Ministerio del Interior (España)|Ministerio del Interior]] y medios de comunicación las consideran como una sola.<ref name="infoelectoral2023">{{Cita web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |título=Portal Infoelectoral del Ministerio del Interior |fechaacceso=12 de julio de 2025 |sitioweb=www.infoelectoral.interior.gob.es |autor=Ministerio del Interior |urlarchivo=https://web.archive.org/web/20240805154842/https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |fechaarchivo=5 de agosto de 2024 |deadurl=yes}}</ref> Además, ambos partidos se encuentran, en el [[Congreso de los Diputados|Congreso]] y en el [[Senado de España|Senado]], circunscritos en un único [[Grupo parlamentario (España)|grupo parlamentario]] denominado ''[[Grupo Parlamentario Socialista]]''.<ref name="gruposcongreso">{{Cita web |url=https://www.congreso.es/es/grupos/composicion-en-la-legislatura |título=Listado de Grupos Parlamentarios en el Congreso de los Diputados|fechaacceso=12 de julio de 2025 |autor=Congreso de los Diputados}}</ref><ref name="grupossenado">{{Cita web |url=https://www.senado.es/web/composicionorganizacion/gruposparlamentarios/composiciongruposparlamentarios/index.html |título=Listado de Grupos Parlamentarios en el Senado| fechaacceso=12 de julio de 2025 |autor=Senado de España}}</ref>}}
+
+|partido3             = [[Vox (partido político)|Vox]]
+|líder3               = [[Santiago Abascal]]
+|color3               = {{color político|Vox}}
+|imagen3              = Archivo:VOX_logo.svg
+|votos3_ant           = 3057000
+|diputados3_ant       = 33
+|senadores3_ant       = 0
+|votos3               = 
+|diputados3           = 
+|senadores3           = 
+
+|partido4             = [[Frente Amplio (España)|FA]]
+|líder4               = [[Ada Colau]]
+|color4               = #EE3500
+|imagen4              = File:Frente AMPLIO.svg
+|votos4_ant           = 3044996
+|senadores4_ant       = 0
+|diputados4_ant       = 21
+|votos4               = 
+|diputados4           = 
+|senadores4           = 
+|partido1_coalición4  = [[Izquierda Unida (España)|Izquierda Unida]]<ref name="anticipocoalicionesjec1">{{Cita web|url=https://efe.com/espana/2026-10-17/registro-coaliciones-elecciones-29n/|título= Nueve coaliciones se registran ante la JEC para las elecciones del 29N |fechaacceso=17 de octubre de 2026|fecha=17 de octubre de 2026|sitioweb=EFE}}</ref><ref name="anticipocoalicionesjec2">{{Cita web|url=https://valenciaplaza.com/valenciaplaza/nacional/registradas-en-la-jec-nueve-coaliciones-electorales-dos-para-el-congreso-tres-para-el-senado-y-cuatro-autonomicas|título= Registradas en la JEC nueve coaliciones electorales: dos para el Congreso, tres para el Senado y cuatro autonómicas |fechaacceso=17 de octubre de 2026|fecha=17 de octubre de 2026|sitioweb=Valencia Plaza}}</ref><ref name="coalicionfrenteamplio">{{Cita web |url=https://app.juntaelectoralcentral.es/svtjec/descargarFichero?tipo=tipoCoalicion&codigoCoalicion=77002 |título=Constitución de la coalición "Frente Amplio" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>
+|partido2_coalición4  = [[Movimiento Sumar]]
+|partido3_coalición4  = [[Catalunya en Comú]]
+|partido4_coalición4  = [[Más Madrid]]
+|partido5_coalición4  = [[Chunta Aragonesista]]
+|partido6_coalición4  = [[Izquierda Asturiana]]
+|partido7_coalición4 =  [[Recortes Cero]]<br>[[Batzarre]]<br>[[Verdes Equo]]<br>[[Iniciativa del Pueblo Andaluz]]<br>[[Somos Partido Progresista]]
+
+|partido5             = [[Esquerra Republicana de Catalunya|ERC]]
+|líder5               = [[Gabriel Rufián]]
+|color5               = #F95735
+|imagen5              = File:ERC icono 2025.svg
+|votos5_ant           = 466020
+|escaños5_ant         = 7
+|senadores5_ant       = 3
+|partido1_coalición5  = 
+|partido2_coalición5  = 
+
+|partido6             = [[Junts per Catalunya (partido político)|Junts]]
+|líder6               = [[Míriam Nogueras]]
+|color6               = {{color político|Junts}}
+|imagen6              = File:Logotip Junts per Catalunya.svg
+|votos6_ant           = 395429
+|escaños6_ant         = 7
+|senadores6_ant       = 1
+
+|partido7             = [[Euskal Herria Bildu|EH Bildu]]
+|líder7               = [[Oskar Matute]]
+|color7               = {{color político|EH Bildu}}
+|imagen7              = File:Icono de EH Bildu (2023).svg
+|votos7_ant           = 335129
+|escaños7_ant         = 6
+|senadores7_ant       = 4
+
+|partido8             = [[Partido Nacionalista Vasco|EAJ-PNV]]
+|líder8               = [[Maribel Vaquero]]
+|color8               = #066c44
+|imagen8              = File:Logo PNV 2025.svg
+|votos8_ant           = 277289
+|escaños8_ant         = 5
+|senadores8_ant       = 4
+
+|partido9             = [[Podemos]]
+|líder9               = [[Irene Montero]]
+|color9               = #9669f0
+|imagen9              = File:Podemos logo completo (2022).svg
+|votos9_ant           = n/a
+|escaños9_ant         = 4
+|senadores9_ant       = 0
+
+|partido10            = [[Compromís: Front Valencià|Compromís: FV]]
+|líder10              = [[Àgueda Micó]]
+|color10              = #ff5500
+|imagen10             = File:Logo coalición Compromís Front Valencià.svg
+|votos10_ant          = n/a
+|escaños10_ant        = 4
+|senadores10_ant      = 0
+|partido1_coalición10 = [[Més-Compromís]]<ref>{{Cita web|url=https://elpais.com/espana/comunidad-valenciana/2026-10-06/compromis-negociara-con-otros-partidos-valencianos-de-izquierdas-pero-no-se-integrara-en-frente-amplio-para-el-29n.html|título= Compromís negociará con otros partidos valencianos de izquierdas, pero no se integrará en Frente Amplio para el 29N |fechaacceso=6 de octubre de 2026|fecha=6 de octubre de 2026|sitioweb=El País|autor=F.B.}}</ref><ref>{{Cita web|url=https://www.lasprovincias.es/politica/compromis-lanza-fagocitar-partidos-izquierda-portazo-frente-20261006210929-nt.html|título= Compromís se lanza a fagocitar los partidos a su izquierda y da portazo a Frente Amplio |fechaacceso=6 de octubre de 2026|fecha=6 de octubre de 2026|sitioweb=Las Provincias|autor=Álex Serrano López}}</ref><ref name="anticipocoalicionesjec1" /><ref name="anticipocoalicionesjec2" /><ref name="coalicioncompromisfrontvalencia">{{Cita web |url=https://app.juntaelectoralcentral.es/svtjec/descargarFichero?tipo=tipoCoalicion&codigoCoalicion=76997 |título=Constitución de la coalición "Compromís: Front Valencià" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>
+|partido2_coalición10 = [[Iniciativa del Poble Valencià]]
+|partido3_coalición10 = [[Verds (Comunidad Valenciana)|Verds Equo del País Valencià]]
+|partido4_coalición10 = [[Coalició Compromís]]
+|partido5_coalición10 = [[Podemos Comunidad Valenciana|Podem País Valencià]]
+|partido6_coalición10 = [[Esquerra Unida del País Valencià]]
+|partido7_coalición10 = [[Esquerra Republicana del País Valencià]]<br>[[Recortes Cero]]
+
+|partido11            = [[Bloque Nacionalista Galego|BNG]]
+|líder11              = [[Néstor Rego]]
+|color11              = {{color político|BNG}}
+|imagen11             = File:BNG logo.svg
+|votos11_ant          = 153995
+|escaños11_ant        = 1
+|senadores11_ant      = 0
+
+|partido12            = [[Coalición Canaria-Municipalistas Primero Canarias|CCa-1ºCAN]]
+|partido1_coalición12 = [[Coalición Canaria]]<ref name="coalicioncanariamunicipalistas">{{Cita web|url=https://www.canarias7.es/elecciones/generales/elecciones-generales-2026-directo-primero-canarias-coalicion-20261017070337-di.html|título= Elecciones Generales 2026, en directo: Primero Canarias y Coalición Canaria presentan su candidatura conjunta |fechaacceso=17 de octubre de 2026|fecha=17 de octubre de 2026|sitioweb=Canarias 7|autor=Cristina González Oliva y Dánae Pérez Perdomo}}</ref><ref name="coalicionccprimercanarias">{{Cita web |url=https://app.juntaelectoralcentral.es/svtjec/descargarFichero?tipo=tipoCoalicion&codigoCoalicion=76990 |título=Constitución de la coalición Coalición Canaria-Municipalistas Primero Canarias de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>
+|partido2_coalición12 = [[Municipalistas Primero Canarias]]
+|líder12              = [[Cristina Valido]]
+|color12              = {{color político|Coalición Canaria}}
+|imagen12             = File:Logo Coalición Electoral Coalición_Canaria-Mucipalistas Primero Canarias 2026.svg
+|votos12_ant          = 116363
+|escaños12_ant        = 1
+|senadores12_ant      = 0
+
+|partido13            = [[Unidad del Pueblo Canario|UPC]]
+|líder13              = [[Luis Campos (político)|Luis Campos]]
+|color13              = #023638
+|imagen13             = File:Icono Unidad Pueblo Canario 2026.svg
+|partido1_coalición13 = [[Nueva Canarias-Bloque Canarista]]<ref name="coalicionunionpueblocanario">{{Cita web |url=https://app.juntaelectoralcentral.es/svtjec/descargarFichero?tipo=tipoCoalicion&codigoCoalicion=77000 |título=Constitución de la coalición "Unidad del Pueblo Canario" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>
+|partido2_coalición13 = [[Podemos Canarias]]
+|partido3_coalición13 = [[Izquierda Unida Canaria]]
+|partido4_coalición13 = [[Movimiento Sumar|Movimiento Sumar Canarias]]
+|diputados13_ant      = 1
+|senadores13_ant      = 0
+|votos13_ant          = n/a
+
+|partido14            = [[Ara Més-Front Ampli|Ara Més-FA]]
+|líder14              = Carme Gomila
+|color14              = #cbea6f
+|imagen14             = File:Logo Ara Més Front Ampli.svg
+|partido1_coalición14 = [[Ara Més]]<ref name="anticipocoalicionbaleares1">{{Cita web|url=https://www.mallorca.com/es/magazin/mallorca-noticias/coalicion-balear-lista-central|título= Mallorca: la coalición balear no figura en la lista central |fechaacceso=18 de octubre de 2026|fecha=17 de octubre de 2026|sitioweb=Mallorca.com |autor=Frank Menze}}</ref><ref name="anticipocoalicionbaleares2">{{Cita web|url=https://www.europapress.es/illes-balears/noticia-coalicion-ara-mes-front-ampli-centrara-campana-electoral-vivienda-insularidad-territorio-20261019182856.html|título= La coalición Ara Més-Front Ampli centrará su campaña electoral en la vivienda, la insularidad y el territorio |fechaacceso=20 de octubre de 2026|fecha=19 de octubre de 2026|sitioweb=Europa Press}}</ref><ref name="coalicionaramesfrontampli">{{Cita web |url=https://www.juntaelectoralcentral.es/cs/jec/documentos/Baleares_COALICION%20ARAMES-FRONT%20AMPLI.pdf |título=Constitución de la coalición Ara Més-Front Ampli de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>
+|partido2_coalición14 = [[Izquierda Unida de las Islas Baleares|Esquerra Unida de les Illes Balears]]
+|partido3_coalición14 = [[Movimiento Sumar|Moviment Sumar Illes Balears]]
+|partido4_coalición14 = [[Progreso en Verde]]
+|partido5_coalición14 = [[Recortes Cero]]
+|diputados14_ant      = 1
+|senadores14_ant      = 0
+|votos14_ant          = n/a
+
+|mapa_título          = Resultados por circunscripción electoral
+|mapa                 = File:2026 Spanish general election map.svg
+|mapa_tamaño          = 300px
+
+|diagrama_título      = Distribución de escaños en el Congreso
+|diagrama             = File:SpainCongressDiagram2026.svg
+|diagrama_tamaño      = 275px
+
+|diagrama2_título     = Distribución de escaños en el Senado {{refn|Tras estas elecciones el [[Senado de España|Senado]] contará con 267 Senadores, de los cuales 209 serán elegidos en estos comicios y los 58 restantes [[Senador designado#España|designados]] por las [[Parlamento autonómico (España)|Comunidades Autónomas]]|group="nota"}}
+|diagrama2            = File:DiagramaSenadoEspaña2026.svg
+|diagrama2_tamaño     = 275px
+
+|cargo                = [[Archivo:Escudo de España (mazonado).svg|link=Presidente del Gobierno de España|40px]]<br>[[Presidente del Gobierno de España]]
+|predecesor           = [[Pedro Sánchez]]
+|partido_predecesor   = [[Imagen:Logotipo electoral del PSOE.png|25px|link=Partido Socialista Obrero Español]]
+|sucesor              = 
+|partido_sucesor      =
+
+|sitio_web          = [https://29neleccionesgenerales.es/ 29neleccionesgenerales.es]<br>[https://resultados.29neleccionesgenerales.com/ resultados.29neleccionesgenerales.com]
+|partido2_coalición15=|partido3_coalición15=|imagen15=}}
+
+El domingo 29 de noviembre de 2026 se celebrarán '''[[elecciones generales de España|elecciones generales]] en [[España]]'''. Serán las decimoséptimas elecciones democráticas y las sextas con [[Felipe VI de España|Felipe VI]] como rey de España. Son conocidas también por el numerónimo '''29-N'''.<ref>{{Cita web|url=https://elpais.com/espana/2026-10-06/elecciones-generales-del-29-n-en-directo.html|título= Elecciones generales del 29-N, en directo|fechaacceso=2026-10-06|fecha=2026-10-06|sitioweb=[[El País]]}}</ref>
+
+La convocatoria de estas elecciones fue anunciada por el presidente del Gobierno, [[Pedro Sánchez]], el 5 de octubre de 2026 en rueda de prensa tras comunicar al rey [[Felipe VI de España|Felipe VI]], su voluntad de disolver las [[Cortes Generales]] y adelantar las elecciones al 29 de noviembre, conocido por el [[numerónimo]] 29-N. Dicha convocatoria anticipada se produjo como resultado de un fin de semana de reflexión del presidente del Gobierno con su círculo cercano, motivado por el rechazo del [[Congreso de los Diputados]] a la convalidación de los reales decretos leyes 26/2026 y 27/2026, referentes a medidas en materia de vivienda, y una posterior serie de [[Acampadas por el derecho a la vivienda en España de 2026|manifestaciones]] por todo el país aupando a una [[huelga general]].<ref>{{Cita web|url=https://www.rtve.es/noticias/20261005/actualidad-politica-acampada-sol-ultima-hora-directo-cronica/17252760.shtml|título= Última hora del adelanto de las elecciones y reacciones, hoy en directo: Sánchez convoca elecciones anticipadas el 29 de noviembre |fechaacceso=2026-10-05|fecha=2026-10-05|sitioweb=RTVE.es}}</ref>
+
+== Convocatoria electoral ==
+{{VT|XV legislatura de España}}
+
+Las [[Elecciones generales de España de 2023|elecciones generales del 23 de julio de 2023]] dieron lugar a un Congreso fragmentado, en el que ninguna de las principales fuerzas políticas obtuvo una mayoría suficiente para gobernar en solitario.<ref>{{Cita web|url=https://www.newtral.es/claves-23j-elecciones-generales/20230724/|título=Claves 23-J: Feijóo gana las elecciones, Sánchez resiste y ningún bloque logra una mayoría clara|fechaacceso=2026-10-05|apellido=Blanco|nombre=María|fecha=2023-07-23|sitioweb=Newtral|apellido2=Real|nombre2=Andrea|nombre3=María|apellido3=Pascual}}</ref> El [[Partido Popular]] (PP), encabezado por [[Alberto Núñez Feijóo]], fue la candidatura más votada, mientras que el [[Partido Socialista Obrero Español]] (PSOE), liderado por [[Pedro Sánchez]], quedó en segunda posición.<ref>{{Cita web|url=https://www.lavanguardia.com/politica/20230723/9129128/resultados-elecciones-generales-2023-feijoo-pp-vox.html|título=Feijóo gana las elecciones pero Sánchez resiste y la gobernabilidad queda en el aire|fechaacceso=2026-10-05|fecha=2023-07-23|sitioweb=La Vanguardia}}</ref> Sánchez logró ser investido presidente del Gobierno gracias a un acuerdo entre el PSOE y distintas formaciones parlamentarias, entre ellas [[Sumar (coalición)|Sumar]], [[Esquerra Republicana de Catalunya]] (ERC), [[Junts per Catalunya (partido político)|Junts per Catalunya]] (JxCat), [[Euskal Herria Bildu]] (EH Bildu), el [[Partido Nacionalista Vasco]] (EAJ-PNV) y el [[Bloque Nacionalista Galego]] (BNG).<ref>{{Cita web|url=https://www.publico.es/politica/sanchez-enfila-investidura-179-apoyos-distintas-ideologias-reto-mantenerlos-cuatro-anos.html|título=Sánchez enfila la investidura con 179 apoyos de distintas ideologías y el reto de mantenerlos durante cuatro años|fechaacceso=2026-10-05|fecha=2023-11-11|sitioweb=www.publico.es}}</ref>
+
+[[Archivo:Pedro Sánchez anuncia la convocatoria de elecciones generales para el 29 de noviembre.webm|miniaturadeimagen|[[Pedro Sánchez]] anunciando elecciones anticipadas para el 29 de noviembre de 2026.|300x300px]]
+El 5 de octubre de 2026, Pedro Sánchez anunció en una declaración institucional desde el [[Palacio de la Moncloa]], la convocatoria de elecciones generales anticipadas para el domingo 29 de noviembre de ese año.<ref>{{Cita web|url=https://elpais.com/expres/2026-10-05/pedro-sanchez-convoca-elecciones-tras-la-caida-del-decreto-de-vivienda-espana-votara-el-29-de-noviembre.html|título=Pedro Sánchez convoca elecciones tras la caída del decreto de vivienda: España votará el 29 de noviembre|fechaacceso=2026-10-05|fecha=2026-10-05|sitioweb=EL PAÍS Exprés}}</ref> El anuncio se produjo después de informar al rey [[Felipe VI de España|Felipe VI]] de su intención de disolver las [[Cortes Generales]].<ref>{{Cita web|url=https://www.elsaltodiario.com/estatal/pedro-sanchez-convoca-elecciones-29-noviembre|título=Pedro Sánchez convoca elecciones anticipadas para el 29 de noviembre|fechaacceso=2026-10-05|fecha=2026-10-05|sitioweb=www.elsaltodiario.com}}</ref>
+
+El presidente justificó la decisión apelando a la necesidad de que la ciudadanía decidiera el rumbo político del país.<ref>{{Cita web|url=https://www.eldiario.es/politica/sanchez-convoca-elecciones-anticipadas-29-noviembre_1_13555649.html|título=Sánchez convoca elecciones anticipadas el 29 de noviembre|fechaacceso=2026-10-05|apellido=Monrosi|nombre=José Enrique|fecha=2026-10-05|sitioweb=elDiario.es}}</ref> En su intervención, defendió la gestión del [[Tercer Gobierno de Pedro Sánchez|Gobierno de coalición]] y destacó sus políticas económicas y sociales, al tiempo que presentó los comicios como una elección entre la continuidad de un proyecto progresista y un posible Gobierno de derechas encabezado por el PP con el apoyo de Vox.<ref>{{Cita web|url=https://www.publico.es/politica/gobierno/sanchez-convoca-elecciones-29-noviembre.html|título=Sánchez convoca elecciones para el 29 de noviembre: "Debemos movilizarnos para doblegar a las élites"|fechaacceso=2026-10-05|apellido=Muñoz|nombre=Miguel|fecha=2026-10-05|sitioweb=www.publico.es|apellido2=Díaz|nombre2=Sato}}</ref> Sánchez también señaló las dificultades que había afrontado su Ejecutivo durante la legislatura, entre ellas la fragmentación parlamentaria y las tensiones políticas.<ref>{{Cita web|url=https://cadenaser.com/nacional/2026/10/05/pedro-sanchez-convoca-elecciones-el-proximo-29-de-noviembre-cadena-ser/|título=Pedro Sánchez convoca elecciones el próximo 29 de noviembre|fechaacceso=2026-10-05|apellido=Muñoz|nombre=Elisa|fecha=2026-10-05|sitioweb=Cadena SER}}</ref>
+
+El Consejo de Ministros debía deliberar sobre el decreto de disolución y convocatoria antes de que Pedro Sánchez lo propusiese al rey para que lo decretase, y su publicación en el ''Boletín Oficial del Estado'' se produjo el 6 de octubre de 2026.<ref name=":5">{{Cita web|url=https://www.rtve.es/noticias/20261005/calendario-fechas-clave-adelanto-electoral-29-noviembre/17253254.shtml|título=¿Y ahora qué? Calendario y fechas clave del adelanto electoral del 29 de noviembre|fechaacceso=2026-10-05|apellido=CABALLERO|nombre=Á|fecha=2026-10-05|sitioweb=RTVE.es}}</ref> La convocatoria puso fin anticipadamente a la XV legislatura y abrió un nuevo ciclo electoral.<ref>{{Cita web|url=https://www.abc.es/espana/fin-legislatura-provoca-caida-leyes-sociales-aprobacion-20261005112947-nt.html|título=El fin de la legislatura provoca la caída de leyes sociales y la no aprobación de Presupuestos|fechaacceso=2026-10-05|fecha=2026-10-05|sitioweb=Diario ABC|autor=Agencia Europa Press}}</ref>
+
+== Calendario electoral ==
+Aquí se muestra el calendario electoral para las elecciones del domingo 29 de noviembre de 2026:<ref name=":5" /><ref>{{Cita web|url=https://www.newtral.es/calendario-electoral-elecciones/20261005/|título=Estas son las fechas clave del calendario electoral tras la convocatoria de elecciones para el 29 de noviembre|fechaacceso=2026-10-05|apellido=Cánovas Morillo|nombre=Carlos|fecha=2026-10-05|sitioweb=Newtral}}</ref><ref>{{Cita web|url=https://www.elplural.com/politica/espana/elecciones-generales-29-noviembre-cuando-empieza-campana-todas-fechas-clave_800533102|título=Elecciones generales del 29 de noviembre: cuándo empieza la campaña y todas las fechas clave|fechaacceso=2026-10-05|fecha=2026-10-05|sitioweb=El Plural}}</ref><ref>{{Cita web|url=https://www.lasexta.com/elecciones/generales/mesas-electorales-sondeos_202610056ac370dea4297764c3a9eeb1.html|título=¿Cuándo se sabrá quién forma parte de las mesas electorales de las elecciones generales de 2026?|fechaacceso=2026-10-05|fecha=2026-10-05|sitioweb=LaSexta}}</ref><ref>{{Cita web|url=https://www.boe.es/buscar/act.php?id=BOE-A-2007-21501|título=BOE-A-2007-21501 Real Decreto 1621/2007, de 7 de diciembre, por el que se regula un procedimiento de votación para los ciudadanos españoles que se encuentran temporalmente en el extranjero.|fechaacceso=2026-10-05|sitioweb=www.boe.es}}</ref><ref>{{Cita web|url=https://www.juntaelectoralcentral.es/cs/jec/eleccionesEnCurso/Elecciones_generales_2026|título=Elección en curso. Elecciones Generales|fechaacceso=2026-10-06|sitioweb=[[Junta Electoral Central]]}}</ref>
+
+* ''5 de octubre:'' [[Pedro Sánchez]] hace público su deseo de convocar elecciones y se lleva a cabo el Consejo de Ministros extraordinario para aprobar el adelanto electoral.
+* ''6 de octubre:'' publicación en el [[Boletín Oficial del Estado|''BOE'']] de la disolución de las Cortes y la convocatoria de elecciones.
+* ''6 a 11 de octubre'': período en el que el Ministerio de Hacienda publica la orden ministerial para fijar el límite de gasto de campaña electoral y establece las subvenciones a los partidos tras los resultados de las elecciones.
+* ''6 a 31 de octubre:'' plazo de solicitud del voto para los temporalmente ausentes.
+* ''6 de octubre a 2 de noviembre:'' plazo de solicitud de documentación para votación accesible para personas ciegas o con discapacidad visual.
+* ''6 de octubre a 19 de noviembre'': plazo de solicitud del voto residentes en España.
+* ''6 de octubre a 24 de noviembre:'' plazo de remisión del voto por correo de los residentes en el exterior.
+* ''6 de octubre a 24 de noviembre:'' plazo de remisión del voto para los temporalmente ausentes.
+* ''7 a 16 de octubre:'' plazo para la comunicación a la [[Junta Electoral]] de la creación de [[Coalición electoral|coaliciones electorales]].
+* ''9 de octubre:'' constitución de las juntas electorales provinciales y de zona.
+* ''12 a 19 de octubre:'' plazo de consulta del [[censo electoral]] vigente en [[Ayuntamiento|ayuntamientos]] y [[Consulado|consulados]], y reclamaciones respecto de las inclusiones/exclusiones en el censo.
+* ''21 a 26 de octubre:'' plazo para la presentación de candidaturas ante las [[Juntas Electorales|juntas electorales]].
+* ''28 de octubre:'' publicación de las candidaturas presentadas en el ''BOE''.
+* ''28 de octubre a 1 de noviembre:'' plazo de subsanación de irregularidades en las candidaturas presentadas.
+* ''31 de octubre a 4 de noviembre:'' plazo de sorteo para la designación de miembros de las [[Mesa electoral|mesas electorales]].
+* ''31 de octubre a 7 de noviembre:'' plazo de notificación de las designaciones y entrega de manual a miembros de las mesas electorales.
+* ''2 de noviembre:'' proclamación de candidaturas.
+* ''3 de noviembre:'' publicación de las candidaturas proclamadas en el ''BOE''.
+* ''10 a 25 de noviembre:'' plazo de remisión del voto por correo en España.
+* ''13 a 27 de noviembre:'' [[Campaña política|campaña electoral]].
+* ''21 a 26 de noviembre:'' jornadas de votación en las embajadas y consulados de España en el extranjero.
+* ''24 a 28 de noviembre:'' prohibición de publicación, difusión o reproducción de [[sondeos electorales]].
+* ''28 de noviembre:'' [[Veda electoral#España|jornada de reflexión]].
+* '''''29 de noviembre:'' jornada de votación.'''
+* ''4 a 7'' ''de diciembre:'' celebración del escrutinio por las juntas electorales provinciales.
+* ''23 de diciembre:'' sesiones constitutivas de las cámaras a las 10 horas.<ref name="RDAd">{{Cita BOE |título=Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones |referencia=BOE-A-2026-20742 |fecha=6 de octubre de 2026}}</ref><ref>{{Cita web|url=https://www.congreso.es/es/notas-de-prensa?_notasprensa_mvcPath=detalle&_notasprensa_notaId=52493|título=Notas de prensa - Congreso de los Diputados|fechaacceso=2026-10-06|sitioweb=www.congreso.es}}</ref>
+
+== Sistema electoral ==
+{{AP|Elecciones generales de España|Legislación electoral española}}
+
+La legislación que actualmente regula los procesos electorales en España es la [[Constitución española de 1978]] y la Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General (LOREG); modificada mediante la Ley Orgánica 2/2011, de 28 de enero.
+
+=== Congreso de los Diputados ===
+{{VT|Circunscripciones electorales del Congreso de los Diputados|l1=Circunscripciones electorales del Congreso de los Diputados}}
+
+Para el [[Congreso de los Diputados]], se eligen 350 escaños utilizando el [[Sistema D'Hondt|método D'Hondt]] y una [[Listas cerradas|representación proporcional de lista cerrada]] con un umbral del 3 por ciento de votos válidos, que incluye votos en blanco, que se aplican en cada distrito electoral. Las candidaturas que no alcanzan el umbral no se toman en cuenta para la distribución de asientos. Cada provincia recibe un mínimo inicial de dos escaños, y los 248 restantes son repartidos entre las provincias en proporción a sus poblaciones. Las ciudades autónomas [[Ceuta]] y [[Melilla]] eligen un diputado cada una.<ref>{{Cita BOE |título=Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General |número=147 |fecha=20 de junio de 1985 |referencia=BOE-A-1985-11672 |otros=Art. 162}}</ref> El real decreto de convocatoria de elecciones definió el número de diputados de cada circunscripción. Respecto a las [[Elecciones generales de España de 2023|elecciones anteriores]], [[Circunscripción electoral de Madrid|Madrid]] gana un diputado en detrimento de [[Circunscripción electoral de Cádiz|Cádiz]].<ref name="RDAd" />
+
+{| class="wikitable" style="font-size:90%; font-size:90%; margin:auto"
+!Circunscripción
+!Diputados
+!Mapa
+|-
+|[[Circunscripción electoral de Madrid|Madrid]]<sup>'''{{color|verde|(+1)}}'''</sup>
+| align="center" |38
+| rowspan="14" align="center" |[[Archivo:Diputados por circunscripción elecciones generales 2026.svg|350x350px]]
+|-
+|[[Circunscripción electoral de Barcelona|Barcelona]]
+| align="center" |32
+|-
+|[[Circunscripción electoral de Valencia|Valencia]]
+| align="center" |16
+|-
+|[[Circunscripción electoral de Alicante|Alicante]] y [[Circunscripción electoral de Sevilla|Sevilla]]
+| align="center" |12
+|-
+|[[Circunscripción electoral de Málaga|Málaga]]
+| align="center" |11
+|-
+|[[Circunscripción electoral de Murcia|Murcia]]
+| align="center" |10
+|-
+|[[Circunscripción electoral de La Coruña|La Coruña]], [[Circunscripción electoral de Cádiz|Cádiz]]<sup>'''{{color|rojo|(-1)}}'''</sup>, [[Circunscripción electoral de Vizcaya|Vizcaya]], [[Circunscripción electoral de las Islas Baleares|Islas Baleares]] y [[Circunscripción electoral de Las Palmas|Las Palmas]]
+| align="center" |8
+|-
+|[[Circunscripción electoral de Asturias|Asturias]], [[Circunscripción electoral de Granada|Granada]], [[Circunscripción electoral de Pontevedra|Pontevedra]], [[Circunscripción electoral de Santa Cruz de Tenerife|Santa Cruz de Tenerife]] y [[Circunscripción electoral de Zaragoza|Zaragoza]]
+| align="center" |7
+|-
+|[[Circunscripción electoral de Almería|Almería]], [[Circunscripción electoral de Córdoba|Córdoba]], [[Circunscripción electoral de Gerona|Gerona]], [[Circunscripción electoral de Guipúzcoa|Guipúzcoa]], [[Circunscripción electoral de Tarragona|Tarragona]] y [[Circunscripción electoral de Toledo|Toledo]]
+| align="center" |6
+|-
+|[[Circunscripción electoral de Badajoz|Badajoz]], [[Circunscripción electoral de Cantabria|Cantabria]], [[Circunscripción electoral de Castellón|Castellón]], [[Circunscripción electoral de Ciudad Real|Ciudad Real]], [[Circunscripción electoral de Huelva|Huelva]], [[Circunscripción electoral de Jaén|Jaén]], [[Circunscripción electoral de Navarra|Navarra]] y [[Circunscripción electoral de Valladolid|Valladolid]]
+| align="center" |5
+|-
+|[[Circunscripción electoral de Álava|Álava]], [[Circunscripción electoral de Albacete|Albacete]], [[Circunscripción electoral de Burgos|Burgos]], [[Circunscripción electoral de Cáceres|Cáceres]], [[Circunscripción electoral de León|León]], [[Circunscripción electoral de Lérida|Lérida]], [[Circunscripción electoral de Lugo|Lugo]], [[Circunscripción electoral de Orense|Orense]], [[Circunscripción electoral de La Rioja|La Rioja]] y [[Circunscripción electoral de Salamanca|Salamanca]]
+| align="center" |4
+|-
+|[[Circunscripción electoral de Ávila|Ávila]], [[Circunscripción electoral de Cuenca|Cuenca]], [[Circunscripción electoral de Guadalajara|Guadalajara]], [[Circunscripción electoral de Huesca|Huesca]], [[Circunscripción electoral de Palencia|Palencia]], [[Circunscripción electoral de Segovia|Segovia]], [[Circunscripción electoral de Teruel|Teruel]] y [[Circunscripción electoral de Zamora|Zamora]]
+| align="center" |3
+|-
+|[[Circunscripción electoral de Soria|Soria]]
+| align="center" |2
+|-
+|[[Circunscripción electoral de Ceuta|Ceuta]] y [[Circunscripción electoral de Melilla|Melilla]]
+| align="center" |1
+|}
+
+=== Senado ===
+{{VT|Circunscripciones electorales del Senado de España}}
+
+Para el [[Senado de España|Senado]], 209 escaños son elegidos usando una lista abierta de votación de bloque parcial, con electores que votan por candidatos individuales en lugar de partidos. En los distritos electorales que eligen cuatro asientos, los electores pueden votar por hasta tres candidatos; en aquellos con dos o tres escaños, hasta dos candidatos, y por un candidato en distritos uninominales. Las 47 provincias peninsulares eligen cuatro senadores, las islas mayores eligen tres senadores cada una y las islas menores eligen uno cada una. Las ciudades autónomas [[Ceuta]] y [[Melilla]] eligen dos senadores cada una.<ref>{{Cita BOE |título=Constitución Española |número=311 |fecha=29 de diciembre de 1978 |referencia=BOE-A-1978-31229 |otros=Art. 69}}</ref> Tras la [[Reforma constitucional española de 2026|reforma de la Constitución de 2026]], estas serán las primeras elecciones en las que [[Ibiza]] y [[Formentera]] elegirán un senador cada una, en lugar de estar agrupadas en la circunscripción [[Circunscripción electoral de Ibiza-Formentera|Ibiza-Formentera]].
+
+{| class="wikitable" style="font-size:90%; font-size:90%; margin:auto"
+!Circunscripción
+!Senadores
+!Mapa
+|-
+| Circunscripción provincial
+| align="center" |4
+| rowspan="4" align="center" |[[Archivo:Senadores por circunscripción (2026-.svg|300x300px]]
+|-
+| [[Circunscripción electoral de Gran Canaria|Gran Canaria]], [[Circunscripción electoral de Mallorca|Mallorca]] y [[Circunscripción electoral de Tenerife|Tenerife]]
+| align="center" |3
+|-
+| [[Circunscripción electoral de Ceuta|Ceuta]] y [[Circunscripción electoral de Melilla|Melilla]]
+| align="center" |2
+|-
+| [[Circunscripción electoral de Fuerteventura|Fuerteventura]], [[Circunscripción electoral de La Gomera|La Gomera]], [[Circunscripción electoral de El Hierro|El Hierro]], [[Circunscripción electoral de Ibiza|Ibiza]], [[Circunscripción electoral de Formentera|Formentera]]<sup>'''{{color|azul|(nuevo)}}'''</sup>, [[Circunscripción electoral de Lanzarote|Lanzarote]], [[Circunscripción electoral de Menorca|Menorca]] y [[Circunscripción electoral de La Palma|La Palma]]
+| align="center" |1
+|}
+
+=== Presidente del Gobierno ===
+De acuerdo con el artículo 99 de la [[Constitución española de 1978|Constitución]], el candidato a [[presidente del Gobierno de España]] es propuesto por el [[Rey de España|rey]] tras una ronda de contactos con los [[Grupo parlamentario (España)|grupos parlamentarios]], y confirmado por el [[Congreso de los Diputados]] por [[mayoría absoluta]] en primera votación, o por [[Mayoría simple (pluralidad)|mayoría simple]] en una segunda votación celebrada 48 horas después de la primera.<ref>{{Cita web|url=https://administrativando.es/el-articulo-99-de-la-constitucion-espanola/|título=Artículo 99 de la Constitución Española {{!}} Administrativando Abogados|fechaacceso=2026-10-05|apellido=Antonio_Benitez|fecha=2023-12-05|sitioweb=Abogado derecho administrativo y contencioso}}</ref>
+
+== Candidaturas ==
+{{AP|Anexo:Candidaturas proclamadas para las elecciones generales de España de 2026}}
+Según el calendario electoral, las coaliciones electorales y los partidos políticos tienen hasta el 16 y 26 de octubre, respectivamente, para presentar las candidaturas a las elecciones tanto al Congreso de los Diputados como al Senado. Tras este proceso la Junta Electoral Central tendrá que proclamar las candidaturas el 28 de octubre que más tarde deben ser publicadas oficialmente en el ''Boletín Oficial del Estado'' el 3 de noviembre.<ref name=":5" />
+
+=== Candidaturas al Congreso de los Diputados ===
+==== Formaciones con representación parlamentaria ====
+A continuación se muestra una lista de los partidos y alianzas electorales que obtuvieron representación en las [[Elecciones generales de España de 2023|últimas elecciones generales]] en el [[Congreso de los Diputados]]. Las candidaturas aparecen enumeradas en orden descendente de diputados obtenidos en las anteriores elecciones. A su vez, los partidos, las federaciones, las coaliciones y las agrupaciones que conforman el Gobierno en el momento de las elecciones están sombreados en verde claro.
+
+{| class="wikitable" style=" font-size:90%; text-align:center; margin:auto;"
+!colspan="2" |Candidatura
+!Integrantes
+!Candidato/a
+!Resultados Previos
+|-style="height:50px"
+| bgcolor={{color político|PP}} |
+| align="center" |'''[[Partido Popular]]'''
+| <small>[[Partido Popular|PP]]<br>[[Unión del Pueblo Navarro|UPN]] {{refn|group=nota|name="ppupn"}}</small>
+| [[Alberto Núñez Feijóo]]
+| {{Ficha de partido político/escaños|138|350|hex={{color político|PP}}}}
+|-style="height:50px"
+| bgcolor={{color político|PSOE}} |
+| bgcolor="#DAFADA" align="center" |'''[[Partido Socialista Obrero Español]]'''
+| bgcolor="#DAFADA" |<small>[[Partido Socialista Obrero Español|PSOE]]<br>[[Partido de los Socialistas de Cataluña|PSC]] {{refn|group=nota|name="psoepsc"}}</small>
+| bgcolor="#DAFADA" |[[Pedro Sánchez]]
+| bgcolor="#DAFADA" |{{Ficha de partido político/escaños|121|350|hex={{color político|PSOE}}}}
+|-style="height:50px"
+| bgcolor={{color político|Vox}} |
+| align="center" |'''[[Vox (partido político)|Vox]]'''
+| [[Vox (partido político)|Vox]]
+| [[Santiago Abascal]]
+| {{Ficha de partido político/escaños|33|350|hex={{color político|Vox}}}}
+|-style="height:50px"
+| bgcolor=#EE3500 |
+|  bgcolor="#DAFADA" align="center" |'''[[Frente Amplio (España)|Frente Amplio]]'''<ref name="coalicionfrenteamplio" />
+| bgcolor="#DAFADA" | <small>[[Izquierda Unida (España)|IU]]<br>[[Movimiento Sumar|SMR]]<br>[[Catalunya en Comú|Comuns]]<br>[[Más Madrid|MM]]<br>[[Chunta Aragonesista|CHA]]<br>[[Izquierda Asturiana|IAS]]<br>[[Recortes Cero|RC]]<br>[[Batzarre]]<br>[[Verdes Equo|VQ]]<br>[[Iniciativa del Pueblo Andaluz|IdPA]]<br>[[Somos Partido Progresista|Somos]]</small>
+| bgcolor="#DAFADA" | [[Ada Colau]]
+|rowspan="5" | {{Ficha de partido político/escaños|31|350|hex={{color político|Sumar}}}}{{refn|group=nota|name="diputadossumaren2026"|En las [[elecciones generales de España de 2023]] la [[Sumar (coalición)|coalición Sumar]] obtuvo 31 diputados. De cara a estas elecciones generales de 2026, las formaciones que en 2023 concurrieron bajo la coalición Sumar se presentan divididas en cinco candidaturas diferentes: [[Frente Amplio (España)|Frente Amplio]], [[Podemos]], [[Compromís: Front Valencià]], [[Unidad del Pueblo Canario]] y [[Ara Més-Front Ampli]]. Atendiendo a la distribución territorial y partidista de las candidaturas en que se divide ahora la coalición Sumar, su representación previamente obtenida en las elecciones de 2023 es esta: 22 diputados corresponden a [[Frente Amplio (España)|Frente Amplio]], 3 a [[Podemos]] (ya que Noemí Santana es canaria, donde Podemos se presenta ahora dentro de [[Unidad del Pueblo Canario|UPC]] y no como partido en solitario), 4 en [[Compromís: Front Valencià]] (de los que 1 está afiliado en [[Més-Compromís]], 1 en [[Iniciativa del Poble Valencià|IdPV]], 1 en [[Izquierda Unida (España)|IU]] y 1 en [[Movimiento Sumar|SMR]]), 1 de [[Ara Més-Front Ampli|Ara Més-FA]], y 1 de [[Unidad del Pueblo Canario]].<ref name="coalicionfrenteamplio" /><ref name="coalicioncompromisfrontvalencia" /><ref name="coalicionunionpueblocanario" /><ref name="coalicionaramesfrontampli" /><ref name="resultados2023">{{Cita web |url=https://www.juntaelectoralcentral.es/cs/jec/documentos/Resultados%20Ceuta%20y%20Melilla.pdf |título=Resolución de 30 de agosto de 2023, de la Presidencia de la Junta Electoral Central, por la que se publica el resumen de los resultados de las elecciones al Congreso de los Diputados y al Senado convocadas por Real Decreto400/2023, de 29 de mayo, y celebradas el 23 de julio de 2023, conforme a las actas de escrutinio general y de proclamación de electos remitidas por las correspondientes Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla. |fechaacceso=24 de octubre de 2026 |sitioweb=Boletín Oficial del Estado |autor=Junta Electoral Central}}</ref>}}
+|-style="height:50px"
+| bgcolor=#9669f0 |
+| align="center" |'''[[Podemos]]'''
+| [[Podemos]]
+| [[Irene Montero]]
+|-style="height:50px"
+| bgcolor=#FF5500 |
+| align="center" |'''[[Compromís: Front Valencià]]'''<ref name="coalicioncompromisfrontvalencia" />
+| <small>[[Més-Compromís|Més]]<br>[[Iniciativa del Poble Valencià|IdPV]]<br>[[Verds (Comunidad Valenciana)|Verds]]<br>[[Coalició Compromís (partido político)|CCPV]]<br>[[Podemos Comunidad Valenciana|Podem]]<br>[[Esquerra Unida del País Valencià|EUPV]]<br>[[Esquerra Republicana del País Valencià|ERPV]]<br>[[Recortes Cero|RC]]</small>
+| [[Àgueda Micó]]
+|-style="height:50px"
+| bgcolor=#023638 |
+| align="center" |'''[[Unidad del Pueblo Canario]]'''<ref name="coalicionunionpueblocanario" />
+| <small>[[Nueva Canarias-Bloque Canarista|NC-BC]]<br>[[Podemos Canarias|Podemos]]<br>[[Izquierda Unida Canaria|IUC]]<br>[[Movimiento Sumar|SMR]]</small>
+| [[Luis Campos (político)|Luis Campos]]
+|-style="height:50px"
+| bgcolor=#cbea6f |
+| align="center" |'''[[Ara Més-Front Ampli]]'''<ref name="coalicionaramesfrontampli" />
+| <small>[[Ara Més]]<br>[[Izquierda Unida de las Islas Baleares|EUIB]]<br>[[Movimiento Sumar|SMR]]<br>[[Progreso en Verde|PeV]]<br>[[Recortes Cero|RC]]</small>
+| Carme Gomila
+|-style="height:50px"
+| bgcolor=#F95735 |
+| align="center" |'''[[Esquerra Republicana de Catalunya]]'''
+| [[Esquerra Republicana de Catalunya|ERC]]
+| [[Gabriel Rufián]]
+| {{Ficha de partido político/escaños|7|350|hex=#F95735}}
+|-style="height:50px"
+| bgcolor={{color político|Junts}} |
+| align="center" |'''[[Junts per Catalunya (partido político)|Junts per Catalunya]]'''
+| [[Junts per Catalunya (partido político)|Junts]]
+| [[Míriam Nogueras]]
+| {{Ficha de partido político/escaños|7|350|hex={{color político|Junts}}}}
+|-style="height:50px"
+| bgcolor={{color político|EH Bildu}} |
+| align="center" |'''[[Euskal Herria Bildu]]'''
+| [[Euskal Herria Bildu|EH Bildu]]
+| [[Oskar Matute]]
+| {{Ficha de partido político/escaños|6|350|hex={{color político|EH Bildu}}}}
+|-style="height:50px"
+| bgcolor=#066c44 |
+| align="center" |'''[[Partido Nacionalista Vasco]]'''
+| [[Partido Nacionalista Vasco|EAJ-PNV]]
+| [[Maribel Vaquero]]
+| {{Ficha de partido político/escaños|5|350|hex=#066c44}}
+|-style="height:50px"
+| bgcolor={{color político|BNG}} |
+| align="center" |'''[[Bloque Nacionalista Galego]]'''
+| [[Bloque Nacionalista Galego|BNG]]
+| [[Néstor Rego]]
+| {{Ficha de partido político/escaños|1|350|hex={{color político|BNG}}}}
+|-style="height:50px"
+| bgcolor={{color político|Coalición Canaria}} |
+| align="center" |'''[[Coalición Canaria-Municipalistas Primero Canarias]]'''<ref name="coalicionccprimercanarias" />
+| <small>[[Coalición Canaria|CCa]]<br>[[Municipalistas Primero Canarias|1ºCAN]]</small>
+| [[Cristina Valido]]
+| {{Ficha de partido político/escaños|1|350|hex={{color político|Coalición Canaria}}}}
+|}
+
+==== Formaciones sin representación parlamentaria ====
+Para concurrir a las elecciones generales, los partidos, las federaciones y las coaliciones que no poseen representación previa ni en Congreso ni en Senado o que no obtuvieron representación en ninguna de las dos cámaras en la anterior convocatoria deberán presentar sus candidaturas ante la Junta Electoral y reunir previamente [[Avales para presentarse a las elecciones en España|avales equivalentes al 0,1 % de los electores inscritos en el censo de cada circunscripción]] en la que pretenda presentarse, tanto para el Congreso como para el Senado. Además, ningún elector puede avalar más de una candidatura del mismo proceso electoral en una misma circunscripción.
+
+De esta forma, se presentan en estas elecciones las siguientes candidaturas sin representación previa:
+
+{| class="wikitable mw-collapsible" style="font-size:90%; margin:auto; text-align:center;"
+! colspan="2" style="height:40px" |Candidatura
+!Integrantes
+!Candidato/a
+|- style="height:40px"
+| style="background:#1FD053;" |
+|'''[[Partido Animalista Con el Medio Ambiente]]'''
+|[[Partido Animalista Con el Medio Ambiente|PACMA]]<ref>{{cita noticia|título=PACMA presenta al donostiarra Asier Esparza como candidato a la presidencia del Gobierno|url=https://pacma.es/notas-de-prensa/pacma-presenta-a-asier-esparza-como-candidato-a-la-presidencia-del-gobierno-para-las-elecciones-del-29n/|fechaacceso=13 de octubre de 2026|fecha=6 de octubre de 2026}}</ref>
+|Asier Esparza
+|- style="height:40px"
+|style="background:#F6C293;" |
+|'''[[Por un Mundo Más Justo]]'''
+|[[Por un Mundo Más Justo|M+J]]
+|José Manuel Romero
+|- style="height:40px"
+| style="background:#FFFFFF;" |
+|'''[[Escaños en Blanco]]'''
+|[[Escaños en Blanco|EB]]
+|Sin candidato
+|- style="height:40px"
+| style="background:#664C35;" |
+|'''[[Se Acabó la Fiesta]]'''
+|[[Se Acabó la Fiesta|SALF]]<ref>{{cita noticia|título=Alvise se presenta a las elecciones como cabeza de lista de SALF por Madrid|url=https://www.libertaddigital.com/espana/2026-10-05/alvise-se-presenta-a-las-elecciones-como-cabeza-de-lista-de-salf-por-madrid-7470744/|fechaacceso=13 de octubre de 2026|agencia=Libertad Digital|fecha=5 de octubre de 2026}}</ref>
+|[[Alvise Pérez]]
+|- style="height:40px"
+| style="background:#FFFD31;" |
+|'''[[Ciudadanos (España)#Elecciones generales de España de 2026|Democracia para el Siglo 21]]'''
+|<small>[[Democracia 21|D21]]<ref>{{Cita web|url=https://www.abc.es/espana/miriam-gonzalez-presenta-democracia-concurrir-elecciones-29n-20261010175614-nt.html|título=Miriam González presenta Democracia 21 para concurrir a las elecciones del 29-N: «Tengo una deuda monumental con mi país»|fechaacceso=2026-10-14|apellido=López|nombre=Miguel|fecha=2026-10-10|sitioweb=Diario ABC|idioma=es}}</ref><br /> [[Ciudadanos (España)|Cs]]<ref>{{cita noticia|título=Miriam González anuncia que Ciudadanos se une a Democracia 21 para las generales|url=https://theobjective.com/espana/politica/2026-10-14/miriam-ciudadanos-democracia-21/|fechaacceso=14 de octubre de 2026|agencia=The Objetive|fecha=14 de octubre de 2026}}</ref><br>[[Unión de Ciudadanos Independientes|UCIN]]
+|Miriam González
+|- style="height:40px"
+| style="background:#882121;" |
+|'''[[Frente Obrero (España)|Frente Obrero]]'''
+|[[Frente Obrero (España)|FO]]<ref>{{cita noticia|título=Frente Obrero confirma que concurrirá a las elecciones generales del 29-N con el lema «Patria, orden y lucha obrera»|url=https://www.eldiariodemadrid.es/articulo/politica/frente-obrero-elecciones-generales-29-noviembre-roberto-vaquero-patria-orden-lucha-obrera/20261005162058143376.html|fechaacceso=13 de octubre de 2026|agencia=El Diario de Madrid|fecha=5 de octubre de 2026}}</ref>
+|[[Roberto Vaquero]]
+|- style="height:40px"
+| style="background:#801F1E;" |
+|'''[[Falange Española de las JONS (1976)|Falange Española de las J.O.N.S.]]'''
+|[[Falange Española de las JONS (1976)|FE de las JONS]]<ref>{{Cita web|url=https://eldiestro.info/2026/10/falange-espanola-anuncia-su-candidatura-a-las-elecciones-generales-la-sorpresa-que-muchos-ansiaban/|título=Falange Española anuncia su candidatura a las elecciones generales: la sorpresa que muchos ansiaban - El Diestro|fechaacceso=2026-10-13|fecha=2026-10-06|idioma=es}}</ref>
+|Norberto Pico Sanabria
+|- style="height:40px"
+| style="background:#E3061A;" |
+|'''[[Partido Comunista de los Trabajadores de España]]'''
+|[[Partido Comunista de los Trabajadores de España|PCTE]]<ref>{{cita noticia|título=Candidaturas proclamadas para las elecciones al Congreso de los Diputados
+y al Senado, convocadas por Real Decreto 806/2026, de 5 de octubre|url=https://www.juntaelectoralcentral.es/cs/jec/eleccionesEnCurso/Elecciones_generales_2026?apartado=candidaturas|fechaacceso=12 de noviembre de 2026|fecha=3 de octubre de 2026}}</ref>
+|[[Ástor García]]
+|- style="height:40px"
+| style="background:#24C87E;" |
+|'''[[Adelante Andalucía (partido político)|Adelante Andalucía]]'''
+|[[Adelante Andalucía (partido político)|AA]]
+|Luis de los Santos
+|- style="height:40px"
+| style="background:#121211;" |
+|'''[[Partido Drago Canarias|Drago Canarias]]'''
+|[[Partido Drago Canarias|DRG]]<ref>{{cita noticia|título=Drago Canarias rompe con Yolanda Díaz y concurrirá en solitario a las elecciones generales|url=https://www.libertaddigital.com/canarias/2026-10-11/drago-canarias-rompe-con-yolanda-diaz-y-concurrira-en-solitario-a-las-elecciones-generales-7473877/|fechaacceso=13 de octubre de 2026|agencia=Liberta Digital|fecha=11 de octubre de 2026}}</ref>
+|[[Alberto Rodríguez Rodríguez|Alberto Rodríguez]]
+|- style="height:40px"
+| style="background:#037252;" |
+|'''[[Coalición Existe]]'''
+|<small>[[Teruel Existe|TE]] <br /> [[Aragón Existe|AE]] <ref>{{cita noticia|título=Coalición Existe concurrirá en solitario a las elecciones “sin amos en Madrid o Barcelona”|url=https://www.eldiario.es/aragon/politica/coalicion-existe-concurrira-solitario-elecciones-amos-madrid-barcelona_1_13590730.html|fechaacceso=16 de octubre de 2026|agencia=El Diario|fecha=16 de octubre de 2026}}</ref>
+|[[Tomás Guitarte]]
+|- style="height:40px"
+| style="background:#1D1D1B;" |
+|'''[[Soria ¡Ya!]]'''
+|[[Soria ¡Ya!|SYA]] <ref>{{cita noticia|título=Elecciones generales 2026: Soria Ya avanza que concurrirá a las elecciones para ejercer "presión" por la provincia|url=https://www.diariodeleon.es/castilla-y-leon/261005/2099365/soria-avanza-concurrira-elecciones-ejercer-presion-provincia.html|fechaacceso=16 de octubre de 2026|agencia=Diario de León|fecha=5 de octubre de 2026}}</ref>
+|Juan Antonio Palomar
+
+|- style="height:40px"
+| style="background:#F2CF00;" |
+|'''[[Iustitia Europa]]'''
+|[[Iustitia Europa|IE]]
+|Luis María Pardo
+|- style="height:40px"
+| style="background:#EA2243;" |
+|'''[[Alhora]]'''
+|[[Alhora]]
+|[[Jordi Graupera]]
+|- style="height:40px"
+| style="background:#F2CF00;" |
+|'''[[Alantre]]'''
+|[[Alantre]]<ref>{{Cita web|url=https://www.leon24horas.net/politica/alantre-conceyu-unen-llevar-autonomia-leonesa-urnas-29-noviembre/20261106171200213606.html|título=Alantre y Conceyu se unen para llevar la autonomía leonesa a las urnas el 29 de noviembre|fechaacceso=2026-11-25|apellido=HORAS|nombre=LEÓN 24|fecha=2026-11-06|sitioweb=León 24 Horas|idioma=es}}</ref>
+|Xosé Antón Fernández 
+|}
+Por otra parte, el [[Partido Comunista de los Pueblos de España]] (PCPE) ha hecho llamamiento al voto nulo en los comicios en todo el país salvo en  Las Palmas<ref>{{Cita web|url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22607|título=BOE-A-2026-22607 Candidaturas presentadas para las elecciones al Congreso de los Diputados y al Senado, convocadas por Real Decreto 806/2026, de 5 de octubre.|fechaacceso=2026-11-20|sitioweb=www.boe.es}}</ref> <ref>{{cita noticia|título=El PCPE llama al voto nulo el 29N y reivindica una contraofensiva obrera y popular para construir el socialismo|url=https://arainfo.org/el-pcpe-llama-al-voto-nulo-el-29n-y-reivindica-una-contraofensiva-obrera-y-popular-para-construir-el-socialismo/|fechaacceso=2026-10-13|fecha=2026-10-13}}</ref> y el [[Partido Riojano]] (PR), <ref>{{cita noticia|título=El Partido Riojano descarta concurrir a las elecciones generales|url=Agrupación Socialista Gomera|fechaacceso=16 de octubre de 2026|agencia=El Diario|fecha=14 de octubre de 2026}}</ref> el [[Partido Regionalista de Cantabria]] (PRC),<ref>{{cita noticia|título=El Partido Regionalista de Cantabria acuerda no concurrir a las elecciones generales del 29 de noviembre|url=https://www.pressdigital.es/articulo/politica/2026-10-16/6055091-partido-regionalista-cantabria-acuerda-no-concurrir-elecciones-generales-29-noviembre|fechaacceso=2026-10-16|agencia=Press Digital|fecha=2026-10-16}}</ref> el [[Partido Castellano-Tierra Comunera]] (PCAS-TC),<ref>{{cita noticia|título=El PCAS-Tierra Comunera no concurrirá a las generales y pide el voto para «opciones de izquierda»|url=https://www.vocesdecuenca.com/elecciones/el-pcas-tierra-comunera-no-concurrira-a-las-generales-y-pide-el-voto-para-opciones-de-izquierda/|fechaacceso=2026-10-16|agencia=Voces de Cuenca|fecha=2026-10-08}}</ref> [[Núcleo Nacional]] (NN),<ref>{{cita noticia|título=El grupo neonazi Núcleo Nacional presenta un partido pero no irá a las elecciones generales|url=https://theobjective.com/espana/politica/2026-07-07/grupo-neonazi-nucleo-nacional-partido-elecciones-generales/|fechaacceso=2026-10-14|agencia=The Objective|fecha=2026-07-07}}</ref> [[Democracia Ourensana]] (DO),<ref>{{cita noticia|título=Jácome anuncia que Democracia Ourensana no se presentará a las elecciones generales del 29-N|url=https://www.cope.es/emisoras/galicia/ourense-provincia/ourense/noticias/jacome-anuncia-democracia-ourensana-no-presentara-elecciones-generales-29-n-20261009_3453451.html|fechaacceso=2026-10-14|agencia=COPE|fecha=2026-10-09}}</ref> [[Cantabristas]],<ref>{{cita noticia|título=Cantabristas no concurrirá a las elecciones generales del 29N|url=https://cantabristas.com/blog/2026/10/12/cantabristas-no-concurrira-a-las-elecciones-generales-del-29n/|fechaacceso=2026-10-16|fecha=2026-10-12}}</ref> la [[Candidatura de Unidad Popular]] (CUP),<ref>{{cita noticia|título=La CUP descarta presentarse a las elecciones generales: "No se dan las condiciones para hacerlo"|url=https://www.elperiodico.com/es/politica/20261012/cup-descarta-presentarse-elecciones-generales-135244973|fechaacceso=2026-10-14|agencia=El Periódico|fecha=2026-10-12}}</ref> [[Volt Europa|Volt España]] (Volt),<ref>{{cita noticia|título=Comunicado 29N|url=https://voltespana.org/noticias/comunicado-29n|fechaacceso=2026-10-14|fecha=2026-10-13}}</ref> [[Alianza Catalana]] (AC),<ref>{{cita noticia|título=Aliança Catalana descarta presentarse a las elecciones generales|url=https://www.elperiodico.com/es/politica/20261005/elecciones-generales-alianca-catalana-silvia-orriols-135006215|fechaacceso=2026-10-14|agencia=El Periódico|fecha=2026-10-05}}</ref> [[Unión del Pueblo Leonés]] (UPL)<ref>{{cita noticia|título=UPL no concurrirá a las elecciones generales para centrar sus esfuerzos en las municipales de mayo|url=https://www.abc.es/espana/castilla-leon/upl-concurrira-elecciones-generales-centrar-esfuerzos-municipales-20261013234112-nt.html|fechaacceso=2026-10-14|agencia=ABC|fecha=2026-10-13}}</ref> y [[Por Ávila]] (XAV)<ref>{{cita noticia|título=Por Ávila descarta concurrir a las elecciones generales «en las que no se van a tratar los problemas» de la provincia|url=https://www.abc.es/espana/castilla-leon/avila-descarta-concurrir-elecciones-generales-van-tratar-20261010174710-nt.html|fechaacceso=2026-10-14|agencia=ABC|fecha=2026-10-10}}</ref> han anunciado que no se presentarán. [[Izquierda Española]] (IZQESP) y [[Cree (partido político español)|Cree]] no consiguieron los avales para presentarse en ninguna circunscripción.<ref>{{Cita web|url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22607|título=BOE-A-2026-22607 Candidaturas presentadas para las elecciones al Congreso de los Diputados y al Senado, convocadas por Real Decreto 806/2026, de 5 de octubre.|fechaacceso=2026-10-28|sitioweb=www.boe.es}}</ref>
+
+==== Cabeza de listas por circunscripción al Congreso de los Diputados ====
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:90%; margin:auto; text-align:center;"
+! rowspan="2" |Circunscripción
+! class="unsortable" style="width:30px;" |[[Partido Popular|PP]]
+! class="unsortable" style="width:30px;" |[[Partido Socialista Obrero Español|PSOE]]
+! class="unsortable" style="width:30px;" |[[Vox (partido político)|Vox]]
+! class="unsortable" style="width:30px;" |[[Frente Amplio (España)|FA]]
+! class="unsortable" style="width:30px;" |[[Esquerra Republicana de Catalunya|ERC]]
+! class="unsortable" style="width:30px;" |[[Junts per Catalunya (partido político)|Junts]]<ref>{{Cita web|url=https://www.elnacional.cat/es/politica/miriam-nogueras-sera-cabeza-lista-junts-29n-con-cruset-madrenas-gavin_1707244_102.html|título=Míriam Nogueras será la cabeza de lista de Junts el 29N, con Cruset, Madrenas y Gavín|fechaacceso=2026-10-14|fecha=2026-10-08|sitioweb=ElNacional.cat|idioma=es}}</ref>
+! class="unsortable" style="width:30px;" |[[Euskal Herria Bildu|EHB]]
+! class="unsortable" style="width:30px;" |[[Partido Nacionalista Vasco|PNV]]
+! class="unsortable" style="width:30px;" |[[Podemos]]
+! class="unsortable" style="width:30px;" |[[Bloque Nacionalista Galego|BNG]]
+! class="unsortable" style="width:30px;" |[[Coalición Canaria|CC]]<ref>{{Cita web|url=https://www.eldiario.es/canariasahora/politica/alianza-canarias-cc-confirma-teodoro-sosa-maria-fernandez-encabezaran-lista-congreso-palmas_1_13586485.html|título=CC y Primero Canarias confirman a Teodoro Sosa y María Fernández como cabezas de lista al Congreso por Las Palmas|fechaacceso=2026-10-16|apellido=Ahora|nombre=Canarias|fecha=2026-10-14|sitioweb=elDiario.es|idioma=es}}</ref>
+|-
+! class="unsortable" style="background:#1E4B8F" |
+! class="unsortable" style="background:#FF010B" |
+! class="unsortable" style="background:#5AC035" |
+! class="unsortable" style="background:#EE3500" |
+! class="unsortable" style="background:#F95838" |
+! class="unsortable" style="background:#00C3B2" |
+! class="unsortable" style="background:#03CFB5" |
+! class="unsortable" style="background:#046E44" |
+! class="unsortable" style="background:#9669F0" |
+! class="unsortable" style="background:#76B2E1" |
+! class="unsortable" style="background:#FFD74F" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Álava|Álava]]'''
+| [[Iñaki Oyarzábal|José Ignacio Oyarzábal Miguel]]
+| [[Javier Hurtado|Javier Hurtado Domínguez]]
+| Jonathan Romero Gámiz
+| José Damián García-Moreno López<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Mikel Otero Gabirondo
+| [[Gorka Urtaran|Gorka Urtaran Agirre]]
+| Garbiñe Ruiz Noriega
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Albacete|Albacete]]'''
+| Francisco Navarro Cebrián
+| [[Emilio Sáez Cruz]]
+| Rubén Herrero de Castro
+| Juan Blanco Castellanos<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Luisa María García
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Alicante|Alicante]]'''
+| [[Macarena Montesinos|Macarena Montesinos de Miguel]]
+| [[Antonio Francés Pérez]]
+| [[David García Gomis]]
+| [[María Teresa Pérez (política española)|María Teresa Pérez Díaz]]<br>([[Podemos Comunidad Valenciana |Podem]])<ref name=":3">Se presentan en coalición Més-Compromís, Iniciativa del Poble Valencià, VerdsEquo del País Valencià, Podem País Valencià, Esquerra Unida del País Valencià y Esquerra Republicana del País Valencià bajo la marca electoral Compromís-Front Valencià.</ref>
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Almería|Almería]]'''
+| [[Carmen Crespo|María del Carmen Crespo Díaz]]
+| Anabel Mateos Sánchez
+| [[Rocío de Meer Méndez]]
+| Zacarías Lucas Lekal Villegas<br>([[Verdes Equo|VQ]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Jésica Jiménez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Asturias|Asturias]]'''
+| [[Ángela Pumariega|Ángela Pumariega Menéndez]]
+| [[Adriana Lastra|Adriana Lastra Fernández]]
+| [[José María Figaredo|José María Figaredo Álvarez-Sala]]
+| Juan Antonio González Ponte<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Manuel Vicente Pravia Menéndez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Ávila|Ávila]]'''
+| Héctor Palencia Rubio
+| [[Manuel Arribas Maroto]]
+| Samuel Vázquez Álvarez
+| Pablo Garcinuño García<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Laura Ruiz Ginés
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Badajoz|Badajoz]]'''
+| Teresa Tortonda Gordillo
+| María Yolanda García Seco
+| [[Ignacio Hoces Íñiguez]]
+| Pilar Ramos Duro<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| [[Amparo Botejara Sanz]]
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de las Islas Baleares|Baleares, Islas]]'''
+| [[José Vicente Marí Bosó|José Vicente Marí Boso]]
+| [[Francina Armengol|Francesca Lluc Armengol Socías]]
+| María Isabel Cerezo Sánchez
+| Carme Gomila Domínguez<br>([[Ara Més]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Barcelona|Barcelona]]'''
+| [[Xavier García Albiol]]
+| [[Jordi Hereu|Jordi Hereu Boher]]<br>([[Partido de los Socialistas de Cataluña|PSC]])
+| [[Juan José Aizcorbe|Juan José Aizcorbe Torra]]
+| [[Ada Colau|'''Inmaculada Colau Ballano''']]<br>([[Catalunya en Comú|Comuns]])
+| '''[[Gabriel Rufián|Juan Gabriel Rufián Romero]]<ref name=":4">Esquerra Republicana de Catalunya concurrirá en solitario a las elecciones en Cataluña con el respaldo de Podemos, incorporando a integrantes del partido morado en sus candidaturas.</ref>'''
+| [[Míriam Nogueras|'''Míriam Nogueras i Camero''']]
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Burgos|Burgos]]'''
+| [[Ángel Ibáñez Hernando]]
+| [[Esther Peña|Esther Peña Camarero]]
+| Eugenia Landaluce Miranda
+| Fernando José Saiz Martínez<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Isabel Lara Benítez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Cáceres|Cáceres]]'''
+| [[Cristina Elena Teniente Sánchez]]
+| Irene Pozas García
+| Marcela Reigía Vales
+| Antonio Moreno Pérez<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| [[Álvaro Jaén|Álvaro Jaén Barbado]]
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Cádiz|Cádiz]]'''
+| [[María José García-Pelayo]]
+| [[José Manuel Albares|José Manuel Albares Bueno]]
+| [[Blanca Armario|Blanca Armario González]]
+| [[Esther Gil de Reboleño|Esther Francisca Gil de Reboleño Lastortres]]<br>([[Movimiento Sumar|SMR]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Julio de la Torre Lorenzo
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Cantabria|Cantabria]]'''
+| [[Isabel Urrutia|María Isabel Urrutia de los Mozos]]
+| [[Susana Herrán|Susana Herrán Martín]]
+| [[Emilio del Valle|Emilio Jesús del Valle Rodríguez]]
+| Carmen Martín<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Pablo Gómez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Castellón|Castellón]]'''
+| Elena Albalat Aguilella
+| María Jiménez Roman
+| [[Alberto Asarta|Alberto Asarta Cuevas]]
+| Ignasi Garcia Felip<br>([[Més Compromís|Més]])<ref name=":3" />
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Ceuta|Ceuta]]'''
+| Rafael Martínez-Peñalver Mateos
+| Luis Manuel Tovar
+| Ana Belén Cifuentes Cánovas
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Ramón Rodríguez Casaubón
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Ciudad Real|Ciudad Real]]'''
+| [[Carmen Fúnez|María del Carmen Fúnez de Gregorio]]
+| [[Isabel Rodríguez García]]
+| [[Ricardo Chamorro|Ricardo Chamorro Delmo]]
+| Juana Caro<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Isabel Ruiz
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Córdoba|Córdoba]]'''
+| Lorena Guerra Sánchez
+| Alberto Mayoral de Lamo
+| [[José Ramírez del Río]]
+| Sebastián Pérez Gallardo<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Ana Calzada
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de La Coruña|Coruña, La]]'''
+| [[Miguel Tellado|Miguel Ángel Tellado Filgueira]]
+| Obdulia Taboadela Álvarez
+| Manuel Fuentes Lamas
+| Xosé Lois Piñeiro García<br>([[Movimiento Sumar|SMR]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| [[Isabel Faraldo|Isabel Faraldo Calvo]]
+| '''[[Néstor Rego|Néstor Rego Candamil]]'''
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Cuenca|Cuenca]]'''
+| Raquel Oliver Chico
+| [[Luis Carlos Sahuquillo|Luis Carlos Sahuquillo García]]
+| Iván Vélez Cipriano
+| Francisco Javier Martínez Huerta<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| José María Oviedo Oviedo
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Gerona|Gerona]]'''
+| Diana Moya Redondo
+| [[Marc Lamuà Estañol]]<br>([[Partido de los Socialistas de Cataluña|PSC]])
+| Ignasi Mulleras Vinzia
+| Júlia Boada Danes<br>([[Catalunya en Comú|Comuns]])
+| [[Teresa Jordà|Teresa Jordà i Roura]]<ref name=":4" />
+| [[Marta Madrenas|Marta Madrenas i Mir]]
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Granada|Granada]]'''
+| Jorge Saavedra Requena
+| María Jose Sánchez Sánchez
+| [[Jacobo González-Robatto|Jacobo González-Robatto Perote]]
+| Jesús Fernández Martín<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Alejandra Durán Parra
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Guadalajara|Guadalajara]]'''
+| Itziar Asenjo Domínguez
+| [[Rafael Esteban Santamaría]]
+| [[Ángel López Maraver]]
+| Ernesto Martín Doménech<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Mario Gallego
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Guipúzcoa|Guipúzcoa]]'''
+| Jon Echeverría Franco
+| [[Rafaela Romero|Rafaela Romero Pozo]]
+| Juan de Dios Dávila
+| Rosa Rubio<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Oihana Etxebarrieta Legrand
+| [[Maribel Vaquero|'''María Isabel Vaquero Montero''']]
+| Maite Gartzia
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Huelva|Huelva]]'''
+| [[Pilar Miranda Plata|María del Pilar Miranda Plata]]
+| [[Gabriel Cruz Santana]]
+| [[Tomás Fernández Ríos]]
+| Rebeca Martín Sánchez<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Hermes Gómez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Huesca|Huesca]]'''
+| [[Ana Alós|Ana Isabel Alós López]]
+| Begoña Nasarre Oliva
+| Esther Blanco Sánchez
+| Luis Parra Pascau<br>([[Chunta Aragonesista|CHA]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Vicente Oliver Alexandre
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Jaén|Jaén]]'''
+| [[Luis Mariano Camacho|Luis Mariano Camacho Núñez]]
+| [[Juan Francisco Serrano Martínez]]
+| [[Francisco José Alcaraz|Francisco Alcaraz Martos]]
+| Antonio Ortega Ruiz<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Dolores Rodríguez López
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de León|León]]'''
+| [[Ester Muñoz|Ester Muñoz De la Iglesia]]
+| [[Javier Alfonso Cendón]]
+| Pablo Juan Calvo Liste
+| Rubén Estévez<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Sixto Martínez Álvarez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Lérida|Lleida]]'''
+| Roger Melero Serra
+| Cristina Morón Molina<br>([[Partido de los Socialistas de Cataluña|PSC]])
+| Rafael Villafranca Mercé
+| Montserrat Cortasa Gras<br>([[Catalunya en Comú|Comuns]])
+| Inés Granollers i Cunillera<ref name=":4" />
+| Isidre Gavín i Valls
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Lugo|Lugo]]'''
+| [[Francisco Conde López]]
+| Patricia Otero Rodríguez
+| Jesús Primitivo Rodríguez González
+| Reyes Rodríguez García<br>([[Movimiento Sumar|SMR]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Ximena Cheda Tuya
+| [[Olalla Rodil|Olalla Rodil Fernández]]
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Madrid|Madrid]]'''
+| '''[[Alberto Núñez Feijóo]]'''
+| [[Pedro Sánchez|'''Pedro Sánchez Pérez-Castejón''']]
+| [[Santiago Abascal|'''Santiago Abascal Conde''']]
+| [[Emilio Delgado Orgaz]]<br>([[Más Madrid|MM]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| [[Irene Montero|'''Irene María Montero Gil''']]
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Málaga|Málaga]]'''
+| [[Elías Bendodo|Elías Bendodo Benasayag]]
+| [[José Bernal Gutiérrez]]
+| [[Carlos Hernández Quero]]
+| Rafael Borrego Blanco<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Micaela Jiménez Fortes
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Melilla|Melilla]]'''
+| [[Sofía Acedo Reyes]]
+| [[Riduan Moh Abdelkader]]
+| [[José Miguel Tasende Souto]]
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Murcia|Murcia]]'''
+| Miriam Guardiola Salmerón
+| [[María González Veracruz]]
+| [[Joaquín Robles López]]
+| Penélope Luna Palazón<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Víctor Manuel Egío García
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Navarra|Navarra]]'''
+| [[Leticia San Martín]]<br>([[Unión del Pueblo Navarro|UPN]])
+| [[Elma Saiz|Elma Saiz Delgado]]
+| Socorro Sada Ballesteros
+| Javier Ibáñez Oraien<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Eneka Maiz Ulaiar
+| style="background:#818181;" |
+| Virginia Alonso Aparicio
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Orense|Orense]]'''
+| [[Ana Belén Vázquez Blanco]]
+| Carmen Rodríguez Dacosta
+| María Jesús Morenza Fernández
+| Cristian González Vázquez<br>(independiente)
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Antonio José Naval Calviño
+| Noa Presas Bergantiños
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Palencia|Palencia]]'''
+| [[Milagros Marcos|Milagros Marcos Ortega]]
+| [[María Luz Martínez Seijo]]
+| Matías Recio Juárez
+| Belén Collantes<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Alberto Pozo Díez
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Las Palmas|Palmas, Las]]'''
+| Sergio Ramos Acosta
+| [[Dolores Corujo|María Dolores Corujo Berriel]]
+| [[Alberto Rodríguez Almeida]]
+| [[Luis Campos (político)|Luis Alberto Campos Jiménez]]<br>([[Nueva Canarias-Bloque Canarista|NC-BC]])<ref name=":1">Se presentan en coalición Podemos Canarias, Nueva Canarias-Bloque Canarista, Izquierda Unida Canarias y Movimiento Sumar Canarias bajo la marca electoral Unidad del Pueblo Canario (UPC).</ref>
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Teodoro Claret Sosa Mozón
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Pontevedra|Pontevedra]]'''
+| Julio García Comesaña
+| Abel Lozada Álvarez
+| Álvaro Díaz-Mella López
+| Gloria Alonso Domínguez<br>([[Movimiento Sumar|SMR]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Lucas Meda Herbojo
+| Carmen da Silva Méndez
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de La Rioja|Rioja, La]]'''
+| [[Cuca Gamarra|María Concepción Gamarra Ruiz-Clavijo]]
+| Elisa Garrido Jiménez
+| Ángel Alda Pérez
+| Alba Díez<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Aranzazu Carrero Bacigalupe
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Salamanca|Salamanca]]'''
+| María del Carmen Seguín Kattán
+| [[David Serrada|David Serrada Pariente]]
+| Laura Magdalena Miquel
+| Miriam Ruiz Arias<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Aurora Zarco Blanco
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Santa Cruz de Tenerife|Santa Cruz de Tenerife]]'''
+| Gustavo González de Vega
+| José Antonio Valbuena Alonso
+| Alejandro Santiago Gómez Rodríguez
+| Marisol Collado<br>([[Movimiento Sumar|SMR]])<ref name=":1" />
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| '''[[Cristina Valido|Cristina Valido García]]'''
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Segovia|Segovia]]'''
+| [[Pablo Pérez Coronado]]
+| [[José Luis Aceves|José Luis Aceves Galindo]]
+| Gonzalo Babé Romero
+| Víctor Javier Borreguero García<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Soledad Alba Monfort
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Sevilla|Sevilla]]'''
+| [[Juan Bravo Baena]]
+| [[Alfonso Rodríguez Gómez de Celis]]
+| [[Reyes Romero|Reyes Romero Vilches]]
+| [[Enrique Santiago|Enrique Fernando Santiago Romero]]<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| [[Mar Cambrollé|Mar Cambrollé Jurado]]
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Soria|Soria]]'''
+| Tomás Cabezón Casas
+| Luis Alfonso Rey de las Heras
+| Andrea Martínez Ruiz
+| Ángel Alberto Flores Gaitán<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Luisa Muñoz González
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Tarragona|Tarragona]]'''
+| Mónica Landete Romero
+| Ione Montalvo Aguirrezabala<br>([[Partido de los Socialistas de Cataluña|PSC]])
+| Jordi de la Fuente i Miró
+| Ester Roca<br>([[Catalunya en Comú|Comuns]])
+| Norma Pujol i Farré<ref name=":4" />
+| Josep Maria Cruset Domènech
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Teruel|Teruel]]'''
+| [[José Alberto Herrero|José Alberto Herrero Bono]]
+| Herminio Rufino Sancho Íñiguez
+| Daniel Alda
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Rafael Carlos Esteban Martín
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Toledo|Toledo]]'''
+| [[Carlos Velázquez Romo]]
+| [[Milagros Tolón|Milagros Tolón Jaime]]
+| [[Manuel Mariscal Zabala]]
+| [[Alejandro Ávila Sánchez]]<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Ángeles Castellanos
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Valencia|Valencia]]'''
+| [[María José Catalá Verdet]]
+| [[Pilar Bernabé|María Pilar Bernabé García]]
+| [[Ignacio Gil Lázaro]]
+| [[Àgueda Micó|Àgueda Micó i Micó]]<br>([[Més Compromís|Més]])<ref name=":3" />
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Valladolid|Valladolid]]'''
+| María Pardo Álvarez
+| [[Óscar Puente|Óscar Puente Santiago]]
+| [[Pablo Sáez Alonso-Muñumer]]
+| Abdul Diallo<br>([[Movimiento Sumar|SMR]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| María Almudena Villareal Vidal
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Vizcaya|Vizcaya]]'''
+| Esther Martínez Fernández
+| [[Patxi López|Francisco Javier López Álvarez]]
+| Marco Antonio Moreno Asla
+| [[Lander Martínez|Lander Martínez Hierro]]<br>([[Movimiento Sumar|SMR)]]
+| style="background:#818181;" |
+| style="background:#818181;" |
+| [[Oskar Matute|'''Oskar Matute García de Jalón''']]
+| [[Idoia Sagastizabal|Idoia Sagastizabal Unzetabarrenetxea]]
+| José Manuel de Pablos Bajo
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Zamora|Zamora]]'''
+| María Montserrat Chimeno Viñas
+| Antidio Fagúndez Campo
+| Miguel Suárez Arca
+| Diego Bernardo Rosas<br>([[Izquierda Unida|IU]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Miguel Ángel Guerra Cosme
+| style="background:#818181;" |
+| style="background:#818181;" |
+|- style="height:30px"
+| align="left" |'''[[Circunscripción electoral de Zaragoza|Zaragoza]]'''
+| [[Rocío Dívar|María del Rocío Dívar Conde]]
+| Fernando Beltrán Blazquez
+| María del Carmen Rouco Laliena
+| Marina Rodríguez Hernando<br>([[Chunta Aragonesista|CHA]])
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| style="background:#818181;" |
+| Alicia Arteaga Lahuerta
+| style="background:#818181;" |
+| style="background:#818181;" |
+|}
+''Las celdas lilas indican que Podemos concurre en coalición con FA en esa circunscripción (Compromís-Front Valencià en la Comunitat Valenciana y Unidad del Pueblo Canario en Canarias); el candidato figura en la columna de FA.''
+
+=== Candidaturas al Senado ===
+==== Formaciones con representación en el senado ====
+A continuación se muestra una lista de los partidos y las alianzas electorales que obtuvieron representación en las [[Elecciones generales de España de 2023|últimas elecciones generales]] en el [[Senado de España|Senado]]. Las candidaturas aparecen enumeradas en orden descendente de senadores obtenidos en las anteriores elecciones. A su vez, los partidos, las federaciones, las coaliciones y las agrupaciones que conforman el Gobierno en el momento de las elecciones están sombreados en verde claro.
+
+{| class="wikitable" style=" font-size:90%; text-align:center; margin:auto;"
+!colspan="2" |Candidatura
+!Integrantes
+!Resultados Previos
+|-style="height:50px"
+| bgcolor={{color político|PP}} |
+| align="center" |'''[[Grupo Parlamentario Popular|Partido Popular]]''' {{refn|group=nota|name="alianzasenadoderecha"|El 26 de octubre se anunció que el [[PP]] y [[Vox]] habían alcanzado un acuerdo con el fin de optimizar el voto de su bloque de derechas en el Senado por el cual el PP renunciaba a presentar candidatos en las circunscripciones de Guipúzcoa, Gerona y Tarragona y Vox presentaba un solo candidato, en vez de tres, en las de Sevilla, Huelva, Asturias, Badajoz, Álava, Navarra, Cáceres, Huesca, Zaragoza, Alicante, Granada, Cuenca, Pontevedra y Jaén. En las circunscripciones insulares de las islas Canarias ylas de las islas Baleares y en las de Cádiz, Valencia y Castellón Vox renunciaba a presentar candidaturas; sin embargo, en parte de ellas el PP incorpora un candidato independiente propuesto por Vox en la segunda o tercera posición de sus listas: el nº 2 en las de Tenerife, Gran Canaria, Mallorca y Valencia, y el nº3 en las de Cádiz y Castellón.<ref>{{cita noticia|título=El PP y Vox llegan a un acuerdo para presentar candidaturas al Senado|url=https://www.cope.es/actualidad/espana/noticias/pp-vox-llegan-acuerdo-presentar-candidaturas-senado-20261026_3462782.html|fechaacceso=25 de noviembre de 2026|agencia=COPE|fecha=26 de octubre de 2026}}</ref>}}
+| <small>[[Partido Popular|PP]]<br>[[Unión del Pueblo Navarro|UPN]] {{refn|group=nota|name="ppupn"}}</small>
+| {{Ficha de partido político/escaños|121|208|hex={{color político|PP}}}}
+|-style="height:50px"
+| bgcolor=#ff4000 |
+| bgcolor="#DAFADA" align="center" |'''[[Senado de Progreso]]''' {{refn|group=nota|name="alianzasenadoizquierda"|El PSOE y los partidos del Frente Amplio finalmente firmaron una alianza bajo el nombre de [[Senado de Progreso]] para el Senado en 45 circunscripciones senatoriales (esto es, toda [[España]] a excepción de [[Cataluña]], las [[Islas Canarias]] y las [[Islas Baleares]]).<ref name="coalicionsenadodeprogreso">{{Cita web |url=https://app.juntaelectoralcentral.es/svtjec/descargarFichero?tipo=tipoCoalicion&codigoCoalicion=77001 |título=Constitución de la coalición "Senado de Progreso" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref> En [[Cataluña]], el [[Partido de los Socialistas de Cataluña]] presentará listas en solitario en las cuatro provincias al Senado, mientras que [[Catalunya en Comú]] lo hará en la provincia de Barcelona. En las [[Islas Canarias]], el [[Partido Socialista Obrero Español]] presentará listas en solitario, compitiendo frente a [[Unidad del Pueblo Canario]], que se presenta en todas las islas excepto en La Gomera. Finalmente, en las [[Islas Baleares]], el espacio político de los partidos y federaciones que se presentan bajo esta coalición se presentarán integradas en otras coaliciones diferenciadas: «Acuerdo de Progreso para Mallorca» («''Acord de Progrés per Mallorca''» en [[Idioma catalán|catalán]]) en [[Circunscripción electoral de Mallorca|Mallorca]] (formada por [[Partido Socialista de las Islas Baleares-PSOE|PSIB]], [[Més per Mallorca|Més]], [[Movimiento Sumar|SMR]] y [[Izquierda Unida de las Islas Baleares|EUIB]]), <ref>{{Cita noticia|agencia=Agencias|fecha=2026-10-17|título=La esquerra mallorquina segella una candidatura unitària al Senat per "defensar els interessos de l'illa"|url=https://www.democrata.es/ca/illes-balears/la-esquerra-mallorquina-segella-una-candidatura-unitaria-al-senat-per-defensar-els-interessos-de-l-illa/|idioma=ca|periódico=Demócrata|fechaacceso=2026-10-23}}</ref> "Menorca al Senado" («''Menorca al Senat''» en [[Idioma catalán|catalán]]) en [[Circunscripción electoral de Menorca|Menorca]] (formada por [[Partido Socialista de las Islas Baleares-PSOE|PSIB]], [[Més per Menorca|MxMe]], [[Esquerra de Menorca|EM]] y [[Podemos Illes Balears|Podem]]), <ref>{{Cita noticia|fecha=2026-10-16|título=La izquierda insular se une bajo la coalición «Menorca al Senat» con Joana Barceló como candidata|url=https://menorcaaldia.com/articulo/actualidad/la-izquierda-insular-se-une-bajo-la-coalicion-menorca-al-senat-con-joana-barcelo-como-candidata|idioma=es|periódico=Menorca al Día|fechaacceso=2026-10-23}}</ref> "Ibiza al Senado" («''Eivissa al Senat''» en [[Idioma catalán|catalán]]) en Ibiza (formada por [[Partido Socialista de las Islas Baleares-PSOE|PSIB]], [[movimiento Sumar|SMR]], [[Izquierda Unida de las Islas Baleares|EUIB]], [[Ara Eivissa]] y [[Podemos Illes Balears|Podem]]), <ref>{{Cita noticia|apellidos=Tur|nombre=Joan|fecha=2026-10-15|título=El pacto de la izquierda al Senado en Ibiza, "inspira" otras candidaturas en España|url=https://cadenaser.com/baleares/2026/10/15/el-pacto-electoral-de-la-izquierda-al-senado-en-ibiza-el-ejemplo-que-ha-impulsado-mas-candidaturas-progresistas-en-espana-radio-ibiza/|idioma=es|editorial=[[Cadena SER]]|ubicación=Ibiza|fechaacceso=2026-10-23}}</ref> y "Formentera al Senado" («''Formentera al Senat''» en [[Idioma catalán|catalán]]) en [[Circunscripción electoral de Formentera|Formentera]] (formada por [[Partido Socialista de las Islas Baleares-PSOE|PSIB]], [[Gent per Formentera|GxF]] y [[movimiento Sumar|SMR]]).<ref>{{Cita noticia|apellidos=Tur|nombre=Joan|fecha=2026-10-16|título=Pacto electoral progresista en Formentera con Neus Massanet como candidata al Senado|url=https://cadenaser.com/baleares/2026/10/16/pacto-electoral-progresista-en-formentera-con-neus-massanet-como-candidata-al-senado-radio-ibiza/|idioma=es|editorial=Cadena SER|ubicación=Ibiza|fechaacceso=2026-10-23}}</ref><ref name="coalicioneivissasenat">{{Cita web |url=https://www.juntaelectoralcentral.es/cs/jec/documentos/Baleares_COALICION%20EIVISSA%20AL%20SENAT.pdf |título=Constitución de la coalición "Eivissa al Senat" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>}}
+| bgcolor="#DAFADA" |<small>[[Partido Socialista Obrero Español|PSOE]]<br>[[Izquierda Unida (España)|IU]]<br>[[Movimiento Sumar|SMR]]<br>[[Más Madrid|MM]]<br>[[Coalició Compromís|Compromís]]<br>[[Chunta Aragonesista|CHA]]<br>[[Batzarre]]</small>
+| rowspan="2" bgcolor="#DAFADA" |{{Ficha de partido político/escaños|72|208|hex={{color político|PSOE}}}}
+|-style="height:50px"
+| bgcolor=#E10916 |
+| bgcolor="#DAFADA" align="center" |'''[[Partido de los Socialistas de Cataluña]]''' {{refn|group=nota|name="alianzasenadoizquierda"}}
+| bgcolor="#DAFADA" |[[Partido de los Socialistas de Cataluña|PSC]]
+|-style="height:50px"
+| bgcolor=#000000 |
+| align="center" |'''[[Izquierdas por la Independencia|Esquerra Republicana de Catalunya-Euskal Herria Bildu]]'''<ref name="coalicionercehb">{{Cita web |url=https://app.juntaelectoralcentral.es/svtjec/descargarFichero?tipo=tipoCoalicion&codigoCoalicion=76996 |título=Constitución de la coalición "Esquerra Republicana de Catalunya-Euskal Herria Bildu" de cara a las elecciones generales de 2026 |fechaacceso=23 de octubre de 2026 |sitioweb=www.juntaelectoralcentral.es |autor=Junta Electoral Central}}</ref>
+| <small>[[Esquerra Republicana de Catalunya|ERC]]<br>[[Euskal Herria Bildu|EH Bildu]]</small>
+| {{Ficha de partido político/escaños|7|208|hex=#000000}}
+|-style="height:50px"
+| bgcolor=#066c44 |
+| align="center" |'''[[Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco]]'''
+|[[Partido Nacionalista Vasco|EAJ-PNV]]
+| {{Ficha de partido político/escaños|4|208|hex=#066c44}}
+|-style="height:50px"
+| bgcolor={{color político|Junts}} |
+| align="center" |'''[[Junts per Catalunya (partido político)|Junts per Catalunya]]'''
+| [[Junts per Catalunya (partido político)|Junts]]
+| {{Ficha de partido político/escaños|1|208|hex={{color político|Junts}}}}
+|-style="height:50px"
+| bgcolor=#be1623 |
+| bgcolor="#DAFADA" align="center" |'''[[Eivissa al Senat]]''' {{refn|group=nota|name="alianzasenadoizquierda"}}
+| bgcolor="#DAFADA" |<small>[[Partido Socialista de las Islas Baleares|PSIB]]<br>[[Movimiento Sumar|SMR]]<br>[[Izquierda Unida de las Islas Baleares|EUIB]]<br>[[Ara Eivissa|AE]]<br>[[Podemos Illes Balears|Podem]]</small>
+| bgcolor="#DAFADA" | {{Ficha de partido político/escaños|1|208|hex=#be1623}}
+|-style="height:50px"
+| bgcolor=#d21111 |
+| align="center" |'''[[Agrupación Socialista Gomera]]'''
+| [[Agrupación Socialista Gomera|ASG]]
+| {{Ficha de partido político/escaños|1|208|hex=#d21111}}
+|-style="height:50px"
+| bgcolor=#019e4c |
+| align="center" |'''[[Agrupación Herreña Independiente]]'''
+| [[Agrupación Herreña Independiente|AHI]]
+| {{Ficha de partido político/escaños|1|208|hex=#019e4c}}
+|}
+
+=== Presencia territorial de las candidaturas ===
+
+A continuación se indica el número de circunscripciones en las que las formaciones y coaliciones electorales presentaron candidaturas al Congreso de los Diputados y al Senado. Los datos proceden de las candidaturas proclamadas publicadas en el Boletín Oficial del Estado el 3 de noviembre de 2026.<ref>{{Cita web |url=https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23103 |título=Candidaturas proclamadas para las elecciones al Congreso de los Diputados y al Senado |fecha=3 de noviembre de 2026 |sitio web=Boletín Oficial del Estado}}</ref>
+
+{| class="wikitable mw-collapsible mw-collapsed"
+! Candidatura
+! Circunscripciones al Congreso
+! Circunscripciones al Senado
+|-
+| [[Vox (partido político)|Vox]]
+| 52 || 46
+|-
+| [[Partido Socialista Obrero Español|PSOE]]-[[Partido de los Socialistas de Cataluña|PSC]]
+| 52 || 11
+|-
+| [[Frente Obrero (España)|FO]]
+| 52 || 0
+|-
+| [[Partido Popular|PP]]
+| 51 || 55
+|-
+| [[Partido Comunista de los Trabajadores de España|PCTE]]
+| 46 || 36
+|-
+| [[Se Acabó la Fiesta|SALF]]
+| 46 || 0
+|-
+| [[Frente Amplio (España)|FA]]
+| 43 || 0
+|-
+| [[Podemos]]
+| 41 || 40
+|-
+| [[Partido Animalista Con el Medio Ambiente|PACMA]]
+| 30 || 10
+|-
+| [[Por un Mundo Más Justo|M+J]]
+| 26 || 26
+|-
+| [[Escaños en Blanco|EB]]
+| 12 || 12
+|-
+| [[Falange Española de las JONS (1976)|FE de las JONS]]
+| 9 || 9
+|-
+| [[Adelante Andalucía (partido político)|AA]]
+| 8 || 8
+|-
+| [[Bloque Nacionalista Galego|BNG]]
+| 4 || 4
+|-
+| [[Junts per Catalunya (partido político)|Junts]]
+| 4 || 4
+|-
+| [[Alhora]]
+| 4 || 0
+|-
+| [[Esquerra Republicana de Catalunya|ERC]]
+| 4 || 0
+|-
+| [[Partido Nacionalista Vasco|EAJ-PNV]]
+| 3 || 3
+|-
+| [[Compromís: Front Valencià|Compromís: FV]]
+| 3 || 0
+|-
+| [[Euskal Herria Bildu|EH Bildu]]
+| 4 || 0
+|-
+| [[Coalición Canaria-Municipalistas Primero Canarias|CCa-1°CAN]]
+| 2 || 6
+|-
+| [[Unidad del Pueblo Canario|UPC]]
+| 2 || 6
+|-
+| [[Democracia 21|D21]]
+| 2 || 0
+|-
+| [[Partido Drago Canarias|DRG]]
+| 2 || 0
+|-
+| [[Izquierdas por la Independencia|IPLI]]
+| 1 || 8
+|-
+| [[Iustitia Europa|IE]]
+| 1 || 1
+|-
+| [[Soria ¡Ya!|SYA]]
+| 1 || 1
+|-
+| [[Coalición Existe|EXISTE]]
+| 1 || 1
+|-
+| [[Unión del Pueblo Navarro|UPN-PP]]
+| 1 || 1
+|-
+| [[Ara Més|Ara Més-FA]]
+| 1 || 0
+|-
+| [[Senado de Progreso|SDP]]
+| 0 || 45
+|-
+| Acord de Progrés per Mallorca|ADPxM
+| 0 || 1
+|-
+| [[Agrupación Herreña Independiente|AHI]]
+| 0 || 1
+|-
+| [[Agrupación Socialista Gomera|ASG]]
+| 0 || 1
+|-
+| [[Catalunya en Comú|Comuns-FA]]
+| 0 || 1
+|-
+| Eivissa al Senat|EaS
+| 0 || 1
+|-
+| Formentera al Senat|FaS
+| 0 || 1
+|-
+| Menorca al Senat|MaS
+| 0 || 1
+|-
+| [[Sa Unió de Formentera|Sa Unió]]
+| 0 || 1
+|}
+
+== Campaña electoral ==
+===Lemas de campaña===
+{{lista de columnas|2|* '''[[Partido Popular|PP]]''': ''El cambio necesario''
+* '''[[Partido Socialista Obrero Español|PSOE]]''': ''La fuerza de la gente''
+* '''[[Vox (partido político)|Vox]]''': ''Es sentido común''
+* '''[[Frente Amplio (España)|FA]]''': ''Un voto como una casa''
+* '''[[Esquerra Republicana de Catalunya|ERC]]''': ''Defensa't'' ('Defiéndete')
+* '''[[Junts per Catalunya (partido político)|Junts]]''': ''Catalunya al centre'' ('Cataluña en el centro')
+* '''[[Euskal Herria Bildu|EH Bildu]]''': ''Posible Egin. Garantía y derechos'' ('Hacerlo posible')
+* '''[[Partido Nacionalista Vasco|EAJ-PNV]]''': ''Euskadi zaindu. Defendemos Euskadi'' ('Cuidar Euskadi')
+* '''[[Podemos]]''': ''Paz, casa y trabajo''
+* '''[[Compromís: Front Valencià|Compromís: FV]]''': ''El vot que no et fallarà'' ('El voto que no te fallará')
+* '''[[Bloque Nacionalista Galego|BNG]]''': ''Galiza, dereitos, vida digna. Agora con máis forza!'' ('Galicia, derechos, vida digna. ¡Ahora con más fuerza!')
+* '''[[Coalición Canaria|CCa-1ºCAN]]''': ''Defiende Canarias''
+* '''[[Unidad del Pueblo Canario|UPC]]''': ''Una sola papeleta. Todo un pueblo''
+* '''[[Unión del Pueblo Navarro|UPN-PP]]''': ''Por España, por Navarra, por fin''
+* '''[[Ara Més-Front Ampli|Ara Més-FA]]''': ''Viure bé, viure aquí'' ('Vivir bien, vivir aquí')
+* '''[[Partido Animalista Con el Medio Ambiente|PACMA]]''': ''Vota por lo que crees''
+* '''[[Ciudadanos (España)#Elecciones generales de España de 2026|D21]]''': ''La otra política''
+* '''[[Frente Obrero (España)|FO]]''': ''Patria, orden y lucha obrera''
+* '''[[Por un Mundo Más Justo|M+J]]''': ''Si no es justo, cámbialo''
+* '''[[Coalición Existe|EXISTE]]''': ''Teruel Existe. Faltaría más''
+* '''[[Partido Comunista de los Trabajadores de España|PCTE]]''': ''¡Construyamos la oposición obrera!''
+* '''[[Falange Española de las JONS (1976)|FE de las JONS]]''': ''Por la unidad y soberanía de España. Por el empleo digno y la vivienda''
+* '''[[Adelante Andalucía (partido político)|AA]]''': ''Coraje y esperanza''
+* '''[[Partido Drago Canarias|DRG]]''': ''La esperanza vence al miedo''
+* '''[[Iustitia Europa|IE]]''': ''Vota sin miedo''
+* '''[[Alhora]]''': ''Fora Espanya'' ('Fuera España')
+* '''[[Se Acabó La Fiesta|SALF]]''': ''Mafia o patria''
+* '''[[Alantre]]''': ''Ya toca. Hacia la autonomía''}}
+
+===Debates propuestos a nivel nacional===
+{| class="wikitable" style=" font-size:90%; margin:auto; text-align:center"
+|+
+! rowspan="3" |Fecha
+! rowspan="3" |Organizador
+! rowspan="3" |Moderador/es
+! rowspan="3" |Temas
+! colspan="8" |{{nowrap|{{cuadro color|#90ff90|&nbsp;P&nbsp;}} {{small|Presente &nbsp;}}}}{{nowrap|{{cuadro color|#5FC|&nbsp;I&nbsp;}} {{small|Invitado &nbsp;}}}}{{nowrap|{{cuadro color|#A2B2C2|&nbsp;NI&nbsp;}} {{small|No invitado &nbsp;}}}}
+! rowspan="3" |Audiencia<br>en directo
+! rowspan="3" |{{Abreviatura|Ref.|Referencias}}
+|-
+![[Partido Popular|PP]]
+![[Partido Socialista Obrero Español|PSOE]]
+![[Vox (partido político)|Vox]]
+![[Frente Amplio (España)|FA]]
+![[Esquerra Republicana de Catalunya|ERC]]
+![[Junts per Catalunya (partido político)|Junts]]
+![[Euskal Herria Bildu|EHB]]
+![[Partido Nacionalista Vasco|PNV]]
+|-
+| style="background:#1E4B8F;" |
+| style="background:#FF0000;" |
+| style="background:#5AC035;" |
+| style="background:#EE3500;" |
+| style="background:#F95838;" |
+| style="background:#00C3B2;" |
+| style="background:#03CFB5;" |
+| style="background:#046E44;" |
+|-
+|13 de noviembre
+|[[Atresmedia]]
+| [[Ana Pastor García|Ana Pastor]]
+| Vivienda, economía, infraestructuras
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Juan Bravo Baena|Bravo]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Carlos Cuerpo | Cuerpo]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[José María Figaredo|Figaredo]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Pablo Bustinduy|Bustinduy]]}}
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="text-align:center;" | 1.328.000<br>'''11.9%'''
+| <ref>https://www.lasexta.com/elecciones/generales/cuerpo-psoe-bravo-bustinduy-frente-amplio-figaredo-vox-protagonistas-debate-lasexta-13-noviembre_202611066aedb3da03bbf30bb0421dce.html</ref><ref>{{Cita web|url=https://www.eldiario.es/vertele/audiencias-tv/viernes-13-noviembre-2026-deviernes-belen-esteban-lider-la-voz-debate-sexta_1_13663614.html|título='De Viernes' (15.5%) sube y lidera con Belén Esteban, 'La Voz' (12.5%) se recupera y el debate de laSexta (11.9%) destaca|fecha=2026-11-14|sitioweb=Vertele|idioma=es}}</ref>
+|-
+|19 de noviembre
+|[[Academia de Televisión y de las Ciencias y Artes del Audiovisual de España|Academia de Televisión]]
+| [[María Casado Paredes|María Casado]]
+| Vivienda, economía y fiscalidad, política social y servicios públicos, lucha contra la corrupción y regeneración democrática, migración y política exterior
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Alberto Núñez Feijóo|Feijóo]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Pedro Sánchez|Sánchez]]}}
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="text-align:center;" | 10.152.000<br>'''70.8%'''
+| <ref name=":2">https://elpais.com/espana/elecciones-generales/2026-11-13/el-cara-a-cara-entre-pedro-sanchez-y-alberto-nunez-feijoo-sera-el-jueves-19-de-noviembre.html</ref><ref name="debateaudiencia">https://www.infobae.com/espana/2026/11/20/audiencias-el-debate-entre-sanchez-y-feijoo-arrasa-con-un-708-de-share-con-antena-3-171-por-delante-de-la-1-151-y-cuatro-89/</ref>
+|-
+|23 de noviembre
+|[[RTVE]]
+| [[Xabier Fortes]]
+| Vivienda y estado del bienestar, economía, pactos
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Ester Muñoz de la Iglesia|Muñoz]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Patxi López|López]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Pepa Millán|Millán]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Emilio Delgado Orgaz|Delgado]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Gabriel Rufián|Rufián]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Míriam Nogueras|Nogueras]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Oskar Matute|Matute]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Maribel Vaquero|Vaquero]]}}
+| style="text-align:center;" | 3.456.000<br>'''26.9%'''
+| <ref name="debate_tve">https://www.rtve.es/noticias/20261123/debate-electoral-ocho-directo-elecciones-2026/17325931.shtml</ref><ref name="debate_tve_audiencia">https://efe.com/espana/2026-11-24/audiencia-debate-a-ocho-rtve/</ref>
+|-
+|26 de noviembre
+|[[Academia de Televisión y de las Ciencias y Artes del Audiovisual de España|Academia de Televisión]]
+| [[María Casado Paredes|María Casado]]
+| Vivienda, economía y fiscalidad, política social y servicios públicos, lucha contra la corrupción y regeneración democrática, migración y política exterior
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Alberto Núñez Feijóo|Feijóo]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Pedro Sánchez|Sánchez]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Santiago Abascal|Abascal]]}}
+| style="background:#90ff90; color:black; text-align:center|'''P'''<br>{{small|[[Ada Colau|Colau]]}}
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="background:#A2B2C2; color:black; text-align:center;" |'''NI'''
+| style="text-align:center;" | 10.206.000<br>'''70.6%'''
+| <ref name="debatea4abc">https://www.abc.es/play/television/noticias/cuando-debate-cuatro-elecciones-generales-29n-abascal-colau-sanchez-feijoo-20261123050000-nt.html</ref><ref name="debatea4audiencia">https://www.eldiario.es/vertele/audiencias-tv/jueves-26-noviembre-2026-debate-cuatro-10-millones-siguen-la-1-rtve-lider-antena-3-cuatro-consolidada-telecinco-sanchez-feijoo-colau-abascal_1_13697826.html</ref>
+|-
+|}
+
+===Apariciones en otros medios===
+En octubre de 2026, [[Jordi Wild]] invitó a [[Pedro Sánchez]] (PSOE), [[Alberto Núñez Feijóo]] (PP), [[Santiago Abascal]] (Vox) y [[Ada Colau]] (FA) a participar en una serie de entrevistas individuales en su pódcast ''[[The Wild Project]]''. Los cuatro aceptaron la propuesta. [[Pedro Sánchez|Sánchez]] fue el último en hacerlo, el 23 de octubre, cuando vencía el plazo fijado por el presentador. Jordi Wild anunció que publicaría las conversaciones el primer día de campaña y que contaría con dos verificadores para contrastar los datos durante las grabaciones.<ref>{{Cita web|url=https://los40.com/2026/10/26/cronologia-de-la-propuesta-de-jordi-wild-a-los-cuatro-principales-candidatos-a-la-presidencia-el-estilo-sera-incisivo-mas-de-lo-habitual-en-mi/|título=Cronología de la propuesta de Jordi Wild a los cuatro principales candidatos a la presidencia|fecha=26 de octubre de 2026|sitioweb=Los40}}</ref><ref>{{Cita web|url=https://www.20minutos.es/nacional/jordi-wild-da-detalles-sobre-como-seran-entrevistas-si-pedro-sanchez-minutos-verificadores-temas-jodidos_7053016_0.html|título=Jordi Wild da detalles sobre cómo serán sus entrevistas tras el sí de Pedro Sánchez|sitioweb=20minutos}}</ref>
+
+El 10 de noviembre, víspera de la grabación prevista con [[Santiago Abascal|Abascal]], surgió un desacuerdo entre [[Vox (partido político)|Vox]] y el equipo del [[pódcast]] sobre los derechos audiovisuales de la entrevista. Al día siguiente, Vox hizo pública su retirada. El partido vinculó su decisión a la edición de una entrevista anterior de Abascal en ''[[La revuelta (programa de La 1)|La revuelta]]'' y anunció que dejaría de ceder en exclusiva los derechos sobre sus intervenciones. Jordi Wild explicó que ya se había comprometido a publicar la conversación íntegra y que Vox le había pedido en la víspera los derechos sobre la grabación.<ref>{{Cita noticia|autor=Manuel Viejo|url=https://elpais.com/espana/elecciones-generales/2026-11-12/se-ha-cagado-los-youtubers-reaccionan-al-planton-de-abascal-con-jordi-wild-y-la-orbita-de-vox-lanza-teorias-conspiranoicas.html|título=Los «youtubers» reaccionan al plantón de Abascal con Jordi Wild y la órbita de Vox lanza teorías conspiranoicas|periódico=El País|fecha=12 de noviembre de 2026}}</ref> El 13 de noviembre, primer día de campaña, ''The Wild Project'' publicó las tres entrevistas restantes de forma escalonada: la de [[Ada Colau|Colau]] a las 8:00, la de [[Alberto Núñez Feijóo|Feijóo]] a las 10:00 y la de [[Pedro Sánchez|Sánchez]] a las 12:00.<ref>{{Cita noticia|url=https://www.lavanguardia.com/politica/20261113/11683342/vea-entrevistas-jordi-wild-colau-feijoo-sanchez.html|título=Vea las entrevistas de Jordi Wild a Colau, Feijóo y Sánchez|periódico=La Vanguardia|fecha=13 de noviembre de 2026}}</ref>
+
+Ese mismo 13 de noviembre, el mecánico y creador de contenido [[Ángel Gaitán]] grabó en [[Toledo]] una entrevista con [[Santiago Abascal|Abascal]], que publicó al día siguiente en su canal de [[YouTube]].<ref>{{Cita web|url=https://www.infobae.com/espana/2026/11/13/el-mecanico-angel-gaitan-entrevista-a-santiago-abascal-tras-su-planton-a-jordi-wild-se-va-a-publicar-entera-esto-no-es-television-espanola/|título=El mecánico Ángel Gaitán entrevista a Santiago Abascal tras su plantón a Jordi Wild|fecha=13 de noviembre de 2026|sitioweb=Infobae}}</ref><ref>{{Cita web|url=https://politicadeespana.com/entrevistas/abascal-angel-gaitan/|título=Abascal con Ángel Gaitán: todo lo que dijo, tema a tema|sitioweb=Política de España}}</ref> [[Alberto Núñez Feijóo|Feijóo]] también concedió una entrevista a [[Ricardo Moya]] para su pódcast ''El sentido de la birra''. En el programa de [[humor]] y [[fútbol]] ''Línea de Cal'', su participación consistió en un vídeo grabado en el que respondió a tres preguntas de los presentadores.<ref>{{Cita noticia|url=https://www.europapress.es/nacional/noticia-feijoo-lanza-voto-joven-youtubers-entrevistas-varios-podcast-20261117150018.html|título=Feijóo se lanza a por el voto joven y de los «youtubers» con entrevistas en varios pódcast|agencia=Europa Press|fecha=17 de noviembre de 2026}}</ref>
+
+En [[Twitch]], el creador de contenido [[Anuj]] anunció una ronda de entrevistas con representantes de siete formaciones. El 20 de noviembre entrevistó a [[Ástor García]], secretario general del [[Partido Comunista de los Trabajadores de España]] (PCTE) y a Rubén, de [[Escaños en Blanco]] (EB).<ref>{{Cita web|url=https://www.teapawt.org/pctemadrid|título=Ya estamos en la entrevista con @Anujbost|autor=Partido Comunista de los Trabajadores de España|fecha=20 de noviembre de 2026}}</ref><ref name="agenda-anuj">{{Cita web|url=https://teapawt.org/Anujbost/with_replies|título=Agenda de las próximas entrevistas|fechaacceso=20 de noviembre de 2026|autor=Anuj}}</ref> La calendarización estableció una serie de candidatos, el día 23 a Luis María Pardo, de [[Iustitia Europa]] (IE) y a Asier Esparza, de [[Partido Animalista Con el Medio Ambiente]] (PACMA); el martes 24 a Enrique Sanjurjo, de [[Izquierda Española]] (IZQESP), y a María Alcantud, de [[Adelante Andalucía (partido político)|Adelante Andalucía]] (AA); y el miércoles 25 a [[Miriam González Durántez|Miriam González]], de [[Democracia 21]] (D21).<ref name="agenda-anuj" />
+
+== Encuestas de opinión ==
+{{AP|Encuestas de opinión para las elecciones generales de España de 2026}}
+[[Archivo:OpinionPollingSpainGeneralElection2026.svg|centro|miniaturadeimagen|850x850px|Evolución de la estimación de voto.]]
+
+== Notas ==
+{{listaref|group="nota"}}
+
+== Referencias ==
+{{listaref|3}}
+
+== Enlaces externos ==
+*[https://29neleccionesgenerales.es 29-N: Elecciones generales (web oficial)] Ministerio del Interior
+*[https://www.correos.es/es/es/particulares/para-el-ciudadano/voto-por-correo Voto por correo (web oficial)] Correos ''(Sociedad Estatal Correos y Telégrafos)''
+*[https://www.juntaelectoralcentral.es/cs/jec/eleccionesEnCurso/Elecciones_generales_2026?p=1379061494823 Elecciones generales de España de 2026 en Junta electoral central]
+*[https://www.juntaelectoralcentral.es/cs/jec/elecciones/coalicionesJECGenerales Coaliciones electorales válidamente constituidas ante la Junta Electoral Central]
+ 
+{{Control de autoridades}}
+[[Categoría:Elecciones generales de España de 2026]]

@@ -1,0 +1,3591 @@
+{{Short description|none}} <!-- "none" is preferred when the title is already sufficiently detailed; see [[WP:SDNONE]] -->
+{| class="floatright" cellspacing="0" style="font-size:90%; border: 1px solid gray; width:23.0em; padding:0.3em; padding-bottom:0em"
+| style="background:#F2F2F2; vertical-align:middle; padding:0.4em;" width="30px"| {{flagicon|SPA}}
+! colspan="4" style="text-align:center; background:#F2F2F2; font-size:0.85em; width:100%; vertical-align:middle;"| Main: [[2023 Spanish general election]]
+|-
+| colspan="5" style="text-align:center; font-size:0.85em; padding:0.5em 0em;"| {{left|[[Results of the November 2019 Spanish Congress election|← 2019<br/>(Nov)]]}} {{large|'''23 July 2023'''}} {{right|Next →}}
+|-
+| colspan="5"| {{centre|[[File:2023 Spanish election - Simple.svg|350px]]}}
+|-
+| colspan="5"| {{centre|[[File:SpainVoteChartCongress2023.png|350px]]}}
+|-
+! colspan="2" width="85px" style="background:#F2F2F2;"| {{centre|Party}} !! width="70px" style="background:#F2F2F2;"| {{centre|Votes}} !! width="45px" style="background:#F2F2F2;"| {{centre|%}} !! width="30px" style="background:#F2F2F2;"| {{centre|Seats}}
+|-
+| style="background:{{party color|People's Party (Spain)}};"| || [[People's Party (Spain)|PP]] || {{right|8,160,837}} || {{right|33.1%}} || {{right|137}}
+|-
+| style="background:{{party color|Spanish Socialist Workers' Party}};"| || [[Spanish Socialist Workers' Party|PSOE]] || {{right|7,821,718}} || {{right|31.7%}} || {{right|121}}
+|-
+| style="background:{{party color|Vox (political party)}};"| || [[Vox (political party)|Vox]] || {{right|3,057,000}} || {{right|12.4%}} || {{right|33}}
+|-
+| style="background:{{party color|Sumar (electoral alliance)}};"| || [[Sumar (electoral alliance)|Sumar]] || {{right|3,044,996}} || {{right|12.3%}} || {{right|31}}
+|-
+| style="background:{{party color|Republican Left of Catalonia}};"| || [[Republican Left of Catalonia|ERC]] || {{right|466,020}} || {{right|1.9%}} || {{right|7}}
+|-
+| style="background:{{party color|Together for Catalonia (2020)}};"| || [[Together for Catalonia (2020)|Junts]] || {{right|395,429}} || {{right|1.6%}} || {{right|7}}
+|-
+| style="background:{{party color|EH Bildu (2023)}};"| || [[EH Bildu]] || {{right|335,129}} || {{right|1.4%}} || {{right|6}}
+|-
+| style="background:{{party color|Basque Nationalist Party}};"| || [[Basque Nationalist Party|EAJ/PNV]] || {{right|277,289}} || {{right|1.1%}} || {{right|5}}
+|-
+| style="background:{{party color|Galician Nationalist Bloc}};"| || [[Galician Nationalist Bloc|BNG]] || {{right|153,995}} || {{right|0.6%}} || {{right|1}}
+|-
+| style="background:#AAAAAA;"| || Others || {{right|975,674}} || {{right|4.0%}} || {{right|2}}
+|-
+! colspan="2" style="background:#F2F2F2;"| {{centre|Total}} !! style="background:#F2F2F2;"| {{right|24,688,087}} !! style="background:#F2F2F2;"| {{right|100.0%}} !! style="background:#F2F2F2;"| {{right|350}}
+|}
+This article presents the results breakdown of the [[2023 Spanish general election|election]] to the [[Congress of Deputies]] held in [[Spain]] on 23 July 2023. The following tables show detailed results in each of the country's 17 [[Autonomous communities of Spain|autonomous communities]] and in the autonomous cities of [[Ceuta]] and [[Melilla]], as well as a summary of constituency and regional results.<ref>{{cite web |url=https://elpais.com/espana/elecciones/generales/congreso/ |title=Elecciones Generales Congreso 2023 |language=es |website=[[El País]] |access-date=24 July 2023}}</ref><ref>{{cite web |url=https://elecciones.eldiario.es/generales/congreso/23-julio-2023 |title=Resultados de Congreso 23 de julio de 2023 |language=es |website=[[elDiario.es]] |access-date=26 July 2025}}</ref>
+
+==Nationwide==
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Nationwide|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results
+|-
+| colspan="7"| [[File:SpainCongressDiagram2023.svg|center|400px]]
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 8,160,837 || 33.06 || style="color:green;"| +12.25
+| '''137''' || style="color:green;"| +48
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 7,821,718 || 31.68 || style="color:green;"| +3.68
+| '''121''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 3,057,000 || 12.38 || style="color:red;"| −2.70
+| '''33''' || style="color:red;"| −19
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 3,044,996 || 12.33 || style="color:red;"| −3.01
+| '''31''' || style="color:red;"| −7
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 466,020 || 1.89 || style="color:red;"| −1.74
+| '''7''' || style="color:red;"| −6
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2020)}}"|
+| align="left"| [[Together for Catalonia (2020)|Together for Catalonia]] (Junts)<sup>2</sup>
+| 395,429 || 1.60 || ''[[n/a]]''
+| '''7''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|EH Bildu (2023)}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 335,129 || 1.36 || style="color:green;"| +0.22
+| '''6''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 277,289 || 1.12 || style="color:red;"| −0.44
+| '''5''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 169,237 || 0.69 || style="color:red;"| −0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Galician Nationalist Bloc}}"|
+| align="left"| [[Galician Nationalist Bloc]] (BNG)
+| 153,995 || 0.62 || style="color:green;"| +0.12
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CCa)<sup>4</sup>
+| 116,363 || 0.47 || ''n/a''
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| align="left"| [[Popular Unity Candidacy–For Rupture]] (CUP–PR)
+| 99,644 || 0.40 || style="color:red;"| −0.62
+| 0 || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Navarrese People's Union}}"|
+| align="left"| [[Navarrese People's Union]] (UPN)<sup>5</sup>
+| 52,188 || 0.21 || ''n/a''
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 46,274 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|New Canaries}}"|
+| align="left"| [[New Canaries|New Canaries–Canarian Bloc]] (NC–BC)<sup>4</sup>
+| 45,595 || 0.18 || ''n/a''
+| 0 || style="color:red;"| −1
+|- style="line-height:22px;"
+| rowspan="5" style="color:inherit;background:{{party color|Empty Spain}}"|
+| align="left"| [[Empty Spain]] (España Vaciada)
+| 36,793 || 0.15 || style="color:green;"| +0.07
+| 0 || style="color:red;"| −1
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Aragón Existe|Aragon Exists–Exists Coalition]] (Existe)<sup>6</sup></span>
+| 20,440 || 0.08 || ±0.00
+| 0 || style="color:red;"| −1
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Soria ¡Ya!|Soria Now!]] (SY)</span>
+| 9,697 || 0.04 || ''New''
+| 0 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Empty Spain]] (España Vaciada)</span>
+| 5,472 || 0.02 || ''New''
+| 0 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Empty Spain]]–[[Castilian Party–Commoners' Land]] (EV–PCAS–TC)</span>
+| 1,184 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Catalan European Democratic Party}}"|
+| align="left"| [[Catalan European Democratic Party|Catalan European Democratic Party–CiU Space]] (PDeCAT–E–CiU)<sup>2</sup>
+| 32,016 || 0.13 || ''n/a''
+| 0 || style="color:red;"| −4
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 23,421 || 0.09 || style="color:red;"| −0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 23,290 || 0.09 || style="color:red;"| −0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Leonese People's Union}}"|
+| align="left"| [[Leonese People's Union]] (UPL)
+| 23,201 || 0.09 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 18,218 || 0.07 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Geroa Bai}}"|
+| align="left"| [[Geroa Bai|Yes to the Future]] (GBai)
+| 9,938 || 0.04 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Adelante Andalucía (2021)}}"|
+| align="left"| [[Adelante Andalucía (2021)|Forward Andalusia]] (Adelante Andalucía)
+| 9,191 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 8,448 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Jaén Deserves More}}"|
+| align="left"| [[Jaén Merece Más|Jaén Deserves More]] (JM+)
+| 8,293 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For Ávila}}"|
+| align="left"| [[For Ávila]] (XAV)
+| 7,362 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Extremaduran Coalition}}"|
+| align="left"| [[Extremaduran Coalition|Extremaduran Bloc]] (BQEx)
+| 5,807 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caminando Juntos}}"|
+| align="left"| [[Caminando Juntos|Walking Together]] (CJ)
+| 5,620 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 4,683 || 0.02 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Aragonese Party}}"|
+| align="left"| [[Aragonese Party]] (PAR)
+| 4,173 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 2,902 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For Huelva}}"|
+| align="left"| For Huelva (XH)
+| 1,931 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vamos Palencia}}"|
+| align="left"| Let's Go Palencia (VP)
+| 1,917 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zamora Sí}}"|
+| align="left"| [[Zamora Yes]] (ZSí)
+| 1,843 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Burgalese Way}}"|
+| align="left"| Burgalese Way (VB)
+| 1,774 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Somos Región}}"|
+| align="left"| [[For My Region]] (Por Mi Región)<sup>7</sup>
+| 1,698 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]]–[[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]]–[[Communist Party of the Peoples of Spain|PCPC]])<sup>8</sup>
+| 1,674 || 0.01 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Self-employed Party}}"|
+| align="left"| Self-employed Party (Partido Autónomos)
+| 1,446 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Welfare State}}"|
+| align="left"| Valencian Welfare State (EVB)
+| 1,442 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for Melilla}}"|
+| align="left"| [[Coalition for Melilla]] (CpM)
+| 1,298 || 0.01 || style="color:red;"| −0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Together for Granada}}"|
+| align="left"| Together for Granada (JxG)
+| 1,218 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of the Leonese Country}}"|
+| align="left"| [[Regionalist Party of the Leonese Country]] (PREPAL)
+| 964 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Somos Cáceres}}"|
+| align="left"| We Are Cáceres (Somos Cc)
+| 963 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Almerienses}}"|
+| align="left"| People from Almería–Regionalists for Almería (ALM)
+| 874 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Federation of Independents of Aragon}}"|
+| align="left"| Federation of Independents of Aragon (FIA)
+| 506 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Tercera edad en acción}}"|
+| align="left"| Seniors in Action (3e)
+| 484 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Castilian Unity}}"|
+| align="left"| [[Castilian Unity]] (UdCa)
+| 463 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alive Land Palencia Independent Group}}"|
+| align="left"| Alive Land Palencia Independent Group (GIPTV)
+| 366 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|State of Spain Unionist Party}}"|
+| align="left"| State of Spain Unionist Party (PUEDE)
+| 269 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Catalonia Among Neighbors}}"|
+| align="left"| Catalonia Among Neighbors (EVR)
+| 265 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Free (Spain)}}"|
+| align="left"| Free (LB)
+| 263 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United for the Future (Spain)}}"|
+| align="left"| United Yes (Unidos SI)
+| 253 || 0.00 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|System Money Referendum}}"|
+| align="left"| System Money Referendum (+RDS+)
+| 165 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens of Democratic Centre}}"|
+| align="left"| [[Citizens of Democratic Centre]] (CCD)
+| 153 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Civic Force (Fuerza Cívica)
+| 115 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''n/a'' || ''n/a'' || style="color:red;"| −6.80
+| 0 || style="color:red;"| −10
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| align="left"| [[Regionalist Party of Cantabria]] (PRC)
+| ''n/a'' || ''n/a'' || style="color:red;"| −0.28
+| 0 || style="color:red;"| −1
+|-
+| align="left" colspan="2"| Blank ballots
+| 200,673 || 0.81 || style="color:red;"| −0.09
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 24,688,087 || bgcolor="#E9E9E9" colspan="2"|
+| 350 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 24,688,087 || 98.94 || style="color:red;"| −0.04
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 264,360 || 1.06 || style="color:green;"| +0.04
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 24,952,447 || 66.59 || style="color:green;"| +0.36
+|-
+| align="left" colspan="2"| Abstentions
+| 12,517,011 || 33.41 || style="color:red;"| −0.36
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 37,469,458 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE">{{cite web |url=https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/ |title=Elecciones celebradas. Resultados electorales |language=es |publisher=[[Ministry of the Interior (Spain)|Ministry of the Interior]] |access-date=3 April 2024}}</ref><ref name="HE">{{cite web |last=Lozano |first=Carles |url=https://www.historiaelectoral.com/e2023.html |title=Elecciones Generales 23 de julio de 2023 |language=es |website=Historia Electoral.com |access-date=25 August 2025}}</ref><ref>{{cite journal |date=1 September 2023 |title=Resolución de 30 de agosto de 2023, de la Presidencia de la Junta Electoral Central, por la que se publica el resumen de los resultados de las elecciones al Congreso de los Diputados y al Senado convocadas por Real Decreto 400/2023, de 29 de mayo, y celebradas el 23 de julio de 2023, conforme a las actas de escrutinio general y de proclamación de electos remitidas por las correspondientes Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla |url=https://www.boe.es/boe/dias/2023/09/01/pdfs/BOE-A-2023-18907.pdf |language=es |journal=[[Official State Gazette]] |issue=209 |issn=0212-033X |pages=122201–122274 |access-date=19 October 2025}}</ref>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]], [[Más País|More Country]], [[Més Esquerra|More Left]] and [[Chunta Aragonesista|Aragonese Union]] in the November 2019 election.
+| <sup>2</sup> Within the [[Together for Catalonia (2017)|Together for Catalonia–Together]] alliance in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.
+| <sup>4</sup> Within the [[Canarian Coalition–New Canaries]] alliance in the November 2019 election.
+| <sup>5</sup> Within the [[Navarra Suma|Sum Navarre]] alliance in the November 2019 election.
+| <sup>6</sup> [[Aragón Existe|Aragon Exists–Exists Coalition]] results are compared to [[Teruel Existe|Teruel Exists]] totals in the November 2019 election.
+| <sup>7</sup> [[For My Region]] results are compared to [[Somos Región|We Are Region]] totals in the November 2019 election.
+| <sup>8</sup> [[Ahora Canarias|Canaries Now–Communist Party of the Canarian People]] results are compared to the combined totals of Canaries Now and [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] in the November 2019 election.}}}}
+|}
+
+==Summary==
+===Constituencies===
+{{Image label begin|image=2023 Spanish election - Results.svg|width=750|float=center}}
+{{Image label small|x=0.22|y=0.055|scale=750|text=[[A Coruña (Congress of Deputies constituency)#2023|A Coruña]]}}
+{{Image label small|x=0.30|y=0.07|scale=750|text=[[Lugo (Congress of Deputies constituency)#2023|Lugo]]}}
+{{Image label small|x=0.21|y=0.11|scale=750|text=[[Pontevedra (Congress of Deputies constituency)#2023|Pontevedra]]}}
+{{Image label small|x=0.275|y=0.135|scale=750|text=[[Ourense (Congress of Deputies constituency)#2023|Ourense]]}}
+{{Image label small|x=0.605|y=0.10|scale=750|text=[[Navarre (Congress of Deputies constituency)#2023|Navarre]]}}
+{{Image label small|x=0.495|y=0.26|scale=750|text=[[Madrid (Congress of Deputies constituency)#2023|Madrid]]}}
+{{Image label small|x=0.56|y=0.13|scale=750|text=[[La Rioja (Congress of Deputies constituency)#2023|La Rioja]]}}
+{{Image label small|x=0.7|y=0.14|scale=750|text=[[Huesca (Congress of Deputies constituency)#2023|Huesca]]}}
+{{Image label small|x=0.66|y=0.25|scale=750|text=[[Teruel (Congress of Deputies constituency)#2023|Teruel]]}}
+{{Image label small|x=0.64|y=0.185|scale=750|text=[[Zaragoza (Congress of Deputies constituency)#2023|Zaragoza]]}}
+{{Image label small|x=0.775|y=0.145|scale=750|text=[[Lleida (Congress of Deputies constituency)#2023|Lleida]]}}
+{{Image label small|x=0.86|y=0.135|scale=750|text=[[Girona (Congress of Deputies constituency)#2023|Girona]]}}
+{{Image label small|x=0.82|y=0.175|scale=750|text=[[Barcelona (Congress of Deputies constituency)#2023|Barcelona]]}}
+{{Image label small|x=0.75|y=0.215|scale=750|text=[[Tarragona (Congress of Deputies constituency)#2023|Tarragona]]}}
+{{Image label small|x=0.70|y=0.29|scale=750|text=[[Castellón (Congress of Deputies constituency)#2023|Castellón]]}}
+{{Image label small|x=0.665|y=0.35|scale=750|text=[[Valencia (Congress of Deputies constituency)#2023|Valencia]]}}
+{{Image label small|x=0.69|y=0.42|scale=750|text=[[Alicante (Congress of Deputies constituency)#2023|Alicante]]}}
+{{Image label small|x=0.595|y=0.39|scale=750|text=[[Albacete (Congress of Deputies constituency)#2023|Albacete]]}}
+{{Image label small|x=0.58|y=0.315|scale=750|text=[[Cuenca (Congress of Deputies constituency)#2023|Cuenca]]}}
+{{Image label small|x=0.545|y=0.24|scale=750|text=[[Guadalajara (Congress of Deputies constituency)#2023|Guadalajara]]}}
+{{Image label small|x=0.47|y=0.32|scale=750|text=[[Toledo (Congress of Deputies constituency)#2023|Toledo]]}}
+{{Image label small|x=0.47|y=0.385|scale=750|text=[[Ciudad Real (Congress of Deputies constituency)#2023|Ciudad Real]]}}
+{{Image label small|x=0.35|y=0.32|scale=750|text=[[Cáceres (Congress of Deputies constituency)#2023|Cáceres]]}}
+{{Image label small|x=0.34|y=0.405|scale=750|text=[[Badajoz (Congress of Deputies constituency)#2023|Badajoz]]}}
+{{Image label small|x=0.385|y=0.105|scale=750|text=[[León (Congress of Deputies constituency)#2023|León]]}}
+{{Image label small|x=0.37|y=0.175|scale=750|text=[[Zamora (Congress of Deputies constituency)#2023|Zamora]]}}
+{{Image label small|x=0.35|y=0.24|scale=750|text=[[Salamanca (Congress of Deputies constituency)#2023|Salamanca]]}}
+{{Image label small|x=0.445|y=0.115|scale=750|text=[[Palencia (Congress of Deputies constituency)#2023|Palencia]]}}
+{{Image label small|x=0.435|y=0.18|scale=750|text=[[Valladolid (Congress of Deputies constituency)#2023|Valladolid]]}}
+{{Image label small|x=0.5|y=0.135|scale=750|text=[[Burgos (Congress of Deputies constituency)#2023|Burgos]]}}
+{{Image label small|x=0.565|y=0.18|scale=750|text=[[Soria (Congress of Deputies constituency)#2023|Soria]]}}
+{{Image label small|x=0.47|y=0.215|scale=750|text=[[Segovia (Congress of Deputies constituency)#2023|Segovia]]}}
+{{Image label small|x=0.44|y=0.255|scale=750|text=[[Ávila (Congress of Deputies constituency)#2023|Ávila]]}}
+{{Image label small|x=0.56|y=0.09|scale=750|text=[[Álava (Congress of Deputies constituency)#2023|Álava]]}}
+{{Image label small|x=0.55|y=0.055|scale=750|text=[[Biscay (Congress of Deputies constituency)#2023|Biscay]]}}
+{{Image label small|x=0.60|y=0.06|scale=750|text=[[Gipuzkoa (Congress of Deputies constituency)#2023|Gipuzkoa]]}}
+{{Image label small|x=0.3|y=0.48|scale=750|text=[[Huelva (Congress of Deputies constituency)#2023|Huelva]]}}
+{{Image label small|x=0.375|y=0.495|scale=750|text=[[Seville (Congress of Deputies constituency)#2023|Seville]]}}
+{{Image label small|x=0.42|y=0.45|scale=750|text=[[Córdoba (Congress of Deputies constituency)#2023|Córdoba]]}}
+{{Image label small|x=0.37|y=0.57|scale=750|text=[[Cádiz (Congress of Deputies constituency)#2023|Cádiz]]}}
+{{Image label small|x=0.44|y=0.54|scale=750|text=[[Málaga (Congress of Deputies constituency)#2023|Málaga]]}}
+{{Image label small|x=0.52|y=0.45|scale=750|text=[[Jaén (Congress of Deputies constituency)#2023|Jaén]]}}
+{{Image label small|x=0.5|y=0.51|scale=750|text=[[Granada (Congress of Deputies constituency)#2023|Granada]]}}
+{{Image label small|x=0.585|y=0.515|scale=750|text=[[Almería (Congress of Deputies constituency)#2023|Almería]]}}
+{{Image label small|x=0.375|y=0.05|scale=750|text=[[Asturias (Congress of Deputies constituency)#2023|Asturias]]}}
+{{Image label small|x=0.475|y=0.06|scale=750|text=[[Cantabria (Congress of Deputies constituency)#2023|Cantabria]]}}
+{{Image label small|x=0.63|y=0.455|scale=750|text=[[Murcia (Congress of Deputies constituency)#2023|Murcia]]}}
+{{Image label small|x=0.08|y=0.385|scale=750|text=[[Ceuta (Congress of Deputies constituency)#2023|Ceuta]]}}
+{{Image label small|x=0.035|y=0.52|scale=750|text=[[Melilla (Congress of Deputies constituency)#2023|Melilla]]}}
+{{Image label small|x=0.855|y=0.36|scale=750|text=[[Balearic Islands (Congress of Deputies constituency)#2023|Balearic Islands]]}}
+{{Image label small|x=0.04|y=0.65|scale=750|text=[[Santa Cruz de Tenerife (Congress of Deputies constituency)#2023|Santa Cruz<br/>de Tenerife]]}}
+{{Image label small|x=0.2|y=0.66|scale=750|text=[[Las Palmas (Congress of Deputies constituency)#2023|Las Palmas]]}}
+{{Image label end}}
+
+{| class="wikitable sortable" style="text-align:right; line-height:20px;"
+|+ Summary of constituency results in the 23 July 2023 [[Congress of Deputies]] election
+|-
+! rowspan="3"| Constituency
+! colspan="2" width="30px" class="unsortable"| [[People's Party (Spain)|PP]]
+! colspan="2" width="30px" class="unsortable"| [[Spanish Socialist Workers' Party|PSOE]]
+! colspan="2" width="30px" class="unsortable"| [[Vox (political party)|Vox]]
+! colspan="2" width="30px" class="unsortable"| [[Sumar (electoral alliance)|Sumar]]
+! colspan="2" width="30px" class="unsortable"| [[Republican Left of Catalonia|ERC]]
+! colspan="2" width="30px" class="unsortable"| [[Together for Catalonia (2020)|Junts]]
+! colspan="2" width="30px" class="unsortable"| [[EH Bildu]]
+! colspan="2" width="30px" class="unsortable"| [[Basque Nationalist Party|PNV]]
+! colspan="2" width="30px" class="unsortable"| [[Galician Nationalist Bloc|BNG]]
+! colspan="2" width="30px" class="unsortable"| [[Canarian Coalition|CCa]]
+! colspan="2" width="30px" class="unsortable"| [[Navarrese People's Union|UPN]]
+|-
+! colspan="2" style="background:{{party color|People's Party (Spain)}}"|
+! colspan="2" style="background:{{party color|Spanish Socialist Workers' Party}}"|
+! colspan="2" style="background:{{party color|Vox (political party)}}"|
+! colspan="2" style="background:{{party color|Sumar (electoral alliance)}}"|
+! colspan="2" style="background:{{party color|Republican Left of Catalonia}}"|
+! colspan="2" style="background:{{party color|Together for Catalonia (2020)}}"|
+! colspan="2" style="background:{{party color|EH Bildu (2023)}}"|
+! colspan="2" style="background:{{party color|Basque Nationalist Party}}"|
+! colspan="2" style="background:{{party color|Galician Nationalist Bloc}}"|
+! colspan="2" style="background:{{party color|Canarian Coalition}}"|
+! colspan="2" style="background:{{party color|Navarrese People's Union}}"|
+|-
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+|-
+| align="left"| [[A Coruña (Congress of Deputies constituency)#2023|A Coruña]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 43.1
+| '''4'''
+| 28.2
+| '''2'''
+| 5.1
+| −
+| 12.2
+| '''1'''
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+| colspan="2" bgcolor="#AAAAAA"|
+| colspan="2" bgcolor="#AAAAAA"|
+| 10.0
+| '''1'''
+| colspan="2" rowspan="28" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="36" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Álava (Congress of Deputies constituency)#2023|Álava]]
+| 17.9
+| '''1'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 27.7
+| '''1'''
+| 3.9
+| −
+| 12.7
+| −
+| 19.5
+| '''1'''
+| 16.6
+| '''1'''
+| colspan="2" rowspan="30" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Albacete (Congress of Deputies constituency)#2023|Albacete]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 39.9
+| '''2'''
+| 34.5
+| '''2'''
+| 16.6
+| −
+| 7.2
+| −
+| colspan="2" rowspan="8" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="8" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Alicante (Congress of Deputies constituency)#2023|Alicante]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.7
+| '''5'''
+| 32.0
+| '''4'''
+| 16.3
+| '''2'''
+| 12.9
+| '''1'''
+|-
+| align="left"| [[Almería (Congress of Deputies constituency)#2023|Almería]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 41.0
+| '''3'''
+| 29.0
+| '''2'''
+| 21.4
+| '''1'''
+| 6.6
+| −
+|-
+| align="left"| [[Asturias (Congress of Deputies constituency)#2023|Asturias]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.6
+| '''3'''
+| 34.3
+| '''2'''
+| 12.5
+| '''1'''
+| 14.8
+| '''1'''
+|-
+| align="left"| [[Ávila (Congress of Deputies constituency)#2023|Ávila]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 43.3
+| '''2'''
+| 27.4
+| '''1'''
+| 15.4
+| −
+| 5.1
+| −
+|-
+| align="left"| [[Badajoz (Congress of Deputies constituency)#2023|Badajoz]]
+| 37.8
+| '''2'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 39.2
+| '''2'''
+| 13.7
+| '''1'''
+| 6.8
+| −
+|-
+| align="left"| [[Balearic Islands (Congress of Deputies constituency)#2023|Balearic Islands]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.6
+| '''3'''
+| 30.2
+| '''3'''
+| 15.2
+| '''1'''
+| 16.6
+| '''1'''
+|-
+| align="left"| [[Barcelona (Congress of Deputies constituency)#2023|Barcelona]]
+| 13.8
+| '''5'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 35.7
+| '''13'''
+| 7.6
+| '''2'''
+| 15.2
+| '''5'''
+| 12.3
+| '''4'''
+| 9.7
+| '''3'''
+|-
+| align="left"| [[Biscay (Congress of Deputies constituency)#2023|Biscay]]
+| 11.5
+| '''1'''
+| 25.8
+| '''2'''
+| 2.6
+| −
+| 10.9
+| '''1'''
+| colspan="2" rowspan="11" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="11" bgcolor="#AAAAAA"|
+| 20.7
+| '''2'''
+| style="background:{{party color|Basque Nationalist Party}}; color:white;"| 27.0
+| '''2'''
+|-
+| align="left"| [[Burgos (Congress of Deputies constituency)#2023|Burgos]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 40.6
+| '''2'''
+| 34.4
+| '''2'''
+| 12.8
+| −
+| 8.6
+| −
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Cáceres (Congress of Deputies constituency)#2023|Cáceres]]
+| 38.1
+| '''2'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 38.9
+| '''2'''
+| 13.6
+| −
+| 6.9
+| −
+|-
+| align="left"| [[Cádiz (Congress of Deputies constituency)#2023|Cádiz]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 34.8
+| '''4'''
+| 33.2
+| '''3'''
+| 15.2
+| '''1'''
+| 12.9
+| '''1'''
+|-
+| align="left"| [[Cantabria (Congress of Deputies constituency)#2023|Cantabria]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 42.1
+| '''2'''
+| 33.3
+| '''2'''
+| 14.1
+| '''1'''
+| 8.5
+| −
+|-
+| align="left"| [[Castellón (Congress of Deputies constituency)#2023|Castellón]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.2
+| '''2'''
+| 32.6
+| '''2'''
+| 15.9
+| '''1'''
+| 14.3
+| −
+|-
+| align="left"| [[Ceuta (Congress of Deputies constituency)#2023|Ceuta]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 38.8
+| '''1'''
+| 34.0
+| −
+| 23.3
+| −
+| 2.5
+| −
+|-
+| align="left"| [[Ciudad Real (Congress of Deputies constituency)#2023|Ciudad Real]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 40.5
+| '''2'''
+| 35.4
+| '''2'''
+| 16.3
+| '''1'''
+| 6.2
+| −
+|-
+| align="left"| [[Córdoba (Congress of Deputies constituency)#2023|Córdoba]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 37.9
+| '''2'''
+| 32.1
+| '''2'''
+| 13.9
+| '''1'''
+| 13.7
+| '''1'''
+|-
+| align="left"| [[Cuenca (Congress of Deputies constituency)#2023|Cuenca]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 39.8
+| '''2'''
+| 37.4
+| '''1'''
+| 15.6
+| −
+| 5.6
+| −
+|-
+| align="left"| [[Gipuzkoa (Congress of Deputies constituency)#2023|Gipuzkoa]]
+| 8.7
+| −
+| 23.3
+| '''2'''
+| 2.1
+| −
+| 10.6
+| −
+| style="background:{{party color|EH Bildu (2023)}}; color:white;"| 31.2
+| '''2'''
+| 22.6
+| '''2'''
+|-
+| align="left"| [[Girona (Congress of Deputies constituency)#2023|Girona]]
+| 9.7
+| −
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 28.9
+| '''2'''
+| 7.0
+| −
+| 10.9
+| '''1'''
+| 14.7
+| '''1'''
+| 19.6
+| '''2'''
+| colspan="2" rowspan="15" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="31" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Granada (Congress of Deputies constituency)#2023|Granada]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 37.0
+| '''3'''
+| 33.0
+| '''2'''
+| 16.1
+| '''1'''
+| 11.6
+| '''1'''
+| colspan="2" rowspan="8" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="8" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Guadalajara (Congress of Deputies constituency)#2023|Guadalajara]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.3
+| '''1'''
+| 33.0
+| '''1'''
+| 19.3
+| '''1'''
+| 9.2
+| −
+|-
+| align="left"| [[Huelva (Congress of Deputies constituency)#2023|Huelva]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.4
+| '''2'''
+| 36.0
+| '''2'''
+| 14.6
+| '''1'''
+| 10.4
+| −
+|-
+| align="left"| [[Huesca (Congress of Deputies constituency)#2023|Huesca]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 38.2
+| '''2'''
+| 33.6
+| '''1'''
+| 12.6
+| −
+| 11.5
+| −
+|-
+| align="left"| [[Jaén (Congress of Deputies constituency)#2023|Jaén]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 37.3
+| '''2'''
+| 36.3
+| '''2'''
+| 14.8
+| '''1'''
+| 8.0
+| −
+|-
+| align="left"| [[La Rioja (Congress of Deputies constituency)#2023|La Rioja]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 45.6
+| '''2'''
+| 35.7
+| '''2'''
+| 9.8
+| −
+| 6.6
+| −
+|-
+| align="left"| [[Las Palmas (Congress of Deputies constituency)#2023|Las Palmas]]
+| 25.9
+| '''3'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 33.2
+| '''3'''
+| 14.6
+| '''1'''
+| 10.3
+| '''1'''
+| 6.3
+| −
+|-
+| align="left"| [[León (Congress of Deputies constituency)#2023|León]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.9
+| '''2'''
+| 33.6
+| '''2'''
+| 12.9
+| −
+| 6.7
+| −
+| colspan="2" rowspan="12" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Lleida (Congress of Deputies constituency)#2023|Lleida]]
+| 12.8
+| −
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 29.5
+| '''2'''
+| 6.8
+| −
+| 7.9
+| −
+| 18.6
+| '''1'''
+| 18.0
+| '''1'''
+|-
+| align="left"| [[Lugo (Congress of Deputies constituency)#2023|Lugo]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 50.2
+| '''3'''
+| 30.3
+| '''1'''
+| 4.4
+| −
+| 5.2
+| −
+| colspan="2" rowspan="14" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="14" bgcolor="#AAAAAA"|
+| 8.7
+| −
+|-
+| align="left"| [[Madrid (Congress of Deputies constituency)#2023|Madrid]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 40.5
+| '''16'''
+| 27.8
+| '''10'''
+| 14.0
+| '''5'''
+| 15.5
+| '''6'''
+| colspan="2" rowspan="5" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Málaga (Congress of Deputies constituency)#2023|Málaga]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 38.3
+| '''5'''
+| 30.3
+| '''3'''
+| 16.5
+| '''2'''
+| 12.3
+| '''1'''
+|-
+| align="left"| [[Melilla (Congress of Deputies constituency)#2023|Melilla]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 49.2
+| '''1'''
+| 25.4
+| −
+| 15.9
+| −
+| 3.0
+| −
+|-
+| align="left"| [[Murcia (Congress of Deputies constituency)#2023|Murcia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 41.2
+| '''4'''
+| 25.3
+| '''3'''
+| 21.8
+| '''2'''
+| 9.6
+| '''1'''
+|-
+| align="left"| [[Navarre (Congress of Deputies constituency)#2023|Navarre]]
+| 16.7
+| '''1'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 27.4
+| '''2'''
+| 5.7
+| −
+| 12.8
+| −
+| 17.2
+| '''1'''
+| 15.3
+| '''1'''
+|-
+| align="left"| [[Ourense (Congress of Deputies constituency)#2023|Ourense]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 50.0
+| '''3'''
+| 30.1
+| '''1'''
+| 4.9
+| −
+| 5.5
+| −
+| colspan="2" rowspan="15" bgcolor="#AAAAAA"|
+| 8.2
+| −
+| colspan="2" rowspan="15" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Palencia (Congress of Deputies constituency)#2023|Palencia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 42.0
+| '''2'''
+| 34.7
+| '''1'''
+| 12.9
+| −
+| 6.1
+| −
+| colspan="2" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Pontevedra (Congress of Deputies constituency)#2023|Pontevedra]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 39.6
+| '''3'''
+| 31.4
+| '''3'''
+| 4.7
+| −
+| 13.2
+| '''1'''
+| 9.4
+| −
+|-
+| align="left"| [[Salamanca (Congress of Deputies constituency)#2023|Salamanca]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 47.0
+| '''3'''
+| 30.4
+| '''1'''
+| 14.7
+| −
+| 5.5
+| −
+| colspan="2" rowspan="12" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Santa Cruz de Tenerife (Congress of Deputies constituency)#2023|Santa Cruz de Tenerife]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.4
+| '''3'''
+| 33.5
+| '''3'''
+| colspan="2" bgcolor="#AAAAAA"|
+| 10.8
+| −
+| 16.7
+| '''1'''
+|-
+| align="left"| [[Segovia (Congress of Deputies constituency)#2023|Segovia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 45.0
+| '''2'''
+| 30.6
+| '''1'''
+| 14.1
+| −
+| 8.1
+| −
+| colspan="2" rowspan="10" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Seville (Congress of Deputies constituency)#2023|Seville]]
+| 33.4
+| '''4'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 36.6
+| '''5'''
+| 13.3
+| '''1'''
+| 14.0
+| '''2'''
+|-
+| align="left"| [[Soria (Congress of Deputies constituency)#2023|Soria]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 37.2
+| '''1'''
+| 29.5
+| '''1'''
+| 9.8
+| −
+| 3.4
+| −
+|-
+| align="left"| [[Tarragona (Congress of Deputies constituency)#2023|Tarragona]]
+| 13.9
+| '''1'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 32.9
+| '''2'''
+| 10.3
+| −
+| 11.3
+| '''1'''
+| 15.1
+| '''1'''
+| 11.1
+| '''1'''
+|-
+| align="left"| [[Teruel (Congress of Deputies constituency)#2023|Teruel]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.0
+| '''2'''
+| 29.3
+| '''1'''
+| 13.1
+| −
+| 5.4
+| −
+| colspan="2" rowspan="6" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="6" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[Toledo (Congress of Deputies constituency)#2023|Toledo]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 37.8
+| '''3'''
+| 32.6
+| '''2'''
+| 19.6
+| '''1'''
+| 8.2
+| −
+|-
+| align="left"| [[Valencia (Congress of Deputies constituency)#2023|Valencia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 33.6
+| '''6'''
+| 32.1
+| '''5'''
+| 15.2
+| '''2'''
+| 16.9
+| '''3'''
+|-
+| align="left"| [[Valladolid (Congress of Deputies constituency)#2023|Valladolid]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 40.8
+| '''2'''
+| 32.8
+| '''2'''
+| 15.2
+| '''1'''
+| 8.9
+| −
+|-
+| align="left"| [[Zamora (Congress of Deputies constituency)#2023|Zamora]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 44.8
+| '''2'''
+| 32.5
+| '''1'''
+| 13.2
+| −
+| 5.6
+| −
+|-
+| align="left"| [[Zaragoza (Congress of Deputies constituency)#2023|Zaragoza]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.0
+| '''3'''
+| 30.8
+| '''2'''
+| 15.3
+| '''1'''
+| 13.5
+| '''1'''
+|- style="background:#CDCDCD;"
+| align="left"| '''Total'''
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 33.1
+| '''137'''
+| 31.7
+| '''121'''
+| 12.4
+| '''33'''
+| 12.3
+| '''31'''
+| 1.9
+| '''7'''
+| 1.6
+| '''7'''
+| 1.4
+| '''6'''
+| 1.1
+| '''5'''
+| 0.6
+| '''1'''
+| 0.5
+| '''1'''
+| 0.2
+| '''1'''
+|}
+
+===Regions===
+{{Image label begin|image=2023 Spanish election - AC results.svg|width=750|float=center}}
+{{Image label small|x=0.27|y=0.09|scale=750|text=[[#Galicia|Galicia]]}}
+{{Image label small|x=0.605|y=0.10|scale=750|text=[[#Navarre|Navarre]]}}
+{{Image label small|x=0.495|y=0.265|scale=750|text=[[#Madrid|Madrid]]}}
+{{Image label small|x=0.56|y=0.13|scale=750|text=[[#La Rioja|La Rioja]]}}
+{{Image label small|x=0.665|y=0.19|scale=750|text=[[#Aragon|Aragon]]}}
+{{Image label small|x=0.785|y=0.165|scale=750|text=[[#Catalonia|Catalonia]]}}
+{{Image label small|x=0.68|y=0.345|scale=750|text=[[#Valencian Community|Valencian Community]]}}
+{{Image label small|x=0.485|y=0.35|scale=750|text=[[#Castilla–La Mancha|Castilla–La Mancha]]}}
+{{Image label small|x=0.34|y=0.365|scale=750|text=[[#Extremadura|Extremadura]]}}
+{{Image label small|x=0.415|y=0.17|scale=750|text=[[#Castile and León|Castile and León]]}}
+{{Image label small|x=0.53|y=0.08|scale=750|text=[[#Basque Country|Basque Country]]}}
+{{Image label small|x=0.43|y=0.49|scale=750|text=[[#Andalusia|Andalusia]]}}
+{{Image label small|x=0.375|y=0.05|scale=750|text=[[#Asturias|Asturias]]}}
+{{Image label small|x=0.475|y=0.06|scale=750|text=[[#Cantabria|Cantabria]]}}
+{{Image label small|x=0.63|y=0.455|scale=750|text=[[#Murcia|Murcia]]}}
+{{Image label small|x=0.08|y=0.385|scale=750|text=[[#Ceuta|Ceuta]]}}
+{{Image label small|x=0.035|y=0.52|scale=750|text=[[#Melilla|Melilla]]}}
+{{Image label small|x=0.855|y=0.36|scale=750|text=[[#Balearic Islands|Balearic Islands]]}}
+{{Image label small|x=0.12|y=0.62|scale=750|text=[[#Canary Islands|Canary Islands]]}}
+{{Image label end}}
+
+{| class="wikitable sortable" style="text-align:right; line-height:20px;"
+|+ Summary of regional results in the 23 July 2023 [[Congress of Deputies]] election
+|-
+! rowspan="3"| Region
+! colspan="2" width="30px" class="unsortable"| [[People's Party (Spain)|PP]]
+! colspan="2" width="30px" class="unsortable"| [[Spanish Socialist Workers' Party|PSOE]]
+! colspan="2" width="30px" class="unsortable"| [[Vox (political party)|Vox]]
+! colspan="2" width="30px" class="unsortable"| [[Sumar (electoral alliance)|Sumar]]
+! colspan="2" width="30px" class="unsortable"| [[Republican Left of Catalonia|ERC]]
+! colspan="2" width="30px" class="unsortable"| [[Together for Catalonia (2020)|Junts]]
+! colspan="2" width="30px" class="unsortable"| [[EH Bildu]]
+! colspan="2" width="30px" class="unsortable"| [[Basque Nationalist Party|PNV]]
+! colspan="2" width="30px" class="unsortable"| [[Galician Nationalist Bloc|BNG]]
+! colspan="2" width="30px" class="unsortable"| [[Canarian Coalition|CCa]]
+! colspan="2" width="30px" class="unsortable"| [[Navarrese People's Union|UPN]]
+|-
+! colspan="2" style="background:{{party color|People's Party (Spain)}}"|
+! colspan="2" style="background:{{party color|Spanish Socialist Workers' Party}}"|
+! colspan="2" style="background:{{party color|Vox (political party)}}"|
+! colspan="2" style="background:{{party color|Sumar (electoral alliance)}}"|
+! colspan="2" style="background:{{party color|Republican Left of Catalonia}}"|
+! colspan="2" style="background:{{party color|Together for Catalonia (2020)}}"|
+! colspan="2" style="background:{{party color|EH Bildu (2023)}}"|
+! colspan="2" style="background:{{party color|Basque Nationalist Party}}"|
+! colspan="2" style="background:{{party color|Galician Nationalist Bloc}}"|
+! colspan="2" style="background:{{party color|Canarian Coalition}}"|
+! colspan="2" style="background:{{party color|Navarrese People's Union}}"|
+|-
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+! data-sort-type="number"| %
+! data-sort-type="number"| S
+|-
+| align="left"| [[#Andalusia|Andalusia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.4
+| '''25'''
+| 33.5
+| '''21'''
+| 15.3
+| '''9'''
+| 12.0
+| '''6'''
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="4" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="4" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="12" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="5" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="17" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[#Aragon|Aragon]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 36.3
+| '''7'''
+| 31.1
+| '''4'''
+| 14.6
+| '''1'''
+| 12.3
+| '''1'''
+|-
+| align="left"| [[#Asturias|Asturias]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.6
+| '''3'''
+| 34.3
+| '''2'''
+| 12.5
+| '''1'''
+| 14.8
+| '''1'''
+|-
+| align="left"| [[#Balearic Islands|Balearic Islands]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 35.6
+| '''3'''
+| 30.2
+| '''3'''
+| 15.2
+| '''1'''
+| 16.6
+| '''1'''
+|-
+| align="left"| [[#Basque Country|Basque Country]]
+| 11.6
+| '''2'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 25.3
+| '''5'''
+| 2.6
+| −
+| 11.1
+| '''1'''
+| 23.9
+| '''5'''
+| 24.0
+| '''5'''
+|-
+| align="left"| [[#Canary Islands|Canary Islands]]
+| 30.4
+| '''6'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 33.3
+| '''6'''
+| 7.6
+| '''1'''
+| 10.5
+| '''1'''
+| colspan="2" rowspan="12" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="14" bgcolor="#AAAAAA"|
+| 11.4
+| '''1'''
+|-
+| align="left"| [[#Cantabria|Cantabria]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 42.1
+| '''2'''
+| 33.3
+| '''2'''
+| 14.1
+| '''1'''
+| 8.5
+| −
+| colspan="2" rowspan="13" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[#Castile and León|Castile and León]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 41.5
+| '''18'''
+| 32.3
+| '''12'''
+| 13.8
+| '''1'''
+| 7.0
+| −
+|-
+| align="left"| [[#Castilla–La Mancha|Castilla–La Mancha]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 38.9
+| '''10'''
+| 34.2
+| '''8'''
+| 17.8
+| '''3'''
+| 7.4
+| −
+|-
+| align="left"| [[#Catalonia|Catalonia]]
+| 13.4
+| '''6'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 34.5
+| '''19'''
+| 7.8
+| '''2'''
+| 14.0
+| '''7'''
+| 13.2
+| '''7'''
+| 11.2
+| '''7'''
+|-
+| align="left"| [[#Ceuta|Ceuta]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 38.8
+| '''1'''
+| 34.0
+| −
+| 23.3
+| −
+| 2.5
+| −
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+| colspan="2" rowspan="9" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[#Extremadura|Extremadura]]
+| 37.9
+| '''4'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 39.1
+| '''4'''
+| 13.6
+| '''1'''
+| 6.9
+| −
+|-
+| align="left"| [[#Galicia|Galicia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 43.6
+| '''13'''
+| 29.8
+| '''7'''
+| 4.9
+| −
+| 10.9
+| '''2'''
+| 9.4
+| '''1'''
+|-
+| align="left"| [[#La Rioja|La Rioja]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 45.6
+| '''2'''
+| 35.7
+| '''2'''
+| 9.8
+| −
+| 6.6
+| −
+| colspan="2" rowspan="6" bgcolor="#AAAAAA"|
+|-
+| align="left"| [[#Madrid|Madrid]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 40.5
+| '''16'''
+| 27.8
+| '''10'''
+| 14.0
+| '''5'''
+| 15.5
+| '''6'''
+|-
+| align="left"| [[#Melilla|Melilla]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 49.2
+| '''1'''
+| 25.4
+| −
+| 15.9
+| −
+| 3.0
+| −
+|-
+| align="left"| [[#Murcia|Murcia]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 41.2
+| '''4'''
+| 25.3
+| '''3'''
+| 21.8
+| '''2'''
+| 9.6
+| '''1'''
+|-
+| align="left"| [[#Navarre|Navarre]]
+| 16.7
+| '''1'''
+| style="background:{{party color|Spanish Socialist Workers' Party}}; color:white;"| 27.4
+| '''2'''
+| 5.7
+| −
+| 12.8
+| −
+| 17.2
+| '''1'''
+| 15.3
+| '''1'''
+|-
+| align="left"| [[#Valencian Community|Valencian Community]]
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 34.9
+| '''13'''
+| 32.1
+| '''11'''
+| 15.6
+| '''5'''
+| 15.2
+| '''4'''
+| colspan="2" bgcolor="#AAAAAA"|
+| colspan="2" bgcolor="#AAAAAA"|
+|- style="background:#CDCDCD;"
+| align="left"| '''Total'''
+| style="background:{{party color|People's Party (Spain)}}; color:white;"| 33.1
+| '''137'''
+| 31.7
+| '''121'''
+| 12.4
+| '''33'''
+| 12.3
+| '''31'''
+| 1.9
+| '''7'''
+| 1.6
+| '''7'''
+| 1.4
+| '''6'''
+| 1.1
+| '''5'''
+| 0.6
+| '''1'''
+| 0.5
+| '''1'''
+| 0.2
+| '''1'''
+|}
+
+==Autonomous communities==
+===Andalusia===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Andalusia|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Andalusia]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 1,596,044 || 36.41 || style="color:green;"| +15.87
+| '''25''' || style="color:green;"| +10
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 1,467,501 || 33.48 || style="color:green;"| +0.12
+| '''21''' || style="color:red;"| −4
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 671,507 || 15.32 || style="color:red;"| −5.04
+| '''9''' || style="color:red;"| −3
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite Andalusia]] (Sumar)<sup>1</sup>
+| 525,371 || 11.99 || style="color:red;"| −2.43
+| '''6''' || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 34,850 || 0.80 || style="color:red;"| −0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Adelante Andalucía (2021)}}"|
+| align="left"| [[Adelante Andalucía (2021)|Forward Andalusia]] (Adelante Andalucía)
+| 9,191 || 0.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Jaén Deserves More}}"|
+| align="left"| [[Jaén Merece Más|Jaén Deserves More]] (JM+)
+| 8,293 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 7,106 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 6,419 || 0.15 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 3,769 || 0.09 || style="color:red;"| −0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 2,963 || 0.07 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caminando Juntos}}"|
+| align="left"| [[Caminando Juntos|Walking Together]] (CJ)
+| 2,809 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For Huelva}}"|
+| align="left"| For Huelva (XH)
+| 1,931 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Together for Granada}}"|
+| align="left"| Together for Granada (JxG)
+| 1,218 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 942 || 0.02 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Almerienses}}"|
+| align="left"| People from Almería–Regionalists for Almería (ALM)
+| 874 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 681 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Free (Spain)}}"|
+| align="left"| Free (LB)
+| 210 || 0.00 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''[[n/a]]'' || ''n/a'' || style="color:red;"| −8.10
+| 0 || style="color:red;"| −3
+|-
+| align="left" colspan="2"| Blank ballots
+| 41,339 || 0.94 || style="color:red;"| −0.25
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 4,383,018 || bgcolor="#E9E9E9" colspan="2"|
+| 61 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 4,383,018 || 98.66 || style="color:green;"| +0.16
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 59,446 || 1.34 || style="color:red;"| −0.16
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 4,442,464 || 66.61 || style="color:green;"| +0.70
+|-
+| align="left" colspan="2"| Abstentions
+| 2,227,177 || 33.39 || style="color:red;"| −0.70
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 6,669,641 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite Andalusia]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country–Andalusia]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Aragon===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Aragon|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Aragon]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 259,145 || 36.27 || style="color:green;"| +12.41
+| '''7''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 222,391 || 31.12 || style="color:green;"| +0.40
+| '''4''' || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 104,463 || 14.62 || style="color:red;"| −2.35
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite Aragon]] (Sumar Aragón)<sup>1</sup>
+| 87,825 || 12.29 || style="color:red;"| −2.14
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Aragón Existe}}"|
+| align="left"| [[Aragón Existe|Aragon Exists–Exists Coalition]] (Existe)<sup>2</sup>
+| 20,440 || 2.86 || style="color:green;"| +0.04
+| 0 || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Aragonese Party}}"|
+| align="left"| [[Aragonese Party]] (PAR)
+| 4,173 || 0.58 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 3,098 || 0.43 || style="color:red;"| −0.22
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 2,756 || 0.39 || style="color:green;"| +0.06
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,378 || 0.19 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 758 || 0.11 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 569 || 0.08 || style="color:red;"| −0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Federation of Independents of Aragon}}"|
+| align="left"| Federation of Independents of Aragon (FIA)
+| 506 || 0.07 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 419 || 0.06 || style="color:red;"| −0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 272 || 0.04 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,320 || 0.88 || style="color:red;"| −0.08
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 714,513 || bgcolor="#E9E9E9" colspan="2"|
+| 13 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 714,513 || 99.08 || style="color:red;"| −0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,606 || 0.92 || style="color:green;"| +0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 721,119 || 70.71 || style="color:green;"| +1.37
+|-
+| align="left" colspan="2"| Abstentions
+| 298,684 || 29.29 || style="color:red;"| −1.37
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,019,803 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite Aragon]] results are compared to the combined totals of [[Unidas Podemos|United We Can]], [[Más País|More Country]]–[[Chunta Aragonesista|Aragonese Union]]–[[Equo]] and [[Chunta Aragonesista|Aragonese Union]] in the November 2019 election.
+| <sup>2</sup> [[Aragón Existe|Aragon Exists–Exists Coalition]] results are compared to [[Teruel Existe|Teruel Exists]] totals in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Asturias===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Asturias|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Asturias]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 212,816 || 35.65 || style="color:green;"| +12.43
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 205,049 || 34.34 || style="color:green;"| +1.07
+| '''2''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 88,630 || 14.85 || style="color:red;"| −3.37
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 74,571 || 12.49 || style="color:red;"| −3.37
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 3,167 || 0.53 || style="color:red;"| −0.26
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Empty Spain}}"|
+| align="left"| [[Empty Spain|Asturias Exists–Empty Spain]] (Asturias Existe EV)
+| 2,314 || 0.39 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 1,598 || 0.27 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,176 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 773 || 0.13 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 590 || 0.10 || style="color:red;"| −0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|State of Spain Unionist Party}}"|
+| align="left"| State of Spain Unionist Party (PUEDE)
+| 269 || 0.05 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,079 || 1.02 || style="color:red;"| −0.24
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 597,032 || bgcolor="#E9E9E9" colspan="2"|
+| 7 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 597,032 || 98.98 || style="color:red;"| −0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 6,151 || 1.02 || style="color:green;"| +0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 603,183 || 62.90 || style="color:green;"| +4.78
+|-
+| align="left" colspan="2"| Abstentions
+| 355,840 || 37.10 || style="color:red;"| −4.78
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 959,023 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Balearic Islands===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Balearic Islands|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in the [[Balearic Islands]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 179,303 || 35.63 || style="color:green;"| +12.79
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Socialist Party of the Balearic Islands}}"|
+| align="left"| [[Socialist Party of the Balearic Islands]] (PSIB–PSOE)
+| 151,786 || 30.16 || style="color:green;"| +4.72
+| '''3''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Sumar Més}}"|
+| align="left"| [[Sumar Més|More for Mallorca–More for Menorca–Unite]] (Més–MxMe–Sumar)<sup>1</sup>
+| 83,487 || 16.59 || style="color:red;"| −7.89
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 76,547 || 15.21 || style="color:red;"| −1.86
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 4,969 || 0.99 || style="color:red;"| −0.38
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,039 || 0.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 726 || 0.14 || style="color:red;"| −0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 719 || 0.14 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,704 || 0.93 || style="color:red;"| −0.10
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 503,280 || bgcolor="#E9E9E9" colspan="2"|
+| 8 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 503,280 || 99.03 || style="color:red;"| −0.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,953 || 0.97 || style="color:green;"| +0.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 508,233 || 61.32 || style="color:green;"| +4.51
+|-
+| align="left" colspan="2"| Abstentions
+| 320,522 || 38.68 || style="color:red;"| −4.51
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 828,755 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar Més|More for Mallorca–More for Menorca–Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]], [[Més Esquerra|More Left]] and [[Más País|More Country]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Basque Country===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Basque Country|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in the [[Basque Country (autonomous community)|Basque Country]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialist Party of the Basque Country–Basque Country Left}}"|
+| align="left"| [[Socialist Party of the Basque Country–Basque Country Left]] (PSE–EE (PSOE))
+| 291,932 || 25.27 || style="color:green;"| +6.06
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Basque Nationalist Party}}"|
+| align="left"| [[Basque Nationalist Party]] (EAJ/PNV)
+| 277,289 || 24.00 || style="color:red;"| −8.01
+| '''5''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|EH Bildu (2023)}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 276,175 || 23.90 || style="color:green;"| +5.23
+| '''5''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 133,466 || 11.55 || style="color:green;"| +2.70
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 128,234 || 11.10 || style="color:red;"| −5.05
+| '''1''' || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 30,519 || 2.64 || style="color:green;"| +0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 5,070 || 0.44 || style="color:red;"| −0.15
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,813 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 1,552 || 0.13 || style="color:green;"| +0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 1,152 || 0.10 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,059 || 0.09 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of the Basque Country]] (PCTE/ELAK)
+| 1,042 || 0.09 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 6,118 || 0.53 || style="color:red;"| −0.03
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,155,421 || bgcolor="#E9E9E9" colspan="2"|
+| 18 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,155,421 || 99.22 || style="color:red;"| −0.22
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 9,026 || 0.78 || style="color:green;"| +0.22
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,164,447 || 65.09 || style="color:red;"| −1.34
+|-
+| align="left" colspan="2"| Abstentions
+| 624,623 || 34.91 || style="color:green;"| +1.34
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,789,070 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country–Ecologist Candidacy]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Canary Islands===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Canary Islands|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in the [[Canary Islands]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 341,261 || 33.34 || style="color:green;"| +4.46
+| '''6''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 311,627 || 30.44 || style="color:green;"| +9.67
+| '''6''' || style="color:green;"| +2
+|-
+| style="color:inherit;background:{{party color|Canarian Coalition}}"|
+| align="left"| [[Canarian Coalition]] (CCa)<sup>1</sup>
+| 116,363 || 11.37 || ''[[n/a]]''
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite Canaries]] (Sumar Canarias)<sup>2</sup>
+| 108,001 || 10.55 || style="color:red;"| −5.73
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 77,343 || 7.56 || style="color:red;"| −4.89
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|New Canaries}}"|
+| align="left"| [[New Canaries|New Canaries–Canarian Bloc]] (NC–BC)<sup>1</sup>
+| 45,595 || 4.45 || ''n/a''
+| 0 || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 9,717 || 0.95 || style="color:red;"| −0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 2,254 || 0.22 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Ahora Canarias}}"|
+| align="left"| [[Ahora Canarias|Canaries Now]]–[[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] ([[Canarian Nationalist Alternative|ANC]]–[[Unity of the People|UP]]–[[Communist Party of the Peoples of Spain|PCPC]])<sup>4</sup>
+| 1,674 || 0.16 || style="color:red;"| −0.18
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 1,162 || 0.11 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 563 || 0.05 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,150 || 0.80 || style="color:green;"| +0.02
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,023,710 || bgcolor="#E9E9E9" colspan="2"|
+| 15 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,023,710 || 98.84 || style="color:red;"| −0.13
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 11,979 || 1.16 || style="color:green;"| +0.13
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,035,689 || 58.18 || style="color:green;"| +2.74
+|-
+| align="left" colspan="2"| Abstentions
+| 744,410 || 41.82 || style="color:red;"| −2.74
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,780,099 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> Within the [[Canarian Coalition–New Canaries]] alliance in the November 2019 election.
+| <sup>2</sup> [[Sumar (electoral alliance)|Unite Canaries]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.
+| <sup>4</sup> [[Ahora Canarias|Canaries Now–Communist Party of the Canarian People]] results are compared to the combined totals of Canaries Now and [[Communist Party of the Peoples of Spain|Communist Party of the Canarian People]] in the November 2019 election.}}}}
+|}
+
+===Cantabria===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Cantabria|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Cantabria]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 147,326 || 42.08 || style="color:green;"| +16.22
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 116,596 || 33.30 || style="color:green;"| +10.06
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 49,243 || 14.06 || style="color:red;"| −0.87
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 29,713 || 8.49 || style="color:red;"| −0.19
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 2,089 || 0.60 || style="color:green;"| +0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 790 || 0.23 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 598 || 0.17 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 533 || 0.15 || style="color:green;"| +0.08
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of Cantabria}}"|
+| align="left"| [[Regionalist Party of Cantabria]] (PRC)
+| ''[[n/a]]'' || ''n/a'' || style="color:red;"| −21.04
+| 0 || style="color:red;"| −1
+|-
+| align="left" colspan="2"| Blank ballots
+| 3,262 || 0.93 || style="color:green;"| +0.42
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 350,150 || bgcolor="#E9E9E9" colspan="2"|
+| 5 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 350,150 || 98.59 || style="color:red;"| −0.58
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 4,995 || 1.41 || style="color:green;"| +0.58
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 355,145 || 69.94 || style="color:green;"| +4.20
+|-
+| align="left" colspan="2"| Abstentions
+| 152,673 || 30.06 || style="color:red;"| −4.20
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 507,818 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Castile and León===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Castile and León|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Castile and León]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 594,485 || 41.55 || style="color:green;"| +9.94
+| '''18''' || style="color:green;"| +5
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 462,788 || 32.34 || style="color:green;"| +1.07
+| '''12''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 197,172 || 13.78 || style="color:red;"| −2.83
+| '''1''' || style="color:red;"| −5
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 100,737 || 7.04 || style="color:red;"| −2.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Leonese People's Union}}"|
+| align="left"| [[Leonese People's Union]] (UPL)
+| 23,201 || 1.62 || style="color:green;"| +0.88
+| 0 || ±0
+|- style="line-height:22px;"
+| rowspan="4" style="color:inherit;background:{{party color|Empty Spain}}"|
+| align="left"| [[Empty Spain]] (España Vaciada)
+| 14,039 || 0.98 || ''New''
+| 0 || ±0
+|- style="border-bottom-style:hidden; border-top-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Soria ¡Ya!|Soria Now!]] (SY)</span>
+| 9,697 || 0.68 || ''New''
+| 0 || ±0
+|- style="border-bottom-style:hidden; line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Empty Spain]] (España Vaciada)</span>
+| 3,158 || 0.22 || ''New''
+| 0 || ±0
+|- style="line-height:16px;"
+| align="left"| <span style="padding-left:1em;">[[Empty Spain]]–[[Castilian Party–Commoners' Land]] (EV–PCAS–TC)</span>
+| 1,184 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For Ávila}}"|
+| align="left"| [[For Ávila]] (XAV)
+| 7,362 || 0.51 || style="color:green;"| +0.12
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 4,858 || 0.34 || style="color:red;"| −0.24
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 2,521 || 0.18 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vamos Palencia}}"|
+| align="left"| Let's Go Palencia (VP)
+| 1,917 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zamora Sí}}"|
+| align="left"| [[Zamora Yes]] (ZSí)
+| 1,843 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Burgalese Way}}"|
+| align="left"| Burgalese Way (VB)
+| 1,774 || 0.12 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 1,730 || 0.12 || style="color:red;"| −0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,520 || 0.11 || style="color:red;"| −0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Regionalist Party of the Leonese Country}}"|
+| align="left"| [[Regionalist Party of the Leonese Country]] (PREPAL)
+| 964 || 0.07 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 672 || 0.05 || style="color:red;"| −0.13
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 583 || 0.04 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Castilian Unity}}"|
+| align="left"| [[Castilian Unity]] (UdCa)
+| 463 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Alive Land Palencia Independent Group}}"|
+| align="left"| Alive Land Palencia Independent Group (GIPTV)
+| 366 || 0.03 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 312 || 0.02 || ±0.00
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caminando Juntos}}"|
+| align="left"| [[Caminando Juntos|Walking Together]] (CJ)
+| 275 || 0.02 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Tercera edad en acción}}"|
+| align="left"| Seniors in Action (3e)
+| 198 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:white"|
+| align="left"| Civic Force (Fuerza Cívica)
+| 115 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 11,043 || 0.77 || style="color:red;"| −0.32
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,430,938 || bgcolor="#E9E9E9" colspan="2"|
+| 31 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,430,938 || 98.94 || style="color:green;"| +0.21
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,377 || 1.06 || style="color:red;"| −0.21
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,446,315 || 69.41 || style="color:green;"| +2.80
+|-
+| align="left" colspan="2"| Abstentions
+| 637,421 || 30.59 || style="color:red;"| −2.80
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 2,083,736 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Castilla–La Mancha===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Castilla–La Mancha|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Castilla–La Mancha]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 445,991 || 38.91 || style="color:green;"| +12.04
+| '''10''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 391,503 || 34.16 || style="color:green;"| +1.06
+| '''8''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 203,666 || 17.77 || style="color:red;"| −4.13
+| '''3''' || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 84,347 || 7.36 || style="color:red;"| −1.86
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 6,030 || 0.53 || style="color:red;"| −0.20
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 2,324 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,549 || 0.14 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 913 || 0.08 || style="color:red;"| −0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 399 || 0.03 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 291 || 0.03 || style="color:red;"| −0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 168 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 8,910 || 0.78 || style="color:red;"| −0.05
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,146,091 || bgcolor="#E9E9E9" colspan="2"|
+| 21 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,146,091 || 98.65 || style="color:red;"| −0.02
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,733 || 1.35 || style="color:green;"| +0.02
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,161,824 || 72.99 || style="color:green;"| +2.93
+|-
+| align="left" colspan="2"| Abstentions
+| 429,903 || 27.01 || style="color:red;"| −2.93
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,591,727 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Catalonia===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Catalonia|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Catalonia]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialists' Party of Catalonia}}"|
+| align="left"| [[Socialists' Party of Catalonia]] (PSC–PSOE)
+| 1,221,335 || 34.47 || style="color:green;"| +13.97
+| '''19''' || style="color:green;"| +7
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]]–[[En Comú Podem|In Common We Can]] (Sumar–ECP)<sup>1</sup>
+| 497,617 || 14.04 || style="color:red;"| −0.13
+| '''7''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 473,620 || 13.37 || style="color:green;"| +5.95
+| '''6''' || style="color:green;"| +4
+|-
+| style="color:inherit;background:{{party color|Republican Left of Catalonia}}"|
+| align="left"| [[Republican Left of Catalonia]] (ERC)
+| 466,020 || 13.15 || style="color:red;"| −9.42
+| '''7''' || style="color:red;"| −6
+|-
+| style="color:inherit;background:{{party color|Together for Catalonia (2020)}}"|
+| align="left"| [[Together for Catalonia (2020)|Together for Catalonia]] (Junts)<sup>2</sup>
+| 395,429 || 11.16 || ''[[n/a]]''
+| '''7''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 275,080 || 7.76 || style="color:green;"| +1.47
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Popular Unity Candidacy}}"|
+| align="left"| [[Popular Unity Candidacy–For Rupture]] (CUP–PR)
+| 99,644 || 2.81 || style="color:red;"| −3.56
+| 0 || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 36,881 || 1.04 || style="color:red;"| −0.11
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Catalan European Democratic Party}}"|
+| align="left"| [[Catalan European Democratic Party|Catalan European Democratic Party–CiU Space]] (PDeCAT–E–CiU)<sup>2</sup>
+| 32,016 || 0.90 || ''n/a''
+| 0 || style="color:red;"| −4
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 7,526 || 0.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of Catalonia]] (PCTC)
+| 3,875 || 0.11 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 3,739 || 0.11 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 462 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Catalonia Among Neighbors}}"|
+| align="left"| Catalonia Among Neighbors (EVR)
+| 265 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|United for the Future (Spain)}}"|
+| align="left"| United Yes (Unidos SI)
+| 253 || 0.01 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''n/a'' || ''n/a'' || style="color:red;"| −5.62
+| 0 || style="color:red;"| −2
+|-
+| align="left" colspan="2"| Blank ballots
+| 29,267 || 0.83 || style="color:green;"| +0.13
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 3,543,029 || bgcolor="#E9E9E9" colspan="2"|
+| 48 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 3,543,029 || 99.10 || style="color:red;"| −0.37
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 32,205 || 0.90 || style="color:green;"| +0.37
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 3,575,234 || 62.68 || style="color:red;"| −6.72
+|-
+| align="left" colspan="2"| Abstentions
+| 2,128,550 || 37.32 || style="color:green;"| +6.72
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 5,703,784 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite–In Common We Can]] results are compared to the combined totals of [[En Comú Podem|In Common We Can–Let's Win the Change]] and [[Más País|More Country]] in the November 2019 election.
+| <sup>2</sup> Within the [[Together for Catalonia (2017)|Together for Catalonia–Together]] alliance in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Extremadura===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Extremadura|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Extremadura]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 245,165 || 39.08 || style="color:green;"| +0.75
+| '''4''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 237,701 || 37.89 || style="color:green;"| +11.89
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 85,568 || 13.64 || style="color:red;"| −3.18
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 43,132 || 6.88 || style="color:red;"| −2.23
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Extremaduran Coalition}}"|
+| align="left"| [[Extremaduran Coalition|Extremaduran Bloc]] (BQEx)
+| 5,807 || 0.93 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 2,209 || 0.35 || style="color:red;"| −0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Somos Cáceres}}"|
+| align="left"| We Are Cáceres (Somos Cc)
+| 963 || 0.15 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 793 || 0.13 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 713 || 0.11 || style="color:red;"| −0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 315 || 0.05 || style="color:red;"| −0.12
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 4,946 || 0.79 || style="color:red;"| −0.14
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 627,312 || bgcolor="#E9E9E9" colspan="2"|
+| 9 || style="color:red;"| −1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 627,312 || 98.33 || style="color:green;"| +0.17
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 10,668 || 1.67 || style="color:red;"| −0.17
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 637,980 || 71.67 || style="color:green;"| +4.45
+|-
+| align="left" colspan="2"| Abstentions
+| 252,213 || 28.33 || style="color:red;"| −4.45
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 890,193 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Galicia===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Galicia|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Galicia (Spain)|Galicia]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 712,881 || 43.58 || style="color:green;"| +11.65
+| '''13''' || style="color:green;"| +3
+|-
+| style="color:inherit;background:{{party color|Socialists' Party of Galicia}}"|
+| align="left"| [[Socialists' Party of Galicia]] (PSdeG–PSOE)
+| 486,832 || 29.76 || style="color:red;"| −1.49
+| '''7''' || style="color:red;"| −3
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite Galicia]] (Sumar)<sup>1</sup>
+| 178,691 || 10.92 || style="color:red;"| −3.26
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Galician Nationalist Bloc}}"|
+| align="left"| [[Galician Nationalist Bloc]] (BNG)
+| 153,995 || 9.41 || style="color:green;"| +1.32
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 79,672 || 4.87 || style="color:red;"| −2.95
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 7,444 || 0.46 || style="color:red;"| −0.31
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 2,310 || 0.14 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 1,268 || 0.08 || style="color:red;"| −0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain|Communist Party of the Workers of Galicia]] (PCTG)
+| 702 || 0.04 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 293 || 0.02 || style="color:red;"| −0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens of Democratic Centre}}"|
+| align="left"| [[Citizens of Democratic Centre]] (CCD)
+| 153 || 0.01 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 11,422 || 0.70 || style="color:red;"| −0.39
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 1,635,663 || bgcolor="#E9E9E9" colspan="2"|
+| 23 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 1,635,663 || 99.07 || style="color:green;"| +0.35
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 15,423 || 0.93 || style="color:red;"| −0.35
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 1,651,086 || 61.41 || style="color:green;"| +5.55
+|-
+| align="left" colspan="2"| Abstentions
+| 1,037,541 || 38.59 || style="color:red;"| −5.55
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 2,688,627 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite Galicia]] results are compared to the combined totals of [[En Común|In Common–United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===La Rioja===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#La Rioja|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[La Rioja (Spain)|La Rioja]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 79,715 || 45.64 || style="color:green;"| +11.41
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 62,322 || 35.68 || style="color:green;"| +0.83
+| '''2''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 17,056 || 9.77 || style="color:red;"| −1.69
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 11,470 || 6.57 || style="color:red;"| −3.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 723 || 0.41 || style="color:red;"| −0.25
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 608 || 0.35 || style="color:green;"| +0.09
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 295 || 0.17 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Tercera edad en acción}}"|
+| align="left"| Seniors in Action (3e)
+| 286 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 232 || 0.13 || style="color:red;"| −0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 224 || 0.13 || style="color:red;"| −0.03
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 124 || 0.07 || style="color:red;"| −0.12
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 1,608 || 0.92 || style="color:red;"| −0.15
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 174,663 || bgcolor="#E9E9E9" colspan="2"|
+| 4 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 174,663 || 98.71 || style="color:green;"| +0.27
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 2,282 || 1.29 || style="color:red;"| −0.27
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 176,945 || 70.19 || style="color:green;"| +3.23
+|-
+| align="left" colspan="2"| Abstentions
+| 75,146 || 29.81 || style="color:red;"| −3.23
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 252,091 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Madrid===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Madrid|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Community of Madrid|Madrid]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 1,463,183 || 40.55 || style="color:green;"| +15.64
+| '''16''' || style="color:green;"| +6
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 1,004,599 || 27.84 || style="color:green;"| +0.97
+| '''10''' || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 557,780 || 15.46 || style="color:red;"| −3.20
+| '''6''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 506,164 || 14.03 || style="color:red;"| −4.31
+| '''5''' || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 21,742 || 0.60 || style="color:red;"| −0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 7,652 || 0.21 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 6,749 || 0.19 || style="color:green;"| +0.07
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 3,784 || 0.10 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 3,407 || 0.09 || style="color:green;"| +0.04
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Humanist Party (Spain)}}"|
+| align="left"| [[Humanist Party (Spain)|Humanist Party]] (PH)
+| 2,902 || 0.08 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 1,751 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''[[n/a]]'' || ''n/a'' || style="color:red;"| −9.07
+| 0 || style="color:red;"| −3
+|-
+| align="left" colspan="2"| Blank ballots
+| 28,960 || 0.80 || style="color:red;"| −0.01
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 3,608,673 || bgcolor="#E9E9E9" colspan="2"|
+| 37 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 3,608,673 || 99.15 || style="color:red;"| −0.06
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 30,827 || 0.85 || style="color:green;"| +0.06
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 3,639,500 || 69.66 || style="color:red;"| −0.93
+|-
+| align="left" colspan="2"| Abstentions
+| 1,585,061 || 30.34 || style="color:green;"| +0.93
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 5,224,561 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Murcia===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Murcia|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Region of Murcia|Murcia]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 307,972 || 41.18 || style="color:green;"| +14.67
+| '''4''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 189,210 || 25.30 || style="color:green;"| +0.52
+| '''3''' || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 163,124 || 21.81 || style="color:red;"| −6.14
+| '''2''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 71,578 || 9.57 || style="color:red;"| −1.19
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 5,063 || 0.68 || style="color:red;"| −0.30
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Somos Región}}"|
+| align="left"| [[For My Region]] (Por Mi Región)<sup>3</sup>
+| 1,698 || 0.23 || style="color:red;"| −0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Blank Seats}}"|
+| align="left"| [[None of the above#Blank seats (escaños en blanco)|Blank Seats to Leave Empty Seats]] (EB)
+| 1,377 || 0.18 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 1,201 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 546 || 0.07 || style="color:red;"| −0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caminando Juntos}}"|
+| align="left"| [[Caminando Juntos|Walking Together]] (CJ)
+| 453 || 0.06 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 376 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|System Money Referendum}}"|
+| align="left"| System Money Referendum (+RDS+)
+| 165 || 0.02 || ''New''
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 5,034 || 0.67 || style="color:red;"| −0.06
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 747,797 || bgcolor="#E9E9E9" colspan="2"|
+| 10 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 747,797 || 99.01 || style="color:green;"| +0.04
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 7,458 || 0.99 || style="color:red;"| −0.04
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 755,255 || 68.68 || style="color:green;"| +0.65
+|-
+| align="left" colspan="2"| Abstentions
+| 344,448 || 31.32 || style="color:red;"| −0.65
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 1,099,703 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Más País|More Country]]–[[Equo]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.
+| <sup>3</sup> [[For My Region]] results are compared to [[Somos Región|We Are Region]] totals in the November 2019 election.}}}}
+|}
+
+===Navarre===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Galicia|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Navarre]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|Socialist Party of Navarre}}"|
+| align="left"| [[Socialist Party of Navarre]] (PSN–PSOE)
+| 93,553 || 27.37 || style="color:green;"| +2.37
+| '''2''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|EH Bildu (2023)}}"|
+| align="left"| [[EH Bildu|Basque Country Gather]] (EH Bildu)
+| 58,954 || 17.25 || style="color:green;"| +0.37
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)<sup>1</sup>
+| 57,134 || 16.71 || ''[[n/a]]''
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Navarrese People's Union}}"|
+| align="left"| [[Navarrese People's Union]] (UPN)<sup>1</sup>
+| 52,188 || 15.27 || ''n/a''
+| '''1''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>2</sup>
+| 43,922 || 12.85 || style="color:red;"| −3.71
+| 0 || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 19,491 || 5.70 || style="color:red;"| −0.10
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Geroa Bai}}"|
+| align="left"| [[Geroa Bai|Yes to the Future]] (GBai)
+| 9,938 || 2.91 || style="color:red;"| −0.88
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>3</sup>
+| 1,530 || 0.45 || style="color:red;"| −0.22
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,002 || 0.29 || style="color:green;"| +0.01
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 679 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Communist Party of the Workers of Spain}}"|
+| align="left"| [[Communist Party of the Workers of Spain]] (PCTE)
+| 311 || 0.09 || style="color:red;"| −0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 252 || 0.07 || style="color:red;"| −0.22
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 2,890 || 0.85 || style="color:red;"| −0.18
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 341,844 || bgcolor="#E9E9E9" colspan="2"|
+| 5 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 341,844 || 99.06 || style="color:red;"| −0.05
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 3,251 || 0.94 || style="color:green;"| +0.05
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 345,095 || 66.37 || style="color:green;"| +0.46
+|-
+| align="left" colspan="2"| Abstentions
+| 174,823 || 33.63 || style="color:red;"| −0.46
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 519,918 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> Within the [[Navarra Suma|Sum Navarre]] alliance in the November 2019 election.
+| <sup>2</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.
+| <sup>3</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+===Valencian Community===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Valencian Community|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in the [[Valencian Community]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 922,064 || 34.87 || style="color:green;"| +11.83
+| '''13''' || style="color:green;"| +5
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 849,620 || 32.13 || style="color:green;"| +4.53
+| '''11''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 413,703 || 15.65 || style="color:red;"| −2.81
+| '''5''' || style="color:red;"| −2
+|-
+| style="color:inherit;background:{{party color|Sumem per Guanyar}}"|
+| align="left"| [[Sumem per Guanyar|Commitment–Unite: We Unite to Win]] (Sumar–Compromís)<sup>1</sup>
+| 402,813 || 15.23 || style="color:red;"| −5.11
+| '''4''' || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)<sup>2</sup>
+| 19,637 || 0.74 || style="color:red;"| −0.34
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 5,364 || 0.20 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 3,401 || 0.13 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Caminando Juntos}}"|
+| align="left"| [[Caminando Juntos|Walking Together]] (CJ)
+| 2,083 || 0.08 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 1,778 || 0.07 || style="color:red;"| −0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Self-employed Party}}"|
+| align="left"| Self-employed Party (Partido Autónomos)
+| 1,446 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Valencian Welfare State}}"|
+| align="left"| Valencian Welfare State (EVB)
+| 1,442 || 0.05 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Falange Española de las JONS (1976)}}"|
+| align="left"| [[Falange Española de las JONS (1976)|Spanish Phalanx of the CNSO]] (FE de las JONS)
+| 892 || 0.03 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Citizens (Spanish political party)}}"|
+| align="left"| [[Citizens (Spanish political party)|Citizens–Party of the Citizenry]] (Cs)
+| ''[[n/a]]'' || ''n/a'' || style="color:red;"| −7.74
+| 0 || style="color:red;"| −2
+|-
+| align="left" colspan="2"| Blank ballots
+| 20,040 || 0.76 || style="color:red;"| −0.02
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 2,644,283 || bgcolor="#E9E9E9" colspan="2"|
+| 33 || style="color:green;"| +1
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 2,644,283 || 98.98 || style="color:red;"| −0.10
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 27,327 || 1.02 || style="color:green;"| +0.10
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 2,671,610 || 71.50 || style="color:green;"| +1.70
+|-
+| align="left" colspan="2"| Abstentions
+| 1,064,871 || 28.50 || style="color:red;"| −1.70
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 3,736,481 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumem per Guanyar|Commitment–Unite: We Unite to Win]] results are compared to the combined totals of [[Unidas Podemos|United We Can]] and [[Més Compromís|More Commitment]] in the November 2019 election.
+| <sup>2</sup> [[Animalist Party with the Environment]] results are compared to [[Animalist Party Against Mistreatment of Animals]] totals in the November 2019 election.}}}}
+|}
+
+==Autonomous cities==
+===Ceuta===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Ceuta|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Ceuta]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 12,918 || 38.77 || style="color:green;"| +16.49
+| '''1''' || style="color:green;"| +1
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 11,332 || 34.01 || style="color:green;"| +2.70
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 7,752 || 23.26 || style="color:red;"| −11.93
+| 0 || style="color:red;"| −1
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 821 || 2.46 || style="color:red;"| −1.43
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Workers' Front (Spain)}}"|
+| align="left"| [[Workers' Front (Spain)|Workers' Front]] (FO)
+| 53 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Free (Spain)}}"|
+| align="left"| Free (LB)
+| 53 || 0.16 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 33 || 0.10 || style="color:red;"| −0.27
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 31 || 0.09 || style="color:red;"| −0.04
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 328 || 0.98 || style="color:green;"| +0.01
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 33,321 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 33,321 || 98.95 || style="color:red;"| −0.01
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 353 || 1.05 || style="color:green;"| +0.01
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 33,674 || 53.19 || style="color:red;"| −0.79
+|-
+| align="left" colspan="2"| Abstentions
+| 29,636 || 46.81 || style="color:green;"| +0.79
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 63,310 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.}}}}
+|}
+
+===Melilla===
+{| class="wikitable" style="text-align:right;"
+|+ [[Results of the November 2019 Spanish Congress election#Melilla|←]] Summary of the 23 July 2023 [[Congress of Deputies]] election results in [[Melilla]] →
+|-
+! style="text-align:left;" rowspan="2" colspan="2" width="525"| Parties and alliances
+! colspan="3"| Popular vote
+! colspan="2"| Seats
+|-
+! width="75"| Votes
+! width="45"| %
+! width="45"| ±[[Percentage point|pp]]
+! width="35"| Total
+! width="35"| +/−
+|-
+| width="1" style="color:inherit;background:{{party color|People's Party (Spain)}}"|
+| align="left"| [[People's Party (Spain)|People's Party]] (PP)
+| 13,446 || 49.16 || style="color:green;"| +19.62
+| '''1''' || ±0
+|-
+| style="color:inherit;background:{{party color|Spanish Socialist Workers' Party}}"|
+| align="left"| [[Spanish Socialist Workers' Party]] (PSOE)
+| 6,943 || 25.39 || style="color:green;"| +8.94
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Vox (political party)}}"|
+| align="left"| [[Vox (political party)|Vox]] (Vox)
+| 4,359 || 15.94 || style="color:red;"| −2.46
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Coalition for Melilla}}"|
+| align="left"| [[Coalition for Melilla]] (CpM)
+| 1,298 || 4.75 || style="color:red;"| −24.20
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Sumar (electoral alliance)}}"|
+| align="left"| [[Sumar (electoral alliance)|Unite]] (Sumar)<sup>1</sup>
+| 827 || 3.02 || style="color:green;"| +0.40
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Animalist Party with the Environment}}"|
+| align="left"| [[Animalist Party with the Environment]] (PACMA)
+| 160 || 0.59 || ''New''
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|For a Fairer World}}"|
+| align="left"| [[For a Fairer World]] (PUM+J)
+| 40 || 0.15 || style="color:green;"| +0.05
+| 0 || ±0
+|-
+| style="color:inherit;background:{{party color|Zero Cuts}}"|
+| align="left"| [[Zero Cuts]] (Recortes Cero)
+| 23 || 0.08 || style="color:green;"| +0.02
+| 0 || ±0
+|-
+| align="left" colspan="2"| Blank ballots
+| 253 || 0.93 || style="color:green;"| +0.33
+| bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Total
+| 27,349 || bgcolor="#E9E9E9" colspan="2"|
+| 1 || ±0
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="2"| Valid votes
+| 27,349 || 98.91 || style="color:red;"| −0.32
+| bgcolor="#E9E9E9" colspan="2" rowspan="5"|
+|-
+| align="left" colspan="2"| Invalid votes
+| 300 || 1.09 || style="color:green;"| +0.32
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Votes cast / turnout
+| 27,649 || 45.24 || style="color:red;"| −7.15
+|-
+| align="left" colspan="2"| Abstentions
+| 33,469 || 54.76 || style="color:green;"| +7.15
+|- style="font-weight:bold;"
+| align="left" colspan="2"| Registered voters
+| 61,118 || bgcolor="#E9E9E9" colspan="2"|
+|-
+| colspan="7" bgcolor="#E9E9E9"|
+|-
+| align="left" colspan="7"| Sources<ref name="InfoE"/><ref name="HE"/>
+|-
+| colspan="7" style="text-align:left; max-width:790px;"| {{hidden|ta1=left|title=Footnotes:|content={{ubl
+| <sup>1</sup> [[Sumar (electoral alliance)|Unite]] results are compared to [[Unidas Podemos|United We Can]] totals in the November 2019 election.}}}}
+|}
+
+==References==
+{{reflist}}
+
+{{Spanish elections}}
+{{Congress of Deputies constituencies in Spain}}
+
+[[Category:2023 elections in Spain|Congress]]
+[[Category:Results breakdown of Spanish general elections|2023]]

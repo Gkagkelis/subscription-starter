@@ -1,0 +1,594 @@
+Encuesta preelectoral II –
+Informe de voto
+
+23 de noviembre de 2026
+Nota técnica
+
+La segmentación entre votantes de los distintos partidos se ha diseñado a partir de la variable de
+recuerdo de voto en las últimas elecciones generales de julio de 2023.
+
+
+
+
+               Población       Votantes del         Votantes del           Votantes de    Votantes de
+                General           PSOE                  PP                    VOX           Sumar
+
+                N = 7.500       N = 2.428               N = 1.535               N = 860     N = 496
+
+
+
+
+                                          Votantes              Votantes de
+                                       nacionalistas o         otros/blanco/
+                                        regionalistas         nulo/abstención
+
+                                              N = 582               N = 1.599
+
+
+2
+Nota técnica
+
+La segmentación entre votantes de los distintos partidos se ha diseñado a partir de la variable de
+intención de voto en las próximas elecciones generales del 29 de noviembre de 2026.
+
+
+
+
+                Población       Votantes del    Votantes del     Votantes de     Votantes de
+                 General           PSOE             PP              VOX         Frente Amplio
+
+                 N = 7.500       N = 2.165        N = 1.684       N = 1.284           N = 251
+
+
+
+
+3
+Índice
+
+
+                                        Página
+
+
+    1. Estimaciones de voto y escaños      5
+
+
+    2. Preferencia de presidente/a        9
+
+
+    3. Variables de voto                  13
+
+
+    4. Ficha técnica                      22
+
+
+
+
+4
+1. Estimaciones de voto y escaños
+   Estimación de voto
+
+
+                                                                                                                                                                        Dif.
+                                  Resultado 23J                                           Preelectoral I                    Preelectoral lI                        vs. Preelectoral I
+                                  Julio de 2023                                           2-4 nov. 2026                     10-21 nov.2026                                (pp)
+
+
+                                                                       33,1                                        31,9                                     31,8       ▼ -0,1
+                           PP
+
+
+                        PSOE                                         31,7                                        29,9                                       30,9       ▲ +1,0
+
+
+                           Vox                    12,4                                                 18,0                                          17,3              ▼ -0,7
+
+      Frente Amplio / Sumar                       12,3                                3,4                                            3,9                               ▲+0,5
+
+   Se Acabó La Fiesta (SALF)                                                         2,0                                           1,3                                 ▼ -0,7
+
+
+                    Podemos                                                         1,2                                            1,1                                 ▼ -0,1
+
+Otras coaliciones territoriales
+                de izquierda*                                                       1,6                                            1,8                                 ▲+0,2
+
+                Otro + Blanco                 10,5                                              12,0                                          11,9                     ▼ -0,1
+
+
+
+
+                                                    *Incluye: 1,3% a Compromís: Front Valencià (Compromís-EUPV-Podem-ERPV) , 0,2% a
+  6                                     AraMés – Front Ampli (AraMés – EU-MS) y 0,3% a Unidad del Pueblo Canario UPC (NC-BC, Podemos, IU, Sumar).
+                                            **Todas las cifras mostradas expresan porcentajes sobre el total de votos válidos
+Estimación de escaños
+                                                                                                     Mayoría absoluta: 176
+
+                                                                Otros*
+
+
+
+                                                                                  32
+                                                                                (31-37)
+    Otras coaliciones
+    territoriales
+                                                                                                                   128
+    de izquierdas**:                                                                                            (125-134)
+    Compromís-Front Valencià: 3 (3)
+    Podemos 1 – Compromís 2***
+    Ara Més: 0 (0-1)                                   124
+    Ara Més 0 (0-1)
+    UPC: 0 (0-1)                                    (116-127)                            31
+    Nueva Canarias 0 (0-1)                                                                                  129
+                                                                               119              28
+                                                                                                                                       57
+                                                                                       121                137
+    Más Madrid 3 – Comuns 2 –CHA 1
+                                                                                                                                     (51-61)
+                                                                                                                        61
+                                          3 (3-5)                      5   5
+    Podemos: 0 (0-1)                      6 (5-6)                               31                              33
+                                     Preelectoral II             Preelectoral I              Resultados
+                                                                                                2023
+
+                                                       * ERC 10, Bildu 7, JxC 4, PNV 3, AA 3, BNG 2, UPN-PP 2, Coalición Canaria 1
+                                     **Otras coaliciones territoriales de izquierdas incluye: Compromís: Front Valencià (Compromís-EUPV-Podem-ERPV),
+                                             Ara Més – Front Ampli (Ara Més – EU-MS) y Unidad del Pueblo Canario (NC-BC, Podemos, IU, Sumar).
+8                                           *** Atribución de los escaños de cada coalición al partido que ocupa el puesto correspondiente en
+                                                                         sus listas provinciales, por orden de elección.
+    Transferencias de voto
+
+                                                                                      Ahora votarían …
+
+
+                                                                                                                                                                                    PP
+                PP                                                          75,9                                                                      16,4                   2,7
+                                                                                                                                                                                    PSOE
+
+
+                                                                                                                                                                                    Vox
+             PSOE                                                          74,2                                                               7,5   3,5 3,2          4,8   4,1
+                                                                                                                                                                                    Frente Amplio
+
+                                                                                                                                                                                    Otras coaliciones
+                                                                                                                                                                                    Territoriales de
+  El 23-J                                                                                                                                                                           Izquierda*
+               Vox                                                                 86,4                                                                      5,6      4,0 2,1
+votaron…
+                                                                                                                                                                                    Podemos
+
+
+                                                                                                                                                                                    SALF
+             Sumar                     25,6                         13,7               11,2       2,4               21,5                 2,1        12,8               8,5
+                                                                                                                                                                                    O/B/N
+
+
+                                                                                                                                                                                    Abs
+
+            No votó                       29,6                              16,1                10,8            10,4       2,0        10,1                    19,7                  Indecisos
+
+
+
+              *Incluye Compromís: Front Valencià (Compromís-EUPV-Podem-ERPV) , AraMés – Front Ampli (Aramés – EU-MS) y Unidad del Pueblo Canario UPC (NC-BC, Podemos, IU, Sumar).
+9                                                                  **Todas las cifras mostradas expresan porcentajes según recuerdo de voto
+                                                                         ***No se muestran porcentajes inferiores al 2%
+2. Preferencia de presidente/a
+Preferencias por un/a presidente/a del Gobierno
+De los siguientes candidatos, ¿quién crees que sería el/la mejor presidente/a para España?
+(% sobre la población general)
+
+
+
+             32,3
+
+                                         22,8
+                                                                      17,9
+                                                                                                                                                     14,8
+
+                                                                                                  4,4                                                                         5,1
+                                                                                                                               2,7
+
+           ▲ +2,3 pp                   ▲ +2,8 pp                    ▼ -1,9 pp                                               ▼ -1,3 pp              ▼ -2,9 pp              ▲ +0,9 pp
+       *Preelectoral I: 30,0       *Preelectoral I: 20,0       *Preelectoral I: 19,8        *Preelectoral I: 4,4        *Preelectoral I: 4,0   *Preelectoral I: 17,7   *Preelectoral I: 4,2
+
+
+
+
+              Pedro                      Alberto                    Santiago                       Ada                         Irene           Ninguno de los
+                                                                                                                                                                           No lo sé
+           Sánchez                  Núñez Feijóo                    Abascal                      Colau                      Montero              anteriores
+
+
+
+
+10
+     *Evolución en puntos porcentuales respecto a la encuesta Preelectoral I con trabajo de campo entre 2 y 4 de noviembre de 2026.
+Preferencias por un/a presidente/a del Gobierno
+De los siguientes candidatos, ¿quién crees que sería el/la mejor presidente/a para España?
+(% según recuerdo de voto)
+
+
+Votantes de Sumar                                         Votantes del PSOE                                   Votantes del PP
+
+          Pedro Sánchez                     34,3                Pedro Sánchez                          72,1    Alberto Núñez Feijóo                         72,7
+
+               Ada Colau                  25,3             Alberto Núñez Feijóo     7,5                           Santiago Abascal           16,8
+
+           Irene Montero            15,3                      Santiago Abascal     4,3                              Pedro Sánchez      3,6
+
+     Alberto Núñez Feijóo    2,7                                     Ada Colau     4,3                               Irene Montero    0,5
+
+        Santiago Abascal     1,8                                 Irene Montero    1,4                                    Ada Colau    0,2
+
+                 Ninguno: 16,6 · No lo sé: 3,9                          Ninguno: 7,6 · No lo sé: 2,7                        Ninguno: 4,7 · No lo sé: 1,5
+
+
+
+
+Votantes de Vox                                           Votantes de nacionalistas/regionalistas             Otros: blanco, nulo, abstención…
+
+        Santiago Abascal                           81,5         Pedro Sánchez                  33,7            Alberto Núñez Feijóo          16,2
+
+     Alberto Núñez Feijóo          10,3                    Alberto Núñez Feijóo         10,7                      Santiago Abascal           15,2
+
+          Pedro Sánchez     1,6                                      Ada Colau      7,7                             Pedro Sánchez            15,1
+
+           Irene Montero    0,5                                  Irene Montero      7,5                                  Ada Colau     2,9
+
+               Ada Colau    0,1                               Santiago Abascal     4,5                               Irene Montero     2,4
+
+                  Ninguno: 4,5 · No lo sé: 1,4                         Ninguno: 32,1 · No lo sé: 3,8                       Ninguno: 33,3 · No lo sé: 14,8
+
+
+11
+Gobierno preferido
+Y, en conjunto, ¿qué gobierno preferirías para España tras las próximas elecciones generales? (% sobre población general y según recuerdo de voto en
+las elecciones generales de 2023, a saber: votantes de Sumar, votantes del PSOE, votantes del PP, votantes de Vox)
+
+
+
+                                                        Población                   Var*. vs.
+                                                         general                preelectoral (pp)
+
+
+                                                                                                                   3,1
+  Un gobierno del PP en coalición con                                                 ▼ -0,6
+                                                            24,8                                                                              5,2                       40,7      87,2
+                                 Vox                                                  (25,4)
+
+                                                                                                                                                                        0,8
+Un gobierno del PSOE en coalición con                                                 ▼ -1,3
+                                                            21,7                                                  69,2                       36,1                                    0,5
+                      Frente Amplio                                                   (23,0)
+
+                                                                                                                                                                         1,6      1,2
+     Un gobierno del PSOE en solitario                      15,5
+                                                                                      ▲ +1,7                       6,7                       38,0
+                                                                                       (13,8)
+
+                                                                                                                                                                                  2,0
+
+       Un gobierno del PP en solitario                      15,1
+                                                                                     ▲ +0,6                        3,6                        5,6                       48,1
+                                                                                       (14,5)
+
+  Un gobierno del partido más votado
+(sea este el PP o el PSOE) con el apoyo                     8,3
+                                                                                      ▼ -0,7                       8,6                       9,6                         6,3      4,6
+                                                                                       (9,0)
+                   del otro gran partido
+                                                                                                                                                                         1,4      3,2
+                                   No lo sé                 8,6
+                                                                                     ▼ -0,4                        5,2                       4,0
+                                                                                       (9,0)
+
+                                                                                                                                              1,4                        1,1      1,2
+                  No tengo preferencia                      5,8
+                                                                                     ▲ +0,5                        3,6
+                                                                                       (5,3)
+
+
+
+
+12
+     *Variación en puntos porcentuales respecto a la encuesta Preelectoral I con trabajo de campo entre 2 y 4 de noviembre de 2026 (entre paréntesis, dato de la preelectoral).
+3. Variables de voto
+ Probabilidad de votar
+ ¿Cuál es la probabilidad de que acudas a votar en las elecciones generales del próximo 29 de noviembre?
+ (% sobre la población general y según intención de voto)
+
+
+                                                                                               Porcentaje que votaría seguro (10) por
+                                                                                                intención de voto en las elecciones
+                          Probabilidad de voto                                                      generales del 29N de 2026
+                         de la población general
+
+                                                                                  Población general                     68,5
+                                                                   68,5
+
+
+
+
+                                                                                     Frente Amplio                         81,4
+
+
+
+                                                                                               Vox                        77,3
+
+
+
+                                                       6,6   7,4
+       3,9                           3,4   2,1   3,1                                            PP                        76,2
+             0,8   0,8   0,7   1,1                                         1,5
+
+       0      1    2      3    4     5     6     7     8     9      10    Ns/Nc
+
+
+                                                                                             PSOE                        73,5
+
+
+14
+ Intención de voto
+ Y ese día, ¿a qué partido o coalición votarás? (% sobre la población general)
+
+
+                                               PSOE                                                    28,9
+                                                  PP                                            22,0
+                                                 Vox                                     17,3
+                                      Frente Amplio                         3,3
+                                                 ERC                        3,0
+                                                SALF            1,5
+                                 Adelante Andalucía             1,3
+                                       JxCAT – Junts           1,2
+                                                BNG            1,0
+                                           Podemos             1,0
+                                         Compromís         0,9
+                                            EH Bildu       0,8
+                                          EAJ – PNV       0,6
+                           Unidad del Pueblo Canario     0,3
+                                        CCa – 1º CAN     0,3
+                               Ara Més – Front Ampli     0,2
+                                            UPN-PP       0,2
+                                        Teruel Existe    0,0
+                                            ¡Soria Ya!   0,0
+                                                Otro           1,0
+                                   Votaría en blanco                  2,2
+                                        Votaría nulo       0,8
+                                          No votaría                         3,4
+                                             No lo sé                              6,8
+                                Prefiero no contestar                 2,1
+
+15
+ Simpatía
+ En todo caso, ¿por cuál de los siguientes partidos o coaliciones sientes más afinidad o cuál consideras más cercano a tus ideas?
+ (% sobre la población general)
+                                            PSOE                                                                  28,8
+                                               PP                                              20,2
+                                              Vox                                       17,4
+                                   Frente Amplio                      4,3
+                                              ERC                   3,4
+                                             SALF             1,9
+                                        Podemos              1,7
+                                      Compromís             1,4
+                              Adelante Andalucía            1,4
+                                    JxCAT – Junts           1,3
+                                         EH Bildu       0,9
+                                             BNG        0,9
+                                       EAJ – PNV       0,6
+                        Unidad del Pueblo Canario     0,3
+                            Ara Més – Front Ampli     0,3
+                                     CCa – 1º CAN     0,3
+                                         UPN-PP       0,2
+                                     Teruel Existe    0,0
+                                         ¡Soria Ya!   0,0
+                                             Otro       0,8
+                                         Ninguno                            8,2
+                                          No lo sé                  3,7
+                             Prefiero no contestar            2,0
+
+16
+Probabilidad de voto a partidos
+Y, ¿cuál sería la probabilidad de que votases a los siguientes partidos? (Media 0-10 para la población general)
+
+
+
+
+                               4,1
+                                                          3,9
+
+                                                                                     3,3
+
+                                                                                                               2,6
+
+                                                                                                                                          2,0
+                                                                                                                                                                 1,8
+
+
+
+
+                             ▲ +0,1                     ▲ +0,1                     ▲ +0,1                     ▲ +0,1                     ▼ -0,2           Preelectoral I: 1,8
+                        *Preelectoral I: 4,0       Preelectoral I: 3,8        Preelectoral I: 3,2        Preelectoral I: 2,5        Preelectoral I: 2,2
+
+
+
+17
+       *Evolución de la media (0-10) respecto a la encuesta Preelectoral I con trabajo de campo entre 2 y 4 de noviembre de 2026.
+Probabilidad de voto a partidos
+Y ¿cuál sería la probabilidad de que votases a los siguientes partidos? (% sobre el total de encuestados)
+
+
+
+
+     52,0
+                                                                             45,3                                                               37,0
+            Media: 2,0                                                                    Media: 2,6                                                                Media: 4,1
+
+                                                                                                                                                                                                           16,6
+
+            6,8 6,2               8,2                                               6,2    5,7 4,9 4,7 8,0 5,7                                         4,9                     6,9             5,5   6,0
+                      5,1   4,6         4,6   3,3   2,8                3,3                                        5,2   5,1   2,8   2,3   4,1                3,7   3,6   3,6         4,3 4,8                       3,2
+                                                          1,7   1,5
+
+
+
+
+                                                                             57,6
+                                                                                                                                                48,4
+
+     36,1             Media: 3,9                                                    Media: 1,8                                                                 Media: 3,3
+
+
+                                                                11,4                                                                                                                                       12,4
+                                  7,7 4,9 5,0 7,0 6,7                               5,7   5,4 4,9 4,0 6,3
+            5,1   4,5 4,0   4,1                                        3,5                                  3,6   2,9   2,7               3,9          3,6   2,9   3,1   3,1   5,5   4,1   4,6 4,7 4,6            2,9
+                                                                                                                              1,5   1,5
+
+
+
+
+18
+ Recuerdo de voto
+ ¿Podrías indicar a qué partido o coalición votaste en las pasadas Elecciones Generales del 23 de julio de 2023?
+ (% sobre la población general)
+
+
+                                  Recuerdo de voto                                          Resultado de las elecciones del 23J de 2023
+                  PP                                        20,1                          PP                                  23,0
+               PSOE                                                  32,1              PSOE                                  22,1
+                  Vox                       11,5                                         Vox              8,6
+               Sumar                                                                  Sumar               8,6
+                                      6,6
+                                                                                        ERC       1,3
+                 ERC            2,6
+                                                                                JxCAT-Junts      1,1
+        JxCAT – Junts      1,5
+                                                                                    EH Bildu     0,9
+            EH Bildu      0,8
+                                                                                    EAJ-PNV      0,8
+           EAJ – PNV      0,8                                                           BNG     0,4
+                BNG       1,0                                               Coalición Canaria   0,3
+     Coalición Canaria   0,4                                                            CUP     0,3
+            CUP – PR     0,2                                                            UPN     0,1
+                UPN      0,1                                                          NC-BC     0,1
+              NC – BC                                                                   UPL     0,1
+                         0,0
+                                                                             España Vaciada     0,0
+                 UPL     0,1
+                                                                                        Otro      1,2
+       España Vaciada    0,2
+                                                                                      Blanco    0,6
+                 Otro     1,1
+                                                                                        Nulo     0,7
+               Blanco           2,4                                              Abstención                                               29,6
+                 Nulo      1,2
+19        Abstención                                 17,3
+Autoubicación ideológica
+Algunas personas se consideran a sí mismas de izquierdas, mientras que otras de derechas. ¿Dónde te colocas tú?
+(% sobre la población general)
+
+
+
+
+                                                              Media: 5,0
+
+
+
+                                                                 20,6
+
+
+
+
+                                           10,3
+                                8,9                  8,5                                8,1       7,6
+                                                                             7,1                                         7,1
+           5,5           5,3                                                                                 4,8
+                                                                                                                               NS: 6,5
+
+
+
+            0             1      2          3          4          5          6          7          8          9          10
+
+     Extrema izquierda                                                                                             Extrema derecha
+
+
+20
+    Voto según ubicación ideológica
+    Algunas personas se consideran a sí mismas de izquierdas, mientras que otras de derechas. ¿Dónde te colocas tú?
+    (% de intención de voto a cada partido según la autoubicación ideológica de los encuestados)
+
+
+
+                        64,2                                                                                                             VOX
+                                                                                                                                  60,9
+            PSOE                                              59,1                                                PP                        63,7
+                               62,8                                                                               53,5
+                                                                                                                           51,3
+                                                 57,1                                                    48,8
+                                                                                  44,7
+
+
+                                                                                                                         36,8
+
+
+                                                                                                25,6              25,5                   25,9
+                               Frente                                                                                             32,6
+                                                                                                           18,5
+                               Amplio                                                    19,4
+                                                                                                                                                   NS: 9,3
+                        9,2       10,4                                     9,5                   11,8                                              NS: 6,3
+                                                 8,8          6,8                                                 7,5
+                                                                                                        13,6
+                                                                     3,5                                                   5,0                     NS: 17,5
+                                                                                 3,5     3,8
+                                          0,7    1,1    2,8                                       1,3                                              NS: 1,0
+                                                                                                          0,2      0,6    0,2
+
+                         0            1          2             3                 4                 5       6       7        8       9    10
+
+    Extrema izquierda                                                                                                                           Extrema derecha
+
+
+
+% población general     5,5      5,3            8,9      10,3               8,5                 20,6      7,1     8,1     7,6     4,8    7,1        NS: 6,5
+
+    21
+     4. Ficha técnica
+
+
+
+
+22
+ Ficha técnica
+
+
+
+
+                    ÁMBITO                                                                   PROCEDIMIENTO
+                    España                                                                   Entrevista online (CAWI)
+
+
+                    UNIVERSO
+                    Población general residente en                                           ERROR MUESTRAL
+                    España (excepto Ceuta y Melilla)
+                                                                                             ±1,1% (95% de confianza)
+                    a partir de 18 años de edad y con
+                    derecho a voto
+
+
+                    TAMAÑO DE LA MUESTRA                                                     FECHA DE REALIZACIÓN
+                    7.500 entrevistas*                                                       10/11/2026 a 21/11/2026
+                    Cuotas por sexo y edad (cruzadas),
+                    Comunidad Autónoma, tamaño de
+                    hábitat y clase social
+
+         * Incluye las 2.000 entrevistas del segundo barómetro preelectoral de noviembre de 2026 (18-20 nov) y las 5.500 del tracking
+23                                                        electoral diario (10-21 nov).
+TRUE PEOPLE
+       www.40dB.es
+
+     +34 914 120 938
+
+      info@40dB.es
+
+Calle de Sta. Clara, 3
+             Madrid
+
