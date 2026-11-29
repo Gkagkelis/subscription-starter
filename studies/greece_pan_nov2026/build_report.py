@@ -6,8 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'questionnaire'))
 import questions as Q  # noqa: E402
 
-R = json.load(open(os.path.join(HERE, 'LOCKED_RESULTS.json'), encoding='utf-8'))
-SHA = open(os.path.join(HERE, 'LOCKED_RESULTS.sha256')).read().split()[0]
+V2 = os.environ.get('VARIANT') == 'v2'
+if V2:
+    ALL = json.load(open(os.path.join(HERE, 'LOCKED_RESULTS_v2.json'), encoding='utf-8'))
+    R = ALL['v2_k070']; R_ALT = ALL['v2_k077']
+    R1 = json.load(open(os.path.join(HERE, 'LOCKED_RESULTS.json'), encoding='utf-8'))
+    SHA = open(os.path.join(HERE, 'LOCKED_RESULTS_v2.sha256')).read().split()[0]
+    BT = json.load(open(os.path.join(HERE, 'run', 'blindtest_result.json'), encoding='utf-8'))
+else:
+    R = json.load(open(os.path.join(HERE, 'LOCKED_RESULTS.json'), encoding='utf-8'))
+    SHA = open(os.path.join(HERE, 'LOCKED_RESULTS.sha256')).read().split()[0]
 OUT = os.path.join(HERE, 'client_deliverables')
 LABEL = 'ΣΥΝΘΕΤΙΚΗ ΜΕΛΕΤΗ — ΟΧΙ ΔΗΜΟΣΚΟΠΗΣΗ ΠΕΔΙΟΥ'
 SHORT = {'ΕΛ.Α.Σ. – Αλέξης Τσίπρας': 'ΕΛ.Α.Σ.', 'ΠΑΣΟΚ – Κίνημα Αλλαγής': 'ΠΑΣΟΚ', 'Ελπίδα για τη Δημοκρατία – Μαρία Καρυστιανού': 'Ελπίδα (Καρυστιανού)',
@@ -74,7 +82,18 @@ def main():
 <div><h3>Εκτίμηση επί των εγκύρων</h3>{bars(est["final"])}
 <p class="note">Βάση: {est["n_voters"]} πρόσωπα που θα ψήφιζαν (εκτός αποχής/λευκού/άκυρου/ΔΑ και «δεν θα ψηφίσω»). {est["n_undecided"]} αναποφάσιστοι μοιράστηκαν
 όπως οι αποφασισμένοι της ίδιας ψήφου 2023. Κανόνας ορίου ανά δεξαμενή (κόμματα 2–4%): δεξιά της ΝΔ ×1,16, μικρά αριστερά ×0,90.</p></div></div>''',
-                   f'Ε3: {R["class_counts_Q3"].get("E", 0)} απαντήσεις από πραγματικούς δότες (E) · {R["class_counts_Q3"].get("A", 0)} από AI persona (A)'))
+                   (f'Ε3: {R["class_counts_Q3"].get("E", 0)} πρόσωπα από πραγματικούς δότες (E) · {R["class_counts_Q3"].get("E+A", 0)} με σύνολα από πραγματικά δεδομένα (Metron, μέθοδος αφαίρεσης) και ανάθεση από AI persona (E+A)' if V2 else
+                    f'Ε3: {R["class_counts_Q3"].get("E", 0)} απαντήσεις από πραγματικούς δότες (E) · {R["class_counts_Q3"].get("A", 0)} από AI persona (A)')))
+    if V2:
+        keys = [k for k in R['Q3_estimate']['final'] if R['Q3_estimate']['final'][k] >= 0.5]
+        cmp_ = ''.join(f'<tr><td>{escape(sh(k))}</td><td>{R1["Q3_estimate"]["final"].get(k, 0):.1f}</td><td><b>{R["Q3_estimate"]["final"][k]:.1f}</b></td>'
+                       f'<td>{R_ALT["Q3_estimate"]["final"].get(k, 0):.1f}</td><td>{R["Q9_estimate"]["final"].get(k, 0):.1f}</td></tr>' for k in keys)
+        S.append(slide('2η έκδοση: τι άλλαξε και γιατί', f'''<div class="two"><div><table><tr><th>Κόμμα</th><th>1η έκδ.</th><th>2η έκδ. (κεντρική)</th><th>2η, ευαισθησία</th><th>2η, με Σαμαρά</th></tr>{cmp_}</table></div>
+<div class="lim"><p><b>Γιατί 2η έκδοση:</b> τυφλό τεστ — η AI persona μάντεψε την πρόθεση 357 προσώπων για τα οποία ξέρουμε τις πραγματικές απαντήσεις.
+Απόκλιση: ψηφοφόροι ΝΔ {BT["Νέα Δημοκρατία"]["tvd"]:.0f} μονάδες (υπερεκτίμησε τη συσπείρωση: {BT["Νέα Δημοκρατία"]["ai"].get("Νέα Δημοκρατία",0):.0f}% έναντι {BT["Νέα Δημοκρατία"]["real"].get("Νέα Δημοκρατία",0):.0f}%), ΣΥΡΙΖΑ {BT["ΣΥΡΙΖΑ"]["tvd"]:.0f}, ΠΑΣΟΚ {BT["ΠΑΣΟΚ – ΚΙΝΑΛ"]["tvd"]:.0f}.</p>
+<p><b>Τι άλλαξε:</b> στη 2η έκδοση η AI persona <u>δεν ορίζει σύνολα</u>. Για όσους δεν ψήφισαν ΝΔ/ΣΥΡΙΖΑ/ΠΑΣΟΚ το 2023, οι απαντήσεις βγαίνουν από τη Metron Νοε. 2026 με αφαίρεση (σύνολο μείον τις γνωστές ομάδες) και από τους πίνακες «προέλευσης» ψηφοφόρων της. Η AI persona ορίζει μόνο ποιο πρόσωπο παίρνει ποια απάντηση.</p>
+<p><b>Ευαισθησία:</b> το μερίδιο του δείγματος Metron που ψήφισε κόμμα το 2023 μετριέται 0,70 (κεντρική) έως 0,77. Η ΝΔ είναι το πιο ευαίσθητο κόμμα σε αυτό.</p>
+<p><b>Γιατί η ΝΔ βγαίνει χαμηλότερα από τις δημοσκοπήσεις:</b> τα πρόσωπα ακολουθούν την πραγματική αποχή του 2023 (περισσότεροι απέχοντες από όσους απαντούν σε δημοσκοπήσεις, ×{R["method"]["gray_ratio_persons_vs_sample"]}, μέσα στο όριο ×2), και οι απέχοντες του 2023 δηλώνουν σπάνια ΝΔ.</p></div></div>'''))
     # 3 Σαμαράς
     diff = {k: round(est9['final'].get(k, 0) - est['final'].get(k, 0), 1) for k in est9['final']}
     diff = dict(sorted(diff.items(), key=lambda x: x[1]))
@@ -118,13 +137,12 @@ def main():
     # μέθοδος
     rows = ''.join(f'<tr><td>Ε{q[1:]}</td><td>{escape(Q.Q[q]["text"][:70])}</td><td>{escape(cls_of(q) if q in R["questions"] else "")}</td></tr>'
                    for q in Q.Q if q in R['questions'])
-    rows = (f'<tr><td>Ε3</td><td>Πρόθεση ψήφου</td><td>E (ψηφοφόροι ΝΔ/ΣΥΡΙΖΑ/ΠΑΣΟΚ 2023, πίνακες Metron) · A (υπόλοιποι)</td></tr>'
+    rows = (f'<tr><td>Ε3</td><td>Πρόθεση ψήφου</td><td>' + ('E (ψηφοφόροι ΝΔ/ΣΥΡΙΖΑ/ΠΑΣΟΚ 2023: Metron, Alco) · E+A (υπόλοιποι: σύνολα από Metron με αφαίρεση, ανάθεση AI persona)' if V2 else 'E (ψηφοφόροι ΝΔ/ΣΥΡΙΖΑ/ΠΑΣΟΚ 2023, πίνακες Metron) · A (υπόλοιποι)') + '</td></tr>'
             f'<tr><td>Ε9</td><td>Ψήφος με κόμμα Σαμαρά</td><td>A · κρίση AI persona — όχι μέτρηση (με βάση την Ε8, E)</td></tr>') + rows
     S.append(slide('Πώς έγινε — κατηγορία κάθε ερώτησης', f'<table class="small"><tr><th></th><th>Ερώτηση</th><th>Πηγή απάντησης</th></tr>{rows}</table>'))
     S.append(slide('Περιορισμοί', '''<ul class="lim">
-<li><b>Λίγοι πραγματικοί δότες για την πρόθεση ψήφου.</b> Οι ελληνικές εταιρείες δεν δημοσιεύουν ατομικά δεδομένα· πίνακες «ψήφος 2023 → σήμερα» βρέθηκαν μόνο
-από τη Metron Analysis (Οκτ.–Νοε. 2026) και μόνο για ψηφοφόρους ΝΔ, ΣΥΡΙΖΑ και ΠΑΣΟΚ. Για τους υπόλοιπους (μικρά κόμματα, όσοι απείχαν, νέοι ψηφοφόροι) αποφάσισε η AI persona,
-βλέποντας τις πραγματικές τους απαντήσεις σε άλλες ερωτήσεις. Αυτό είναι το πιο αδύναμο σημείο της μελέτης.</li>
+<li><b>Λίγοι πραγματικοί δότες για την πρόθεση ψήφου.</b> (Στη 2η έκδοση τα σύνολα των υπόλοιπων ομάδων βγαίνουν από τη Metron με αφαίρεση· στηρίζονται άρα σε μία εταιρεία και σε στρογγυλεμένους πίνακες.) Οι ελληνικές εταιρείες δεν δημοσιεύουν ατομικά δεδομένα· πίνακες «ψήφος 2023 → σήμερα» βρέθηκαν μόνο
+από τη Metron Analysis (Οκτ.–Νοε. 2026) και μόνο για ψηφοφόρους ΝΔ, ΣΥΡΙΖΑ και ΠΑΣΟΚ. ''' + ('Για τους υπόλοιπους (μικρά κόμματα, όσοι απείχαν, νέοι ψηφοφόροι) τα σύνολα βγαίνουν από τη Metron με αφαίρεση και η AI persona ορίζει μόνο ποιο πρόσωπο παίρνει ποια απάντηση. ' if V2 else 'Για τους υπόλοιπους (μικρά κόμματα, όσοι απείχαν, νέοι ψηφοφόροι) αποφάσισε η AI persona, βλέποντας τις πραγματικές τους απαντήσεις σε άλλες ερωτήσεις. ') + '''Αυτό είναι το πιο αδύναμο σημείο της μελέτης.</li>
 <li><b>Σενάριο Σαμαρά:</b> δεν έχει μετρηθεί πουθενά ψήφος με κόμμα Σαμαρά στη λίστα· το νούμερο είναι κρίση AI persona πάνω σε μετρημένη πρόθεση (Ε8).</li>
 <li><b>Καμία πηγή ανά ηλικία, φύλο ή περιφέρεια</b> για τις πολιτικές ερωτήσεις· οι διαφορές ανά ομάδα δεν πρέπει να διαβάζονται ως ευρήματα.</li>
 <li>Τύπος περιοχής: η επίσημη ταξινόμηση έχει 3 κατηγορίες· η «κωμόπολη» είναι μαζί με τις μικρές/μεσαίες πόλεις. Εκπαίδευση: 3 επίσημα επίπεδα.</li>
@@ -144,8 +162,8 @@ td,th{border-bottom:1px solid #e2e6ec;padding:1.2mm 2mm;text-align:left}table.sm
 .cov{font-size:12pt;line-height:1.6;margin-top:10mm}.lim{font-size:10pt;line-height:1.5}.q .bars .row{grid-template-columns:62mm 1fr 13mm;font-size:7.8pt}'''
     html = f'<!doctype html><html lang="el"><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(S)}</body></html>'
     os.makedirs(OUT, exist_ok=True)
-    hp = os.path.join(OUT, 'report.html'); open(hp, 'w', encoding='utf-8').write(html)
-    pdf = os.path.join(OUT, 'ΕΛΛΑΔΑ_ΝΟΕ2026_ΣΥΝΘΕΤΙΚΗ_ΕΡΕΥΝΑ.pdf')
+    hp = os.path.join(OUT, 'report' + ('_v2' if V2 else '') + '.html'); open(hp, 'w', encoding='utf-8').write(html)
+    pdf = os.path.join(OUT, 'ΕΛΛΑΔΑ_ΝΟΕ2026_ΣΥΝΘΕΤΙΚΗ_ΕΡΕΥΝΑ' + ('_v2' if V2 else '') + '.pdf')
     js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{hp}');" \
          f"await p.pdf({{path:{json.dumps(pdf)},preferCSSPageSize:true,printBackground:true}});await b.close();}})();"
     subprocess.run(['node', '-e', js], check=True)
