@@ -21,7 +21,8 @@ def sh(k):
 
 
 def bars(d, maxv=None, hl=None, fmt='{:.1f}%', limit=None):
-    items = list(d.items())[:limit] if limit else list(d.items())
+    items = [(k, v) for k, v in d.items() if v > 0]
+    items = items[:limit] if limit else items
     m = maxv or max(v for _, v in items) or 1
     out = ['<div class="bars">']
     for k, v in items:
@@ -33,6 +34,8 @@ def bars(d, maxv=None, hl=None, fmt='{:.1f}%', limit=None):
 
 
 def ordered(qid, d):
+    if qid in ('Q5', 'Q6', 'Q14', 'Q15'):
+        return dict(sorted(d.items(), key=lambda x: -x[1]))
     opts = Q.Q[qid]['opts'] if qid in Q.Q else list(d)
     o = {k: d[k] for k in opts if k in d}
     o.update({k: v for k, v in d.items() if k not in o})
@@ -87,6 +90,25 @@ def main():
     srcb = bars({k: 100 * v / tot for k, v in src.items()}, limit=10)
     S.append(slide('Από πού παίρνει το κόμμα Σαμαρά', f'<div class="two"><div><h3>Εκτίμηση: χωρίς και με κόμμα Σαμαρά (μονάδες)</h3>{gain}</div>'
                    f'<div><h3>Οι ψηφοφόροι του κόμματος Σαμαρά: τι δήλωναν στην Ε3 ({tot} πρόσωπα)</h3>{srcb}</div></div>'))
+    # σύγκριση (μόνο αναφορά)
+    sys.path.insert(0, HERE)
+    import engine as E
+    refs = {}
+    for sid, lab in [('metron_202611', 'Metron (11–17/11)'), ('opinionpoll_202611', 'Opinion Poll (10–13/11)'), ('pulse_202611', 'Pulse (11–14/11)')]:
+        d = {}
+        for r in csv.DictReader(open(os.path.join(HERE, 'sources', 'polls', f'xt_{sid}.csv'), encoding='utf-8')):
+            if r['question_id'] == 'Q3' and r['measure'] == 'vote_estimate' and r['breakdown'] == 'total':
+                p = E.norm_party(r['answer'])
+                if p:
+                    d[p] = d.get(p, 0) + float(r['pct'])
+        refs[lab] = d
+    keys = [k for k in est['final'] if est['final'][k] >= 1.0 and k != 'Άλλο κόμμα']
+    head = '<tr><th>Κόμμα</th><th>Συνθετική (1.000 πρόσωπα)</th>' + ''.join(f'<th>{escape(l)}</th>' for l in refs) + '</tr>'
+    body = ''.join(f'<tr><td>{escape(sh(k))}</td><td><b>{est["final"][k]:.1f}</b></td>' + ''.join(
+        f'<td>{refs[l].get(k, float("nan")):.1f}</td>'.replace('nan', '—') for l in refs) + '</tr>' for k in keys)
+    S.append(slide('Σύγκριση με δημοσιευμένες εκτιμήσεις (μόνο για αναφορά)', f'<table>{head}{body}</table>'
+                   '<p class="note">Οι δημοσιευμένες εκτιμήσεις ΔΕΝ χρησιμοποιήθηκαν ως στόχος ή διόρθωση (κλειστό poll_benchmark). Κάθε εταιρεία έχει δική της μέθοδο '
+                   'μοιράσματος αναποφασίστων· οι αριθμοί δεν είναι ακριβώς συγκρίσιμοι.</p>'))
     # 5 κλίμα
     S.append(slide('Πολιτικό κλίμα', f'<div class="grid">{qblock("Q10")}{qblock("Q11")}{qblock("Q12")}{qblock("Q16")}</div>'))
     S.append(slide('Προβλήματα, πρωθυπουργός, νικητής', f'<div class="grid">{qblock("Q13", "Σημαντικότερα προβλήματα (έως 3· % προσώπων)")}'
