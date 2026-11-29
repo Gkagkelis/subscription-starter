@@ -1,0 +1,29 @@
+source_id,question_id,question_text,measure,breakdown,breakdown_value,answer,pct,base_n,page
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Νέα Δημοκρατία,25.2,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,ΣΥΡΙΖΑ,1.7,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,ΠΑΣΟΚ-ΚΙΝΑΛ,11.2,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Ελληνική Λύση,7.3,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,ΚΚΕ,8.1,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,ΝΙΚΗ,1.3,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Πλεύση Ελευθερίας,4.0,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Φωνή Λογικής,3.3,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,ΜέΡΑ25,1.9,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,ΕΛΑΣ,13.5,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Ελπίδα για τη Δημοκρατία,2.2,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Συμμαχία Ελλήνων,2.4,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Άλλο,3.7,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Λευκό / Άκυρο,1.4,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Αν αύριο είχαμε βουλευτικές εκλογές ποιο κόμμα είναι πιο πιθανό να ψηφίζατε; (Πρόθεση ψήφου),intention_raw,total,,Δεν ξέρω / Δεν έχω αποφασίσει,12.8,1000,iefimerida prothesi-dimoskopisi-gpo-ief-10-2026 (+ GPO chart Q11)
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Νέα Δημοκρατία,29.4,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,ΣΥΡΙΖΑ,2.0,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,ΠΑΣΟΚ-ΚΙΝΑΛ,13.1,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Ελληνική Λύση,8.5,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,ΚΚΕ,9.4,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,ΝΙΚΗ,1.5,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Πλεύση Ελευθερίας,4.7,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Φωνή Λογικής,3.8,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,ΜέΡΑ25,2.2,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,ΕΛΑΣ,15.7,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Ελπίδα για τη Δημοκρατία,2.6,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Συμμαχία Ελλήνων,2.8,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
+gpo_20261019,Q3,Εκτίμηση ψήφου,vote_estimate,total,,Άλλο,4.3,1000,iefimerida ektimisi-dimoskopisi-gpo-ief-10-2026
