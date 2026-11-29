@@ -3,7 +3,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = json.load(open(os.path.join(HERE, 'questions_spec.json'), encoding='utf-8'))
 inp = json.load(open(sys.argv[1], encoding='utf-8')); out = json.load(open(sys.argv[2], encoding='utf-8'))
-PARTIES = spec['Q3']['options'][:16]
+PARTIES = spec['Q3']['options'][:16] + ['Άλλο κόμμα']  # «Άλλο κόμμα» μετρά ως κόμμα (BRIEF κανόνας 2)
 NONPARTY_Q3 = spec['Q3']['options'][16:]
 err = []
 for pid, item in inp.items():
@@ -28,7 +28,7 @@ for pid, item in inp.items():
     if q3 in PARTIES:
         if o.get('Q6') != 'Έχω ήδη αποφασίσει': err.append(f'{pid}: Q6 πρέπει «Έχω ήδη αποφασίσει»')
         if o.get('Q4') == 'Δεν έχω επιλέξει κόμμα': err.append(f'{pid}: Q4 ασυνεπής')
-        if o.get('Q5') == q3: err.append(f'{pid}: Q5 ίδιο με Q3')
+        if o.get('Q5') == q3 and q3 != 'Άλλο κόμμα': err.append(f'{pid}: Q5 ίδιο με Q3')
     else:
         if o.get('Q4') != 'Δεν έχω επιλέξει κόμμα': err.append(f'{pid}: Q4 πρέπει «Δεν έχω επιλέξει κόμμα»')
         if o.get('Q6') == 'Έχω ήδη αποφασίσει': err.append(f'{pid}: Q6 ασυνεπής')
