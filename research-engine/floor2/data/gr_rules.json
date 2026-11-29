@@ -1,0 +1,363 @@
+{
+ "estimate": {
+  "overall": {
+   "near_threshold_factor": 1.0283453053285962,
+   "bloc_leader_factor": 0.9589695372175614,
+   "n_near": 16,
+   "n_leaders": 10
+  },
+  "by_pool": {
+   "centre": {
+    "near_threshold_factor": 1.0,
+    "n": 1,
+    "ratios": [
+     1.021
+    ]
+   },
+   "left": {
+    "near_threshold_factor": 0.8978208052350245,
+    "n": 7,
+    "ratios": [
+     0.763,
+     1.027,
+     0.988,
+     0.868,
+     0.898,
+     0.942,
+     0.828
+    ]
+   },
+   "right_of_ND": {
+    "near_threshold_factor": 1.1591000239177218,
+    "n": 8,
+    "ratios": [
+     1.309,
+     1.088,
+     0.773,
+     1.181,
+     1.186,
+     1.586,
+     1.214,
+     1.097
+    ]
+   }
+  }
+ },
+ "pairs": [
+  {
+   "party": "ND",
+   "election": "GR_2015_09",
+   "pre": 30.53,
+   "result": 28.09,
+   "bloc_leader": true
+  },
+  {
+   "party": "SYRIZA",
+   "election": "GR_2015_09",
+   "pre": 31.85,
+   "result": 35.46,
+   "bloc_leader": true
+  },
+  {
+   "party": "PASOK_KINAL",
+   "election": "GR_2015_09",
+   "pre": 6.22,
+   "result": 6.29,
+   "bloc_leader": false
+  },
+  {
+   "party": "KKE",
+   "election": "GR_2015_09",
+   "pre": 6.17,
+   "result": 5.55,
+   "bloc_leader": false
+  },
+  {
+   "party": "XA",
+   "election": "GR_2015_09",
+   "pre": 7.13,
+   "result": 6.99,
+   "bloc_leader": false
+  },
+  {
+   "party": "POTAMI",
+   "election": "GR_2015_09",
+   "pre": 5.31,
+   "result": 4.09,
+   "bloc_leader": false
+  },
+  {
+   "party": "ANEL",
+   "election": "GR_2015_09",
+   "pre": 2.82,
+   "result": 3.69,
+   "bloc_leader": false
+  },
+  {
+   "party": "EK",
+   "election": "GR_2015_09",
+   "pre": 3.37,
+   "result": 3.44,
+   "bloc_leader": false
+  },
+  {
+   "party": "LAE",
+   "election": "GR_2015_09",
+   "pre": 3.75,
+   "result": 2.86,
+   "bloc_leader": false
+  },
+  {
+   "party": "ND",
+   "election": "GR_2019_07",
+   "pre": 39.12,
+   "result": 39.85,
+   "bloc_leader": true
+  },
+  {
+   "party": "SYRIZA",
+   "election": "GR_2019_07",
+   "pre": 27.76,
+   "result": 31.53,
+   "bloc_leader": true
+  },
+  {
+   "party": "PASOK_KINAL",
+   "election": "GR_2019_07",
+   "pre": 7.56,
+   "result": 8.1,
+   "bloc_leader": false
+  },
+  {
+   "party": "KKE",
+   "election": "GR_2019_07",
+   "pre": 5.43,
+   "result": 5.3,
+   "bloc_leader": false
+  },
+  {
+   "party": "EL",
+   "election": "GR_2019_07",
+   "pre": 3.4,
+   "result": 3.7,
+   "bloc_leader": false
+  },
+  {
+   "party": "MERA25",
+   "election": "GR_2019_07",
+   "pre": 3.35,
+   "result": 3.44,
+   "bloc_leader": false
+  },
+  {
+   "party": "PLEFSI",
+   "election": "GR_2019_07",
+   "pre": 1.67,
+   "result": 1.47,
+   "bloc_leader": false
+  },
+  {
+   "party": "XA",
+   "election": "GR_2019_07",
+   "pre": 3.79,
+   "result": 2.93,
+   "bloc_leader": false
+  },
+  {
+   "party": "EK",
+   "election": "GR_2019_07",
+   "pre": 1.78,
+   "result": 1.24,
+   "bloc_leader": false
+  },
+  {
+   "party": "ND",
+   "election": "GR_2023_05",
+   "pre": 36.35,
+   "result": 40.79,
+   "bloc_leader": true
+  },
+  {
+   "party": "SYRIZA",
+   "election": "GR_2023_05",
+   "pre": 29.75,
+   "result": 20.07,
+   "bloc_leader": true
+  },
+  {
+   "party": "PASOK_KINAL",
+   "election": "GR_2023_05",
+   "pre": 10.0,
+   "result": 11.46,
+   "bloc_leader": false
+  },
+  {
+   "party": "KKE",
+   "election": "GR_2023_05",
+   "pre": 6.96,
+   "result": 7.23,
+   "bloc_leader": false
+  },
+  {
+   "party": "EL",
+   "election": "GR_2023_05",
+   "pre": 4.04,
+   "result": 4.45,
+   "bloc_leader": false
+  },
+  {
+   "party": "MERA25",
+   "election": "GR_2023_05",
+   "pre": 4.05,
+   "result": 2.63,
+   "bloc_leader": false
+  },
+  {
+   "party": "NIKI",
+   "election": "GR_2023_05",
+   "pre": 1.67,
+   "result": 2.92,
+   "bloc_leader": false
+  },
+  {
+   "party": "PLEFSI",
+   "election": "GR_2023_05",
+   "pre": 1.63,
+   "result": 2.89,
+   "bloc_leader": false
+  },
+  {
+   "party": "ND",
+   "election": "GR_2023_06",
+   "pre": 41.87,
+   "result": 40.56,
+   "bloc_leader": true
+  },
+  {
+   "party": "SYRIZA",
+   "election": "GR_2023_06",
+   "pre": 19.59,
+   "result": 17.83,
+   "bloc_leader": true
+  },
+  {
+   "party": "PASOK_KINAL",
+   "election": "GR_2023_06",
+   "pre": 11.89,
+   "result": 11.84,
+   "bloc_leader": false
+  },
+  {
+   "party": "KKE",
+   "election": "GR_2023_06",
+   "pre": 7.27,
+   "result": 7.69,
+   "bloc_leader": false
+  },
+  {
+   "party": "EL",
+   "election": "GR_2023_06",
+   "pre": 3.76,
+   "result": 4.44,
+   "bloc_leader": false
+  },
+  {
+   "party": "MERA25",
+   "election": "GR_2023_06",
+   "pre": 2.53,
+   "result": 2.5,
+   "bloc_leader": false
+  },
+  {
+   "party": "NIKI",
+   "election": "GR_2023_06",
+   "pre": 3.12,
+   "result": 3.7,
+   "bloc_leader": false
+  },
+  {
+   "party": "PLEFSI",
+   "election": "GR_2023_06",
+   "pre": 3.65,
+   "result": 3.17,
+   "bloc_leader": false
+  },
+  {
+   "party": "SPARTIATES",
+   "election": "GR_2023_06",
+   "pre": 2.95,
+   "result": 4.68,
+   "bloc_leader": false
+  },
+  {
+   "party": "ND",
+   "election": "EP_2024_06",
+   "pre": 31.87,
+   "result": 28.31,
+   "bloc_leader": true
+  },
+  {
+   "party": "SYRIZA",
+   "election": "EP_2024_06",
+   "pre": 15.94,
+   "result": 14.92,
+   "bloc_leader": true
+  },
+  {
+   "party": "PASOK_KINAL",
+   "election": "EP_2024_06",
+   "pre": 12.36,
+   "result": 12.79,
+   "bloc_leader": false
+  },
+  {
+   "party": "KKE",
+   "election": "EP_2024_06",
+   "pre": 8.02,
+   "result": 9.25,
+   "bloc_leader": false
+  },
+  {
+   "party": "EL",
+   "election": "EP_2024_06",
+   "pre": 8.56,
+   "result": 9.3,
+   "bloc_leader": false
+  },
+  {
+   "party": "MERA25",
+   "election": "EP_2024_06",
+   "pre": 2.83,
+   "result": 2.54,
+   "bloc_leader": false
+  },
+  {
+   "party": "NIKI",
+   "election": "EP_2024_06",
+   "pre": 3.6,
+   "result": 4.37,
+   "bloc_leader": false
+  },
+  {
+   "party": "PLEFSI",
+   "election": "EP_2024_06",
+   "pre": 3.61,
+   "result": 3.4,
+   "bloc_leader": false
+  },
+  {
+   "party": "NEA_ARISTERA",
+   "election": "EP_2024_06",
+   "pre": 2.96,
+   "result": 2.45,
+   "bloc_leader": false
+  },
+  {
+   "party": "FONI",
+   "election": "EP_2024_06",
+   "pre": 2.77,
+   "result": 3.04,
+   "bloc_leader": false
+  }
+ ]
+}

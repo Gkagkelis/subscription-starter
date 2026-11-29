@@ -31,7 +31,7 @@ class Floor2Config:
     alpha_ptv: float = 1.0                         # βάρος πηγής (γ)
     ptv_temperature: float = 1.5                   # μονάδες PTV ανά log-odds (εκτιμάται από τα δεδομένα: ptv.fit_temperature)
     threshold: float = 3.0                         # όριο εισόδου (%) — Ελλάδα 3%
-    near_threshold_factor: float = 1.0             # πολλαπλασιαστής για κόμματα στη ζώνη [threshold−1, threshold+1] (από rules.estimate)
+    near_threshold_factor: float | dict = 1.0      # πολλαπλασιαστής στη ζώνη [threshold−1, threshold+1]· dict {party: f} ανά δεξαμενή (rules.estimate_by_pool)
     big_party_bonus: dict = field(default_factory=dict)  # «χρήσιμη ψήφος» προς το μεγάλο κόμμα του μπλοκ (από rules.estimate)
     poll_benchmark: dict | None = None             # ΚΛΕΙΣΤΟ: {party: share} μόνο με ρητή εντολή χρήστη
     weight_cap: float = WEIGHT_CAP
@@ -88,7 +88,7 @@ def apply_rules(cfg: Floor2Config, totals: dict):
             f = 1.0
             sh = 100 * t.get(p, 0) / T
             if cfg.threshold - 1 <= sh <= cfg.threshold + 1:
-                f *= cfg.near_threshold_factor
+                f *= cfg.near_threshold_factor.get(p, 1.0) if isinstance(cfg.near_threshold_factor, dict) else cfg.near_threshold_factor
             f *= cfg.big_party_bonus.get(p, 1.0)
             adj[p] = t.get(p, 0) * min(max(f, 1 / cfg.weight_cap), cfg.weight_cap)
         s = sum(adj.values())

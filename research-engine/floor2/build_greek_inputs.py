@@ -105,10 +105,13 @@ def rules_params():
         return None
     hist = []
     for r in csv.DictReader(open(p, encoding='utf-8')):
-        pre, res = num(r.get('poll_mean')), num(r.get('official_result') or r.get('result'))
+        pre, res = num(r.get('poll_mean')), num(r.get('official_pct_valid'))
         if pre > 0 and res > 0:
             hist.append(dict(party=r['party'], election=r['election'], pre=pre, result=res, bloc_leader=r['party'] in ('ND', 'SYRIZA')))
     est = rules.estimate(hist)
+    POOL = {'EL': 'right_of_ND', 'NIKI': 'right_of_ND', 'FONI': 'right_of_ND', 'SPARTIATES': 'right_of_ND', 'ANEL': 'right_of_ND', 'XA': 'right_of_ND',
+            'MERA25': 'left', 'PLEFSI': 'left', 'NEA_ARISTERA': 'left', 'LAE': 'left', 'EK': 'centre', 'POTAMI': 'centre'}
+    est = dict(overall=est, by_pool=rules.estimate_by_pool(hist, POOL))
     json.dump(dict(estimate=est, pairs=hist), open(os.path.join(DATA, 'gr_rules.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return est
 

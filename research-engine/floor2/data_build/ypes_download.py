@@ -69,6 +69,7 @@ def fetch(url, tries=6, timeout=30):
             err = e
         except Exception as e:  # network errors, timeouts
             err = e
+        print(f"  retry {attempt+1} {url}: {err}", file=sys.stderr, flush=True)
         time.sleep(delay + random.random())
         delay = min(delay * 2, 120)
     raise RuntimeError(f"giving up on {url}: {err}")
@@ -157,7 +158,7 @@ def main():
                 obj["_tm"] = sid
                 obj["_district"] = d
                 handles[k].write(json.dumps(obj, ensure_ascii=False) + "\n")
-            if counter[0] % 1000 == 0:
+            if counter[0] % 500 == 0:
                 for h in handles.values():
                     h.flush()
                 el = time.time() - t0
