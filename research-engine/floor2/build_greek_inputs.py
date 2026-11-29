@@ -14,16 +14,19 @@ sys.path.insert(0, os.path.dirname(HERE))
 from floor2 import ecological, ptv, rules  # noqa: E402
 
 DATA = os.path.join(HERE, 'data')
-PAIRS = [('2019', 'may2023'), ('may2023', 'june2023'), ('june2023', 'euro2024')]
-META = {'unit_id', 'unit_name', 'municipality', 'regional_unit', 'constituency', 'registered', 'voters', 'valid', 'blank', 'invalid'}
+PAIRS = [('v2019', 'v2023a'), ('v2023a', 'v2023b'), ('v2023b', 'e2024')]   # αρχεία gr_results_<εκλογή>_ekd.csv.gz (ταίριασμα ανά εκλογικό διαμέρισμα)
+META = {'unit_id', 'unit_name', 'unit_type', 'ekd_id', 'ekd_name', 'den_id', 'municipal_unit', 'dhm_id', 'municipality', 'pen_id', 'regional_unit',
+        'region', 'constituency_id', 'constituency', 'n_stations', 'station_seq', 'registered', 'voters', 'valid', 'blank', 'invalid', 'roll_catal_v'}
 MIN_SHARE_KEEP = 1.0  # κόμματα κάτω από 1% εθνικά → «OTH»
 
 
 def load(election):
-    p = os.path.join(DATA, f'gr_results_{election}.csv.gz')
+    p = os.path.join(DATA, f'gr_results_{election}_ekd.csv.gz')
     if not os.path.exists(p):
         return None
-    rows = list(csv.DictReader(gzip.open(p, 'rt', encoding='utf-8')))
+    rows = [r for r in csv.DictReader(gzip.open(p, 'rt', encoding='utf-8')) if r.get('unit_type', 'EKD') == 'EKD']
+    for r in rows:
+        r['unit_id'] = r['ekd_id']      # κλειδί ταιριάσματος ανάμεσα σε εκλογές
     return rows
 
 
@@ -34,8 +37,13 @@ def num(x):
         return 0.0
 
 
+def party_cols(row):
+    """Ονομαστικές στήλες + OTHERS. Οι στήλες P<id> ΕΙΝΑΙ ανάλυση του OTHERS (README_results.md) — δεν προστίθενται ξανά."""
+    return [k for k in row if k not in META and not (k.startswith('P') and k[1:].isdigit())]
+
+
 def categories(rows):
-    parties = [k for k in rows[0] if k not in META]
+    parties = party_cols(rows[0])
     tot = {p: sum(num(r[p]) for r in rows) for p in parties}
     valid = sum(tot.values())
     keep = [p for p in parties if 100 * tot[p] / valid >= MIN_SHARE_KEEP and p.upper() not in ('OTHERS', 'OTH')]
@@ -48,7 +56,7 @@ def matrix(rows, keep):
     out = {}
     for r in rows:
         v = [num(r[p]) for p in keep]
-        allp = sum(num(r[k]) for k in r if k not in META)
+        allp = sum(num(r[k]) for k in party_cols(r))
         reg, vot = num(r['registered']), num(r['voters'])
         if reg <= 0:
             continue
