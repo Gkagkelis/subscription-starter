@@ -1,0 +1,11 @@
+measure,value,source,note
+registered_electors_epik_2023_06,9813595,"Ministry of Interior results platform, national file dyn1/v/epik_1.js (Updated 2023-07-12)",headline official register count
+registered_electors_sum_constituencies_2023_06,9921151,sum of 59 constituency files dyn/v/ep_<id>.js,"exceeds epik figure by 107,556; cause not documented on platform"
+registered_abroad_constituency_2023_06,25610,"constituency 57 Εξωτερικού, dyn/v/ep_57.js",electors registered to vote at polling stations abroad (separate list)
+voted_2023_06,5273699,"epik_1.js: Egkyra 5,215,207 + Akyra 32,219 + Leyka 26,273",
+turnout_pct_of_register_2023_06,53.74,"computed 5,273,699 / 9,813,595","Eteron cites abstention 47.17% (different denominator/rounding, not verified)"
+population_17plus_2023_01_01,8798605,"Eurostat demo_pjan, EL, sum of single ages 17..99 + open-ended",residents only
+population_18plus_2023_01_01,8691610,"Eurostat demo_pjan, EL",
+register_to_resident17plus_ratio,1.1154,"computed 9,813,595 / 8,798,605","register exceeds resident 17+ population by 1,014,990 (11.5%): emigrants/diaspora kept on rolls, deceased not yet removed; also some 16-year-olds on 1 Jan who turned 17 in 2023 are eligible"
+turnout_of_resident_17plus_upper_bound,59.94,"computed 5,273,699 / 8,798,605",approximate: voters / resident adults; ignores the few voters abroad
+population_17plus_2025_01_01,8817158,"Eurostat demo_r_d2jan, EL, 2025",target population of the synthetic sample
