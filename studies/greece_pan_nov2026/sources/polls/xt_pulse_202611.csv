@@ -1,0 +1,44 @@
+source_id,question_id,question_text,measure,breakdown,breakdown_value,answer,pct,base_n,page
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΝΕΑ ΔΗΜΟΚΡΑΤΙΑ,26.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΕΛΑΣ,13.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΠΑΣΟΚ Κίνημα Αλλαγής,11.0,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΕΛΛΗΝΙΚΗ ΛΥΣΗ,6.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΚΚΕ,6.0,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,Πλεύση Ελευθερίας,5.0,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΕΛΠΙΔΑ,3.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΦΩΝΗ ΛΟΓΙΚΗΣ,3.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΣΥΜΜΑΧΙΑ ΕΛΛΗΝΩΝ,3.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΣΥΡΙΖΑ,2.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΜέΡΑ25,2.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΑΛΛΟ,3.5,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΑΠΟΧΗ/ΛΕΥΚΟ/ΑΚΥΡΟ,1.0,1109,skai slides 1-2
+pulse_202611,Q3,Πρόθεση ψήφου με όλες τις απαντήσεις,intention_raw,total,,ΑΝΑΠΟΦΑΣΙΣΤΟΙ / ΔΑ,11.5,1109,skai slides 1-2
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΝΕΑ ΔΗΜΟΚΡΑΤΙΑ,30.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΕΛΑΣ,16.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΠΑΣΟΚ Κίνημα Αλλαγής,13.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΕΛΛΗΝΙΚΗ ΛΥΣΗ,7.5,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΚΚΕ,6.5,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,Πλεύση Ελευθερίας,5.5,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΕΛΠΙΔΑ,4.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΦΩΝΗ ΛΟΓΙΚΗΣ,4.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΣΥΜΜΑΧΙΑ ΕΛΛΗΝΩΝ,4.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΣΥΡΙΖΑ,3.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΜέΡΑ25,3.0,,skai slides 3-4
+pulse_202611,Q3,Υπόθεση - σενάριο κατανομής αναποφασίστων,vote_estimate,total,,ΑΛΛΟ,3.5,,skai slides 3-4
+pulse_202611,Q16,"Η επόμενη κυβέρνηση, θα προτιμούσατε να είναι...",other,total,,ΑΥΤΟΔΥΝΑΜΗ,44,1109,skai slide 10
+pulse_202611,Q16,"Η επόμενη κυβέρνηση, θα προτιμούσατε να είναι...",other,total,,ΣΥΝΕΡΓΑΣΙΑΣ,36,1109,skai slide 10
+pulse_202611,Q16,"Η επόμενη κυβέρνηση, θα προτιμούσατε να είναι...",other,total,,ΔΕΝ ΕΧΕΙ ΔΙΑΦΟΡΑ,12,1109,skai slide 10
+pulse_202611,Q16,"Η επόμενη κυβέρνηση, θα προτιμούσατε να είναι...",other,total,,ΔΓ / ΔΑ,8,1109,skai slide 10
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΚΥΡΙΑΚΟΣ ΜΗΤΣΟΤΑΚΗΣ,30,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΑΛΕΞΗΣ ΤΣΙΠΡΑΣ,15,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΚΑΝΕΝΑΣ/ΚΑΜΙΑ,10,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΝΙΚΟΣ ΑΝΔΡΟΥΛΑΚΗΣ,8,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΚΥΡΙΑΚΟΣ ΒΕΛΟΠΟΥΛΟΣ,6,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΖΩΗ ΚΩΝΣΤΑΝΤΟΠΟΥΛΟΥ,6,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΑΛΛΟΣ/-Η,6,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΔΗΜΗΤΡΗΣ ΚΟΥΤΣΟΥΜΠΑΣ,4,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΜΑΡΙΑ ΚΑΡΥΣΤΙΑΝΟΥ,3,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΑΦΡΟΔΙΤΗ ΛΑΤΙΝΟΠΟΥΛΟΥ,3,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΓΙΑΝΗΣ ΒΑΡΟΥΦΑΚΗΣ,2,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΡΕΝΑ ΔΟΥΡΟΥ,1,1109,skai slides 11-13
+pulse_202611,Q14,Καταλληλότερος για πρωθυπουργός,other,total,,ΔΓ / ΔΑ,6,1109,skai slides 11-13
