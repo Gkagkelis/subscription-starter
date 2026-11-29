@@ -35,7 +35,7 @@ MAIN = OrderedDict([
 ])
 
 STATION_RE = re.compile(
-    r'(\d+):\{id:(\d+),name:"((?:[^"\\]|\\.)*)",districtId:(\d+),type:"([^"]*)"\}')
+    r'(\d+):\{id:(\d+(?:e\d+)?),name:"((?:[^"\\]|\\.)*)",districtId:(\d+),type:"([^"]*)"\}')
 PARTY_RE = re.compile(
     r'(\d+):\{id:(\d+),name:(?:"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'),'
     r'shortName:(?:"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\')')
@@ -67,6 +67,19 @@ def pen_names():
     return pens, regs
 
 
+def prefix_of(d):
+    """aux file-name prefix, e.g. '2023__june' or 'current'."""
+    for fnm in os.listdir(os.path.join(d, "aux")):
+        m = re.match(r"(.+)__dyn1__[ve]__epik_1\.js$", fnm)
+        if m:
+            return m.group(1)
+    raise RuntimeError("no epik_1 file")
+
+
+def cols_placeholder(base_cols):
+    return base_cols
+
+
 def build(election):
     d = os.path.join(RAW, election)
     model = open(os.path.join(d, "aux", "model.el.js"), encoding="utf-8").read()
@@ -82,8 +95,16 @@ def build(election):
         m = re.search(r"__stat__[ve]__ep_(\d+)\.js$", fnm)
         if m:
             districts[int(m.group(1))] = js_obj(os.path.join(d, "aux", fnm)).get("Descr", "")
-    bundle = {int(s[1]): s for s in STATION_RE.findall(model)}
+    bundle = {int(float(s[1])): s for s in STATION_RE.findall(model)}  # ids may be minified (61e3)
     pens, regs = pen_names()
+    # municipality / municipal-unit names (ypes_fetch_areas.py)
+    area_names = {}
+    afn = os.path.join(d, "areas.jsonl")
+    if os.path.exists(afn):
+        with open(afn, encoding="utf-8") as f:
+            for line in f:
+                o = json.loads(line)
+                area_names[(o["_kind"], o["_id"])] = o.get("Descr") or ""
 
     stat = jl(os.path.join(d, "stat.jsonl"))
     dyn = jl(os.path.join(d, "dyn.jsonl"))
@@ -106,7 +127,7 @@ def build(election):
     base_cols = ["unit_id", "unit_name", "unit_type", "ekd_id", "ekd_name", "den_id",
                  "municipal_unit", "dhm_id", "municipality", "pen_id", "regional_unit",
                  "region", "constituency_id", "constituency", "station_seq",
-                 "registered", "voters", "valid", "blank", "invalid"]
+                 "registered", "voters", "valid", "blank", "invalid", "roll_catal_v"]
     party_cols = [code[p] for p in named] + ["OTHERS"] + [code[p] for p in minor]
     rows = []
     for i in ids:
@@ -117,7 +138,7 @@ def build(election):
         dist = int(b[3])
         pv = {p["PARTY_ID"]: int(p["VOTES"] or 0) for p in r.get("party", [])}
         pen = s.get("PEN_ID") or 0
-        muni = s.get("dhm_Descr") or ""
+        muni = s.get("dhm_Descr") or area_names.get(("dhm", s.get("DHM_ID")), "")
         if not muni and s.get("city_Descr"):
             muni = f'{s.get("city_Descr")} ({s.get("country_Descr") or ""})'
         row = OrderedDict(
@@ -127,7 +148,7 @@ def build(election):
             ekd_id=s.get("EKD_ID") or "",
             ekd_name=(s.get("EKD_Descr") or s.get("ekd_Descr") or "").strip(),
             den_id=s.get("DEN_ID") or "",
-            municipal_unit=s.get("den_Descr") or "",
+            municipal_unit=s.get("den_Descr") or area_names.get(("den", s.get("DEN_ID")), ""),
             dhm_id=s.get("DHM_ID") or "",
             municipality=muni,
             pen_id=pen or "",
@@ -141,6 +162,7 @@ def build(election):
             valid=int(r.get("Egkyra") or 0),
             blank=int(r.get("Leyka") or 0),
             invalid=int(r.get("Akyra") or 0),
+            roll_catal_v=s.get("CATAL_V", ""),
         )
         for p in named:
             row[code[p]] = pv.get(p, 0)
@@ -148,6 +170,46 @@ def build(election):
         for p in minor:
             row[code[p]] = pv.get(p, 0)
         rows.append(row)
+
+    # Residual rows: official constituency total (dyn/.../ep_<d>.js) minus the
+    # sum of the stations that have a per-station file. Non-zero only where
+    # the site publishes no per-station result for some stations (May 2023:
+    # special Ε / Μ stations). Derived by subtraction of official figures.
+    tk = "v" if election[0] == "v" else "e"
+    residual_rows = []
+    sums = defaultdict(lambda: defaultdict(int))
+    for row in rows:
+        for c in ["registered", "voters", "valid", "blank", "invalid"] + party_cols:
+            sums[row["constituency_id"]][c] += row[c]
+    for did in sorted(districts):
+        efn = os.path.join(d, "aux", f"{prefix_of(d)}__dyn__{tk}__ep_{did}.js")
+        if not os.path.exists(efn):
+            continue
+        o = js_obj(efn)
+        off = {"registered": o.get("Gramenoi") or 0, "valid": o.get("Egkyra") or 0,
+               "blank": o.get("Leyka") or 0, "invalid": o.get("Akyra") or 0}
+        off["voters"] = off["valid"] + off["blank"] + off["invalid"]
+        opv = {p["PARTY_ID"]: int(p["VOTES"] or 0) for p in o.get("party", [])}
+        res = OrderedDict((c, "") for c in cols_placeholder(base_cols))
+        res.update(unit_id=f"R{did}", unit_name=f"RESIDUAL: official constituency total minus published stations ({districts[did]})",
+                   unit_type="RESIDUAL", constituency_id=did, constituency=districts[did])
+        nz = False
+        for c in ("registered", "voters", "valid", "blank", "invalid"):
+            res[c] = off[c] - sums[did][c]
+            nz |= res[c] != 0
+        res["roll_catal_v"] = ""
+        oth = 0
+        for p in named:
+            res[code[p]] = opv.get(p, 0) - sums[did][code[p]]
+            nz |= res[code[p]] != 0
+        for p in minor:
+            res[code[p]] = opv.get(p, 0) - sums[did][code[p]]
+            oth += res[code[p]]
+            nz |= res[code[p]] != 0
+        res["OTHERS"] = oth
+        if nz:
+            residual_rows.append(res)
+    rows.extend(residual_rows)
 
     os.makedirs(OUT, exist_ok=True)
     cols = base_cols + party_cols
@@ -171,10 +233,13 @@ def build(election):
             meta["unit_name"] = row["ekd_name"]
             meta["unit_type"] = "EKD"
         else:
-            key = ("NONGEO", row["constituency_id"], row["unit_type"])
-            meta = {"unit_id": f'X{row["constituency_id"]}_{row["unit_type"]}',
-                    "unit_name": f'non-geographic stations type {row["unit_type"]} ({row["constituency"]})',
-                    "unit_type": "NONGEO_" + row["unit_type"],
+            ut = row["unit_type"]
+            if ut == "Κ" and row["constituency"] == "Εξωτερικού":
+                ut = "ABROAD"  # in-person stations abroad (2023)
+            key = ("NONGEO", row["constituency_id"], ut)
+            meta = {"unit_id": f'X{row["constituency_id"]}_{ut}',
+                    "unit_name": f'non-geographic stations type {ut} ({row["constituency"]})',
+                    "unit_type": "NONGEO_" + ut,
                     "constituency_id": row["constituency_id"], "constituency": row["constituency"]}
         a = agg.get(key)
         if a is None:
@@ -234,6 +299,18 @@ def build(election):
         nat["parties"][code.get(pid, f"P{pid}")] = {"official": p["VOTES"], "stations_sum": ptot.get(pid, 0),
                                                     "diff": ptot.get(pid, 0) - p["VOTES"]}
     checks["national"] = nat
+    # same comparison on the published table (stations + RESIDUAL rows)
+    wr = {"n_residual_rows": len(residual_rows), "fields": {}, "party_diffs": {}}
+    for c, k in (("registered", "Gramenoi"), ("valid", "Egkyra"), ("blank", "Leyka"), ("invalid", "Akyra")):
+        s_ = sum(r[c] for r in rows)
+        wr["fields"][c] = {"official": epik.get(k), "table_sum": s_, "diff": s_ - (epik.get(k) or 0)}
+    for p in epik.get("party", []):
+        c = code.get(p["PARTY_ID"])
+        s_ = sum(r[c] for r in rows) if c else 0
+        if s_ != p["VOTES"]:
+            wr["party_diffs"][c or f'P{p["PARTY_ID"]}'] = s_ - p["VOTES"]
+    checks["national_table_incl_residual"] = wr
+    print("   table incl. residual:", wr["fields"], "party diffs:", wr["party_diffs"] or "none")
     # constituency level
     bydist = defaultdict(lambda: defaultdict(int))
     for row in rows:

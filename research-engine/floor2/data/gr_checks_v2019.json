@@ -1,0 +1,172 @@
+{
+ "election": "v2019",
+ "stations_in_bundle": 21544,
+ "stations_built": 21544,
+ "missing_stat": [],
+ "missing_dyn": [],
+ "ekd_units": 7204,
+ "nongeo_units": 136,
+ "national": {
+  "official_file": "dyn1/.../epik_1.js",
+  "updated": "2019-11-08 16:48:56.457",
+  "NumTm": 21544,
+  "fields": {
+   "Gramenoi": {
+    "official": 9984934,
+    "stations_sum": 9984934,
+    "diff": 0
+   },
+   "Egkyra": {
+    "official": 5649527,
+    "stations_sum": 5649527,
+    "diff": 0
+   },
+   "Akyra": {
+    "official": 77477,
+    "stations_sum": 77477,
+    "diff": 0
+   },
+   "Leyka": {
+    "official": 42640,
+    "stations_sum": 42640,
+    "diff": 0
+   },
+   "TotalVotes(sum of stations)": 5769644,
+   "Egkyra+Akyra+Leyka (stations)": 5769644
+  },
+  "parties": {
+   "ND": {
+    "official": 2251618,
+    "stations_sum": 2251618,
+    "diff": 0
+   },
+   "SYRIZA": {
+    "official": 1781057,
+    "stations_sum": 1781057,
+    "diff": 0
+   },
+   "PASOK": {
+    "official": 457623,
+    "stations_sum": 457623,
+    "diff": 0
+   },
+   "KKE": {
+    "official": 299621,
+    "stations_sum": 299621,
+    "diff": 0
+   },
+   "EL": {
+    "official": 209290,
+    "stations_sum": 209290,
+    "diff": 0
+   },
+   "MERA25": {
+    "official": 194576,
+    "stations_sum": 194576,
+    "diff": 0
+   },
+   "XA": {
+    "official": 165620,
+    "stations_sum": 165620,
+    "diff": 0
+   },
+   "PLEFSI": {
+    "official": 82786,
+    "stations_sum": 82786,
+    "diff": 0
+   },
+   "EK": {
+    "official": 70178,
+    "stations_sum": 70178,
+    "diff": 0
+   },
+   "P60": {
+    "official": 41631,
+    "stations_sum": 41631,
+    "diff": 0
+   },
+   "P126": {
+    "official": 28313,
+    "stations_sum": 28313,
+    "diff": 0
+   },
+   "ANTARSYA": {
+    "official": 23239,
+    "stations_sum": 23239,
+    "diff": 0
+   },
+   "LAE": {
+    "official": 15612,
+    "stations_sum": 15612,
+    "diff": 0
+   },
+   "P113": {
+    "official": 14079,
+    "stations_sum": 14079,
+    "diff": 0
+   },
+   "P125": {
+    "official": 7760,
+    "stations_sum": 7760,
+    "diff": 0
+   },
+   "P10": {
+    "official": 2706,
+    "stations_sum": 2706,
+    "diff": 0
+   },
+   "P40": {
+    "official": 1719,
+    "stations_sum": 1719,
+    "diff": 0
+   },
+   "P66": {
+    "official": 1576,
+    "stations_sum": 1576,
+    "diff": 0
+   },
+   "P998": {
+    "official": 472,
+    "stations_sum": 472,
+    "diff": 0
+   },
+   "P127": {
+    "official": 51,
+    "stations_sum": 51,
+    "diff": 0
+   },
+   "P20": {
+    "official": 0,
+    "stations_sum": 0,
+    "diff": 0
+   }
+  }
+ },
+ "national_table_incl_residual": {
+  "n_residual_rows": 0,
+  "fields": {
+   "registered": {
+    "official": 9984934,
+    "table_sum": 9984934,
+    "diff": 0
+   },
+   "valid": {
+    "official": 5649527,
+    "table_sum": 5649527,
+    "diff": 0
+   },
+   "blank": {
+    "official": 42640,
+    "table_sum": 42640,
+    "diff": 0
+   },
+   "invalid": {
+    "official": 77477,
+    "table_sum": 77477,
+    "diff": 0
+   }
+  },
+  "party_diffs": {}
+ },
+ "constituencies_with_differences": {}
+}

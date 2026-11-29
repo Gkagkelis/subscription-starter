@@ -1,0 +1,134 @@
+{
+ "v2019~v2023a": {
+  "ekd": {
+   "n_a": 7204,
+   "n_b": 7203,
+   "common": 7197,
+   "share_registered_a_matched": 0.9998,
+   "share_registered_b_matched": 0.9998,
+   "name_disagreements": 399,
+   "registered_ratio_b_over_a_p05_p50_p95": [
+    0.896,
+    0.972,
+    1.045
+   ]
+  },
+  "stations": {
+   "n_a": 21544,
+   "n_b": 21358,
+   "same_unit_id": 20988,
+   "same_unit_id_and_ekd": 7010,
+   "same_id_ekd_and_registered_within_5pct": 4273
+  }
+ },
+ "v2019~v2023b": {
+  "ekd": {
+   "n_a": 7204,
+   "n_b": 7202,
+   "common": 7187,
+   "share_registered_a_matched": 0.9994,
+   "share_registered_b_matched": 0.9995,
+   "name_disagreements": 398,
+   "registered_ratio_b_over_a_p05_p50_p95": [
+    0.884,
+    0.967,
+    1.039
+   ]
+  },
+  "stations": {
+   "n_a": 21544,
+   "n_b": 21869,
+   "same_unit_id": 21333,
+   "same_unit_id_and_ekd": 6943,
+   "same_id_ekd_and_registered_within_5pct": 4043
+  }
+ },
+ "v2019~e2024": {
+  "ekd": {
+   "n_a": 7204,
+   "n_b": 7207,
+   "common": 7188,
+   "share_registered_a_matched": 0.9994,
+   "share_registered_b_matched": 0.9994,
+   "name_disagreements": 425,
+   "registered_ratio_b_over_a_p05_p50_p95": [
+    0.831,
+    0.94,
+    1.038
+   ]
+  },
+  "stations": {
+   "n_a": 21544,
+   "n_b": 18617,
+   "same_unit_id": 18362,
+   "same_unit_id_and_ekd": 1608,
+   "same_id_ekd_and_registered_within_5pct": 251
+  }
+ },
+ "v2023a~v2023b": {
+  "ekd": {
+   "n_a": 7203,
+   "n_b": 7202,
+   "common": 7191,
+   "share_registered_a_matched": 0.9996,
+   "share_registered_b_matched": 0.9996,
+   "name_disagreements": 1,
+   "registered_ratio_b_over_a_p05_p50_p95": [
+    0.951,
+    0.997,
+    1.022
+   ]
+  },
+  "stations": {
+   "n_a": 21358,
+   "n_b": 21869,
+   "same_unit_id": 21300,
+   "same_unit_id_and_ekd": 21029,
+   "same_id_ekd_and_registered_within_5pct": 19947
+  }
+ },
+ "v2023a~e2024": {
+  "ekd": {
+   "n_a": 7203,
+   "n_b": 7207,
+   "common": 7192,
+   "share_registered_a_matched": 0.9996,
+   "share_registered_b_matched": 0.9995,
+   "name_disagreements": 31,
+   "registered_ratio_b_over_a_p05_p50_p95": [
+    0.888,
+    0.97,
+    1.022
+   ]
+  },
+  "stations": {
+   "n_a": 21358,
+   "n_b": 18617,
+   "same_unit_id": 18366,
+   "same_unit_id_and_ekd": 1788,
+   "same_id_ekd_and_registered_within_5pct": 304
+  }
+ },
+ "v2023b~e2024": {
+  "ekd": {
+   "n_a": 7202,
+   "n_b": 7207,
+   "common": 7199,
+   "share_registered_a_matched": 0.9999,
+   "share_registered_b_matched": 0.9998,
+   "name_disagreements": 30,
+   "registered_ratio_b_over_a_p05_p50_p95": [
+    0.905,
+    0.975,
+    1.026
+   ]
+  },
+  "stations": {
+   "n_a": 21869,
+   "n_b": 18617,
+   "same_unit_id": 18366,
+   "same_unit_id_and_ekd": 1813,
+   "same_id_ekd_and_registered_within_5pct": 376
+  }
+ }
+}

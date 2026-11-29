@@ -51,7 +51,7 @@ ELECTIONS = {
 
 UA = "Python-urllib/3 (research data download, low rate)"
 STATION_RE = re.compile(
-    r'(\d+):\{id:(\d+),name:"((?:[^"\\]|\\.)*)",districtId:(\d+),type:"([^"]*)"\}'
+    r'(\d+):\{id:(\d+(?:e\d+)?),name:"((?:[^"\\]|\\.)*)",districtId:(\d+),type:"([^"]*)"\}'
 )
 
 
@@ -114,7 +114,8 @@ def main():
     html = save_aux(host, f"{prefix}/{t}/home/index.html", outdir, "index.html").decode("utf-8")
     m = re.search(r'src="([^"]*/dist/model\.el\.js[^"]*)"', html)
     model = save_aux(host, m.group(1).split("?")[0], outdir, "model.el.js").decode("utf-8")
-    stations = STATION_RE.findall(model)
+    # ids may be minified as e.g. 61e3 (=61000)
+    stations = [(k, str(int(float(i))), n, dd, ty) for k, i, n, dd, ty in STATION_RE.findall(model)]
     # keep unique ids, in order
     seen, todo = set(), []
     for key, sid, name, dist, kind in stations:
