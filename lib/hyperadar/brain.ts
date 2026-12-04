@@ -49,7 +49,9 @@ async function withTimeout(p: Promise<Response>, ms: number): Promise<Response> 
   ])) as Response;
 }
 
+export const brainErrors: string[] = [];
 export async function brain(payload: object): Promise<BrainOut | null> {
+  brainErrors.length = 0;
   const user = JSON.stringify({
     ...payload,
     allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
@@ -80,8 +82,11 @@ export async function brain(payload: object): Promise<BrainOut | null> {
         const j = await r.json();
         const out = parseJson(j?.content?.[0]?.text ?? '');
         if (out) return out;
+        brainErrors.push('anthropic_parse_fail');
+      } else {
+        brainErrors.push('anthropic_' + r.status + '_' + (await r.text()).slice(0, 200));
       }
-    } catch {}
+    } catch (e: any) { brainErrors.push('anthropic_err_' + String(e?.message ?? e)); }
   }
 
   // 2η επιλογή: OpenAI
@@ -108,9 +113,13 @@ export async function brain(payload: object): Promise<BrainOut | null> {
         const j = await r.json();
         const out = parseJson(j?.choices?.[0]?.message?.content ?? '');
         if (out) return out;
+        brainErrors.push('openai_parse_fail');
+      } else {
+        brainErrors.push('openai_' + r.status + '_' + (await r.text()).slice(0, 200));
       }
-    } catch {}
+    } catch (e: any) { brainErrors.push('openai_err_' + String(e?.message ?? e)); }
   }
 
+  if (!ak && !ok) brainErrors.push('no_keys_in_env');
   return null; // χωρίς εγκέφαλο, το σύστημα συνεχίζει ντετερμινιστικά
 }

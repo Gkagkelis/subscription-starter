@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ask, matchQuestion } from '@/lib/hyperadar/engine';
 import { concept, findCategory } from '@/lib/hyperadar/concept';
-import { brain } from '@/lib/hyperadar/brain';
+import { brain, brainErrors } from '@/lib/hyperadar/brain';
 
 // --- Αυτόματη αναγνώριση πρόθεσης: προϊόν ή ερώτηση στάσης; ---
 const PRODUCT_SIGNALS = ['προιον', 'προϊόν', 'λανσαρ', 'βγαλω', 'δημιουργ', 'φτιαξ', 'πουλ', 'κυκλοφορ', 'συσκευασ', 'μαρκα', 'μάρκα', 'brand', 'ml', 'γρ ', 'gr ', 'lt', 'λιτρ'];
@@ -143,6 +143,7 @@ export async function GET(req: NextRequest) {
       if (c.category || m.match === 'none') {
         const b = await brain({ user_text: q, detected: { category: c.category, market: c.market }, measured: c.audience });
         if (b) c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+        if (sp.get('debug')) c.ai_debug = [...brainErrors];
         return NextResponse.json({ kind: 'concept', ...c });
       }
     }
