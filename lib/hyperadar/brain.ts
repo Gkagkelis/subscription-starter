@@ -93,22 +93,29 @@ export async function brain(payload: object): Promise<BrainOut | null> {
   const ok = process.env.OPENAI_API_KEY;
   if (ok) {
     try {
-      const r = await withTimeout(
-        fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
-          body: JSON.stringify({
-            model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-            max_tokens: 700,
-            response_format: { type: 'json_object' },
-            messages: [
-              { role: 'system', content: SYSTEM },
-              { role: 'user', content: user }
-            ]
-          })
-        }),
-        14000
-      );
+      const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
+        withTimeout(
+          fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
+            body: JSON.stringify({
+              model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+              [tokenParam]: 1200,
+              response_format: { type: 'json_object' },
+              messages: [
+                { role: 'system', content: SYSTEM },
+                { role: 'user', content: user }
+              ]
+            })
+          }),
+          16000
+        );
+      let r = await mk('max_completion_tokens');
+      if (!r.ok) {
+        const t = await r.text();
+        if (t.includes('max_completion_tokens')) r = await mk('max_tokens');
+        else brainErrors.push('openai_400a_' + t.slice(0, 200));
+      }
       if (r.ok) {
         const j = await r.json();
         const out = parseJson(j?.choices?.[0]?.message?.content ?? '');
