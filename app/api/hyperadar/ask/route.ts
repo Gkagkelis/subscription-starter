@@ -1,35 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { execFile } from 'child_process';
-import path from 'path';
+import { ask, matchQuestion } from '@/lib/hyperadar/engine';
 
 export const runtime = 'nodejs';
-export const maxDuration = 60;
+export const maxDuration = 30;
 
-// Hyperadar κανόνας: ο κώδικας (python) μετράει — το κείμενο εδώ απλώς
-// περιγράφει τα έτοιμα νούμερα. Κανένα ποσοστό δεν γεννιέται στο LLM/TS.
-
-function runPython(payload: object): Promise<any> {
-  const script = path.join(process.cwd(), 'python', 'ask.py');
-  return new Promise((resolve, reject) => {
-    execFile(
-      'python3',
-      [script, JSON.stringify(payload)],
-      { timeout: 55000, maxBuffer: 10 * 1024 * 1024 },
-      (err, stdout) => {
-        if (err) return reject(err);
-        try {
-          resolve(JSON.parse(stdout));
-        } catch (e) {
-          reject(new Error('Bad engine output: ' + String(stdout).slice(0, 200)));
-        }
-      }
-    );
-  });
-}
+// Hyperadar κανόνας: ο κώδικας μετράει — το κείμενο εδώ απλώς περιγράφει
+// τα έτοιμα νούμερα. Κανένα ποσοστό δεν γεννιέται από LLM.
 
 function narrate(out: any): string {
   const r = out.result;
-  if (!r || r.status !== 'ok') return out.message ?? 'Δεν υπάρχουν αρκετά δεδομένα για αυτόν τον συνδυασμό.';
+  if (!r) return out.message ?? 'Αυτό δεν υπάρχει στα δεδομένα μας.';
+  if (r.status === 'insufficient_data')
+    return r.hint ?? 'Δεν υπάρχουν αρκετά δεδομένα για αυτόν τον συνδυασμό.';
   const tag =
     r.type === 'measured'
       ? `ΜΕΤΡΗΜΕΝΟ, n=${r.n.toLocaleString('el-GR')}`
@@ -46,10 +28,9 @@ function narrate(out: any): string {
 function advise(out: any): { text: string; action: object } | null {
   const r = out.result;
   if (!r || r.status !== 'ok') return null;
-  // Ντετερμινιστική πρόταση επόμενου βήματος πάνω σε ήδη μετρημένα μεγέθη.
   if (r.national != null && Math.abs(r.value - r.national) >= 5) {
     return {
-      text: 'Το κοινό σου αποκλίνει αισθητά από τον εθνικό μέσο — δες το ίδιο σε όλο τον πληθυσμό για σύγκριση.',
+      text: 'Το κοινό σου αποκλίνει αισθητά από τον εθνικό μέσο — τρέξε το ίδιο σε όλο τον πληθυσμό για σύγκριση.',
       action: { var: r.var, years: r.years }
     };
   }
@@ -70,26 +51,31 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
-  const payload = {
-    question: String(body.question ?? '').slice(0, 500),
-    var: body.var,
-    age: body.age,
-    sex: body.sex,
-    edu: body.edu,
-    urban: body.urban,
-    years: body.years
-  };
-  Object.keys(payload).forEach((k) => (payload as any)[k] === undefined && delete (payload as any)[k]);
 
-  try {
-    const out = await runPython(payload);
-    return NextResponse.json({
-      ...out,
-      narrative: narrate(out),
-      advice: advise(out),
-      disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
+  const m = body.var
+    ? { match: 'exact' as const, var: String(body.var), relevance: 100, candidates: [] }
+    : matchQuestion(String(body.question ?? '').slice(0, 500));
+
+  const out: any = { ...m };
+  if (m.match === 'none' || !m.var) {
+    out.result = null;
+    out.message =
+      'Αυτό δεν υπάρχει στα δεδομένα μας. Κοντινές μεταβλητές που ΥΠΑΡΧΟΥΝ προτείνονται.';
+  } else {
+    out.result = ask({
+      var: m.var,
+      age: body.age,
+      sex: body.sex,
+      edu: body.edu,
+      urban: body.urban,
+      years: body.years
     });
-  } catch (e: any) {
-    return NextResponse.json({ error: 'engine_failed', detail: String(e?.message ?? e) }, { status: 500 });
   }
+
+  return NextResponse.json({
+    ...out,
+    narrative: narrate(out),
+    advice: advise(out),
+    disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
+  });
 }

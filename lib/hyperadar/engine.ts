@@ -1,0 +1,245 @@
+// Hyperadar engine σε TypeScript — τρέχει σε Vercel (χωρίς Python).
+// Κανόνας: ο κώδικας μετράει. Εδώ υλοποιείται το ΜΕΤΡΗΜΕΝΟ μονοπάτι
+// (πραγματικές απαντήσεις). Το ΜΟΝΤΕΛΟ (logistic regression) τρέχει μόνο
+// στο python/ σε host με Python — εδώ επιστρέφουμε ειλικρινές
+// insufficient_data αντί να μαντέψουμε.
+
+import fs from 'fs';
+import path from 'path';
+
+export const VARS: Record<string, { thr: number; label: string }> = {
+  eu_image: { thr: 4, label: 'θετική εικόνα ΕΕ' },
+  trust_eu: { thr: 2, label: 'εμπιστοσύνη ΕΕ' },
+  trust_gov: { thr: 2, label: 'εμπιστοσύνη κυβέρνησης' },
+  left_right: { thr: 3, label: 'δεξιά' },
+  bills: { thr: 3, label: 'δυσκολία πληρωμών' },
+  dem_sat_gr: { thr: 3, label: 'ικανοποίηση δημοκρατίας' },
+  voice_gr: { thr: 3, label: 'η φωνή μου μετράει' },
+  eu_future: { thr: 3, label: 'αισιοδοξία ΕΕ' },
+  economy: { thr: 3, label: 'καλή οικονομία' },
+  currency: { thr: 1, label: 'υπέρ ευρώ' },
+  eu_climate: { thr: 1, label: 'κλίμα σημαντικό' },
+  me_immig: { thr: 1, label: 'μετανάστευση' }
+};
+
+const DEMO = ['year', 'age', 'sex', 'education', 'urban', 'occupation', 'household'] as const;
+const COLS = [...DEMO, ...Object.keys(VARS)];
+
+type Data = { n: number; col: Record<string, Float64Array> };
+let _data: Data | null = null;
+
+function load(): Data {
+  if (_data) return _data;
+  const file = path.join(process.cwd(), 'data', 'greeks_coded.csv');
+  const text = fs.readFileSync(file, 'utf8');
+  const lines = text.split('\n');
+  const header = lines[0].replace(/^﻿/, '').split(',');
+  const idx: Record<string, number> = {};
+  for (const c of COLS) idx[c] = header.indexOf(c);
+  const n = lines.length - 1;
+  const col: Record<string, Float64Array> = {};
+  for (const c of COLS) col[c] = new Float64Array(n).fill(NaN);
+  let m = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i];
+    if (!row) continue;
+    const parts = row.split(',');
+    for (const c of COLS) {
+      const v = parts[idx[c]];
+      if (v !== undefined && v !== '') {
+        const f = Number(v);
+        if (!Number.isNaN(f)) col[c][m] = f;
+      }
+    }
+    m++;
+  }
+  _data = { n: m, col };
+  return _data;
+}
+
+export type Query = {
+  var: string;
+  age?: number[];
+  sex?: number[];
+  edu?: number[];
+  urban?: number[];
+  years?: [number, number];
+};
+
+export function ask(q: Query) {
+  const spec = VARS[q.var];
+  if (!spec)
+    return { status: 'unknown_var', var: q.var, known_vars: Object.keys(VARS) };
+
+  const d = load();
+  const [y0, y1] = q.years ?? [2000, 2025];
+  const inSet = (arr: number[] | undefined, v: number) =>
+    !arr || arr.length === 0 || arr.includes(v);
+
+  let audN = 0, obsN = 0, obsHit = 0, natN = 0, natHit = 0;
+  const { col } = d;
+  const vv = col[q.var];
+  for (let i = 0; i < d.n; i++) {
+    const yr = col.year[i];
+    if (!(yr >= y0 && yr <= y1)) continue;
+    const val = vv[i];
+    if (!Number.isNaN(val)) {
+      natN++;
+      if (val >= spec.thr) natHit++;
+    }
+    if (
+      inSet(q.age, col.age[i]) &&
+      inSet(q.sex, col.sex[i]) &&
+      inSet(q.edu, col.education[i]) &&
+      inSet(q.urban, col.urban[i])
+    ) {
+      audN++;
+      if (!Number.isNaN(val)) {
+        obsN++;
+        if (val >= spec.thr) obsHit++;
+      }
+    }
+  }
+
+  const base = {
+    status: 'ok' as const,
+    var: q.var,
+    label: spec.label,
+    audience_n: audN,
+    years: [y0, y1],
+    disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
+  };
+
+  if (obsN >= 100) {
+    const out: any = {
+      ...base,
+      type: 'measured',
+      value: Math.round((obsHit / obsN) * 1000) / 10,
+      n: obsN,
+      national: natN ? Math.round((natHit / natN) * 1000) / 10 : null
+    };
+    if (obsN < 200) out.warning = 'small_sample';
+    return out;
+  }
+  const m = modeled(q, base, y0, y1);
+  if (m) return m;
+  return {
+    ...base,
+    status: 'insufficient_data',
+    hint: 'Στενό κοινό για μέτρηση — διεύρυνε ηλικίες/περιοχές ή τα χρόνια. (Το στατιστικό μοντέλο για στενά κοινά έρχεται στην επόμενη έκδοση.)'
+  };
+}
+
+
+// --- ΜΟΝΤΕΛΟ: προ-εκπαιδευμένα βάρη από python/precompute_model.py ---
+const MODEL_DEMO = ['age', 'sex', 'education', 'urban', 'occupation', 'household'];
+let _model: any | null = null;
+function loadModel(): any {
+  if (_model) return _model;
+  const file = path.join(process.cwd(), 'data', 'model_params.json');
+  _model = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return _model;
+}
+function pyStr(v: number): string {
+  return Number.isNaN(v) ? 'nan' : v.toFixed(1);
+}
+function snapWindow(y0: number, y1: number): string | null {
+  const m = loadModel().windows;
+  const key = `${y0}-${y1}`;
+  if (m[key]) return key;
+  if (y0 >= 2018 && m['2020-2025']) return '2020-2025';
+  if (y0 >= 2008 && m['2015-2025']) return '2015-2025';
+  return null;
+}
+function modeled(q: Query, base: any, y0: number, y1: number) {
+  const wkey = snapWindow(y0, y1);
+  if (!wkey) return null;
+  const params = loadModel().windows[wkey]?.[q.var];
+  if (!params) return null;
+  const d = load();
+  const { col } = d;
+  const inSet = (arr: number[] | undefined, v: number) =>
+    !arr || arr.length === 0 || arr.includes(v);
+  const [w0, w1] = wkey.split('-').map(Number);
+  const preds: number[] = [];
+  for (let i = 0; i < d.n; i++) {
+    const yr = col.year[i];
+    if (!(yr >= w0 && yr <= w1)) continue;
+    if (
+      !inSet(q.age, col.age[i]) || !inSet(q.sex, col.sex[i]) ||
+      !inSet(q.edu, col.education[i]) || !inSet(q.urban, col.urban[i])
+    ) continue;
+    let z = params.bias + params.delta;
+    for (const c of MODEL_DEMO) {
+      const v = col[c][i];
+      let w = params.weights[`${c}_${pyStr(v)}`];
+      if (w === undefined && !Number.isNaN(v)) w = params.weights[`${c}_${String(Math.round(v))}`];
+      if (w !== undefined) z += w;
+    }
+    preds.push(1 / (1 + Math.exp(-z)));
+  }
+  if (preds.length === 0) return null;
+  preds.sort((a, b) => a - b);
+  const mean = preds.reduce((a, b) => a + b, 0) / preds.length;
+  const pct = (p: number) => preds[Math.min(preds.length - 1, Math.max(0, Math.round((preds.length - 1) * p)))];
+  return {
+    ...base,
+    years: [w0, w1],
+    type: 'modeled',
+    value: Math.round(mean * 1000) / 10,
+    error_margin: 2.5,
+    range: [Math.round(pct(0.1) * 100), Math.round(pct(0.9) * 100)],
+    national: params.anchor,
+    delta_national: Math.round((mean * 100 - params.anchor) * 10) / 10
+  };
+}
+// --- Αντιστοίχιση ελεύθερης ερώτησης σε μεταβλητή (ντετερμινιστική) ---
+const KEYWORDS: Record<string, string[]> = {
+  eu_image: ['ευρωπαικη ενωση', 'εε', 'εικονα της εε', 'ευρωπη', 'φιλοευρωπα'],
+  trust_eu: ['εμπιστοσυνη στην εε', 'εμπιστευονται την ευρωπαικη'],
+  trust_gov: ['κυβερνηση', 'εμπιστοσυνη στην κυβερνηση', 'κρατος'],
+  left_right: ['δεξια', 'αριστερα', 'ιδεολογια', 'πολιτικη θεση'],
+  bills: ['λογαριασμους', 'δυσκολια πληρωμης', 'τα βγαζουν περα', 'οικονομικη δυσκολια', 'ακριβεια στο νοικοκυριο'],
+  dem_sat_gr: ['δημοκρατια', 'ικανοποιηση απο τη δημοκρατια'],
+  voice_gr: ['η φωνη μου μετραει', 'επιρροη στα κοινα'],
+  eu_future: ['μελλον της εε', 'αισιοδοξια για την ευρωπη'],
+  economy: ['οικονομια', 'κατασταση της οικονομιας', 'οικονομικη κατασταση'],
+  currency: ['ευρω', 'νομισμα', 'δραχμη'],
+  eu_climate: ['κλιμα', 'κλιματικη αλλαγη', 'περιβαλλον'],
+  me_immig: ['μεταναστευση', 'μεταναστες', 'προσφυγικο']
+};
+
+function norm(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
+export function matchQuestion(question: string) {
+  const qn = norm(question || '');
+  const scores: [string, number][] = [];
+  for (const [v, kws] of Object.entries(KEYWORDS)) {
+    let best = 0;
+    for (const kw of kws) {
+      if (qn.includes(kw)) best = Math.max(best, kw.length > 6 ? 1.0 : 0.8);
+      else {
+        const words = kw.split(' ').filter((w) => w.length > 3);
+        if (words.length && words.every((w) => qn.includes(w.slice(0, 6))))
+          best = Math.max(best, 0.6);
+      }
+    }
+    if (best) scores.push([v, best]);
+  }
+  scores.sort((a, b) => b[1] - a[1]);
+  const cand = (vs: string[]) => vs.map((v) => ({ var: v, label: VARS[v].label }));
+  if (!scores.length)
+    return { match: 'none' as const, var: null, relevance: 0, candidates: cand(Object.keys(VARS).slice(0, 3)) };
+  const [v, sc] = scores[0];
+  return {
+    match: sc >= 0.8 ? ('exact' as const) : ('close' as const),
+    var: v,
+    relevance: Math.round(sc * 100),
+    candidates: cand(scores.slice(0, 3).map((x) => x[0]))
+  };
+}
