@@ -22,7 +22,7 @@ function looksLikeProduct(text: string, matchKind: string): boolean {
 }
 
 export const runtime = 'nodejs';
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 // Hyperadar κανόνας: ο κώδικας μετράει — το κείμενο εδώ απλώς περιγράφει
 // τα έτοιμα νούμερα. Κανένα ποσοστό δεν γεννιέται από LLM.

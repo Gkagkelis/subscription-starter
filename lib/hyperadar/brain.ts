@@ -57,7 +57,45 @@ export async function brain(payload: object): Promise<BrainOut | null> {
     allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
   });
 
-  // 1η επιλογή: Anthropic
+  // 1η επιλογή: OpenAI (γρήγορο)
+  const ok = process.env.OPENAI_API_KEY;
+  if (ok) {
+    try {
+      const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
+        withTimeout(
+          fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
+            body: JSON.stringify({
+              model: process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
+              [tokenParam]: 1200,
+              response_format: { type: 'json_object' },
+              messages: [
+                { role: 'system', content: SYSTEM },
+                { role: 'user', content: user }
+              ]
+            })
+          }),
+          22000
+        );
+      let r = await mk('max_completion_tokens');
+      if (!r.ok) {
+        const t = await r.text();
+        if (t.includes('max_completion_tokens')) r = await mk('max_tokens');
+        else brainErrors.push('openai_400a_' + t.slice(0, 200));
+      }
+      if (r.ok) {
+        const j = await r.json();
+        const out = parseJson(j?.choices?.[0]?.message?.content ?? '');
+        if (out) return out;
+        brainErrors.push('openai_parse_fail');
+      } else {
+        brainErrors.push('openai_' + r.status + '_' + (await r.text()).slice(0, 200));
+      }
+    } catch (e: any) { brainErrors.push('openai_err_' + String(e?.message ?? e)); }
+  }
+
+  // 2η επιλογή: Anthropic
   const ak = process.env.ANTHROPIC_API_KEY;
   if (ak) {
     try {
@@ -87,44 +125,6 @@ export async function brain(payload: object): Promise<BrainOut | null> {
         brainErrors.push('anthropic_' + r.status + '_' + (await r.text()).slice(0, 200));
       }
     } catch (e: any) { brainErrors.push('anthropic_err_' + String(e?.message ?? e)); }
-  }
-
-  // 2η επιλογή: OpenAI
-  const ok = process.env.OPENAI_API_KEY;
-  if (ok) {
-    try {
-      const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
-        withTimeout(
-          fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
-            body: JSON.stringify({
-              model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-              [tokenParam]: 1200,
-              response_format: { type: 'json_object' },
-              messages: [
-                { role: 'system', content: SYSTEM },
-                { role: 'user', content: user }
-              ]
-            })
-          }),
-          16000
-        );
-      let r = await mk('max_completion_tokens');
-      if (!r.ok) {
-        const t = await r.text();
-        if (t.includes('max_completion_tokens')) r = await mk('max_tokens');
-        else brainErrors.push('openai_400a_' + t.slice(0, 200));
-      }
-      if (r.ok) {
-        const j = await r.json();
-        const out = parseJson(j?.choices?.[0]?.message?.content ?? '');
-        if (out) return out;
-        brainErrors.push('openai_parse_fail');
-      } else {
-        brainErrors.push('openai_' + r.status + '_' + (await r.text()).slice(0, 200));
-      }
-    } catch (e: any) { brainErrors.push('openai_err_' + String(e?.message ?? e)); }
   }
 
   if (!ak && !ok) brainErrors.push('no_keys_in_env');
