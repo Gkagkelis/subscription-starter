@@ -105,6 +105,11 @@ export type ConceptQuery = {
   years?: [number, number];
 };
 
+function prettyCat(slug: string | null): string | null {
+  if (!slug) return slug;
+  return slug.split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w).join(' ');
+}
+
 export function concept(q: ConceptQuery) {
   const { category, alternatives } = findCategory(q.description ?? '');
   const years = q.years ?? [2015, 2025];
@@ -182,12 +187,13 @@ export function concept(q: ConceptQuery) {
     const bills = battery[0];
     if (bills.status === 'ok' && bills.value >= 30)
       advice = {
-        text: `Το ${bills.value}% του κοινού σου δυσκολεύεται με τους λογαριασμούς — η τιμή θα κρίνει πολλά. Δώσε τιμή για να δεις τη θέση της στην κατηγορία.`
+        text: `Το ${bills.value}% του κοινού σου δυσκολεύεται με τους λογαριασμούς — η τιμή θα κρίνει πολλά.${pricePos && pricePos.status === 'ok' ? '' : ' Δώσε τιμή για να δεις τη θέση της στην κατηγορία.'}`
       };
   }
 
   return {
     category,
+    category_label: prettyCat(category),
     confidence,
     confidence_label,
     alternatives,

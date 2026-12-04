@@ -177,7 +177,7 @@ export default function Simulator() {
             )}
             {cres.market && cres.market.status === 'ok' && (
               <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <p className="text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>Η ΑΓΟΡΑ · {cres.category}</p>
+                <p className="text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>{cres.ai && cres.ai.intent === 'content' ? 'ΣΧΕΤΙΚΗ ΑΓΟΡΑ' : 'Η ΑΓΟΡΑ'} · {cres.category_label || cres.category}</p>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div><p className="text-xl font-bold">{cres.market.n_products}</p><p className="text-xs" style={{ color: '#717D8A' }}>προϊόντα</p></div>
                   <div><p className="text-xl font-bold">{cres.market.price_median}€</p><p className="text-xs" style={{ color: '#717D8A' }}>διάμεση τιμή</p></div>
