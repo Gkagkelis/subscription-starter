@@ -40,3 +40,4 @@ yarn-error.log*
 # certificates
 certificates
 .env*.local
+__pycache__/
