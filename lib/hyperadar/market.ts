@@ -64,7 +64,7 @@ export function stats(cat: string) {
   if (prices.length < 10) return { status: 'insufficient_data', cat_slug: cat, n: rows.length };
   const brands = new Map<string, number>();
   for (const r of rows) if (r.brand) brands.set(r.brand, (brands.get(r.brand) ?? 0) + 1);
-  const top = [...brands.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const top = Array.from(brands.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const rated = rows.filter((r) => r.reviews >= 10 && !Number.isNaN(r.rating));
   return {
     status: 'ok',
