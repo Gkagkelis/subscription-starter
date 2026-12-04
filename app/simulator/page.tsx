@@ -48,9 +48,7 @@ function Chip({
 }
 
 export default function Simulator() {
-  const [mode, setMode] = useState<'ask' | 'product'>('product');
   const [question, setQuestion] = useState('');
-  const [price, setPrice] = useState('');
   const [cres, setCres] = useState<any>(null);
   const [age, setAge] = useState<number[]>([]);
   const [sex, setSex] = useState<number[]>([]);
@@ -86,37 +84,8 @@ export default function Simulator() {
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.detail ?? j.error ?? 'Σφάλμα');
-      setRes(j);
-    } catch (e: any) {
-      setError(String(e?.message ?? e));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function runConcept(extra?: any) {
-    if (!extra && question.trim().length < 4) {
-      setError('Περιέγραψε πρώτα το προϊόν σου.');
-      return;
-    }
-    setError(null); setLoading(true); setCres(null); setRes(null);
-    try {
-      const body: any = extra ?? { description: question };
-      if (!extra) {
-        if (price.trim()) body.price = Number(price.replace(',', '.'));
-        if (age.length) body.age = age;
-        if (sex.length) body.sex = sex;
-        if (urban.length) body.urban = urban;
-        body.years = years;
-      }
-      const r = await fetch('/api/hyperadar/concept', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error ?? 'Σφάλμα');
-      setCres(j);
+      setCres(null); setRes(null);
+      if (j.kind === 'concept') setCres(j); else setRes(j);
     } catch (e: any) {
       setError(String(e?.message ?? e));
     } finally {
@@ -139,22 +108,10 @@ export default function Simulator() {
       </div>
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-10">
-        <div className="flex gap-2">
-          <button onClick={() => setMode('product')} className="rounded-full px-5 py-2 text-sm font-semibold"
-            style={mode === 'product' ? { background: NEON, color: '#141413' } : { background: '#161B22', color: '#9BA7B4', border: '1px solid #2A3442' }}>
-            Νέο προϊόν
-          </button>
-          <button onClick={() => setMode('ask')} className="rounded-full px-5 py-2 text-sm font-semibold"
-            style={mode === 'ask' ? { background: NEON, color: '#141413' } : { background: '#161B22', color: '#9BA7B4', border: '1px solid #2A3442' }}>
-            Γρήγορη ερώτηση
-          </button>
-        </div>
         <div>
-          <h1 className="text-2xl font-bold">{mode === 'product' ? 'Τι ετοιμάζεις;' : 'Τι θέλεις να μάθεις;'}</h1>
+          <h1 className="text-2xl font-bold">Ρώτησε το κοινό σου.</h1>
           <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>
-            {mode === 'product'
-              ? 'Περιέγραψε το προϊόν — π.χ. «νέα μπύρα lager 330ml» — και βάλε τιμή αν έχεις.'
-              : 'Γράψε το ελεύθερα — π.χ. «Πόσοι δυσκολεύονται να πληρώσουν τους λογαριασμούς;»'}
+            Προϊόν, τιμή, στάση, ιδέα — γράψ' το όπως το σκέφτεσαι. Π.χ. «Νέα μπύρα lager στα 2,50€» ή «Πόσοι δυσκολεύονται με τους λογαριασμούς;»
           </p>
         </div>
 
@@ -168,13 +125,8 @@ export default function Simulator() {
             style={{ color: '#F5F2EA' }}
           />
           <div className="mt-3 flex items-center gap-3">
-            {mode === 'product' && (
-              <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Τιμή €"
-                className="w-24 rounded-lg border bg-transparent px-3 py-2 text-sm outline-none"
-                style={{ borderColor: '#2A3442', color: '#F5F2EA' }} />
-            )}
             <button
-              onClick={() => (mode === 'product' ? runConcept() : run())}
+              onClick={() => run()}
               disabled={loading}
               className="rounded-lg px-5 py-2.5 text-sm font-bold"
               style={{ background: NEON, color: '#141413', opacity: loading ? 0.6 : 1 }}
@@ -249,7 +201,7 @@ export default function Simulator() {
                 <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ ΠΡΟΤΕΙΝΕΙ</p>
                 <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{cres.advice.text}</p>
                 {cres.advice.action && (
-                  <button onClick={() => runConcept(cres.advice.action)}
+                  <button onClick={() => run(cres.advice.action)}
                     className="mt-3 rounded-lg px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>
                     Να το τρέξω;
                   </button>

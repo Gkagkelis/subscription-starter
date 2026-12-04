@@ -1,5 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ask, matchQuestion } from '@/lib/hyperadar/engine';
+import { concept, findCategory } from '@/lib/hyperadar/concept';
+
+// --- Αυτόματη αναγνώριση πρόθεσης: προϊόν ή ερώτηση στάσης; ---
+const PRODUCT_SIGNALS = ['προιον', 'προϊόν', 'λανσαρ', 'βγαλω', 'δημιουργ', 'φτιαξ', 'πουλ', 'κυκλοφορ', 'συσκευασ', 'μαρκα', 'μάρκα', 'brand', 'ml', 'γρ ', 'gr ', 'lt', 'λιτρ'];
+function deacc(s: string) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function extractPrice(text: string): number | undefined {
+  const m =
+    deacc(text).match(/(?:στα|στις|τιμη|τιμή|απο|από)?\s*(\d+(?:[.,]\d{1,2})?)\s*(?:€|ευρω)/) ??
+    text.match(/€\s*(\d+(?:[.,]\d{1,2})?)/);
+  return m ? Number(m[1].replace(',', '.')) : undefined;
+}
+function looksLikeProduct(text: string, matchKind: string): boolean {
+  const t = deacc(text);
+  if (PRODUCT_SIGNALS.some((s) => t.includes(deacc(s)))) return true;
+  if (matchKind !== 'exact' && findCategory(text).category) return true;
+  return false;
+}
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -51,33 +70,37 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
+  const question = String(body.question ?? '').slice(0, 500);
+  const aud = { age: body.age, sex: body.sex, edu: body.edu, urban: body.urban, years: body.years };
 
-  const m = body.var
-    ? { match: 'exact' as const, var: String(body.var), relevance: 100, candidates: [] }
-    : matchQuestion(String(body.question ?? '').slice(0, 500));
-
-  const out: any = { ...m };
-  if (m.match === 'none' || !m.var) {
-    out.result = null;
-    out.message =
-      'Αυτό δεν υπάρχει στα δεδομένα μας. Κοντινές μεταβλητές που ΥΠΑΡΧΟΥΝ προτείνονται.';
-  } else {
-    out.result = ask({
-      var: m.var,
-      age: body.age,
-      sex: body.sex,
-      edu: body.edu,
-      urban: body.urban,
-      years: body.years
-    });
+  // Ρητή μεταβλητή (κουμπιά εναλλακτικών) → ερώτηση στάσης
+  if (body.var) {
+    const out: any = { kind: 'ask', match: 'exact', var: String(body.var), relevance: 100, candidates: [] };
+    out.result = ask({ var: out.var, ...aud });
+    return NextResponse.json({ ...out, narrative: narrate(out), advice: advise(out),
+      disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών' });
   }
 
-  return NextResponse.json({
-    ...out,
-    narrative: narrate(out),
-    advice: advise(out),
-    disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
-  });
+  const m = matchQuestion(question);
+
+  // ΑΥΤΟΜΑΤΗ απόφαση: μοιάζει με προϊόν; → πλήρης γείωση σε αγορά + κοινό
+  if (looksLikeProduct(question, m.match)) {
+    const price = body.price != null ? Number(body.price) : extractPrice(question);
+    const c = concept({ description: question, price, ...aud });
+    if (c.category || m.match === 'none') {
+      return NextResponse.json({ kind: 'concept', ...c });
+    }
+  }
+
+  const out: any = { kind: 'ask', ...m };
+  if (m.match === 'none' || !m.var) {
+    out.result = null;
+    out.message = 'Αυτό δεν υπάρχει στα δεδομένα μας. Κοντινές μεταβλητές που ΥΠΑΡΧΟΥΝ προτείνονται.';
+  } else {
+    out.result = ask({ var: m.var, ...aud });
+  }
+  return NextResponse.json({ ...out, narrative: narrate(out), advice: advise(out),
+    disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών' });
 }
 
 export async function GET(req: NextRequest) {
@@ -86,6 +109,17 @@ export async function GET(req: NextRequest) {
   const nums = (k: string) => sp.get(k)?.split(',').map(Number).filter((n) => !Number.isNaN(n));
   const yr = sp.get('years')?.split('-').map(Number);
   const v = sp.get('var');
+  const q = sp.get('q');
+  if (q) {
+    const m = matchQuestion(q);
+    if (looksLikeProduct(q, m.match)) {
+      const c = concept({ description: q, price: extractPrice(q), age: nums('age'), sex: nums('sex'), urban: nums('urban') });
+      if (c.category || m.match === 'none') return NextResponse.json({ kind: 'concept', ...c });
+    }
+    const out: any = { kind: 'ask', ...m };
+    out.result = m.var ? ask({ var: m.var, age: nums('age'), sex: nums('sex'), urban: nums('urban') }) : null;
+    return NextResponse.json(out);
+  }
   if (!v) return NextResponse.json({ ok: true, service: 'hyperadar' });
   const result = ask({
     var: v,
