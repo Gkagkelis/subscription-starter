@@ -79,3 +79,21 @@ export async function POST(req: NextRequest) {
     disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
   });
 }
+
+export async function GET(req: NextRequest) {
+  // Υγειονομικός έλεγχος/δοκιμή: /api/hyperadar/ask?var=eu_image&age=2,3&years=2020-2025
+  const sp = req.nextUrl.searchParams;
+  const nums = (k: string) => sp.get(k)?.split(',').map(Number).filter((n) => !Number.isNaN(n));
+  const yr = sp.get('years')?.split('-').map(Number);
+  const v = sp.get('var');
+  if (!v) return NextResponse.json({ ok: true, service: 'hyperadar' });
+  const result = ask({
+    var: v,
+    age: nums('age'),
+    sex: nums('sex'),
+    edu: nums('edu'),
+    urban: nums('urban'),
+    years: yr && yr.length === 2 ? [yr[0], yr[1]] : undefined
+  });
+  return NextResponse.json({ result });
+}
