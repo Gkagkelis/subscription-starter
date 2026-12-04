@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ask, matchQuestion } from '@/lib/hyperadar/engine';
 import { concept, findCategory } from '@/lib/hyperadar/concept';
+import { brain } from '@/lib/hyperadar/brain';
 
 // --- Αυτόματη αναγνώριση πρόθεσης: προϊόν ή ερώτηση στάσης; ---
 const PRODUCT_SIGNALS = ['προιον', 'προϊόν', 'λανσαρ', 'βγαλω', 'δημιουργ', 'φτιαξ', 'πουλ', 'κυκλοφορ', 'συσκευασ', 'μαρκα', 'μάρκα', 'brand', 'ml', 'γρ ', 'gr ', 'lt', 'λιτρ'];
@@ -86,8 +87,25 @@ export async function POST(req: NextRequest) {
   // ΑΥΤΟΜΑΤΗ απόφαση: μοιάζει με προϊόν; → πλήρης γείωση σε αγορά + κοινό
   if (looksLikeProduct(question, m.match)) {
     const price = body.price != null ? Number(body.price) : extractPrice(question);
-    const c = concept({ description: question, price, ...aud });
+    const c: any = concept({ description: question, price, ...aud });
     if (c.category || m.match === 'none') {
+      const b = await brain({
+        user_text: question,
+        detected: { category: c.category, market: c.market, price_position: c.price_position },
+        measured: c.audience?.map((x: any) =>
+          x.status === 'ok'
+            ? { q: x.question, var: x.var, value_pct: x.value, n: x.n, type: x.type, distribution: x.distribution }
+            : { q: x.question, var: x.var, status: x.status }
+        )
+      });
+      if (b) {
+        c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+        for (const v of b.extra_vars) {
+          if (!c.audience.some((x: any) => x.var === v)) {
+            c.audience.push({ question: null, relevance: 'close', ...ask({ var: v, ...aud }) });
+          }
+        }
+      }
       return NextResponse.json({ kind: 'concept', ...c });
     }
   }
@@ -99,6 +117,14 @@ export async function POST(req: NextRequest) {
   } else {
     out.result = ask({ var: m.var, ...aud });
   }
+  const b = await brain({
+    user_text: question,
+    detected: { matched_var: m.var, match: m.match },
+    measured: out.result && out.result.status === 'ok'
+      ? [{ var: out.result.var, label: out.result.label, value_pct: out.result.value, n: out.result.n, type: out.result.type, national: out.result.national, distribution: out.result.distribution }]
+      : []
+  });
+  if (b) out.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
   return NextResponse.json({ ...out, narrative: narrate(out), advice: advise(out),
     disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών' });
 }
@@ -113,11 +139,17 @@ export async function GET(req: NextRequest) {
   if (q) {
     const m = matchQuestion(q);
     if (looksLikeProduct(q, m.match)) {
-      const c = concept({ description: q, price: extractPrice(q), age: nums('age'), sex: nums('sex'), urban: nums('urban') });
-      if (c.category || m.match === 'none') return NextResponse.json({ kind: 'concept', ...c });
+      const c: any = concept({ description: q, price: extractPrice(q), age: nums('age'), sex: nums('sex'), urban: nums('urban') });
+      if (c.category || m.match === 'none') {
+        const b = await brain({ user_text: q, detected: { category: c.category, market: c.market }, measured: c.audience });
+        if (b) c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+        return NextResponse.json({ kind: 'concept', ...c });
+      }
     }
     const out: any = { kind: 'ask', ...m };
     out.result = m.var ? ask({ var: m.var, age: nums('age'), sex: nums('sex'), urban: nums('urban') }) : null;
+    const b = await brain({ user_text: q, detected: { matched_var: m.var }, measured: out.result ? [out.result] : [] });
+    if (b) out.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
     return NextResponse.json(out);
   }
   if (!v) return NextResponse.json({ ok: true, service: 'hyperadar' });

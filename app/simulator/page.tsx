@@ -158,6 +158,23 @@ export default function Simulator() {
 
         {cres && (
           <div className="flex flex-col gap-4">
+            {cres.ai && (
+              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
+                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ</p>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: '#E8ECF1' }}>{cres.ai.reply}</p>
+                {cres.ai.followups?.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {cres.ai.followups.map((f: string, i: number) => (
+                      <button key={i} onClick={() => setQuestion(question + ' — ' + f + ' ')}
+                        className="rounded-full border px-4 py-1.5 text-left text-sm"
+                        style={{ borderColor: NEON, color: NEON }}>
+                        {f}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             {cres.market && cres.market.status === 'ok' && (
               <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
                 <p className="text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>Η ΑΓΟΡΑ · {cres.category}</p>
@@ -264,6 +281,23 @@ export default function Simulator() {
 
         {res && (
           <div className="flex flex-col gap-4">
+            {res.ai && (
+              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
+                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ</p>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: '#E8ECF1' }}>{res.ai.reply}</p>
+                {res.ai.followups?.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {res.ai.followups.map((f: string, i: number) => (
+                      <button key={i} onClick={() => setQuestion(question + ' — ' + f + ' ')}
+                        className="rounded-full border px-4 py-1.5 text-left text-sm"
+                        style={{ borderColor: NEON, color: NEON }}>
+                        {f}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             {res.match === 'none' && (
               <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
                 <p className="font-semibold">Αυτό δεν υπάρχει στα δεδομένα μας.</p>
