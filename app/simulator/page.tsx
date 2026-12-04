@@ -48,7 +48,10 @@ function Chip({
 }
 
 export default function Simulator() {
+  const [mode, setMode] = useState<'ask' | 'product'>('product');
   const [question, setQuestion] = useState('');
+  const [price, setPrice] = useState('');
+  const [cres, setCres] = useState<any>(null);
   const [age, setAge] = useState<number[]>([]);
   const [sex, setSex] = useState<number[]>([]);
   const [urban, setUrban] = useState<number[]>([]);
@@ -91,6 +94,36 @@ export default function Simulator() {
     }
   }
 
+  async function runConcept(extra?: any) {
+    if (!extra && question.trim().length < 4) {
+      setError('Περιέγραψε πρώτα το προϊόν σου.');
+      return;
+    }
+    setError(null); setLoading(true); setCres(null); setRes(null);
+    try {
+      const body: any = extra ?? { description: question };
+      if (!extra) {
+        if (price.trim()) body.price = Number(price.replace(',', '.'));
+        if (age.length) body.age = age;
+        if (sex.length) body.sex = sex;
+        if (urban.length) body.urban = urban;
+        body.years = years;
+      }
+      const r = await fetch('/api/hyperadar/concept', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? 'Σφάλμα');
+      setCres(j);
+    } catch (e: any) {
+      setError(String(e?.message ?? e));
+    } finally {
+      setLoading(false);
+    }
+  }
+
   const result = res?.result;
 
   return (
@@ -106,10 +139,22 @@ export default function Simulator() {
       </div>
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-10">
+        <div className="flex gap-2">
+          <button onClick={() => setMode('product')} className="rounded-full px-5 py-2 text-sm font-semibold"
+            style={mode === 'product' ? { background: NEON, color: '#141413' } : { background: '#161B22', color: '#9BA7B4', border: '1px solid #2A3442' }}>
+            Νέο προϊόν
+          </button>
+          <button onClick={() => setMode('ask')} className="rounded-full px-5 py-2 text-sm font-semibold"
+            style={mode === 'ask' ? { background: NEON, color: '#141413' } : { background: '#161B22', color: '#9BA7B4', border: '1px solid #2A3442' }}>
+            Γρήγορη ερώτηση
+          </button>
+        </div>
         <div>
-          <h1 className="text-2xl font-bold">Τι θέλεις να μάθεις;</h1>
+          <h1 className="text-2xl font-bold">{mode === 'product' ? 'Τι ετοιμάζεις;' : 'Τι θέλεις να μάθεις;'}</h1>
           <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>
-            Γράψε το ελεύθερα — π.χ. «Πόσοι δυσκολεύονται να πληρώσουν τους λογαριασμούς;»
+            {mode === 'product'
+              ? 'Περιέγραψε το προϊόν — π.χ. «νέα μπύρα lager 330ml» — και βάλε τιμή αν έχεις.'
+              : 'Γράψε το ελεύθερα — π.χ. «Πόσοι δυσκολεύονται να πληρώσουν τους λογαριασμούς;»'}
           </p>
         </div>
 
@@ -123,8 +168,13 @@ export default function Simulator() {
             style={{ color: '#F5F2EA' }}
           />
           <div className="mt-3 flex items-center gap-3">
+            {mode === 'product' && (
+              <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Τιμή €"
+                className="w-24 rounded-lg border bg-transparent px-3 py-2 text-sm outline-none"
+                style={{ borderColor: '#2A3442', color: '#F5F2EA' }} />
+            )}
             <button
-              onClick={() => run()}
+              onClick={() => (mode === 'product' ? runConcept() : run())}
               disabled={loading}
               className="rounded-lg px-5 py-2.5 text-sm font-bold"
               style={{ background: NEON, color: '#141413', opacity: loading ? 0.6 : 1 }}
@@ -152,6 +202,62 @@ export default function Simulator() {
             </Chip>
           </div>
         </div>
+
+        {cres && (
+          <div className="flex flex-col gap-4">
+            {cres.market && cres.market.status === 'ok' && (
+              <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
+                <p className="text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>Η ΑΓΟΡΑ · {cres.category}</p>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div><p className="text-xl font-bold">{cres.market.n_products}</p><p className="text-xs" style={{ color: '#717D8A' }}>προϊόντα</p></div>
+                  <div><p className="text-xl font-bold">{cres.market.price_median}€</p><p className="text-xs" style={{ color: '#717D8A' }}>διάμεση τιμή</p></div>
+                  <div><p className="text-xl font-bold">{cres.market.price_p25}–{cres.market.price_p75}€</p><p className="text-xs" style={{ color: '#717D8A' }}>τυπικό εύρος</p></div>
+                  <div><p className="text-xl font-bold">{cres.market.n_brands}</p><p className="text-xs" style={{ color: '#717D8A' }}>μάρκες</p></div>
+                </div>
+                {cres.price_position && cres.price_position.status === 'ok' && (
+                  <p className="mt-3 text-sm" style={{ color: '#E8ECF1' }}>
+                    Η τιμή σου <b>{cres.price_position.price}€</b> → <b>{cres.price_position.percentile}ο εκατοστημόριο</b> της κατηγορίας.
+                  </p>
+                )}
+              </div>
+            )}
+            {!cres.category && (
+              <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
+                <p className="font-semibold">Δεν αναγνώρισα κατηγορία αγοράς.</p>
+                <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>Γράψε πιο συγκεκριμένα το προϊόν (π.χ. «μπύρα», «άρωμα», «σοκολάτα»).</p>
+              </div>
+            )}
+            {cres.audience?.filter((b: any) => b.status === 'ok').map((b: any) => (
+              <div key={b.var} className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="flex-1 text-sm font-semibold">{b.label}</p>
+                  <span className="rounded-full px-3 py-1 text-xs font-semibold"
+                    style={b.type === 'measured' ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
+                    {b.type === 'measured' ? `ΜΕΤΡΗΜΕΝΟ · n=${b.n?.toLocaleString('el-GR')}` : `ΜΟΝΤΕΛΟ · ±${b.error_margin}`}
+                  </span>
+                </div>
+                <div className="mt-3 flex items-center gap-4">
+                  <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
+                    <div className="h-4 rounded" style={{ width: `${Math.min(100, b.value)}%`, background: b.type === 'measured' ? '#3E8EF7' : '#F0B429' }} />
+                  </div>
+                  <span className="text-lg font-bold">{b.value}%</span>
+                </div>
+              </div>
+            ))}
+            {cres.advice && (
+              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
+                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ ΠΡΟΤΕΙΝΕΙ</p>
+                <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{cres.advice.text}</p>
+                {cres.advice.action && (
+                  <button onClick={() => runConcept(cres.advice.action)}
+                    className="mt-3 rounded-lg px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>
+                    Να το τρέξω;
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {res && (
           <div className="flex flex-col gap-4">
