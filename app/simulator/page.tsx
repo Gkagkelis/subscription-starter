@@ -50,6 +50,7 @@ function Chip({
 export default function Simulator() {
   const [question, setQuestion] = useState('');
   const [cres, setCres] = useState<any>(null);
+  const [qi, setQi] = useState(0);
   const [age, setAge] = useState<number[]>([]);
   const [sex, setSex] = useState<number[]>([]);
   const [urban, setUrban] = useState<number[]>([]);
@@ -85,7 +86,7 @@ export default function Simulator() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.detail ?? j.error ?? 'Σφάλμα');
       setCres(null); setRes(null);
-      if (j.kind === 'concept') setCres(j); else setRes(j);
+      if (j.kind === 'concept') { setCres(j); setQi(0); } else setRes(j);
     } catch (e: any) {
       setError(String(e?.message ?? e));
     } finally {
@@ -179,23 +180,73 @@ export default function Simulator() {
                 <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>Γράψε πιο συγκεκριμένα το προϊόν (π.χ. «μπύρα», «άρωμα», «σοκολάτα»).</p>
               </div>
             )}
-            {cres.audience?.filter((b: any) => b.status === 'ok').map((b: any) => (
-              <div key={b.var} className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
+            {cres.audience && cres.audience.length > 0 && (
+              <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className="flex-1 text-sm font-semibold">{b.label}</p>
-                  <span className="rounded-full px-3 py-1 text-xs font-semibold"
-                    style={b.type === 'measured' ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
-                    {b.type === 'measured' ? `ΜΕΤΡΗΜΕΝΟ · n=${b.n?.toLocaleString('el-GR')}` : `ΜΟΝΤΕΛΟ · ±${b.error_margin}`}
-                  </span>
+                  <p className="flex-1 text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>ΕΡΩΤΗΜΑΤΟΛΟΓΙΟ</p>
+                  {cres.confidence != null && (
+                    <span className="rounded-full px-3 py-1 text-xs font-bold"
+                      style={cres.confidence >= 75 ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
+                      Βεβαιότητα: {cres.confidence_label} · {cres.confidence}%
+                    </span>
+                  )}
                 </div>
-                <div className="mt-3 flex items-center gap-4">
-                  <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
-                    <div className="h-4 rounded" style={{ width: `${Math.min(100, b.value)}%`, background: b.type === 'measured' ? '#3E8EF7' : '#F0B429' }} />
-                  </div>
-                  <span className="text-lg font-bold">{b.value}%</span>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {cres.audience.map((b: any, i: number) => (
+                    <button key={i} onClick={() => setQi(i)}
+                      className="rounded-full border px-4 py-1.5 text-sm font-semibold"
+                      style={i === qi ? { borderColor: NEON, color: NEON, background: '#1A2208' } : { borderColor: '#2A3442', color: '#9BA7B4' }}>
+                      Q{i + 1}
+                    </button>
+                  ))}
                 </div>
+                {(() => {
+                  const b = cres.audience[qi];
+                  if (!b) return null;
+                  return (
+                    <div className="mt-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className="flex-1 text-sm font-semibold">{b.question ?? b.label}</p>
+                        {b.relevance === 'close' && (
+                          <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ background: '#332A10', color: '#F0B429' }}>Κοντινή αντιστοίχιση</span>
+                        )}
+                        {b.status === 'ok' && (
+                          <span className="rounded-full px-3 py-1 text-xs font-semibold"
+                            style={b.type === 'measured' ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
+                            {b.type === 'measured' ? `ΜΕΤΡΗΜΕΝΟ · n=${b.n?.toLocaleString('el-GR')}` : `ΜΟΝΤΕΛΟ · ±${b.error_margin}`}
+                          </span>
+                        )}
+                      </div>
+                      {b.status === 'ok' && b.distribution && (
+                        <div className="mt-4 flex flex-col gap-2">
+                          <p className="text-xs" style={{ color: '#717D8A' }}>Κατανομή απαντήσεων στο κοινό σου</p>
+                          {b.distribution.map((d: any) => (
+                            <div key={d.value} className="flex items-center gap-3">
+                              <span className="w-44 text-xs" style={{ color: '#C9CFD8' }}>{d.label}</span>
+                              <div className="h-3.5 flex-1 rounded" style={{ background: '#0E1116' }}>
+                                <div className="h-3.5 rounded" style={{ width: `${Math.min(100, d.pct)}%`, background: '#3E8EF7' }} />
+                              </div>
+                              <span className="w-12 text-right text-sm font-bold">{d.pct}%</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {b.status === 'ok' && !b.distribution && (
+                        <div className="mt-3 flex items-center gap-4">
+                          <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
+                            <div className="h-4 rounded" style={{ width: `${Math.min(100, b.value)}%`, background: '#F0B429' }} />
+                          </div>
+                          <span className="text-lg font-bold">{b.value}%</span>
+                        </div>
+                      )}
+                      {b.status !== 'ok' && (
+                        <p className="mt-3 text-sm" style={{ color: '#9BA7B4' }}>Λίγα δεδομένα για αυτή την ερώτηση σε τόσο στενό κοινό.</p>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
-            ))}
+            )}
             {cres.advice && (
               <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
                 <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ ΠΡΟΤΕΙΝΕΙ</p>

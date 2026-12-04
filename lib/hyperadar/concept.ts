@@ -114,8 +114,34 @@ export function concept(q: ConceptQuery) {
   const pricePos: any =
     category && q.price != null && !Number.isNaN(q.price) ? position(category, q.price) : null;
 
-  // Μπαταρία ετοιμότητας κοινού — μόνο μεταβλητές που ΥΠΑΡΧΟΥΝ
-  const battery: any[] = ['bills', 'economy'].map((v) => ask({ var: v, ...aud }));
+  // Ερωτηματολόγιο — μόνο μεταβλητές που ΥΠΑΡΧΟΥΝ, καθεμία με relevance
+  const dn = q.description.toLowerCase();
+  const qvars: { var: string; text: string; relevance: 'exact' | 'close' }[] = [
+    { var: 'bills', text: 'Πόσο άνετα τα βγάζει πέρα οικονομικά το κοινό σου;', relevance: 'exact' },
+    { var: 'economy', text: 'Πώς κρίνει την κατάσταση της οικονομίας;', relevance: 'exact' },
+    { var: 'dem_sat_gr', text: 'Πόσο ικανοποιημένο είναι γενικά (κλίμα διάθεσης);', relevance: 'close' }
+  ];
+  if (/βιολογ|οικολογ|πρασιν|βιωσιμ|eco|bio/.test(dn))
+    qvars.push({ var: 'eu_climate', text: 'Θεωρεί το κλίμα σημαντικό ζήτημα;', relevance: 'exact' });
+  if (/εισαγ|ξενο|import|ελληνικ/.test(dn))
+    qvars.push({ var: 'currency', text: 'Στάση απέναντι στο ευρώ/εγχώριο;', relevance: 'close' });
+  const battery: any[] = qvars.map((qq) => ({
+    question: qq.text,
+    relevance: qq.relevance,
+    ...ask({ var: qq.var, ...aud })
+  }));
+
+  // Συνολικό σκορ βεβαιότητας — από το ΤΙ βρέθηκε, όχι από αέρα
+  let conf = 35;
+  if (category) conf += 20;
+  if (market && market.status === 'ok') conf += 10;
+  for (const b of battery) {
+    if (b.status === 'ok' && b.type === 'measured') conf += b.n >= 1000 ? 8 : 4;
+    else if (b.status === 'ok') conf += 2;
+  }
+  if (pricePos && pricePos.status === 'ok') conf += 5;
+  const confidence = Math.min(95, conf);
+  const confidence_label = confidence >= 75 ? 'Υψηλή' : confidence >= 55 ? 'Μέτρια' : 'Χαμηλή';
 
   const lines: string[] = [];
   if (market && market.status === 'ok') {
@@ -162,6 +188,8 @@ export function concept(q: ConceptQuery) {
 
   return {
     category,
+    confidence,
+    confidence_label,
     alternatives,
     market,
     price_position: pricePos,

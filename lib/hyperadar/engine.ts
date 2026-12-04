@@ -23,6 +23,21 @@ export const VARS: Record<string, { thr: number; label: string }> = {
 };
 
 const DEMO = ['year', 'age', 'sex', 'education', 'urban', 'occupation', 'household'] as const;
+
+export const VALUE_LABELS: Record<string, Record<number, string>> = {
+  bills: { 1: 'Ποτέ/σχεδόν ποτέ', 2: 'Μερικές φορές', 3: 'Τις περισσότερες φορές' },
+  economy: { 1: 'Πολύ κακή', 2: 'Μάλλον κακή', 3: 'Μάλλον καλή', 4: 'Πολύ καλή' },
+  eu_image: { 1: 'Πολύ αρνητική', 2: 'Αρνητική', 3: 'Ουδέτερη', 4: 'Θετική', 5: 'Πολύ θετική' },
+  dem_sat_gr: { 1: 'Καθόλου', 2: 'Όχι πολύ', 3: 'Αρκετά', 4: 'Πολύ' },
+  eu_future: { 1: 'Πολύ απαισιόδοξος', 2: 'Μάλλον απαισιόδοξος', 3: 'Μάλλον αισιόδοξος', 4: 'Πολύ αισιόδοξος' },
+  left_right: { 1: 'Αριστερά', 2: 'Κέντρο', 3: 'Δεξιά' },
+  trust_eu: { 1: 'Δεν εμπιστεύεται', 2: 'Εμπιστεύεται' },
+  trust_gov: { 1: 'Δεν εμπιστεύεται', 2: 'Εμπιστεύεται' },
+  currency: { 0: 'Κατά', 1: 'Υπέρ' },
+  eu_climate: { 0: 'Όχι σημαντικό', 1: 'Σημαντικό' },
+  me_immig: { 0: 'Όχι σημαντικό', 1: 'Σημαντικό' },
+  voice_gr: { 1: 'Διαφωνώ απόλυτα', 2: 'Διαφωνώ', 3: 'Συμφωνώ', 4: 'Συμφωνώ απόλυτα' }
+};
 const COLS = [...DEMO, ...Object.keys(VARS)];
 
 type Data = { n: number; col: Record<string, Float64Array> };
@@ -77,6 +92,7 @@ export function ask(q: Query) {
     !arr || arr.length === 0 || arr.includes(v);
 
   let audN = 0, obsN = 0, obsHit = 0, natN = 0, natHit = 0;
+  const counts = new Map<number, number>();
   const { col } = d;
   const vv = col[q.var];
   for (let i = 0; i < d.n; i++) {
@@ -97,6 +113,7 @@ export function ask(q: Query) {
       if (!Number.isNaN(val)) {
         obsN++;
         if (val >= spec.thr) obsHit++;
+        counts.set(val, (counts.get(val) ?? 0) + 1);
       }
     }
   }
@@ -111,12 +128,21 @@ export function ask(q: Query) {
   };
 
   if (obsN >= 100) {
+    const labels = VALUE_LABELS[q.var] ?? {};
+    const dist = Array.from(counts.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([v, c]) => ({
+        value: v,
+        label: labels[v] ?? String(v),
+        pct: Math.round((c / obsN) * 1000) / 10
+      }));
     const out: any = {
       ...base,
       type: 'measured',
       value: Math.round((obsHit / obsN) * 1000) / 10,
       n: obsN,
-      national: natN ? Math.round((natHit / natN) * 1000) / 10 : null
+      national: natN ? Math.round((natHit / natN) * 1000) / 10 : null,
+      distribution: dist
     };
     if (obsN < 200) out.warning = 'small_sample';
     return out;
