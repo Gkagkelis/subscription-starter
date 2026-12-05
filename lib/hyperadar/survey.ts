@@ -639,13 +639,55 @@ function drawCandidate(opts: { sample: Sample; urban?: number[]; seed: number; s
   return { seed: opts.seed, p, city, origin: pickOrigin(opts.seed), stance: opts.stance, range };
 }
 
+// Ποικιλία προσώπων: κάθε κάρτα παίρνει ΔΙΑΦΟΡΕΤΙΚΟ συνδυασμό (χωρίς επανάληψη μέσα στην ίδια ομάδα)
+const LOOK = {
+  hairW: ['long straight jet-black hair', 'shoulder-length wavy chestnut hair', 'short pixie-cut dark hair', 'curly dark-blonde hair tied up', 'honey-blonde highlighted hair in a ponytail', 'auburn dyed bob', 'long light-brown hair with bangs', 'dark hair in a messy bun', 'very curly voluminous black hair', 'straight copper-red dyed hair'],
+  hairWOld: ['short grey hair', 'silver bob haircut', 'dyed dark-brown short hair with grey roots', 'white hair in a neat bun', 'short reddish dyed hair', 'salt-and-pepper curly hair'],
+  hairM: ['short black hair', 'buzz cut', 'curly dark hair', 'shaved bald head', 'slicked-back dark hair', 'longer wavy brown hair', 'short light-brown hair', 'thick black hair with a side part'],
+  hairMOld: ['receding hairline with short grey hair', 'bald on top with grey sides', 'thick white hair', 'salt-and-pepper short hair', 'thinning grey hair combed back'],
+  beard: ['clean-shaven', 'full dark beard', 'three-day stubble', 'thick moustache', 'short grey beard', 'goatee'],
+  face: ['round face', 'long narrow face', 'angular face with high cheekbones', 'soft oval face', 'square jaw', 'heart-shaped face', 'prominent nose', 'small delicate features'],
+  detail: ['wears rectangular glasses', 'light freckles', 'a small mole on the cheek', 'visible laugh lines', 'no makeup', 'thick dark eyebrows', 'wears round glasses', 'a slightly crooked nose', 'small hoop earrings', 'deep-set eyes'],
+  build: ['slim', 'average build', 'plus-size', 'stocky', 'athletic', 'slightly overweight'],
+  skin: ['fair skin', 'olive skin', 'tanned skin', 'light skin with rosy cheeks', 'medium olive skin'],
+  setting: ['in a small office with a computer behind', 'on a busy city sidewalk', 'in a home kitchen', 'at a neighbourhood café table', 'between supermarket shelves', 'in a city park', 'on an apartment balcony with other buildings behind', 'inside a small shop', 'at a bus stop', 'in a living room with a sofa', 'in front of a block of flats', 'at an outdoor street market'],
+  camera: ['shot on a smartphone', 'candid 35mm photo', 'slightly off-center framing', 'close-up portrait', 'medium shot from the chest up']
+};
+const EXPR: Record<Stance, string[]> = {
+  positive: ['warm open smile', 'cheerful grin', 'relaxed friendly smile'],
+  neutral: ['neutral thoughtful expression', 'polite half-smile', 'calm curious look'],
+  negative: ['slightly skeptical look', 'serious unimpressed expression', 'tired, doubtful face']
+};
+function shuffled<T>(arr: T[], seed: number): T[] {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd01(seed, 100 + i) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function looksFor(cands: Cand[], ages: number[]): string[] {
+  const base = cands[0]?.seed ?? 1;
+  const pick = (key: keyof typeof LOOK, salt: number) => shuffled(LOOK[key], base + salt);
+  const L = { hW: pick('hairW', 1), hWO: pick('hairWOld', 2), hM: pick('hairM', 3), hMO: pick('hairMOld', 4), beard: pick('beard', 5), face: pick('face', 6), detail: pick('detail', 7), build: pick('build', 8), skin: pick('skin', 9), setting: pick('setting', 10), camera: pick('camera', 11) };
+  return cands.map((c, i) => {
+    const woman = c.p.sex === 2;
+    const old = ages[i] >= 55;
+    const hair = woman ? (old ? L.hWO : L.hW)[i % (old ? L.hWO : L.hW).length] : (old ? L.hMO : L.hM)[i % (old ? L.hMO : L.hM).length];
+    const parts = [hair, woman ? null : L.beard[i % L.beard.length], L.face[i % L.face.length], L.skin[i % L.skin.length], L.build[i % L.build.length], L.detail[i % L.detail.length], EXPR[c.stance][Math.floor(rnd01(c.seed, 3) * 3)]].filter(Boolean);
+    return `${parts.join(', ')}. Photographed ${L.setting[i % L.setting.length]}, ${L.camera[i % L.camera.length]}.`;
+  });
+}
+
 async function identities(brief: string, cands: Cand[]) {
   const input = cands.map((c) => ({ facts: profileFacts(c.p, c.city), age_range: c.range, stance: STANCE_L[c.stance], origin: c.origin?.el ?? null }));
   const j = await llmJson(PERSONAS_SYSTEM, JSON.stringify({ topic: brief, personas: input }), 2600, 40000, 0.8, STRONG);
   const arr: any[] = Array.isArray(j?.personas) ? j.personas : [];
+  const ages = cands.map((c, i) => {
+    const x = arr[i] ?? {};
+    return Number(x.age) >= c.range[0] && Number(x.age) <= c.range[1] ? Number(x.age) : c.range[0] + (c.seed % (c.range[1] - c.range[0] + 1));
+  });
+  const looks = looksFor(cands, ages);
   return cands.map((c, i) => {
     const x = arr[i] ?? {};
-    const age = Number(x.age) >= c.range[0] && Number(x.age) <= c.range[1] ? Number(x.age) : c.range[0] + (c.seed % (c.range[1] - c.range[0] + 1));
+    const age = ages[i];
     const facts = profileFacts(c.p, c.city);
     if (c.origin) facts.splice(1, 0, `καταγωγή: ${c.origin.el} — ζει χρόνια στην Ελλάδα`);
     const view = String(x.view ?? '').slice(0, 300);
@@ -660,7 +702,7 @@ async function identities(brief: string, cands: Cand[]) {
         occupation: String(x.occupation ?? '').slice(0, 80), bio: String(x.bio ?? '').slice(0, 500), view,
         traits: Array.isArray(x.traits) ? x.traits.slice(0, 3).map(String) : []
       },
-      photo: { sex: c.p.sex, age, origin: c.origin?.en ?? null, city: c.city, occupation: String(x.occupation_en ?? '').slice(0, 80), look: String(x.look ?? '').slice(0, 300) },
+      photo: { sex: c.p.sex, age, origin: c.origin?.en ?? null, city: c.city, occupation: String(x.occupation_en ?? '').slice(0, 80), look: looks[i] },
       disclaimer: 'Συνθετική Persona — βασισμένη σε πραγματικό, ανώνυμο προφίλ ερωτώμενου'
     };
   });
@@ -704,11 +746,11 @@ export async function personaCustom(opts: { brief: string; sample: Sample; sex?:
 export async function personaPhoto(f: { sex: number; age: number; origin?: string | null; city?: string; occupation?: string; look?: string }) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
-  const clean = (v: any, n: number) => String(v ?? '').replace(/[^A-Za-z0-9À-ɏͰ-Ͽἀ-῿\s,.'()\-\/]/g, ' ').slice(0, n).trim();
+  const clean = (v: any, n: number) => String(v ?? '').replace(/[^A-Za-z0-9:À-ɏͰ-Ͽἀ-῿\s,.'()\-\/]/g, ' ').slice(0, n).trim();
   const age = Math.min(85, Math.max(18, Math.round(Number(f.age) || 35)));
   const who = `${age}-year-old ${Number(f.sex) === 2 ? 'woman' : 'man'}`;
   const origin = f.origin ? `originally from ${clean(f.origin, 30)}, who has lived in Greece for many years` : 'Greek, born and raised in Greece';
-  const prompt = `Realistic candid portrait photograph of an ordinary ${who}, ${origin}, living in ${clean(f.city, 60) || 'Greece'}. ${f.occupation ? `Works as: ${clean(f.occupation, 80)}.` : ''} ${clean(f.look, 300)} Head and shoulders, looking at the camera with a natural expression, everyday setting in Greece softly blurred in the background, natural daylight, authentic skin texture, not a model, documentary photography style. No text, no logos, no watermark.`;
+  const prompt = `Realistic candid photograph of one specific, ordinary ${who}, ${origin}. Distinct individual appearance: ${clean(f.look, 420)} ${f.occupation ? `Works as: ${clean(f.occupation, 80)}.` : ''} Lives in ${clean(f.city, 60) || 'Greece'}. Real-life person with unique facial features and natural imperfections, everyday clothes, natural light, documentary photography style. Not a model, not a stock photo, not glamorous. Avoid generic look-alike faces. No text, no logos, no watermark.`;
   const models = (process.env.HYPERADAR_IMAGE_MODEL || 'gpt-image-2.6-flare,gpt-image-2.5-flare,gpt-image-1').split(',').map((m) => m.trim()).filter(Boolean);
   for (const model of models) {
     try {
