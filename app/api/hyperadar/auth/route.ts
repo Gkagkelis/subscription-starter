@@ -3,14 +3,14 @@ import { createClient } from '@/utils/supabase/server';
 import { createClient as createAdmin } from '@supabase/supabase-js';
 
 // 6ψήφιος κωδικός με ΔΙΚΟ ΜΑΣ email (Resend) — παρακάμπτει τα email/links της Supabase
-async function sendCode(email: string, code: string, purpose: 'signup' | 'recovery') {
+async function sendCodeFrom(from: string, email: string, code: string, purpose: 'signup' | 'recovery') {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.HYPERADAR_FROM || 'Hyperadar <onboarding@resend.dev>',
+      from,
       to: email,
       subject: purpose === 'signup' ? 'Ο κωδικός επιβεβαίωσης για το Hyperadar' : 'Ο κωδικός επαναφοράς για το Hyperadar',
       html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#1F1E1B">
@@ -23,6 +23,14 @@ async function sendCode(email: string, code: string, purpose: 'signup' | 'recove
     })
   });
   return r.ok;
+}
+
+// Αποστολή από το δικό μας domain (hyperadar.eu)· αν δεν έχει επαληθευτεί ακόμη στο Resend,
+// δοκιμαστική διεύθυνση του Resend (φτάνει μόνο στο email του ιδιοκτήτη).
+async function sendCode(email: string, code: string, purpose: 'signup' | 'recovery') {
+  const own = process.env.HYPERADAR_FROM || 'Hyperadar <noreply@hyperadar.eu>';
+  if (await sendCodeFrom(own, email, code, purpose)) return true;
+  return sendCodeFrom('Hyperadar <onboarding@resend.dev>', email, code, purpose);
 }
 
 function admin() {
