@@ -67,6 +67,20 @@ function advise(out: any): { text: string; action: object } | null {
   return null;
 }
 
+// Κόβει κάθε πρόταση του reply που περιέχει ποσοστό που ΔΕΝ υπάρχει στα επιτρεπτά
+function sanitizeReply(reply: string, allowed: number[]): string {
+  const sentences = reply.split(/(?<=[.!;])\s+/);
+  const kept = sentences.filter((s) => {
+    const ms = s.match(/\d+(?:[.,]\d+)?\s*%/g);
+    if (!ms) return true;
+    return ms.every((tok) => {
+      const v = Number(tok.replace('%', '').replace(',', '.').trim());
+      return allowed.some((a) => Math.abs(a - v) < 0.05);
+    });
+  });
+  return kept.join(' ').trim();
+}
+
 type Aud = { age?: number[]; sex?: number[]; edu?: number[]; urban?: number[]; years?: [number, number] };
 
 // --- Πλήρης ροή «ιδέας» (προϊόν/περιεχόμενο/καμπάνια): GWI-style ---
@@ -107,21 +121,31 @@ async function conceptPipeline(question: string, price: number | undefined, aud:
   const c: any = concept({ description: question, price, ...aud }, picked);
 
   if (b) {
-    c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+    const allowed: number[] = [];
+    for (const f of facts) { allowed.push(f.value_pct); if (f.national != null) allowed.push(f.national); }
+    for (const ci of candInfo) { if (ci.price_median != null) allowed.push(ci.price_median); }
+    let reply = sanitizeReply(b.reply, allowed);
+    if (!reply && facts.length) reply = `Με βάση τα μετρημένα δεδομένα: ${facts.map((f) => `${f.what} ${f.value_pct}%`).join(' · ')}.`;
+    c.ai = { intent: b.intent, reply: reply || b.reply.replace(/\d+(?:[.,]\d+)?\s*%/g, ''), followups: b.followups };
 
     if (b.questionnaire.length >= 3) {
       const qn: any[] = [];
       const webQs: { i: number; text: string }[] = [];
-      for (const item of b.questionnaire) {
+      // Ποιες πάνε για ζωντανό ψάξιμο: όσες σημάδεψε ο εγκέφαλος, και αν είναι
+      // κάτω από 2, συμπληρώνουμε από τις υπόλοιπες μη-μετρήσιμες.
+      const wantWeb = new Set<number>();
+      b.questionnaire.forEach((it, idx) => { if (!it.var && it.web) wantWeb.add(idx); });
+      b.questionnaire.forEach((it, idx) => { if (wantWeb.size < 2 && !it.var && !wantWeb.has(idx)) wantWeb.add(idx); });
+      b.questionnaire.forEach((item, idx) => {
         if (item.var && item.var in VARS) {
           qn.push({ kind: 'measured', question: item.text, relevance: 'close', ...ask({ var: item.var, ...aud }) });
-        } else if (item.web && webQs.length < 3) {
+        } else if (wantWeb.has(idx) && webQs.length < 3) {
           webQs.push({ i: qn.length, text: item.text });
           qn.push(null);
         } else {
           qn.push({ kind: 'hypothesis', status: 'ok', question: item.text, hypothesis: item.hypothesis });
         }
-      }
+      });
       const webRes = await Promise.all(webQs.map((w) => webStat(w.text, question)));
       webQs.forEach((w, k) => {
         const r = webRes[k];
@@ -196,7 +220,13 @@ export async function POST(req: NextRequest) {
       ? [{ what: out.result.label, var: out.result.var, value_pct: out.result.value, n: out.result.n, type: out.result.type, national: out.result.national }]
       : []
   });
-  if (b) out.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+  if (b) {
+    const al: number[] = out.result && out.result.status === 'ok'
+      ? [out.result.value, out.result.national].filter((x: any) => x != null)
+      : [];
+    const rep = sanitizeReply(b.reply, al);
+    out.ai = { intent: b.intent, reply: rep || narrate(out), followups: b.followups };
+  }
   return NextResponse.json({ ...out, narrative: narrate(out), advice: advise(out),
     disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών' });
 }

@@ -239,7 +239,7 @@ export default function Simulator() {
                         )}
                         {kind === 'web' && (
                           <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#10213A', color: '#8FBDFB' }}>
-                            ΠΗΓΗ{b.year ? ` · ${b.year}` : ''}
+                            ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ{b.year ? ` · ${b.year}` : ''}
                           </span>
                         )}
                         {kind === 'hypothesis' && (
@@ -284,10 +284,6 @@ export default function Simulator() {
                             </div>
                           )}
                           <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{b.stat_text}</p>
-                          <a href={b.source_url} target="_blank" rel="noopener noreferrer"
-                            className="mt-1 inline-block text-xs underline" style={{ color: '#8FBDFB' }}>
-                            Πηγή: {b.source_title} ↗
-                          </a>
                         </div>
                       )}
                       {kind === 'hypothesis' && (
