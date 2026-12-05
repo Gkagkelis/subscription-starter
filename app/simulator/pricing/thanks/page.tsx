@@ -34,7 +34,10 @@ export default function Thanks() {
   return (
     <main className="flex min-h-screen items-center justify-center px-6" style={{ background: '#FAF7F2', color: INK }}>
       <div className="max-w-md rounded-3xl border bg-white p-8 text-center" style={{ borderColor: '#E8E3D9' }}>
-        <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" style={{ background: NEON, color: '#141413' }}>h</span>
+        <a href="/hyperadar" className="mx-auto flex w-fit items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg text-lg font-black" style={{ background: NEON, color: '#141413' }}>h</span>
+          <span className="text-xl font-bold tracking-tight">hyperadar</span>
+        </a>
         {st.phase === 'wait' && <p className="mt-5" style={{ color: MUT }}>Επιβεβαιώνω την πληρωμή…</p>}
         {st.phase === 'pending' && <p className="mt-5" style={{ color: MUT }}>Η πληρωμή επεξεργάζεται. Θα ενεργοποιηθεί σε λίγα λεπτά — μπορείς να πας στο Studio.</p>}
         {st.phase === 'ok' && (
