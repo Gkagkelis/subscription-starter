@@ -173,7 +173,7 @@ export default function Simulator() {
     });
     const d = await r.json();
     if (r.status === 401 && d?.error === 'login') setGate({ kind: 'login', message: d.message, href: d.login ?? '/signin' });
-    else if (r.status === 402 && d?.error === 'paywall') setGate({ kind: 'paywall', message: d.message, href: d.upgrade ?? '/account' });
+    else if (r.status === 402 && d?.error === 'paywall') setGate({ kind: 'paywall', message: d.message, href: d.upgrade ?? '/simulator/pricing' });
     if (d?.me) setMe(d.me);
     return d;
   };

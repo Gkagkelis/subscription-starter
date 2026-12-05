@@ -8,7 +8,7 @@ import { getCaller, spendCredit, publicCaller, trialProActive, PLANS } from '@/l
 
 const TRIAL_COOKIE = 'hr_trial';
 const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?next=/simulator' }, { status: 401 });
-const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/account' }, { status: 402 });
+const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/simulator/pricing' }, { status: 402 });
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
