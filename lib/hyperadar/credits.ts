@@ -41,6 +41,7 @@ export type Caller = {
   features: Features;
   credits_unavailable?: boolean; // οι πίνακες δεν υπάρχουν — επιτρέπουμε, αλλά το λέμε
   plan_until?: string | null;     // προπληρωμένο πακέτο (Polar/τιμολόγιο): ισχύει έως
+  prepaid_orders?: string[];      // παραγγελίες που έχουν ήδη ενεργοποιηθεί (για συμφωνία με Polar)
 };
 
 // Προπληρωμένο πακέτο (εφάπαξ, χωρίς αυτόματη ανανέωση) — αποθηκεύεται στο app_metadata του χρήστη
@@ -130,7 +131,7 @@ export async function getCaller(): Promise<Caller> {
         body: JSON.stringify({ plan, updated_at: new Date().toISOString() })
       });
     }
-    return { user_id: user.id, email: user.email, plan, credits: Number(row.credits) || 0, features: PLANS[plan], plan_until: !subPlan && pre ? pre.until : null };
+    return { user_id: user.id, email: user.email, plan, credits: Number(row.credits) || 0, features: PLANS[plan], plan_until: !subPlan && pre ? pre.until : null, prepaid_orders: user?.app_metadata?.hyperadar_prepaid?.orders ?? [] };
   } catch {
     return { user_id: user.id, email: user.email, plan: 'free', credits: PLANS.free.credits_month, features: PLANS.free, credits_unavailable: true };
   }

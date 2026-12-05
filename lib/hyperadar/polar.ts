@@ -163,6 +163,27 @@ export async function activateFromCheckout(checkoutId: string, expectUserId?: st
   return { ok: true, plan: r.prepaid?.plan, until: r.prepaid?.until, already: r.already };
 }
 
+// ——— Συμφωνία με το Polar (χωρίς webhook) ———
+// Αν ο πελάτης πλήρωσε αλλά έκλεισε τη σελίδα πριν την επιστροφή, την επόμενη φορά που ανοίγει
+// το Studio ρωτάμε το Polar για τις πληρωμένες παραγγελίες του και ενεργοποιούμε ό,τι λείπει.
+export async function reconcileUser(userId: string, knownOrders: string[] = []) {
+  if (!polarConfigured() || !userId) return 0;
+  const d = await polar(`/v1/orders/?external_customer_id=${encodeURIComponent(userId)}&status=paid&limit=50`);
+  const items: any[] = d?.items ?? [];
+  const pending = items.filter((o) => o.checkout_id && !knownOrders.includes(`polar:${o.checkout_id}`));
+  if (!pending.length) return 0;
+  const pkgs = await listPackages();
+  let n = 0;
+  // παλαιότερη πρώτα, ώστε οι μήνες να μπαίνουν με τη σειρά
+  for (const o of pending.reverse()) {
+    const pkg = pkgs.find((p) => p.id === o.product_id);
+    if (!pkg) continue;
+    const r = await activatePrepaid({ userId, plan: pkg.plan, months: pkg.months, orderRef: `polar:${o.checkout_id}` });
+    if (!r.already) n += 1;
+  }
+  return n;
+}
+
 // ——— Webhook (Standard Webhooks, όπως το Polar SDK) ———
 export function verifyWebhook(body: string, headers: Headers): boolean {
   const secret = process.env.POLAR_WEBHOOK_SECRET;

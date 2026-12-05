@@ -5,6 +5,7 @@ import {
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
 import { getCaller, spendCredit, publicCaller, trialProActive, PLANS } from '@/lib/hyperadar/credits';
+import { reconcileUser } from '@/lib/hyperadar/polar';
 
 const TRIAL_COOKIE = 'hr_trial';
 const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?next=/simulator' }, { status: 401 });
@@ -31,7 +32,14 @@ export async function POST(req: NextRequest) {
   const dbg = (out: any) => (debug ? { ...out, ai_debug: [...brainErrors, ...webErrors] } : out);
 
   // Ποιος ρωτάει; (πακέτο, πιστώσεις, δικαιώματα) — η μία αλήθεια είναι εδώ, όχι στο UI
-  const caller = await getCaller();
+  let caller = await getCaller();
+  // Στο άνοιγμα του Studio: πληρωμές Polar που δεν ενεργοποιήθηκαν (π.χ. έκλεισε τη σελίδα) → ενεργοποίηση
+  if (action === 'me' && caller.user_id && caller.plan !== 'admin') {
+    try {
+      const known = (caller as any).prepaid_orders ?? [];
+      if ((await reconcileUser(caller.user_id, known)) > 0) caller = await getCaller();
+    } catch { /* το Polar δεν απαντά — δεν μπλοκάρουμε */ }
+  }
   const me = publicCaller(caller);
   const trialUsed = req.cookies.get(TRIAL_COOKIE)?.value === '1';
   const anonymous = !caller.user_id;

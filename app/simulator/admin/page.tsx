@@ -50,7 +50,7 @@ export default function HyperadarAdmin() {
             <p><b>Βάση εφαρμογής:</b> {diag.supabase_ref ?? '—'} · <b>Postgres:</b> {diag.postgres_ref ?? '—'} · {diag.same_database ? '✅ ίδια βάση' : '⚠️ διαφορετική βάση — δεν θα τρέξει migration'}</p>
             <p className="mt-1"><b>Πίνακες πιστώσεων:</b> {diag.tables_exist === true ? '✅ υπάρχουν' : diag.tables_exist === false ? '❌ δεν υπάρχουν' : '—'}</p>
             <p className="mt-1"><b>Stripe:</b> {diag.stripe_mode === 'live' ? 'ζωντανό (live)' : 'δοκιμαστικό (test)'}</p>
-            <p className="mt-1"><b>Polar:</b> {diag.polar === 'production' ? '🟢 ζωντανό (πραγματικές πληρωμές)' : diag.polar === 'sandbox' ? 'δοκιμαστικό (sandbox)' : '❌ δεν έχει μπει το POLAR_ACCESS_TOKEN'}{diag.polar !== 'not_configured' && (diag.polar_webhook ? ' · webhook ✅' : ' · webhook —')}</p>
+            <p className="mt-1"><b>Polar:</b> {diag.polar === 'production' ? '🟢 ζωντανό (πραγματικές πληρωμές)' : diag.polar === 'sandbox' ? 'δοκιμαστικό (sandbox)' : '❌ δεν έχει μπει το POLAR_ACCESS_TOKEN'}{diag.polar !== 'not_configured' && ' · αυτόματη ενεργοποίηση ✅'}</p>
           </div>
         )}
 
