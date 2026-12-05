@@ -7,7 +7,7 @@ import type { SurveyQ } from '@/lib/hyperadar/survey';
 import { getCaller, spendCredit, publicCaller, trialProActive, PLANS, TESTER_VIEW_COOKIE } from '@/lib/hyperadar/credits';
 import { reconcileUser } from '@/lib/hyperadar/polar';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
-import { meterReset, meterSnapshot } from '@/lib/hyperadar/meter';
+import { withMeter, meterRows } from '@/lib/hyperadar/meter';
 
 // Email στον διαχειριστή για κάθε νέα εγγραφή
 async function notifyNewLead(r: any) {
@@ -47,7 +47,6 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
   const action = String(body.action ?? '');
   const debug = Boolean(body.debug);
   const dbg = (out: any) => (debug ? { ...out, ai_debug: [...brainErrors, ...webErrors] } : out);
-  meterReset();
 
   // Ποιος ρωτάει; (πακέτο, πιστώσεις, δικαιώματα) — η μία αλήθεια είναι εδώ, όχι στο UI
   let caller = await getCaller();
@@ -127,6 +126,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         questions,
         sample,
         category: body.category ?? null,
+        category_label: body.category_label ? String(body.category_label).slice(0, 60) : null,
         competitors: Array.isArray(body.competitors) ? body.competitors.slice(0, 5).map(String) : [],
         attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : []
       });
@@ -260,13 +260,14 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   let body: any;
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'invalid_json' }, { status: 400 }); }
-  const res = await handle(req, body);
+  const m = withMeter(() => handle(req, body));
+  const res = await m.result;
   if (!body?.meter) return res;
   const caller = await getCaller();
   if (caller.plan !== 'admin') return res;
   try {
     const j = await res.clone().json();
-    const out = NextResponse.json({ ...j, ai_usage: await meterSnapshot() }, { status: res.status });
+    const out = NextResponse.json({ ...j, ai_usage: await meterRows(m.bucket) }, { status: res.status });
     res.cookies.getAll().forEach((c) => out.cookies.set(c));
     return out;
   } catch { return res; }

@@ -261,7 +261,7 @@ export default function Simulator() {
   const runGo = async () => {
     setBusy('run'); setErr(''); setGate(null); setAdvise(null);
     try {
-      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody() });
+      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, category_label: design?.category_label, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody() });
       if (d.ok) { setRun(d); setStep(3); if (!d.me?.logged_in) setTrialUsed(true); }
       else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η έρευνα δεν έτρεξε — δοκίμασε ξανά.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }

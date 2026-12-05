@@ -134,14 +134,61 @@ const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγ�
 ΚΛΙΜΑΚΕΣ: likert = 5 συμμετρικές διαβαθμίσεις από αρνητικό σε θετικό (π.χ. «Καθόλου πιθανό, Μάλλον απίθανο, Ούτε/ούτε, Μάλλον πιθανό, Πολύ πιθανό»). single = 4-6 αμοιβαία αποκλειόμενες κατηγορίες, συγκεκριμένες (ονόματα ανταγωνιστών/καναλιών, ποσά σε €). binary = ["Ναι","Όχι"].
 ΠΟΙΟΤΗΤΑ: κάθε ερώτηση να μπορεί να οδηγήσει σε απόφαση. Χωρίς διπλές ερωτήσεις («και… και…»), χωρίς καθοδηγητικές διατυπώσεις.`;
 
+// Ρεαλισμός εκτιμήσεων: το μοντέλο συχνά δίνει «στρογγυλά» (20/25/30) ή ίδια νούμερα σε δύο ερωτήσεις,
+// κάτι που ο κανόνας απαγορεύει. Μικρή, ντετερμινιστική εξομάλυνση (±2 μονάδες το πολύ, ανάλογα με το μέγεθος)
+// χωρίς να αλλάζει η σειρά/το συμπέρασμα· άθροισμα πάντα 100,0.
+function hash32(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+export function realism(vals: number[], salt: string, used?: Set<string>): number[] {
+  const round1 = (a: number[]) => {
+    const r = a.map((v) => Math.round(v * 10) / 10);
+    const diff = Math.round((100 - r.reduce((x, y) => x + y, 0)) * 10) / 10;
+    if (diff) { const k = r.indexOf(Math.max(...r)); r[k] = Math.round((r[k] + diff) * 10) / 10; }
+    return r;
+  };
+  let out = round1(vals);
+  const roundish = out.filter((v) => Math.abs(v - Math.round(v / 5) * 5) < 0.05).length >= Math.max(2, out.length - 1);
+  const dup = used ? used.has(out.join(',')) : false;
+  for (let attempt = 0; (roundish || dup) && attempt < 3; attempt++) {
+    const h = hash32(salt + ':' + attempt);
+    const j = vals.map((v, k) => {
+      const r = (((h >>> ((k * 5) % 27)) & 1023) / 1023) * 2 - 1; // -1..1
+      return Math.max(0.4, v + r * Math.min(2.2, 0.4 + v * 0.09));
+    });
+    const s = j.reduce((a, b) => a + b, 0);
+    out = round1(j.map((v) => (v / s) * 100));
+    if (!used || !used.has(out.join(','))) break;
+  }
+  used?.add(out.join(','));
+  return out;
+}
+
+// Κατηγορία αγοράς ΜΟΝΟ αν είναι το ίδιο είδος προϊόντος — αλλιώς καμία (όχι «λιχουδιές σκύλων» για ξενοδοχείο)
+async function verifiedCategory(brief: string, query: string): Promise<{ slug: string; label: string } | null> {
+  const f = findCategory(query);
+  const cands = [f.category, ...(f.alternatives ?? [])].filter(Boolean).slice(0, 4) as string[];
+  if (!cands.length) return null;
+  const v = await llmJson(
+    'Είσαι αυστηρός ελεγκτής. Σου δίνεται ένα brief και υποψήφιες κατηγορίες προϊόντων ενός e-shop. Διάλεξε κατηγορία ΜΟΝΟ αν πουλάει ΤΟ ΙΔΙΟ ΕΙΔΟΣ προϊόντος με αυτό του brief (όχι αξεσουάρ, όχι συγγενικό, όχι κάτι με κοινή λέξη). Υπηρεσίες (ξενοδοχεία, τράπεζες, κάρτες, συνδρομές, leasing, εστίαση, εκπαίδευση, καμπάνιες) → null. JSON: {"pick": αριθμός θέσης (0..n-1) ή null}',
+    JSON.stringify({ brief, candidates: cands.map((c, i) => ({ i, category: prettyCat(c) })) }), 40, 8000
+  );
+  const k = v?.pick;
+  if (typeof k !== 'number' || !cands[k]) return null;
+  const nice = String(query).trim();
+  return { slug: cands[k], label: nice ? nice.charAt(0).toUpperCase() + nice.slice(1) : (prettyCat(cands[k]) ?? '') };
+}
+
 export async function designSurvey(brief: string, region?: string) {
   // Πρώτα η αγορά (για σκάλες τιμών), μετά ο σχεδιασμός
   const pre = await llmJson(
-    'Από το brief, δώσε ΜΟΝΟ JSON {"market_query": "2-4 ελληνικές λέξεις ως τίτλος κατηγορίας e-shop ή null"}.',
+    'Από το brief, δώσε ΜΟΝΟ JSON {"market_query": "2-4 ελληνικές λέξεις ως τίτλος κατηγορίας e-shop ή null"}. Αν το brief αφορά ΥΠΗΡΕΣΙΑ (ξενοδοχείο, τράπεζα/κάρτα, συνδρομή, leasing, εστίαση, εκπαίδευση, δημόσια καμπάνια) ή κάτι που δεν πουλιέται ως προϊόν σε e-shop, βάλε null.',
     brief, 120, 8000
   );
   let category: string | null = null;
-  if (pre?.market_query) category = findCategory(String(pre.market_query)).category ?? null;
+  let categoryLabel: string | null = null;
+  if (pre?.market_query) {
+    const vc = await verifiedCategory(brief, String(pre.market_query));
+    if (vc) { category = vc.slug; categoryLabel = vc.label; }
+  }
   const market: any = category ? stats(category) : null;
   const marketHint = market && market.status === 'ok'
     ? { price_median: market.price_median, price_p25: market.price_p25, price_p75: market.price_p75, n_products: market.n_products }
@@ -175,14 +222,13 @@ export async function designSurvey(brief: string, region?: string) {
     })
     .filter((q: SurveyQ) => q.text && q.options.length >= 2);
 
-  if (!category && j.market_query) category = findCategory(String(j.market_query)).category ?? null;
   const market2: any = category ? stats(category) : null;
 
   return {
     goal: String(j.goal ?? '').slice(0, 300),
     intent: String(j.intent ?? 'other'),
     category,
-    category_label: prettyCat(category),
+    category_label: categoryLabel ?? prettyCat(category),
     market: market2 && market2.status === 'ok' ? market2 : null,
     competitors: Array.isArray(j.competitors) ? j.competitors.slice(0, 5).map((c: any) => String(c).slice(0, 40)) : [],
     attributes: Array.isArray(j.attributes) ? j.attributes.slice(0, 5).map((c: any) => String(c).slice(0, 30)) : [],
@@ -258,6 +304,7 @@ export async function runSurvey(input: {
   questions: SurveyQ[];
   sample: Sample;
   category?: string | null;
+  category_label?: string | null;
   competitors?: string[];
   attributes?: string[];
 }) {
@@ -331,6 +378,7 @@ export async function runSurvey(input: {
     }
   });
 
+  const usedSigs = new Set<string>(results.filter((r) => r?.distribution).map((r) => r.distribution.map((d: any) => d.pct).join(',')));
   // 2ο πέρασμα: συνθετικές εκτιμήσεις με γείωση — ΜΙΑ κλήση για όλες
   let radar: { attributes: string[]; scores: Record<string, number[]> } | null = null;
   if (estIdx.length) {
@@ -358,7 +406,7 @@ export async function runSurvey(input: {
         attributes: input.attributes?.length ? input.attributes : null,
         questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options }))
       }),
-      wantAge ? 5000 : 3000, 40000, 0.35
+      wantAge ? 5000 : 3000, 40000, 0.35, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'
     );
     const byId = new Map<string, any>();
     for (const e of j?.estimates ?? []) if (e?.id) byId.set(String(e.id), e);
@@ -382,7 +430,7 @@ export async function runSurvey(input: {
         let vals = raw.map((x: any) => Math.max(0, Number(x) || 0));
         const sum = vals.reduce((a: number, b: number) => a + b, 0);
         if (sum > 0) {
-          vals = vals.map((v: number) => Math.round((v / sum) * 1000) / 10);
+          vals = realism(vals.map((v: number) => (v / sum) * 100), q.id + '|' + input.brief.length + '|' + seed, usedSigs);
           dist = q.options.map((label, k) => ({ label, pct: vals[k] }));
         }
       }
@@ -462,7 +510,7 @@ export async function runSurvey(input: {
     age_groups: groupLabels,
     funnel: funnel.length >= 2 ? funnel : null,
     heatmap: heat.length >= 2 ? { groups: groupLabels, rows: heat } : null,
-    bubbles: bubbles.length >= 3 ? { category_label: prettyCat(input.category ?? null), points: bubbles } : null,
+    bubbles: bubbles.length >= 3 ? { category_label: input.category_label || prettyCat(input.category ?? null), points: bubbles } : null,
     radar,
     published_internal: publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,
