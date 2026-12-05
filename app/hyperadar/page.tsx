@@ -140,7 +140,7 @@ export default function HyperadarLanding() {
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 pb-10 text-xs" style={{ color: MUT }}>
         <span>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · Ένα προϊόν της Viewscope</span>
-        <span className="flex gap-4"><a href="/simulator/pricing">Από 99€/μήνα</a><a href="/terms">Όροι</a><a href="/privacy">Απόρρητο</a></span>
+        <span className="flex gap-4"><a href="/simulator/pricing">Από 99€/μήνα</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
       </footer>
     </main>
   );

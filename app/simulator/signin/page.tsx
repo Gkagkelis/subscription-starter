@@ -177,7 +177,7 @@ export default function HyperadarSignin() {
         {msg && (
           <p className="mt-4 rounded-xl px-4 py-3 text-sm" style={msg.ok ? { background: '#E4F2E9', color: '#1D7A5F' } : { background: '#FBF0F0', color: '#8A3B3B' }}>{msg.text}</p>
         )}
-        <p className="mt-5 text-[11px]" style={{ color: MUT }}>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · <a href="/terms" className="underline">Όροι</a> · <a href="/privacy" className="underline">Απόρρητο</a></p>
+        <p className="mt-5 text-[11px]" style={{ color: MUT }}>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · <a href="/hyperadar/terms" className="underline">Όροι</a> · <a href="/hyperadar/privacy" className="underline">Απόρρητο</a></p>
       </div>
     </main>
   );
