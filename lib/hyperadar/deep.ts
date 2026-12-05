@@ -148,6 +148,7 @@ export async function parseBlocks(blocks: { i: number; section: string | null; t
   return { ok: Boolean(j), questions: mergeGrids(out, blocks) };
 }
 
+const dashHead = (t: string) => { const d = t.split(/\s[—–-]\s/); return d.length > 1 ? d[0] : null; };
 const DK = /δεν\s+(γνωρ|ξερ|ξέρ|εφαρμ|απαντ|θυμ)/i;
 const SCALE5 = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
 
@@ -178,14 +179,24 @@ function mergeGrids(qs: any[], blocks: { i: number; text: string }[]) {
     for (const [k, g] of Array.from(groups.entries())) {
       const opts = k.split('|').filter(Boolean);
       if (g.length < 3 || opts.length < 3 || opts.length > 7) continue;
-      const texts = g.map((q) => String(q.text));
-      let pre = texts[0];
-      for (const t of texts) { let i = 0; while (i < pre.length && i < t.length && pre[i] === t[i]) i++; pre = pre.slice(0, i); }
+      const texts = g.map((q) => String(q.text).trim());
+      // κοινό πρόθεμα που μοιράζονται οι περισσότερες (≥70%) — μία «περίεργη» γραμμή δεν το χαλάει
+      const need = Math.ceil(texts.length * 0.7);
+      let pre = '';
+      const words = texts[0].split(' ');
+      for (let k = 1; k <= words.length; k++) {
+        const cand = words.slice(0, k).join(' ');
+        if (texts.filter((t) => t.startsWith(cand)).length >= need) pre = cand; else break;
+      }
+      const clean = (x: string) => { const y = x.replace(/^[\s:,;—–-]+/, '').replace(/[;?;.]+$/, '').trim(); return y ? y.charAt(0).toUpperCase() + y.slice(1) : y; };
       const rows = texts.map((t) => {
-        const dash = t.split(/\s[—–-]\s/); if (dash.length > 1) return dash[dash.length - 1].trim();
-        return t.slice(pre.length).replace(/^[\s:,;—–-]+/, '').replace(/[;?;]+$/, '').trim() || t;
+        const dash = t.split(/\s[—–-]\s/); if (dash.length > 1) return clean(dash[dash.length - 1]);
+        const m = t.match(/(?:ως προς|σχετικά με|για το χαρακτηριστικό|για την|για τον|για το)\s+(.+)$/i);
+        if (pre.length > 15 && t.startsWith(pre)) return clean(t.slice(pre.length));
+        if (m) return clean(m[1]);
+        return clean(t).slice(0, 90);
       });
-      const head = (texts[0].split(/\s[—–-]\s/)[0] || pre).replace(/[\s:,—–-]+$/, '').trim();
+      const head = (dashHead(texts[0]) ?? (pre.length > 15 ? pre.replace(/\s+(ως προς|για το χαρακτηριστικό|για το|για την|για τον)$/i, '') : texts[0])).replace(/[\s:,—–-]+$/, '').trim();
       g.forEach((q) => merged.add(q));
       gridsHere.push({ ...g[0], type: 'grid', text: head || g[0].text, rows: rows.slice(0, 20), options: opts });
     }
@@ -226,6 +237,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
   ]);
   const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
   const facts: string[] = Array.isArray(prof?.facts) ? prof.facts.slice(0, 12).map((x: any) => String(x).slice(0, 200)) : [];
+  for (let i = 0; i < facts.length; i++) facts[i] = `(εκτίμηση μοντέλου) ${facts[i]}`;
   if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}`);
   const groups = ageGroups?.length ? ageGroups : [1, 2, 3, 4];
   const sampleBlock = {
@@ -250,7 +262,7 @@ const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτί
   ΑΝ type=numeric: "median", "p25", "p75" (αριθμοί στη μονάδα unit), "buckets": [4-6 διαστήματα {"label": "π.χ. 3–5 €", "pct"} με άθροισμα 100],
   "confidence": "μέτρια" | "χαμηλή",
   "rationale": "μία σύντομη πρόταση: σε τι στηρίχθηκε"}]}
-ΚΑΝΟΝΕΣ: στο rationale ΜΟΝΟ ελληνικά — ΠΟΤΕ αγγλικοί όροι (measured, anchors, published, profile)· γράψε «μετρημένα δεδομένα του δείγματος», «δημοσιευμένα στοιχεία», «χαρακτηριστικά του κοινού». Ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.`;
+ΚΑΝΟΝΕΣ: ΕΙΛΙΚΡΙΝΕΙΑ — «μετρημένα» είναι ΜΟΝΟ τα measured του δείγματος· τα χαρακτηριστικά του κοινού (population_profile) είναι ΕΚΤΙΜΗΣΕΙΣ του μοντέλου και ΠΟΤΕ δεν τα λες «μετρημένα» ή «μέτρηση». Στο rationale ΜΟΝΟ ελληνικά — ΠΟΤΕ αγγλικοί όροι (measured, anchors, published, profile)· γράψε «μετρημένα δεδομένα του δείγματος», «δημοσιευμένα στοιχεία», «χαρακτηριστικά του κοινού». Ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.`;
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 // Γραμμές πίνακα: δεχόμαστε [[..],[..]] ή [{row, distribution}] ή {"γραμμή": [..]}
