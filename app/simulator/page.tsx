@@ -108,8 +108,10 @@ function Donut({ dist }: { dist: { label: string; pct: number }[] }) {
           acc += len;
           return el;
         })}
-        <text x="60" y="57" textAnchor="middle" fontSize="16" fontWeight="700" fill={INK} fontFamily="Georgia, serif">{dist[0]?.pct}%</text>
-        <text x="60" y="72" textAnchor="middle" fontSize="7" fill={MUT}>{(dist[0]?.label ?? '').slice(0, 18)}</text>
+        {(() => { const top = dist.reduce((a, b) => (b.pct > a.pct ? b : a), dist[0]); return (<>
+        <text x="60" y="57" textAnchor="middle" fontSize="16" fontWeight="700" fill={INK} fontFamily="Georgia, serif">{top?.pct}%</text>
+        <text x="60" y="72" textAnchor="middle" fontSize="7" fill={MUT}>{(top?.label ?? '').slice(0, 18)}</text>
+        </>); })()}
       </svg>
       <div className="flex flex-1 flex-col gap-1.5">
         {dist.map((d, i) => (
@@ -322,7 +324,7 @@ export default function Simulator() {
                       style={q.link_var ? { background: SRC_STYLE.measured.bg, color: SRC_STYLE.measured.fg }
                         : q.web ? { background: SRC_STYLE.web.bg, color: SRC_STYLE.web.fg }
                         : { background: SRC_STYLE.estimate.bg, color: SRC_STYLE.estimate.fg }}>
-                      {q.link_var ? 'ΜΕΤΡΙΕΤΑΙ ΣΤΟ ΠΑΝΕΛ' : q.web ? 'ΖΩΝΤΑΝΟ ΨΑΞΙΜΟ' : 'ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ'}
+                      {q.link_var ? 'ΜΕΤΡΙΕΤΑΙ ΣΤΟ ΠΑΝΕΛ' : q.web ? 'ΕΚΤΙΜΗΣΗ · ΜΕ ΔΗΜΟΣΙΕΥΜΕΝΑ ΣΤΟΙΧΕΙΑ' : 'ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ'}
                     </span>
                     <button onClick={() => setQs(qs.filter((_, k) => k !== i))} className="text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
                   </div>
