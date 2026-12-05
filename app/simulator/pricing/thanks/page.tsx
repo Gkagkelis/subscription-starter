@@ -44,7 +44,7 @@ export default function Thanks() {
           <>
             <h1 className="mt-5 text-2xl font-semibold" style={{ fontFamily: SERIF }}>Ευχαριστούμε!</h1>
             <p className="mt-2">Το <b>{label}</b> σου είναι ενεργό{until ? <> έως <b>{until}</b></> : ''}.</p>
-            <p className="mt-1 text-xs" style={{ color: MUT }}>Εφάπαξ πληρωμή — δεν θα γίνει καμία αυτόματη χρέωση. Το παραστατικό σού έρχεται με email.</p>
+            <p className="mt-1 text-xs" style={{ color: MUT }}>Εφάπαξ πληρωμή — δεν θα γίνει καμία αυτόματη χρέωση. Η επιβεβαίωση έρχεται με email· το τιμολόγιο (με επωνυμία και ΑΦΜ) το κατεβάζεις από τον σύνδεσμο του email.</p>
           </>
         )}
         {st.phase === 'err' && <p className="mt-5" style={{ color: '#8A3B3B' }}>Δεν βρήκα την πληρωμή. Αν χρεώθηκες, γράψε μας στο info@viewscope.gr και το τακτοποιούμε αμέσως.</p>}
