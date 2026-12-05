@@ -75,7 +75,7 @@ export async function ensurePackages() {
       const p = await polar('/v1/products/', {
         method: 'POST',
         body: JSON.stringify({
-          name: `Hyperadar ${PLANS[plan].label} — ${PERIOD_LABEL[period]}${std ? '' : period === 'semester' || period === 'year' ? ' (λανσάρισμα)' : ''}`,
+          name: `Hyperadar ${PLANS[plan].label} — ${PERIOD_LABEL[period]}${std ? '' : period === 'semester' || period === 'year' ? ' · Early Access' : ''}`,
           description: `Πρόσβαση ${PLANS[plan].label} για ${PERIOD_LABEL[period]}. Εφάπαξ πληρωμή — χωρίς αυτόματη ανανέωση.`,
           prices: [{ amount_type: 'fixed', price_amount: amount * 100, price_currency: 'eur' }],
           metadata: { hyperadar: '1', hyperadar_plan: plan, period, months: PERIOD_MONTHS[period] }

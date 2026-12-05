@@ -131,8 +131,8 @@ export default function HyperadarPricing() {
         </div>
 
         {LAUNCH && (
-          <p className="mt-4 text-center text-xs font-bold" style={{ color: '#8A6400' }}>
-            ★ Τιμές λανσαρίσματος έως 5 Μαρτίου 2027 — όποιος αγοράσει τώρα κλειδώνει την τιμή του.
+          <p className="mt-4 text-center text-xs" style={{ color: MUT }}>
+            <b className="tracking-wide" style={{ color: INK }}>Early Access Pricing</b> — Προνομιακή τιμολόγηση για τους πρώτους συνδρομητές του Hyperadar, έως 5 Μαρτίου 2027.
           </p>
         )}
         {untilTxt && (
