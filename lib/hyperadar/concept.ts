@@ -71,12 +71,20 @@ export function findCategory(description: string) {
     .split(/\s+/)
     .filter((w) => w.length >= 4);
   const slugs = loadSlugs();
+  // Ανά κατηγορία: πόσες ΔΙΑΦΟΡΕΤΙΚΕΣ λέξεις πιάνει, αν πιάνει την ΤΕΛΕΥΤΑΙΑ
+  // λέξη (στα ελληνικά η τελευταία λέξη είναι συνήθως το «πεδίο»:
+  // «λιχουδιές ΣΚΥΛΩΝ»), και βαθμός για ισοπαλίες.
   const scored = new Map<string, number>();
-  for (const w of words) {
+  const wordHits = new Map<string, Set<number>>();
+  const lastHit = new Set<string>();
+  words.forEach((w, wi) => {
     for (const t of translit(w)) {
       const syn = SYNONYMS[t];
       if (syn) {
         scored.set(syn, (scored.get(syn) ?? 0) + 10);
+        if (!wordHits.has(syn)) wordHits.set(syn, new Set());
+        wordHits.get(syn)!.add(wi);
+        if (wi === words.length - 1) lastHit.add(syn);
         continue;
       }
       if (t.length < 4) continue;
@@ -84,11 +92,20 @@ export function findCategory(description: string) {
       for (const s of slugs) {
         if (s.norm.includes(stem) || stem.includes(s.norm)) {
           scored.set(s.slug, (scored.get(s.slug) ?? 0) + stem.length + Math.min(s.n, 50) / 50);
+          if (!wordHits.has(s.slug)) wordHits.set(s.slug, new Set());
+          wordHits.get(s.slug)!.add(wi);
+          if (wi === words.length - 1) lastHit.add(s.slug);
         }
       }
     }
-  }
-  const ranked = Array.from(scored.entries()).sort((a, b) => b[1] - a[1]);
+  });
+  const ranked = Array.from(scored.entries()).sort((a, b) => {
+    const la = lastHit.has(a[0]) ? 1 : 0, lb = lastHit.has(b[0]) ? 1 : 0;
+    if (la !== lb) return lb - la;
+    const wa = wordHits.get(a[0])?.size ?? 0, wb = wordHits.get(b[0])?.size ?? 0;
+    if (wa !== wb) return wb - wa;
+    return b[1] - a[1];
+  });
   return {
     category: ranked[0]?.[0] ?? null,
     alternatives: ranked.slice(1, 4).map(([s]) => s)
