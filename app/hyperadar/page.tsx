@@ -65,7 +65,7 @@ export default function HyperadarLanding() {
             ))}
           </div>
           <div>
-            <h2 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Ένας νέος τρόπος να ακούς την Ελλάδα</h2>
+            <h2 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Ένας νέος τρόπος να ακούς το κοινό σου</h2>
             <p className="mt-4 text-sm leading-relaxed" style={{ color: MUT }}>
               Κάθε προσομοίωση ξεκινά από πραγματικούς ανθρώπους: 74.503 Έλληνες ερωτώμενους, από κάθε γωνιά της χώρας, επί 25 χρόνια. Κάθε απάντηση φέρει ετικέτα προέλευσης και δείκτη βεβαιότητας — ώστε να ξέρεις τι κρύβεται πίσω από κάθε νούμερο.
             </p>
