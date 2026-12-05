@@ -75,6 +75,17 @@ export function stats(cat: string) {
     price_p75: Math.round(q(prices, 0.75) * 100) / 100,
     n_brands: brands.size,
     top_brands: top.map(([brand, n]) => ({ brand, n })),
+    // Χάρτης ανταγωνισμού: ανά μάρκα — πλήθος, διάμεση τιμή, μέση βαθμολογία
+    brands_detail: Array.from(brands.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([brand, n]) => {
+      const br = rows.filter((r) => r.brand === brand);
+      const bp = br.map((r) => r.price).filter((p) => !Number.isNaN(p)).sort((a, b) => a - b);
+      const brt = br.filter((r) => !Number.isNaN(r.rating) && r.reviews >= 3);
+      return {
+        brand, n,
+        price_median: bp.length ? Math.round(q(bp, 0.5) * 100) / 100 : null,
+        rating_mean: brt.length ? Math.round((brt.reduce((a, r) => a + r.rating, 0) / brt.length) * 100) / 100 : null
+      };
+    }),
     rating_mean: rated.length
       ? Math.round((rated.reduce((a, r) => a + r.rating, 0) / rated.length) * 100) / 100
       : null,

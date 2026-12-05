@@ -42,7 +42,9 @@ export async function POST(req: NextRequest) {
         goal: body.goal ? String(body.goal) : undefined,
         questions,
         sample: body.sample ?? { n: 1000 },
-        category: body.category ?? null
+        category: body.category ?? null,
+        competitors: Array.isArray(body.competitors) ? body.competitors.slice(0, 5).map(String) : [],
+        attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : []
       });
       return NextResponse.json(dbg({ ok: true, ...out }));
     }
@@ -89,7 +91,9 @@ export async function GET(req: NextRequest) {
       brief: brief.slice(0, 500),
       questions: d.questions as SurveyQ[],
       sample: { n: Number(sp.get('n')) || 700, region: sp.get('region') ?? undefined },
-      category: d.category
+      category: d.category,
+      competitors: d.competitors,
+      attributes: d.attributes
     });
     return NextResponse.json({
       ok: true,
@@ -97,10 +101,12 @@ export async function GET(req: NextRequest) {
       sample: run.sample,
       confidence: run.confidence,
       results: run.results.map((x: any) => ({
-        q: x.text, kind: x.kind, label: x.source_label,
+        q: x.text, kind: x.kind, label: x.source_label, stage: x.funnel_stage,
         dist: x.distribution ? x.distribution.map((dd: any) => `${dd.label} ${dd.pct}%`) : null,
-        stat: x.stat_text ?? null, crosstab: x.crosstab ?? null
+        by_age: x.by_age ? Object.keys(x.by_age) : null, trend: x.trend ?? null
       })),
+      funnel: run.funnel, heatmap: run.heatmap, bubbles: run.bubbles, radar: run.radar,
+      competitors: d.competitors, attributes: d.attributes,
       ai_debug: sp.get('debug') ? [...brainErrors, ...webErrors] : undefined
     });
   }

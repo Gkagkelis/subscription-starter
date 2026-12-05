@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { StackedBars, Heatmap, Funnel, TrendLine, BubbleMap, Radar, Face } from './charts';
 
 // Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
 // Brief → Ερωτηματολόγιο (επεξεργάσιμο) → Δείγμα → Αποτελέσματα
@@ -36,27 +37,6 @@ const BANDS: [string, string][] = [
 ];
 const SIZES = [500, 700, 1000, 2000];
 const moe = (n: number) => (1.96 * Math.sqrt(0.25 / n) * 100).toFixed(1);
-
-function Avatar({ seed, name }: { seed: number; name: string }) {
-  const h1 = seed % 360, h2 = (seed * 7 + 120) % 360, h3 = (seed * 13 + 240) % 360;
-  const cx = 22 + (seed % 56), cy = 28 + ((seed >> 3) % 44);
-  const initials = (name || 'Σ').split(' ').map((w) => w[0]).join('').slice(0, 2);
-  return (
-    <svg viewBox="0 0 100 100" className="h-20 w-20 shrink-0 rounded-2xl shadow-sm">
-      <defs>
-        <linearGradient id={'g' + seed} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={`hsl(${h1},72%,80%)`} />
-          <stop offset="100%" stopColor={`hsl(${h2},62%,60%)`} />
-        </linearGradient>
-      </defs>
-      <rect width="100" height="100" fill={`url(#g${seed})`} />
-      <circle cx={cx} cy={cy} r={16 + (seed % 14)} fill={`hsl(${h3},68%,72%)`} opacity="0.75" />
-      <circle cx={100 - cx} cy={92 - cy} r={9 + ((seed >> 2) % 10)} fill="#fff" opacity="0.4" />
-      <path d={`M0 ${68 + (seed % 20)} Q 50 ${48 + (seed % 28)}, 100 ${74 - (seed % 14)} V100 H0 Z`} fill="rgba(20,20,19,0.22)" />
-      <text x="50" y="62" textAnchor="middle" fontSize="30" fontWeight="700" fill="#141413" fontFamily="Georgia, serif" opacity="0.85">{initials}</text>
-    </svg>
-  );
-}
 
 function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -181,6 +161,7 @@ export default function Simulator() {
   const [chat, setChat] = useState<{ role: 'user' | 'assistant'; content: string }[]>([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState('');
+  const [byAgeOpen, setByAgeOpen] = useState<Record<number, boolean>>({});
   const [err, setErr] = useState('');
 
   const api = async (payload: any) => {
@@ -207,7 +188,7 @@ export default function Simulator() {
   const runGo = async () => {
     setBusy('run'); setErr(''); setAdvise(null);
     try {
-      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, sample: sampleBody() });
+      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody() });
       if (d.ok) { setRun(d); setStep(3); }
       else setErr(d.message ?? 'Η έρευνα δεν έτρεξε — δοκίμασε ξανά.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
@@ -459,6 +440,21 @@ export default function Simulator() {
                     {r.kind === 'estimate' && r.rationale && (
                       <p className="mt-3 text-[11px]" style={{ color: MUT }}>Βάση εκτίμησης: {r.rationale}</p>
                     )}
+                    {r.by_age && (
+                      <div className="mt-3">
+                        <button onClick={() => setByAgeOpen({ ...byAgeOpen, [i]: !byAgeOpen[i] })}
+                          className="rounded-full border px-3 py-1 text-[11px] font-bold" style={{ borderColor: LINE, color: INK }}>
+                          {byAgeOpen[i] ? '− Κρύψε ανά ηλικία' : '+ Ανά ηλικιακή ομάδα'}
+                        </button>
+                        {byAgeOpen[i] && <StackedBars byAge={r.by_age} type={r.type} />}
+                      </div>
+                    )}
+                    {r.trend && (
+                      <div className="mt-3">
+                        <p className="text-[11px] font-bold tracking-wide" style={{ color: MUT }}>ΤΑΣΗ ΣΤΟΝ ΧΡΟΝΟ · μετρημένη</p>
+                        <TrendLine points={r.trend} />
+                      </div>
+                    )}
                     {r.kind === 'measured' && r.crosstab && (
                       <div className="mt-4 flex flex-wrap gap-6 border-t pt-4" style={{ borderColor: LINE }}>
                         <GroupBars rows={r.crosstab.byAge} title="ΑΝΑ ΗΛΙΚΙΑ" />
@@ -476,7 +472,40 @@ export default function Simulator() {
               })}
             </div>
 
-                        {/* Ενέργειες */}
+                        {/* Αναλυτικά διαγράμματα */}
+            {(run.funnel || run.heatmap || run.bubbles || run.radar) && (
+              <div className="mt-8">
+                <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Αναλυτικά διαγράμματα</h3>
+                <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                  {run.funnel && (
+                    <div className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+                      <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΧΟΑΝΗ ΑΓΟΡΑΣΤΙΚΗΣ ΣΥΜΠΕΡΙΦΟΡΑΣ</p>
+                      <Funnel steps={run.funnel} />
+                    </div>
+                  )}
+                  {run.bubbles && (
+                    <div className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+                      <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΧΑΡΤΗΣ ΑΝΤΑΓΩΝΙΣΜΟΥ · {run.bubbles.category_label}</p>
+                      <BubbleMap points={run.bubbles.points} />
+                    </div>
+                  )}
+                  {run.heatmap && (
+                    <div className="rounded-2xl border bg-white p-5 lg:col-span-2" style={{ borderColor: LINE }}>
+                      <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>HEATMAP · ΠΟΙΑ ΟΜΑΔΑ ΕΙΝΑΙ ΘΕΡΜΗ ΣΕ ΤΙ</p>
+                      <Heatmap groups={run.heatmap.groups} rows={run.heatmap.rows} />
+                    </div>
+                  )}
+                  {run.radar && (
+                    <div className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+                      <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>RADAR ΑΝΤΑΓΩΝΙΣΤΩΝ</p>
+                      <Radar attributes={run.radar.attributes} scores={run.radar.scores} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Ενέργειες */}
             <div className="no-print mt-7 flex flex-wrap gap-3">
               <button onClick={adviseGo} disabled={busy === 'advise'}
                 className="rounded-xl px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
@@ -535,7 +564,7 @@ export default function Simulator() {
             {persona && (
               <div className="no-print mt-6 rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
                 <div className="flex items-start gap-4">
-                  <Avatar seed={persona.seed ?? 1} name={persona.identity?.name ?? 'Σ'} />
+                  <Face seed={persona.seed ?? 1} sex={Number(persona.profile?.sex) || 1} age={Number(persona.identity?.age) || 35} />
                   <div className="flex-1">
                     <p className="text-lg font-semibold" style={{ fontFamily: SERIF }}>
                       {persona.identity?.name ?? 'Συνθετικός ερωτώμενος'}{persona.identity?.age ? `, ${persona.identity.age}` : ''}

@@ -158,17 +158,18 @@ export async function brain(payload: object): Promise<BrainOut | null> {
 
 // Γενικό κανάλι JSON προς LLM (OpenAI πρώτα, Anthropic εφεδρεία) — για τη
 // μηχανή έρευνας. Επιστρέφει το πρώτο έγκυρο JSON αντικείμενο ή null.
-export async function llmJson(system: string, user: string, maxTokens = 2000, timeoutMs = 25000, temperature = 0): Promise<any | null> {
+export async function llmJson(system: string, user: string, maxTokens = 2000, timeoutMs = 25000, temperature = 0, model?: string): Promise<any | null> {
   const ok = process.env.OPENAI_API_KEY;
   if (ok) {
     try {
-      const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
+      const fast = process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini';
+      const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens', modelName: string) =>
         withTimeout(
           fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
             body: JSON.stringify({
-              model: process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
+              model: modelName,
               temperature,
               [tokenParam]: maxTokens,
               response_format: { type: 'json_object' },
@@ -180,10 +181,18 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
           }),
           timeoutMs
         );
-      let r = await mk('max_completion_tokens');
+      let useModel = model || fast;
+      let r = await mk('max_completion_tokens', useModel);
       if (!r.ok) {
         const t = await r.text();
-        if (t.includes('max_completion_tokens')) r = await mk('max_tokens');
+        if (t.includes('max_completion_tokens')) r = await mk('max_tokens', useModel);
+        else if (useModel !== fast && (r.status === 404 || /model/i.test(t))) {
+          // Το ισχυρό μοντέλο δεν είναι διαθέσιμο → πέσε στο γρήγορο
+          brainErrors.push('strong_model_unavailable_' + useModel);
+          useModel = fast;
+          r = await mk('max_completion_tokens', useModel);
+          if (!r.ok) { const t2 = await r.text(); if (t2.includes('max_completion_tokens')) r = await mk('max_tokens', useModel); }
+        }
         else brainErrors.push('llm_400_' + t.slice(0, 160));
       }
       if (r.ok) {

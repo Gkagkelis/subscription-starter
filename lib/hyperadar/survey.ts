@@ -103,7 +103,9 @@ export type SurveyQ = {
   options: string[];        // likert: 5 διαβαθμίσεις · single: 4-6 κατηγορίες · binary: 2
   link_var: string | null;  // μετρήσιμη μεταβλητή μας, ΜΟΝΟ αν η ερώτηση είναι κυριολεκτικά αυτή
   web: boolean;             // πιθανό δημοσιευμένο στοιχείο ως anchor
+  funnel_stage: 'awareness' | 'interest' | 'intent' | 'purchase' | null; // στάδιο χοάνης
 };
+const STRONG = process.env.HYPERADAR_STRONG_MODEL || 'gpt-4.1';
 
 const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγοράς στο Hyperadar (συνθετικές έρευνες για την ελληνική αγορά). Σχεδιάζεις ερωτηματολόγιο επιπέδου ινστιτούτου, ΟΧΙ γενικόλογες ερωτήσεις.
 
@@ -120,8 +122,11 @@ const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγ�
     "purpose": "μία σύντομη πρόταση: τι αποφασίζει ο πελάτης με αυτή την απάντηση",
     "options": [...],
     "link_var": "από allowed_vars ΜΟΝΟ αν η ερώτηση είναι ΚΥΡΙΟΛΕΚΤΙΚΑ αυτό που μετράει η μεταβλητή (π.χ. δυσκολία πληρωμής λογαριασμών → bills), αλλιώς null — ΜΗΝ δένεις με το ζόρι",
-    "web": true/false — true αν ΠΙΘΑΝΟΝ υπάρχει δημοσιευμένο στατιστικό που βοηθά την εκτίμηση (διείσδυση, χρήση, μέγεθος αγοράς)}
- ]
+    "web": true/false — true αν ΠΙΘΑΝΟΝ υπάρχει δημοσιευμένο στατιστικό που βοηθά την εκτίμηση (διείσδυση, χρήση, μέγεθος αγοράς),
+    "funnel_stage": "awareness" | "interest" | "intent" | "purchase" | null — στάδιο αγοραστικής χοάνης που μετράει η ερώτηση (γνώση/χρήση κατηγορίας=awareness, ενδιαφέρον/ελκυστικότητα=interest, πρόθεση δοκιμής/εγγραφής=intent, πρόθεση αγοράς στη συγκεκριμένη τιμή ή σύσταση=purchase)· τουλάχιστον 3 ερωτήσεις με στάδιο}
+ ],
+ "competitors": ["3-5 ονόματα ανταγωνιστών/εναλλακτικών που αφορούν το brief (πραγματικές μάρκες της ελληνικής αγοράς)"],
+ "attributes": ["4-5 χαρακτηριστικά με τα οποία συγκρίνονται οι ανταγωνιστές στην κατηγορία (π.χ. Τιμή, Ποικιλία, Ποιότητα, Ευκολία, Αναγνωρισιμότητα)"]
 }
 
 ΔΟΜΗ ΤΩΝ 10 (σειρά αναλυτή): 1 γνώση/χρήση κατηγορίας · 2 τρέχουσα συμπεριφορά/συχνότητα · 3 ανταγωνισμός/τι χρησιμοποιεί σήμερα · 4 πρόθεση για το ΣΥΓΚΕΚΡΙΜΕΝΟ προϊόν/ιδέα · 5 ευαισθησία τιμής ΜΕ ΣΥΓΚΕΚΡΙΜΕΝΑ ΠΟΣΑ (σκάλα τιμών γύρω από τη διάμεση της αγοράς αν δίνεται, αλλιώς λογικά ποσά) · 6 βασικό κίνητρο αγοράς · 7 βασικό εμπόδιο · 8 κανάλι/πλατφόρμα · 9 χαρακτηριστικό που θα έκρινε την απόφαση (π.χ. ποικιλία, ποιότητα, τοπικότητα) · 10 σύσταση σε άλλους (πρόθεση σύστασης).
@@ -147,7 +152,7 @@ export async function designSurvey(brief: string, region?: string) {
       brief, region: region ?? null, market: marketHint,
       allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
     }),
-    3000, 30000
+    3200, 40000, 0, STRONG
   );
   if (!j) return null;
   const qs: SurveyQ[] = (Array.isArray(j.questions) ? j.questions : [])
@@ -163,7 +168,8 @@ export async function designSurvey(brief: string, region?: string) {
         purpose: String(x?.purpose ?? '').slice(0, 200),
         options,
         link_var: x?.link_var && String(x.link_var) in VARS ? String(x.link_var) : null,
-        web: Boolean(x?.web)
+        web: Boolean(x?.web),
+        funnel_stage: ['awareness', 'interest', 'intent', 'purchase'].includes(x?.funnel_stage) ? x.funnel_stage : null
       };
     })
     .filter((q: SurveyQ) => q.text && q.options.length >= 2);
@@ -177,6 +183,8 @@ export async function designSurvey(brief: string, region?: string) {
     category,
     category_label: prettyCat(category),
     market: market2 && market2.status === 'ok' ? market2 : null,
+    competitors: Array.isArray(j.competitors) ? j.competitors.slice(0, 5).map((c: any) => String(c).slice(0, 40)) : [],
+    attributes: Array.isArray(j.attributes) ? j.attributes.slice(0, 5).map((c: any) => String(c).slice(0, 30)) : [],
     questions: qs
   };
 }
@@ -214,6 +222,19 @@ function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
   return { label: 'Κυρίαρχη απάντηση', value: max.pct, note: max.label };
 }
 
+// Συγκρίσιμος δείκτης μιας κατανομής: T2B για κλίμακες, Ναι για δυαδικές,
+// μερίδιο της (συνολικά) κυρίαρχης επιλογής για κατηγορικές
+function metricOf(type: QType, dist: { label: string; pct: number }[], refIndex?: number): number {
+  if (!dist?.length) return 0;
+  if (type === 'likert' && dist.length >= 4) return Math.round((dist[dist.length - 1].pct + dist[dist.length - 2].pct) * 10) / 10;
+  if (type === 'binary') return dist[0].pct;
+  const i = refIndex ?? dist.reduce((bi, d, k, arr) => (d.pct > arr[bi].pct ? k : bi), 0);
+  return dist[i]?.pct ?? 0;
+}
+function dominantIndex(dist: { label: string; pct: number }[]): number {
+  return dist.reduce((bi, d, k, arr) => (d.pct > arr[bi].pct ? k : bi), 0);
+}
+
 const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ κατανομών απάντησης για ερωτήσεις έρευνας στην Ελλάδα, ΔΕΜΕΝΕΣ στα anchors που σου δίνονται:
 - measured: ΜΕΤΡΗΜΕΝΑ ποσοστά του ίδιου δείγματος (74.503 πραγματικοί ερωτώμενοι)
 - market: στοιχεία αγοράς (τιμές, πλήθος προϊόντων)
@@ -223,8 +244,10 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 Απάντησε ΜΟΝΟ με έγκυρο JSON:
 {"estimates": [για ΚΑΘΕ ερώτηση με τη σειρά που δόθηκε:
   {"id": "...", "distribution": [ποσοστό ανά επιλογή, ΙΔΙΑ σειρά με τις options, άθροισμα 100],
+   "by_age": {"<ετικέτα ομάδας>": [κατανομή για την ομάδα, ίδια σειρά], ...} — ΜΟΝΟ για τις ομάδες που δίνονται στο age_groups (αν δίνονται)· οι ομάδες πρέπει να ΔΙΑΦΕΡΟΥΝ λογικά μεταξύ τους,
    "confidence": "μέτρια" | "χαμηλή",
-   "rationale": "μία σύντομη πρόταση σε απλά ελληνικά: σε τι στηρίχθηκε η εκτίμηση (χωρίς τη λέξη anchor)"}]}
+   "rationale": "μία σύντομη πρόταση σε απλά ελληνικά: σε τι στηρίχθηκε η εκτίμηση (χωρίς τη λέξη anchor)"}],
+ "competitor_radar": {"scores": {"<ανταγωνιστής>": [βαθμός 1-5 ανά attribute, ίδια σειρά με τα attributes], ...}} — ΜΟΝΟ αν δίνονται competitors και attributes, αλλιώς null}
 
 ΚΑΝΟΝΕΣ: Ρεαλισμός — ΟΧΙ ομοιόμορφες ή συμμετρικές «τεμπέλικες» κατανομές (20/20/20/20/20), ΟΧΙ στρογγυλά πολλαπλάσια του 5· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4, 31.7). Κάθε ερώτηση να έχει ΔΙΑΦΟΡΕΤΙΚΟ σχήμα κατανομής — ποτέ δύο ερωτήσεις με ίδια ή σχεδόν ίδια νούμερα. Οι απαντήσεις μιας σκάλας τιμών γέρνουν προς τα φθηνότερα όταν τα measured δείχνουν οικονομική πίεση. confidence «μέτρια» μόνο όταν στηρίζεσαι σε σχετικό measured ή published.`;
 
@@ -234,6 +257,8 @@ export async function runSurvey(input: {
   questions: SurveyQ[];
   sample: Sample;
   category?: string | null;
+  competitors?: string[];
+  attributes?: string[];
 }) {
   const seed = (Date.now() % 2147483647) >>> 0;
   const years: [number, number] = input.sample.years ?? [2015, 2025];
@@ -242,6 +267,9 @@ export async function runSurvey(input: {
   const base = { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years };
   const n = Math.min(Math.max(input.sample.n || 1000, 100), 5000);
   const sample = { n, seed };
+  const groups: number[] = ageGroups?.length ? ageGroups : [1, 2, 3, 4];
+  const groupLabels = groups.map((g) => AGE_GROUP_LABELS[g]);
+  const TREND_WINDOWS: [number, number][] = [[2015, 2017], [2018, 2020], [2021, 2023], [2024, 2025]];
 
   const bandNote = (input.sample.bands ?? []).length
     ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.'
@@ -263,11 +291,26 @@ export async function runSurvey(input: {
       const r: any = ask({ var: q.link_var, ...base, sample });
       if (r.status === 'ok' && r.distribution?.length) {
         const dist = r.distribution.map((d: any) => ({ label: d.label, pct: d.pct }));
+        const mType: QType = dist.length === 2 ? 'binary' : dist.length >= 4 ? 'likert' : 'single';
+        // Πλήρης κατανομή ανά ηλικιακή ομάδα (stacked bars / heatmap) — ΜΕΤΡΗΜΕΝΗ
+        const by_age: Record<string, { label: string; pct: number }[]> = {};
+        for (const g of groups) {
+          const rg: any = ask({ var: q.link_var, ...base, age: [g], sample: { n: Math.ceil(n / groups.length), seed: seed + g } });
+          if (rg.status === 'ok' && rg.distribution?.length) by_age[AGE_GROUP_LABELS[g]] = rg.distribution.map((d: any) => ({ label: d.label, pct: d.pct }));
+        }
+        // Τάση στον χρόνο — ΜΕΤΡΗΜΕΝΗ στα παράθυρα 2015→2025
+        const trend: { period: string; pct: number }[] = [];
+        for (const w of TREND_WINDOWS) {
+          const rt: any = ask({ var: q.link_var, age: ageGroups, sex: input.sample.sex, urban: rr.urban, years: w });
+          if (rt.status === 'ok' && rt.type === 'measured') trend.push({ period: `${w[0]}–${w[1]}`, pct: rt.value });
+        }
         results[i] = {
           ...q, kind: 'measured', n: r.n, value: r.value, national: r.national,
-          distribution: dist,
-          kpi: kpiFor(dist.length === 2 ? 'binary' : dist.length >= 4 ? 'likert' : 'single', dist),
+          distribution: dist, type: mType,
+          kpi: kpiFor(mType, dist),
           crosstab: crosstab(q.link_var, base, sample),
+          by_age: Object.keys(by_age).length >= 2 ? by_age : null,
+          trend: trend.length >= 2 ? trend : null,
           source_label: `ΜΕΤΡΗΜΕΝΟ · n=${r.n.toLocaleString('el-GR')}`
         };
         return;
@@ -288,6 +331,7 @@ export async function runSurvey(input: {
   });
 
   // 2ο πέρασμα: συνθετικές εκτιμήσεις με γείωση — ΜΙΑ κλήση για όλες
+  let radar: { attributes: string[]; scores: Record<string, number[]> } | null = null;
   if (estIdx.length) {
     estIdx.sort((a, b) => a - b);
     const anchors = {
@@ -303,16 +347,29 @@ export async function runSurvey(input: {
         region: input.sample.region ?? 'Πανελλαδικά', region_note: rr.note
       }
     };
+    const wantAge = groups.length >= 2;
     const j = await llmJson(
       ESTIMATE_SYSTEM,
       JSON.stringify({
         brief: input.brief, goal: input.goal ?? null, anchors,
+        age_groups: wantAge ? groupLabels : null,
+        competitors: input.competitors?.length ? input.competitors : null,
+        attributes: input.attributes?.length ? input.attributes : null,
         questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options }))
       }),
-      3000, 30000, 0.35
+      wantAge ? 5000 : 3000, 40000, 0.35
     );
     const byId = new Map<string, any>();
     for (const e of j?.estimates ?? []) if (e?.id) byId.set(String(e.id), e);
+    // Radar ανταγωνιστών (ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ)
+    if (j?.competitor_radar?.scores && input.attributes?.length) {
+      const scores: Record<string, number[]> = {};
+      for (const [name, arr] of Object.entries(j.competitor_radar.scores)) {
+        if (Array.isArray(arr) && arr.length === input.attributes.length)
+          scores[String(name).slice(0, 40)] = arr.map((v: any) => Math.min(5, Math.max(1, Number(v) || 3)));
+      }
+      if (Object.keys(scores).length >= 2) radar = { attributes: input.attributes, scores };
+    }
     for (const i of estIdx) {
       const q = input.questions[i];
       const e = byId.get(q.id);
@@ -325,9 +382,23 @@ export async function runSurvey(input: {
           dist = q.options.map((label, k) => ({ label, pct: vals[k] }));
         }
       }
+      // Κατανομές ανά ηλικιακή ομάδα (κανονικοποίηση στον κώδικα)
+      let by_age: Record<string, { label: string; pct: number }[]> | null = null;
+      if (dist && e?.by_age && typeof e.by_age === 'object') {
+        by_age = {};
+        for (const gl of groupLabels) {
+          const arr = e.by_age[gl];
+          if (Array.isArray(arr) && arr.length === q.options.length) {
+            let v = arr.map((x: any) => Math.max(0, Number(x) || 0));
+            const sm = v.reduce((a: number, b: number) => a + b, 0);
+            if (sm > 0) { v = v.map((x: number) => Math.round((x / sm) * 1000) / 10); by_age[gl] = q.options.map((label, k) => ({ label, pct: v[k] })); }
+          }
+        }
+        if (Object.keys(by_age).length < 2) by_age = null;
+      }
       results[i] = dist
         ? {
-            ...q, kind: 'estimate', distribution: dist, kpi: kpiFor(q.type, dist),
+            ...q, kind: 'estimate', distribution: dist, kpi: kpiFor(q.type, dist), by_age,
             confidence: e.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή',
             rationale: String(e.rationale ?? '').slice(0, 220),
             source_label: `ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ · βεβαιότητα ${e.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή'}`
@@ -345,6 +416,29 @@ export async function runSurvey(input: {
   if (published.length) conf += 4 * published.length;
   const confidence = Math.min(95, conf);
 
+  const final = results.filter(Boolean);
+
+  // ΧΟΑΝΗ: γνώση → ενδιαφέρον → πρόθεση → αγορά (από τις ερωτήσεις με στάδιο)
+  const STAGES: [string, string][] = [['awareness', 'Γνώση / χρήση'], ['interest', 'Ενδιαφέρον'], ['intent', 'Πρόθεση'], ['purchase', 'Αγορά / σύσταση']];
+  const funnel = STAGES.map(([st, label]) => {
+    const qf = final.find((r) => r.funnel_stage === st && r.distribution);
+    return qf ? { stage: label, pct: metricOf(qf.type, qf.distribution), question: qf.text, kind: qf.kind } : null;
+  }).filter(Boolean);
+
+  // HEATMAP: δείκτης ανά ερώτηση × ηλικιακή ομάδα
+  const heat = final
+    .filter((r) => r.by_age)
+    .map((r) => {
+      const ref = r.type === 'single' ? dominantIndex(r.distribution) : undefined;
+      return { question: r.text, kind: r.kind, cells: groupLabels.map((gl) => ({ group: gl, pct: r.by_age[gl] ? metricOf(r.type, r.by_age[gl], ref) : null })) };
+    });
+
+  // ΧΑΡΤΗΣ ΑΝΤΑΓΩΝΙΣΜΟΥ από τα δεδομένα αγοράς (τιμή × βαθμολογία × πλήθος)
+  const mk: any = input.category ? stats(input.category) : null;
+  const bubbles = mk && mk.status === 'ok' && Array.isArray(mk.brands_detail)
+    ? mk.brands_detail.filter((b: any) => b.price_median != null).map((b: any) => ({ brand: b.brand, x: b.price_median, y: b.rating_mean, r: b.n }))
+    : [];
+
   return {
     seed,
     sample: {
@@ -354,7 +448,12 @@ export async function runSurvey(input: {
       region: input.sample.region || 'Πανελλαδικά',
       region_note: rr.note, years, band_note: bandNote
     },
-    results: results.filter(Boolean),
+    results: final,
+    age_groups: groupLabels,
+    funnel: funnel.length >= 2 ? funnel : null,
+    heatmap: heat.length >= 2 ? { groups: groupLabels, rows: heat } : null,
+    bubbles: bubbles.length >= 3 ? { category_label: prettyCat(input.category ?? null), points: bubbles } : null,
+    radar,
     published_internal: publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,
     confidence_label: confidence >= 75 ? 'Υψηλή' : confidence >= 55 ? 'Μέτρια' : 'Χαμηλή',
@@ -385,7 +484,7 @@ export async function adviseSurvey(brief: string, runResult: any) {
       distribution: r.distribution ?? null, crosstab: r.crosstab ?? null, confidence: r.confidence ?? null
     }))
   };
-  const j = await llmJson(ADVISE_SYSTEM, JSON.stringify(slim), 2600, 30000);
+  const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null }), 2800, 40000, 0, STRONG);
   if (!j) return null;
   const arr = (x: any, max: number) => (Array.isArray(x) ? x.slice(0, max).map(String) : []);
   return {
