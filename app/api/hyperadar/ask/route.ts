@@ -114,9 +114,9 @@ async function conceptPipeline(question: string, price: number | undefined, aud:
 
   const b = await brain({ user_text: question, price: price ?? null, candidates: candInfo, facts });
 
-  // Κατηγορία: μόνο αν ο εγκέφαλος τη θεωρεί πραγματικά σχετική
+  // Κατηγορία: το AI περιγράφει την αγορά με λέξεις, ο ΚΩΔΙΚΑΣ κάνει το ταίριασμα
   const picked = b
-    ? (b.category_slug && cands.includes(b.category_slug) ? b.category_slug : null)
+    ? (b.category_query ? (findCategory(b.category_query).category ?? null) : null)
     : (auto.category ?? null);
 
   const c: any = concept({ description: question, price, ...aud }, picked);
