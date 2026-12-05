@@ -186,8 +186,8 @@ export async function GET(req: NextRequest) {
 
   if (action === 'stripe') {
     const want = [
-      { plan: 'starter', name: 'Hyperadar Starter', amount: 9900, description: '200 έρευνες/μήνα · 1 χρήστης · δείγμα έως 1.000 · PDF · συνθετικός ερωτώμενος (5 μηνύματα)' },
-      { plan: 'pro', name: 'Hyperadar Pro', amount: 29000, description: '600 έρευνες/μήνα · 3 χρήστες · δείγμα έως 2.000 · Συμβουλή σε βάθος · Αναλυτικά διαγράμματα · απεριόριστοι συνθετικοί' }
+      { plan: 'starter', name: 'Hyperadar Starter', amount: 9900, description: '30 έρευνες/μήνα · 1 χρήστης · δείγμα έως 1.000 · PDF · συνθετικός ερωτώμενος (5 μηνύματα)' },
+      { plan: 'pro', name: 'Hyperadar Pro', amount: 29000, description: '100 έρευνες/μήνα · 3 χρήστες · δείγμα έως 2.000 · Συμβουλή σε βάθος · Αναλυτικά διαγράμματα · απεριόριστοι συνθετικοί' }
     ];
     const existing = await stripe.products.list({ active: true, limit: 100 });
     const out: any[] = [];

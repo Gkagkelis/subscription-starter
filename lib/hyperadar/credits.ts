@@ -20,8 +20,8 @@ export type Features = {
 
 export const PLANS: Record<Plan, Features & { label: string; price: string }> = {
   free:    { label: 'Δοκιμή',  price: 'δωρεάν', advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 4 }, // η 1η έρευνα παίρνει Pro (βλ. FREE_TOTAL)
-  starter: { label: 'Starter', price: '99€',    advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 200 },
-  pro:     { label: 'Pro',     price: '290€',   advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 2000, credits_month: 600 },
+  starter: { label: 'Starter', price: '99€',    advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 30 },
+  pro:     { label: 'Pro',     price: '290€',   advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 2000, credits_month: 100 },
   custom:  { label: 'Custom',  price: '—',      advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 5000, credits_month: 2000 },
   admin:   { label: 'Admin',   price: '—',      advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 5000, credits_month: 999999 }
 };
