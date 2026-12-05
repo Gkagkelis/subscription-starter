@@ -105,8 +105,9 @@ async function conceptPipeline(question: string, price: number | undefined, aud:
   // Βασικά ΜΕΤΡΗΜΕΝΑ facts για να πατήσει η απάντηση
   const coreVars = ['bills', 'economy', 'dem_sat_gr'];
   const facts: any[] = [];
+  const years: [number, number] = aud.years ?? [2015, 2025]; // ίδιο παράθυρο παντού
   for (const v of coreVars) {
-    const r: any = ask({ var: v, ...aud });
+    const r: any = ask({ var: v, ...aud, years });
     if (r.status === 'ok')
       facts.push({ what: r.label, var: v, value_pct: r.value, n: r.n, type: r.type, national: r.national });
   }
@@ -138,7 +139,7 @@ async function conceptPipeline(question: string, price: number | undefined, aud:
       b.questionnaire.forEach((it, idx) => { if (wantWeb.size < 2 && !it.var && !wantWeb.has(idx)) wantWeb.add(idx); });
       b.questionnaire.forEach((item, idx) => {
         if (item.var && item.var in VARS) {
-          qn.push({ kind: 'measured', question: item.text, relevance: 'close', ...ask({ var: item.var, ...aud }) });
+          qn.push({ kind: 'measured', question: item.text, relevance: 'close', ...ask({ var: item.var, ...aud, years }) });
         } else if (wantWeb.has(idx) && webQs.length < 3) {
           webQs.push({ i: qn.length, text: item.text });
           qn.push(null);
