@@ -94,6 +94,84 @@ function LikertBars({ dist }: { dist: { label: string; pct: number }[] }) {
   );
 }
 
+// Πολλαπλές απαντήσεις: % ερωτώμενων ανά επιλογή (δεν αθροίζουν 100)
+function MultiBars({ dist, color = '#4C7FD6' }: { dist: { label: string; pct: number }[]; color?: string }) {
+  const sorted = [...dist].sort((a, b) => b.pct - a.pct);
+  const max = Math.max(...sorted.map((d) => d.pct), 1);
+  return (
+    <div className="mt-3 flex flex-col gap-1.5">
+      {sorted.map((d, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <span className="w-56 text-xs" style={{ color: INK }}>{d.label}</span>
+          <div className="h-3.5 flex-1 rounded-full" style={{ background: '#F0EDE6' }}>
+            <div className="h-3.5 rounded-full" style={{ width: `${(d.pct / max) * 100}%`, background: color, opacity: 0.55 + 0.45 * (d.pct / max) }} />
+          </div>
+          <span className="w-14 text-right text-sm font-bold" style={{ color: INK }}>{d.pct}%</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Πίνακας: πολλά χαρακτηριστικά στην ίδια κλίμακα → στοιβαγμένη μπάρα ανά γραμμή + Top-2-box + μέσος όρος
+function GridView({ rows, scale }: { rows: { row: string; dist: { label: string; pct: number }[]; t2b: number; mean: number }[]; scale: string[] }) {
+  const pal = scale.length === 5 ? LIKERT5 : scale.length === 4 ? LIKERT4 : scale.length === 3 ? LIKERT3 : CAT_COLORS;
+  const sorted = [...rows].sort((a, b) => b.t2b - a.t2b);
+  return (
+    <div className="mt-3">
+      <div className="mb-2 flex flex-wrap gap-3">
+        {scale.map((l, i) => (
+          <span key={i} className="flex items-center gap-1 text-[10px]" style={{ color: MUT }}>
+            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: pal[i] }} />{l}
+          </span>
+        ))}
+      </div>
+      <div className="flex flex-col gap-1.5">
+        {sorted.map((r, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <span className="w-56 text-xs" style={{ color: INK }}>{r.row}</span>
+            <div className="flex h-4 flex-1 overflow-hidden rounded-full">
+              {r.dist.map((d, k) => <div key={k} style={{ width: `${d.pct}%`, background: pal[k] }} title={`${d.label}: ${d.pct}%`} />)}
+            </div>
+            <span className="w-16 text-right text-sm font-bold" style={{ color: INK }}>{r.t2b}%</span>
+            <span className="w-12 text-right text-[11px]" style={{ color: MUT }}>μ.ό. {r.mean}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-1.5 text-right text-[10px]" style={{ color: MUT }}>% = δύο υψηλότερες βαθμίδες (Top-2-box) · μ.ό. σε κλίμακα 1–{scale.length}</p>
+    </div>
+  );
+}
+
+// Ανοιχτή ερώτηση: θέματα με % και συνθετικές απαντήσεις
+function OpenView({ themes, none }: { themes: { theme: string; pct: number; quotes: string[] }[]; none?: number }) {
+  return (
+    <div className="mt-3">
+      <MultiBars dist={themes.map((t) => ({ label: t.theme, pct: t.pct }))} color="#8A6FC9" />
+      {none != null && none > 0 && <p className="mt-1 text-[11px]" style={{ color: MUT }}>Δεν ανέφεραν κάτι / «δεν ξέρω»: {none}%</p>}
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {themes.slice(0, 4).flatMap((t) => t.quotes.slice(0, 1).map((q, k) => (
+          <p key={t.theme + k} className="rounded-xl px-3 py-2 text-[12px] italic" style={{ background: '#F7F4FC', color: INK }}>«{q}» <span className="not-italic" style={{ color: MUT }}>— {t.theme}</span></p>
+        )))}
+      </div>
+      <p className="mt-1.5 text-[10px]" style={{ color: MUT }}>Συνθετικές απαντήσεις — ενδεικτικές διατυπώσεις του μοντέλου, όχι πραγματικά αποσπάσματα.</p>
+    </div>
+  );
+}
+
+// Αριθμητική ερώτηση: διάμεσος + εύρος + κατανομή
+function NumericView({ num, dist }: { num: { median: number; p25: number; p75: number; unit: string }; dist: { label: string; pct: number }[] | null }) {
+  return (
+    <div className="mt-3">
+      <div className="flex flex-wrap items-end gap-6">
+        <div><p className="text-[11px] font-bold" style={{ color: MUT }}>ΔΙΑΜΕΣΟΣ</p><p className="text-3xl font-bold" style={{ fontFamily: SERIF }}>{num.median} <span className="text-base">{num.unit}</span></p></div>
+        <div><p className="text-[11px] font-bold" style={{ color: MUT }}>ΜΕΣΑΙΟ 50%</p><p className="text-lg font-bold">{num.p25} – {num.p75} {num.unit}</p></div>
+      </div>
+      {dist && <LikertBars dist={dist} />}
+    </div>
+  );
+}
+
 // Δακτύλιος (πίτα) για κατηγορικές απαντήσεις
 function Donut({ dist }: { dist: { label: string; pct: number }[] }) {
   const R = 42, C = 2 * Math.PI * R;
@@ -198,6 +276,13 @@ export default function Simulator() {
   const [example, setExample] = useState(false);
   const [exChats, setExChats] = useState<Record<string, { role: 'user' | 'assistant'; content: string }[]>>({});
   const [saving, setSaving] = useState('');
+  // Βαθιά έρευνα (δικό σου ερωτηματολόγιο)
+  const [mode, setMode] = useState<'ai' | 'own'>('ai');
+  const [deep, setDeep] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [importInfo, setImportInfo] = useState<any>(null);
+  const [qualifier, setQualifier] = useState<string | null>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [shared, setShared] = useState(false); // ανοίχτηκε από σύνδεσμο κοινοποίησης
   const [shareId, setShareId] = useState('');
   const [shareOpen, setShareOpen] = useState(false);
@@ -249,6 +334,7 @@ export default function Simulator() {
   const designGo = async () => {
     if (!brief.trim()) return;
     if (me && !me.logged_in) { exGate(); return; }
+    setDeep(false); setImportInfo(null); setQualifier(null);
     setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
     try {
       const d = await api({ action: 'design', brief });
@@ -258,7 +344,96 @@ export default function Simulator() {
     setBusy('');
   };
 
+  // ---- Βαθιά έρευνα ----
+  const loadScript = (src: string) => new Promise<void>((res, rej) => {
+    if (document.querySelector(`script[src="${src}"]`)) return res();
+    const el = document.createElement('script'); el.src = src; el.onload = () => res(); el.onerror = () => rej(new Error('load')); document.head.appendChild(el);
+  });
+  const fileToText = async (f: File): Promise<string> => {
+    const name = f.name.toLowerCase();
+    if (name.endsWith('.txt') || name.endsWith('.md') || name.endsWith('.csv')) return await f.text();
+    const buf = await f.arrayBuffer();
+    if (name.endsWith('.docx')) {
+      await loadScript('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js');
+      const r = await (window as any).mammoth.extractRawText({ arrayBuffer: buf });
+      return String(r?.value ?? '');
+    }
+    if (name.endsWith('.pdf')) {
+      const pdfjs: any = await (new Function('u', 'return import(u)'))('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
+      const doc = await pdfjs.getDocument({ data: buf }).promise;
+      let out = '';
+      for (let p = 1; p <= Math.min(doc.numPages, 40); p++) {
+        const page = await doc.getPage(p);
+        const tc = await page.getTextContent();
+        let line = '', lastY: number | null = null;
+        for (const it of tc.items as any[]) {
+          const y = it.transform?.[5];
+          if (lastY !== null && Math.abs(y - lastY) > 2) { out += line + '\n'; line = ''; }
+          line += it.str + (it.hasEOL ? '\n' : ' '); lastY = y;
+        }
+        out += line + '\n';
+      }
+      return out;
+    }
+    throw new Error('type');
+  };
+  const onFile = async (f?: File | null) => {
+    if (!f) return;
+    setErr('');
+    try { setImportText((await fileToText(f)).slice(0, 60000)); }
+    catch { setErr('Δεν μπόρεσα να διαβάσω το αρχείο — δοκίμασε Word (.docx), PDF ή κάνε επικόλληση το κείμενο.'); }
+  };
+  const importGo = async () => {
+    if (me && !me.logged_in) { exGate(); return; }
+    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
+    try {
+      const d = await api({ action: 'import', text: importText });
+      if (d.ok) {
+        setDeep(true); setImportInfo(d); setBrief(d.brief || d.title || ''); setDesign({ goal: d.goal, title: d.title });
+        setQs(d.questions); setQualifier(d.sample?.qualifier ?? null);
+        setSex(d.sample?.sex ?? []); setBands(d.sample?.bands ?? []);
+        const reg = d.sample?.region || 'Πανελλαδικά';
+        if (REGIONS.includes(reg)) setRegion(reg); else { setRegion('__free'); setRegionFree(reg); }
+        if (d.sample?.n) setN(SIZES.reduce((a, b) => (Math.abs(b - d.sample.n) < Math.abs(a - d.sample.n) ? b : a), SIZES[0]));
+        setStep(1);
+      } else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν μπόρεσα να διαβάσω το ερωτηματολόγιο.');
+    } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
+    setBusy('');
+  };
+  const runDeep = async () => {
+    const runnable = qs.filter((q) => !q.screener).slice(0, 50);
+    setBusy('run'); setErr(''); setGate(null); setAdvise(null); setProgress({ done: 0, total: runnable.length });
+    try {
+      const st = await api({ action: 'deep_start', brief, goal: design?.goal, questions: runnable, sample: sampleBody(), qualifier });
+      if (!st.ok) { if (st.error !== 'login' && st.error !== 'paywall') setErr(st.message ?? 'Η έρευνα δεν ξεκίνησε — δοκίμασε ξανά.'); setBusy(''); setProgress(null); return; }
+      // κομμάτια ~6 «μονάδων» (πίνακας/ανοιχτή μετράνε περισσότερο)
+      const w = (q: any) => (q.type === 'grid' ? Math.max(2, Math.ceil((q.rows?.length ?? 4) / 3)) : q.type === 'open' ? 2 : 1);
+      const chunks: any[][] = []; let cur: any[] = [], cw = 0;
+      for (const q of runnable) { if (cur.length && (cw + w(q) > 6 || cur.length >= 8)) { chunks.push(cur); cur = []; cw = 0; } cur.push(q); cw += w(q); }
+      if (cur.length) chunks.push(cur);
+      const byId: Record<string, any> = {}; let done = 0;
+      const runChunk = async (c: any[]) => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const d = await api({ action: 'deep_chunk', job: st.job, questions: c });
+            if (d.ok) { d.results.forEach((r: any) => { byId[r.id] = r; }); break; }
+          } catch { /* ξαναδοκιμή */ }
+        }
+        done += c.length; setProgress({ done, total: runnable.length });
+      };
+      let k = 0;
+      await Promise.all(Array.from({ length: Math.min(4, chunks.length) }, async () => { while (k < chunks.length) { const c = chunks[k++]; await runChunk(c); } }));
+      const results = runnable.map((q) => byId[q.id] ?? { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Αυτό το κομμάτι δεν ολοκληρώθηκε — τρέξε ξανά την έρευνα.' });
+      const fin = await api({ action: 'deep_finalize', job: st.job, results });
+      setRun({ ok: true, deep: true, title: design?.title, sample: st.sample, results, age_groups: st.age_groups, ...(fin.ok ? fin : {}) });
+      setStep(3);
+    } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
+    setBusy(''); setProgress(null);
+  };
+
   const runGo = async () => {
+    if (deep) return runDeep();
     setBusy('run'); setErr(''); setGate(null); setAdvise(null);
     try {
       const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, category_label: design?.category_label, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody() });
@@ -489,6 +664,35 @@ export default function Simulator() {
         {/* ΒΗΜΑ 0: Brief */}
         {step === 0 && !example && (
           <div className="mx-auto mt-10 max-w-2xl rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: LINE }}>
+            <div className="mb-6 grid grid-cols-2 gap-1 rounded-2xl p-1" style={{ background: '#F3F1EC' }}>
+              {([['ai', '✦ Σχεδίασε με AI'], ['own', '⤓ Δικό σου ερωτηματολόγιο · Pro']] as const).map(([v, l]) => (
+                <button key={v} onClick={() => setMode(v)} className="rounded-xl py-2.5 text-sm font-bold"
+                  style={mode === v ? { background: '#fff', color: INK, boxShadow: '0 1px 3px rgba(0,0,0,.08)' } : { color: MUT }}>{l}</button>
+              ))}
+            </div>
+            {mode === 'own' ? (
+              <>
+                <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Βαθιά έρευνα με το δικό σου ερωτηματολόγιο</h1>
+                <p className="mt-2 text-sm" style={{ color: MUT }}>
+                  Κάνε επικόλληση ή ανέβασε το ερωτηματολόγιό σου (Word, PDF). Το διαβάζουμε, αναγνωρίζουμε ενότητες και είδη ερωτήσεων — πολλαπλές, πίνακες, ανοιχτές, αριθμητικές — και το ελέγχεις πριν τρέξει. Έως 50 ερωτήσεις.
+                </p>
+                <textarea value={importText} onChange={(e) => setImportText(e.target.value)} rows={9}
+                  placeholder={'Ε1. Πόσο συχνά…\n- Καθημερινά\n- 2-3 φορές την εβδομάδα\n…'}
+                  className="mt-5 w-full rounded-2xl border p-4 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <label className="cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>
+                    ⤒ Ανέβασε Word / PDF
+                    <input type="file" accept=".docx,.pdf,.txt" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
+                  </label>
+                  {importText && <span className="text-xs" style={{ color: MUT }}>{importText.length.toLocaleString('el-GR')} χαρακτήρες</span>}
+                </div>
+                <button onClick={importGo} disabled={busy === 'import' || importText.trim().length < 80}
+                  className="mt-4 w-full rounded-xl py-3.5 text-base font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
+                  {busy === 'import' ? 'Διαβάζω το ερωτηματολόγιο — ~30 δευτερόλεπτα…' : 'Διάβασε το ερωτηματολόγιο →'}
+                </button>
+                <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Η Βαθιά έρευνα χρεώνει 3 πιστώσεις · Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</p>
+              </>
+            ) : (<>
             <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Σχεδίασε την έρευνά σου</h1>
             <p className="mt-2 text-sm" style={{ color: MUT }}>
               Γράψε με δικά σου λόγια τι θέλεις να μάθεις και ποιος είναι ο στόχος σου. Το ερωτηματολόγιο φτιάχνεται αυτόματα — και το πειράζεις πριν τρέξει.
@@ -506,17 +710,32 @@ export default function Simulator() {
             {me && !me.logged_in && (
               <p className="mt-2 text-center text-sm"><a href="/simulator?example=1" className="font-semibold underline" style={{ color: INK }}>Θες να δεις πρώτα πώς μοιάζει; Δες ένα παράδειγμα →</a></p>
             )}
+            </>)}
           </div>
         )}
 
         {/* ΒΗΜΑ 1: Ερωτηματολόγιο */}
         {step === 1 && (
           <div className="mt-8">
-            <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Το ερωτηματολόγιό σου</h2>
+            <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>{deep && design?.title ? design.title : 'Το ερωτηματολόγιό σου'}</h2>
             {design?.goal && <p className="mt-1 text-sm" style={{ color: MUT }}>Στόχος: {design.goal}</p>}
+            {deep && (
+              <div className="mt-4 rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: LINE, background: '#FFFEF8' }}>
+                <b>Βαθιά έρευνα:</b> {qs.filter((q) => !q.screener).length} ερωτήσεις{qs.filter((q) => !q.screener).length > 50 ? ' (θα τρέξουν οι πρώτες 50)' : ''} · 3 πιστώσεις
+                {qs.some((q) => q.screener) && (
+                  <p className="mt-1 text-[12px]" style={{ color: MUT }}>
+                    Οι ερωτήσεις-φίλτρα ({qs.filter((q) => q.screener).map((q) => q.text.slice(0, 40)).join(' · ')}) έγιναν <b>δείγμα</b> στο επόμενο βήμα{qualifier ? ` · κριτήριο: ${qualifier}` : ''}.
+                  </p>
+                )}
+              </div>
+            )}
             <div className="mt-5 flex flex-col gap-3">
-              {qs.map((q, i) => (
-                <div key={q.id ?? i} className="rounded-2xl border bg-white p-4" style={{ borderColor: LINE }}>
+              {qs.map((q, i) => q.screener ? null : (
+                <div key={q.id ?? i}>
+                {deep && q.section && q.section !== qs.filter((x) => !x.screener)[qs.filter((x) => !x.screener).indexOf(q) - 1]?.section && (
+                  <h3 className="mb-2 mt-3 text-base font-semibold" style={{ fontFamily: SERIF }}>{q.section}</h3>
+                )}
+                <div className="rounded-2xl border bg-white p-4" style={{ borderColor: LINE }}>
                   <div className="flex items-start gap-3">
                     <span className="mt-1 text-xs font-bold" style={{ color: MUT }}>Q{i + 1}</span>
                     <input value={q.text}
@@ -537,17 +756,23 @@ export default function Simulator() {
                   {q.purpose && <p className="mt-1 pl-8 text-[12px]" style={{ color: MUT }}>Γιατί: {q.purpose}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5 pl-8">
                     <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: '#F3F1EC', color: MUT }}>
-                      {q.type === 'likert' ? 'ΚΛΙΜΑΚΑ' : q.type === 'binary' ? 'ΝΑΙ/ΟΧΙ' : 'ΕΠΙΛΟΓΗ'}
+                      {({ likert: 'ΚΛΙΜΑΚΑ', binary: 'ΝΑΙ/ΟΧΙ', single: 'ΕΠΙΛΟΓΗ', multi: q.max_choices ? `ΠΟΛΛΑΠΛΕΣ · έως ${q.max_choices}` : 'ΠΟΛΛΑΠΛΕΣ', grid: `ΠΙΝΑΚΑΣ · ${q.rows?.length ?? 0} γραμμές`, open: 'ΑΝΟΙΧΤΗ', numeric: `ΑΡΙΘΜΟΣ${q.unit ? ' · ' + q.unit : ''}` } as Record<string, string>)[q.type] ?? 'ΕΠΙΛΟΓΗ'}
                     </span>
                     {(q.options ?? []).map((o: string, k: number) => (
                       <span key={k} className="rounded-full border px-2.5 py-0.5 text-[11px]" style={{ borderColor: LINE, color: MUT }}>{o}</span>
                     ))}
                   </div>
+                  {q.type === 'grid' && q.rows?.length > 0 && (
+                    <p className="mt-2 pl-8 text-[11px]" style={{ color: MUT }}>Γραμμές: {q.rows.join(' · ')}</p>
+                  )}
+                  {q.base && <p className="mt-1 pl-8 text-[11px]" style={{ color: MUT }}>Βάση: {q.base}</p>}
+                  {q.stimulus && <p className="mt-1 pl-8 text-[11px] italic" style={{ color: MUT }}>Concept: {q.stimulus.slice(0, 160)}{q.stimulus.length > 160 ? '…' : ''}</p>}
+                </div>
                 </div>
               ))}
             </div>
             <div className="mt-6 flex items-center justify-between">
-              <button onClick={() => setStep(0)} className="text-sm font-semibold underline" style={{ color: MUT }}>← Άλλαξε το ερώτημα</button>
+              <button onClick={() => { setStep(0); if (deep) setMode('own'); }} className="text-sm font-semibold underline" style={{ color: MUT }}>← {deep ? 'Άλλαξε το ερωτηματολόγιο' : 'Άλλαξε το ερώτημα'}</button>
               <button onClick={() => setStep(2)} disabled={qs.length < 3}
                 className="rounded-xl px-8 py-3 text-base font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
                 Συνέχεια: Διάλεξε δείγμα →
@@ -611,9 +836,21 @@ export default function Simulator() {
               <button onClick={() => setStep(1)} className="text-sm font-semibold underline" style={{ color: MUT }}>← Πίσω στις ερωτήσεις</button>
               <button onClick={runGo} disabled={busy === 'run'}
                 className="rounded-xl px-8 py-3.5 text-base font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
-                {busy === 'run' ? 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…' : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')})`}
+                {busy === 'run' ? (deep ? 'Τρέχει η Βαθιά έρευνα…' : 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…') : deep ? `▶ Τρέξε τη Βαθιά έρευνα (${Math.min(50, qs.filter((q) => !q.screener).length)} ερωτήσεις · 3 πιστώσεις)` : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')})`}
               </button>
             </div>
+            {progress && (
+              <div className="mt-5 rounded-2xl border bg-white p-4" style={{ borderColor: LINE }}>
+                <div className="flex justify-between text-xs font-bold" style={{ color: MUT }}>
+                  <span>{progress.done === 0 ? 'Ετοιμάζω το δείγμα και το προφίλ του κοινού…' : 'Απαντούν οι ερωτώμενοι…'}</span>
+                  <span>{progress.done}/{progress.total}</span>
+                </div>
+                <div className="mt-2 h-2.5 rounded-full" style={{ background: '#F0EDE6' }}>
+                  <div className="h-2.5 rounded-full transition-all" style={{ width: `${Math.max(4, (progress.done / Math.max(1, progress.total)) * 100)}%`, background: '#141413' }} />
+                </div>
+                <p className="mt-2 text-[11px]" style={{ color: MUT }}>Μια έρευνα 40+ ερωτήσεων παίρνει συνήθως 1–2 λεπτά.</p>
+              </div>
+            )}
           </div>
         )}
 
@@ -681,7 +918,11 @@ export default function Simulator() {
                 const dist = r.distribution as { label: string; pct: number }[] | null;
                 const chartType = !dist ? null : dist.length === 2 ? 'binary' : r.type === 'single' ? 'single' : 'likert';
                 return (
-                  <div key={i} className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+                  <div key={i}>
+                  {r.section && r.section !== run.results[i - 1]?.section && (
+                    <h3 className="mb-3 mt-4 text-lg font-semibold" style={{ fontFamily: SERIF }}>{r.section}</h3>
+                  )}
+                  <div className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
                     <div className="flex flex-wrap items-start gap-3">
                       <div className="flex-1">
                         <p className="text-sm font-semibold">Q{i + 1}. {r.text}</p>
@@ -698,16 +939,27 @@ export default function Simulator() {
                         );
                       })()}
                     </div>
-                    {r.kpi && (
+                    {r.kpi && r.type !== 'numeric' && (
                       <div className="mt-3 inline-flex items-baseline gap-2 rounded-xl px-3 py-1.5" style={{ background: '#FAF7F2' }}>
                         <span className="text-[11px] font-bold" style={{ color: MUT }}>{r.kpi.label}</span>
-                        <span className="text-xl font-bold" style={{ fontFamily: SERIF }}>{r.kpi.value}%</span>
+                        <span className="text-xl font-bold" style={{ fontFamily: SERIF }}>{r.kpi.value}{r.kpi.unit ? ` ${r.kpi.unit}` : '%'}</span>
                         {r.kpi.note && <span className="text-[11px]" style={{ color: MUT }}>{r.kpi.note}</span>}
                       </div>
                     )}
-                    {chartType === 'binary' && dist && <YesNo dist={dist} />}
-                    {chartType === 'single' && dist && <Donut dist={dist} />}
-                    {chartType === 'likert' && dist && <LikertBars dist={dist} />}
+                    {r.base && <p className="mt-1 text-[11px]" style={{ color: MUT }}>Βάση: {r.base}</p>}
+                    {r.stimulus && r.stimulus !== run.results[i - 1]?.stimulus && (
+                      <div className="mt-3 rounded-xl border-l-4 px-4 py-3 text-[13px]" style={{ borderColor: '#141413', background: '#FAF7F2' }}>
+                        <p className="text-[10px] font-bold tracking-wide" style={{ color: MUT }}>CONCEPT ΠΟΥ ΔΙΑΒΑΣΑΝ</p>
+                        <p className="mt-1 whitespace-pre-line">{r.stimulus}</p>
+                      </div>
+                    )}
+                    {r.type === 'multi' && dist && <><MultiBars dist={dist} /><p className="mt-1 text-[10px]" style={{ color: MUT }}>Πολλαπλές απαντήσεις{r.max_choices ? ` (έως ${r.max_choices})` : ''} — τα ποσοστά δεν αθροίζουν 100.</p></>}
+                    {r.type === 'grid' && r.grid && <GridView rows={r.grid} scale={r.options} />}
+                    {r.type === 'open' && r.themes && <OpenView themes={r.themes} none={r.none_pct} />}
+                    {r.type === 'numeric' && r.numeric && <NumericView num={r.numeric} dist={dist} />}
+                    {!['multi', 'grid', 'open', 'numeric'].includes(r.type) && chartType === 'binary' && dist && <YesNo dist={dist} />}
+                    {!['multi', 'grid', 'open', 'numeric'].includes(r.type) && chartType === 'single' && dist && <Donut dist={dist} />}
+                    {!['multi', 'grid', 'open', 'numeric'].includes(r.type) && chartType === 'likert' && dist && <LikertBars dist={dist} />}
                     {r.kind === 'hypothesis' && <p className="mt-2 text-sm" style={{ color: MUT }}>{r.note}</p>}
                     {r.kind === 'estimate' && r.rationale && (
                       <p className="mt-3 text-[11px]" style={{ color: MUT }}><b>Πού στηρίζεται:</b> {r.rationale}</p>
@@ -739,6 +991,7 @@ export default function Simulator() {
                         )}
                       </div>
                     )}
+                  </div>
                   </div>
                 );
               })}

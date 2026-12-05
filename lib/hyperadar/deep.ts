@@ -1,0 +1,333 @@
+// Hyperadar — Βαθιά έρευνα (Pro): ο πελάτης φέρνει το ΔΙΚΟ του ερωτηματολόγιο (έως 50 ερωτήσεις).
+// 1) importQuestionnaire: κείμενο → δομημένες ερωτήσεις (ενότητες, είδη, φίλτρα → δείγμα)
+// 2) deepStart: κοινά anchors για όλη την έρευνα (μετρημένα, δημοσιευμένα, προφίλ κοινού) → job
+// 3) deepChunk: ένα κομμάτι ερωτήσεων (παράλληλα από τον browser, με μπάρα προόδου)
+// 4) deepFinalize: τεκμηρίωση, heatmap, χοάνη
+// Κανόνας: ο κώδικας κανονικοποιεί/ελέγχει, το AI εκτιμά. Καμία πηγή στον πελάτη.
+
+import { llmJson } from './brain';
+import { webStat } from './web';
+import { ask } from './engine';
+import {
+  runSurvey, realism, metricOf, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
+  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG
+} from './survey';
+import type { SurveyQ, QType, Sample, AgeBand } from './survey';
+
+export const DEEP_MAX_Q = 50;
+export const DEEP_CREDITS = 3;
+const BASIC: QType[] = ['likert', 'single', 'binary'];
+const MINI = process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini';
+
+// ---------- 1) Εισαγωγή ερωτηματολογίου ----------
+
+const OUTLINE_SYSTEM = `Διαβάζεις ερωτηματολόγιο ποσοτικής έρευνας (οποιοδήποτε θέμα). Επέστρεψε ΜΟΝΟ JSON:
+{"title": "σύντομος τίτλος έρευνας",
+ "brief": "2-3 προτάσεις: τι αφορά η έρευνα, για ποιο προϊόν/υπηρεσία/θέμα, ποιο κοινό και τι θέλει να αποφασίσει ο πελάτης",
+ "goal": "μία πρόταση: το βασικό ερευνητικό ερώτημα",
+ "sample": {"sex": [] ή [1] (άνδρες) ή [2] (γυναίκες), "bands": [από "18-24","25-34","35-44","45-54","55-64","65plus" — ΜΟΝΟ αν το κοινό-στόχος περιορίζει ηλικίες, αλλιώς []], "region": "Πανελλαδικά" ή όνομα πόλης/περιοχής, "n": αριθμός δείγματος αν αναφέρεται ή null, "qualifier": "κριτήριο συμμετοχής σε μία φράση (π.χ. «χρησιμοποιούν σαμπουάν και συμμετέχουν στην επιλογή του») ή null"},
+ "items": [ΚΑΘΕ ερώτηση με τη σειρά: {"start": "οι πρώτες 6-8 λέξεις του κειμένου της ερώτησης ΑΚΡΙΒΩΣ όπως γράφονται (χωρίς τον αριθμό της)", "section": "τίτλος ενότητας ή null"}]}
+Μην βάλεις στα items εισαγωγικά κείμενα, οδηγίες προγραμματισμού ή σχόλια — μόνο τις ερωτήσεις.`;
+
+const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματολογίου σε δομημένες ερωτήσεις για πλατφόρμα συνθετικών ερευνών. Για ΚΑΘΕ block δώσε μία ή περισσότερες ερωτήσεις. Επέστρεψε ΜΟΝΟ JSON:
+{"questions": [{"block": αριθμός block, "text": "η ερώτηση όπως απευθύνεται στον ερωτώμενο (χωρίς αριθμό, χωρίς οδηγίες)",
+  "type": "single" | "multi" | "likert" | "binary" | "grid" | "open" | "numeric",
+  "options": [...], "rows": [...], "unit": "€"/"ml"/… ή null, "max_choices": αριθμός ή null,
+  "screener": true/false, "base": "ποιοι απαντούν, αν όχι όλοι (π.χ. «Όσες ανέφεραν τουλάχιστον ένα πρόβλημα»)" ή null,
+  "stimulus": "το κείμενο του concept/περιγραφής που διαβάζει ο ερωτώμενος πριν απαντήσει" ή null,
+  "funnel_stage": "interest" | "intent" | "purchase" | null}]}
+ΚΑΝΟΝΕΣ ΕΙΔΟΥΣ:
+- single: μία απάντηση από λίστα. options = οι επιλογές όπως δίνονται.
+- multi: πολλαπλές απαντήσεις. options = επιλογές. Κατάταξη «έως 3» → multi με max_choices 3.
+- likert: μία κλίμακα 5 σημείων (options = οι 5 ετικέτες από αρνητικό σε θετικό· αν δίνεται 1–5 χωρίς ετικέτες, φτιάξε ετικέτες ταιριαστές στην ερώτηση).
+- binary: Ναι/Όχι.
+- grid: ΠΟΛΛΑ χαρακτηριστικά (rows) στην ΙΔΙΑ κλίμακα (options = οι ετικέτες της κλίμακας, 5 σημεία). Π.χ. ικανοποίηση/σημαντικότητα ανά χαρακτηριστικό, αξιολόγηση concept σε πολλούς δείκτες.
+- Πίνακας όπου ΚΑΘΕ γραμμή έχει ΔΙΚΕΣ της επιλογές (π.χ. «Τύπος τρίχας: Ίσια/Σπαστά/Σγουρά», «Μέγεθος: 200ml/300ml») → ΧΩΡΙΣΕ σε ξεχωριστές single ερωτήσεις, μία ανά γραμμή (text: «<ερώτηση> — <γραμμή>»).
+- open: ανοιχτή ερώτηση/αυθόρμητη αναφορά (options: [], rows: []).
+- numeric: αριθμητικό πεδίο. Αν ζητά δύο αριθμούς (π.χ. ml και €) → ΔΥΟ numeric ερωτήσεις. unit υποχρεωτικό.
+- MaxDiff / Best-Worst → grid με rows = τα χαρακτηριστικά και options = ["Καθόλου","Λίγο","Μέτρια","Πολύ","Πάρα πολύ"] (πόσο αυξάνει το ενδιαφέρον).
+- Van Westendorp (τόσο φθηνό/οικονομικό/ακριβό/τόσο ακριβό) → 4 numeric ερωτήσεις σε € (μία για κάθε σημείο).
+- screener: true για ερωτήσεις φύλου/ηλικίας/περιοχής/κριτηρίου συμμετοχής που χρησιμεύουν ως φίλτρο δείγματος.
+- Επιλογές «Δεν γνωρίζω/Δεν απαντώ» κράτα τες μόνο αν είναι ουσιαστικές. Κείμενα επιλογών σύντομα (έως ~60 χαρακτήρες).
+- ΜΗΝ εφευρίσκεις ερωτήσεις· μόνο ό,τι υπάρχει στα blocks.`;
+
+const deaccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+function normWithMap(text: string): { norm: string; map: number[] } {
+  let norm = ''; const map: number[] = []; let lastSpace = true;
+  for (let i = 0; i < text.length; i++) {
+    const ch = deaccent(text[i]).toLowerCase();
+    const ok = /[a-z0-9α-ως]/.test(ch);
+    if (ok) { norm += ch; map.push(i); lastSpace = false; }
+    else if (!lastSpace) { norm += ' '; map.push(i); lastSpace = true; }
+  }
+  return { norm, map };
+}
+function normStr(s: string) { return normWithMap(s).norm.trim(); }
+
+export async function importQuestionnaire(raw: string) {
+  const text = String(raw ?? '').replace(/\r/g, '').slice(0, 60000);
+  if (text.trim().length < 80) return { error: 'too_short' as const };
+  const outline = await llmJson(OUTLINE_SYSTEM, text, 4000, 40000, 0, MINI);
+  const items: { start: string; section: string | null }[] = Array.isArray(outline?.items) ? outline.items.filter((x: any) => x?.start) : [];
+  if (!items.length) return { error: 'no_questions' as const };
+
+  // Εντοπισμός κάθε ερώτησης στο κείμενο → blocks
+  const { norm, map } = normWithMap(text);
+  const pos: { at: number; section: string | null }[] = [];
+  let from = 0;
+  for (const it of items) {
+    const words = normStr(String(it.start)).split(' ').filter(Boolean);
+    let at = -1;
+    for (const k of [6, 4, 3]) {
+      if (words.length < Math.min(k, 2)) continue;
+      const needle = words.slice(0, k).join(' ');
+      const idx = norm.indexOf(needle, from);
+      if (idx >= 0) { at = idx; break; }
+    }
+    if (at >= 0) { pos.push({ at, section: it.section ?? null }); from = at + 1; }
+  }
+  if (!pos.length) return { error: 'no_questions' as const };
+  const blocks = pos.map((p, i) => {
+    const a = map[p.at] ?? 0;
+    const b = i + 1 < pos.length ? (map[pos[i + 1].at] ?? text.length) : text.length;
+    return { section: p.section, text: text.slice(a, Math.min(b, a + 6000)).trim() };
+  });
+
+  // Ανάλυση των blocks παράλληλα (ομάδες των 5)
+  const groups: number[][] = [];
+  for (let i = 0; i < blocks.length; i += 5) groups.push(Array.from({ length: Math.min(5, blocks.length - i) }, (_, k) => i + k));
+  const parsed = await Promise.all(groups.map((g) =>
+    llmJson(PARSE_SYSTEM, JSON.stringify({ blocks: g.map((i) => ({ block: i, text: blocks[i].text })) }), 4000, 45000, 0, MINI)
+  ));
+  const out: SurveyQ[] = [];
+  const TYPES: QType[] = ['single', 'multi', 'likert', 'binary', 'grid', 'open', 'numeric'];
+  const all = parsed.flatMap((p) => (Array.isArray(p?.questions) ? p.questions : []))
+    .filter((q: any) => q && q.text)
+    .sort((a: any, b: any) => (Number(a.block) || 0) - (Number(b.block) || 0));
+  for (const q of all) {
+    const type: QType = TYPES.includes(q.type) ? q.type : 'single';
+    let options = (Array.isArray(q.options) ? q.options : []).map((o: any) => String(o).slice(0, 80)).filter(Boolean).slice(0, 20);
+    const rows = (Array.isArray(q.rows) ? q.rows : []).map((o: any) => String(o).slice(0, 90)).filter(Boolean).slice(0, 20);
+    if (type === 'binary') options = ['Ναι', 'Όχι'];
+    if ((type === 'likert' || type === 'grid') && options.length < 3) options = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
+    if ((type === 'single' || type === 'multi') && options.length < 2) continue;
+    if (type === 'grid' && rows.length < 2) continue;
+    const blk = blocks[Number(q.block)] ?? null;
+    out.push({
+      id: 'd' + (out.length + 1), text: String(q.text).slice(0, 400), type, purpose: '',
+      options: type === 'open' || type === 'numeric' ? [] : options,
+      rows: type === 'grid' ? rows : undefined,
+      unit: type === 'numeric' ? String(q.unit ?? '').slice(0, 12) || null : null,
+      max_choices: type === 'multi' && Number(q.max_choices) > 0 ? Number(q.max_choices) : null,
+      base: q.base ? String(q.base).slice(0, 160) : null,
+      stimulus: q.stimulus ? String(q.stimulus).slice(0, 1200) : null,
+      screener: Boolean(q.screener),
+      section: blk?.section ?? null,
+      link_var: null, web: false,
+      funnel_stage: ['interest', 'intent', 'purchase'].includes(q.funnel_stage) ? q.funnel_stage : null
+    });
+    if (out.length >= DEEP_MAX_Q + 10) break; // + φίλτρα
+  }
+  const S = outline?.sample ?? {};
+  const okBands = ['18-24', '25-34', '35-44', '45-54', '55-64', '65plus'];
+  const sex = Array.isArray(S.sex) ? S.sex.map(Number).filter((x: number) => x === 1 || x === 2) : [];
+  const runnable = out.filter((q) => !q.screener);
+  return {
+    title: String(outline?.title ?? '').slice(0, 140),
+    brief: String(outline?.brief ?? '').slice(0, 800),
+    goal: String(outline?.goal ?? '').slice(0, 300),
+    sample: {
+      sex: sex.length === 1 ? sex : [],
+      bands: (Array.isArray(S.bands) ? S.bands : []).filter((b: string) => okBands.includes(b)),
+      region: String(S.region ?? 'Πανελλαδικά').slice(0, 80) || 'Πανελλαδικά',
+      n: Number(S.n) > 0 ? Math.min(5000, Math.round(Number(S.n))) : null,
+      qualifier: S.qualifier ? String(S.qualifier).slice(0, 200) : null
+    },
+    questions: out,
+    truncated: runnable.length > DEEP_MAX_Q,
+    found: items.length
+  };
+}
+
+// ---------- 2) Έναρξη: κοινά anchors για όλη την έρευνα ----------
+
+const PROFILE_SYSTEM = `Είσαι αναλυτής αγοράς για την Ελλάδα. Για το κοινό-στόχο και το θέμα της έρευνας, γράψε 8-12 σύντομα ΠΟΣΟΤΙΚΑ χαρακτηριστικά του κοινού (ρεαλιστικές εκτιμήσεις με δεκαδικά), που θα κρατήσουν ΣΥΝΕΠΕΙΑ ανάμεσα σε πολλές ερωτήσεις. Π.χ. «Περίπου 41.3% έχει βαμμένα μαλλιά», «Το 62.8% αγοράζει κυρίως από σούπερ μάρκετ». Λάβε υπόψη τα measured (πραγματικά δεδομένα του δείγματος) και το δημογραφικό προφίλ. ΜΟΝΟ JSON: {"facts": ["...", "..."]}`;
+
+export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null }) {
+  const sample = input.sample;
+  const years: [number, number] = sample.years ?? [2015, 2025];
+  const ageGroups = bandsToGroups(sample.bands);
+  const rr = await resolveRegionFull(sample);
+  const base = { age: ageGroups, sex: sample.sex, urban: rr.urban, years };
+  const n = Math.min(Math.max(sample.n || 1000, 100), 5000);
+  const seed = (Date.now() % 2147483647) >>> 0;
+  const measured: any[] = [];
+  for (const v of ['bills', 'economy', 'dem_sat_gr']) {
+    const r: any = ask({ var: v, ...base, sample: { n, seed } });
+    if (r.status === 'ok') measured.push({ what: r.label, value_pct: r.value });
+  }
+  // Έως 3 δημοσιευμένα στοιχεία για όλη την έρευνα (τα κείμενα μένουν στον server)
+  const webQs = input.questions.filter((q) => !q.screener && (q.type === 'single' || q.type === 'multi' || q.type === 'likert')).slice(0, 3);
+  const [web, prof] = await Promise.all([
+    Promise.all(webQs.map((q) => webStat(q.text, input.brief).catch(() => null))),
+    llmJson(PROFILE_SYSTEM, JSON.stringify({
+      brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
+      sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
+    }), 1200, 20000, 0.2, MINI)
+  ]);
+  const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
+  const facts: string[] = Array.isArray(prof?.facts) ? prof.facts.slice(0, 12).map((x: any) => String(x).slice(0, 200)) : [];
+  if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}`);
+  const groups = ageGroups?.length ? ageGroups : [1, 2, 3, 4];
+  const sampleBlock = {
+    n, margin_of_error: marginOfError(n),
+    ages: (sample.bands ?? []).map((b) => AGE_BAND_LABELS[b as AgeBand]),
+    sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'Άνδρες' : 'Γυναίκες') : 'Όλα τα φύλα',
+    region: sample.region || 'Πανελλαδικά', region_note: rr.note, years,
+    band_note: (sample.bands ?? []).length ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.' : null,
+    qualifier: input.qualifier ?? null
+  };
+  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]) };
+}
+
+// ---------- 3) Ένα κομμάτι ερωτήσεων ----------
+
+const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ για ερωτήσεις έρευνας στην Ελλάδα, δεμένες στα anchors (measured = πραγματικά δεδομένα του δείγματος, published, population_profile = χαρακτηριστικά του κοινού που ΤΗΡΕΙΣ με συνέπεια, sample_profile). Το whole_questionnaire δείχνει όλη την έρευνα — οι απαντήσεις σου πρέπει να δένουν με τις υπόλοιπες.
+ΜΟΝΟ JSON: {"estimates": [για ΚΑΘΕ ερώτηση με τη σειρά:
+ {"id": "...",
+  ΑΝ type=multi: "pct": [ποσοστό ερωτώμενων που επιλέγει ΚΑΘΕ επιλογή, 0-100 ανεξάρτητα — ΔΕΝ αθροίζουν 100· αποκλειστικές επιλογές όπως «Κανένα» μικρές· αν max_choices, ο μέσος αριθμός επιλογών ≤ max_choices],
+  ΑΝ type=grid: "rows": [για ΚΑΘΕ γραμμή με τη σειρά, κατανομή στην κλίμακα (ίδια σειρά με options), άθροισμα 100] — οι γραμμές να ΔΙΑΦΕΡΟΥΝ ρεαλιστικά μεταξύ τους,
+  ΑΝ type=open: "themes": [4-7 θέματα που θα ανέφεραν αυθόρμητα: {"theme": "σύντομη ετικέτα", "pct": % ερωτώμενων που το αναφέρει, "quotes": ["2 σύντομες ΣΥΝΘΕΤΙΚΕΣ απαντήσεις σε πρώτο πρόσωπο, καθημερινά ελληνικά"]}], "none_pct": % που δεν θα ανέφερε τίποτα/«δεν ξέρω» — για αυθόρμητη αναφορά μάρκας, τα θέματα είναι ΠΡΑΓΜΑΤΙΚΕΣ μάρκες της ελληνικής αγοράς,
+  ΑΝ type=numeric: "median", "p25", "p75" (αριθμοί στη μονάδα unit), "buckets": [4-6 διαστήματα {"label": "π.χ. 3–5 €", "pct"} με άθροισμα 100],
+  "confidence": "μέτρια" | "χαμηλή",
+  "rationale": "μία σύντομη πρόταση: σε τι στηρίχθηκε"}]}
+ΚΑΝΟΝΕΣ: ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.`;
+
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[] }, questions: SurveyQ[]) {
+  const basic = questions.filter((q) => BASIC.includes(q.type));
+  const ext = questions.filter((q) => !BASIC.includes(q.type));
+  const salt = (Date.now() % 100000).toString();
+
+  const [basicRun, extJ] = await Promise.all([
+    basic.length
+      ? runSurvey({ brief: job.brief, goal: job.goal, questions: basic, sample: job.sample, published_override: job.published, population_profile: job.facts, context_questions: job.context })
+      : Promise.resolve(null),
+    ext.length
+      ? llmJson(EXT_SYSTEM, JSON.stringify({
+          brief: job.brief, goal: job.goal ?? null,
+          anchors: { published: job.published, population_profile: job.facts, sample_profile: { ages: job.sample.bands?.length ? job.sample.bands : 'όλες', sex: job.sample.sex?.length === 1 ? (job.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: job.sample.region ?? 'Πανελλαδικά' } },
+          whole_questionnaire: job.context,
+          questions: ext.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
+        }), 6000, 50000, 0.35, MINI)
+      : Promise.resolve(null)
+  ]);
+
+  const byId = new Map<string, any>();
+  for (const r of basicRun?.results ?? []) byId.set(r.id, r);
+  const est = new Map<string, any>();
+  for (const e of extJ?.estimates ?? []) if (e?.id) est.set(String(e.id), e);
+  const used = new Set<string>();
+
+  for (const q of ext) {
+    const e = est.get(q.id);
+    const conf = e?.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή';
+    const common = { ...q, kind: 'estimate', confidence: conf, rationale: String(e?.rationale ?? '').slice(0, 220), source_label: `Μοντέλο Hyperadar · ${conf === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}` };
+    const hyp = { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Η ερώτηση αυτή πάει πέρα από όσα καλύπτουν τα δεδομένα μας — τη σημειώνουμε για μέτρηση με πραγματικούς ερωτώμενους, αντί να δώσουμε νούμερο χωρίς βάση.' };
+    if (!e) { byId.set(q.id, hyp); continue; }
+
+    if (q.type === 'multi' && Array.isArray(e.pct)) {
+      const final = q.options.map((_, k) => {
+        const v = Math.min(99.5, Math.max(0.3, Number(e.pct[k]) || 0));
+        if (Math.abs(v - Math.round(v / 5) * 5) >= 0.05) return r1(v);
+        const h = hashStr(q.id + ':' + k + ':' + salt);
+        return r1(Math.max(0.3, v + ((h % 41) - 20) / 10 * Math.min(1, 0.3 + v / 30)));
+      });
+      const dist = q.options.map((label, k) => ({ label, pct: final[k] }));
+      const top = [...dist].sort((a, b) => b.pct - a.pct)[0];
+      const avg = r1(final.reduce((a, b) => a + b, 0) / 100);
+      byId.set(q.id, { ...common, distribution: dist, kpi: { label: 'Συχνότερη απάντηση', value: top.pct, note: top.label }, multi_avg: avg,
+        summary: `πολλαπλές: ${[...dist].sort((a, b) => b.pct - a.pct).slice(0, 6).map((d) => `${d.label} ${d.pct}%`).join(', ')}` });
+    } else if (q.type === 'grid' && Array.isArray(e.rows) && q.rows?.length) {
+      const rows = q.rows.map((row, i) => {
+        const arr = Array.isArray(e.rows[i]) ? e.rows[i].slice(0, q.options.length) : null;
+        if (!arr || arr.length < 2) return null;
+        while (arr.length < q.options.length) arr.push(0);
+        const v = arr.map((x: any) => Math.max(0, Number(x) || 0));
+        const s = v.reduce((a: number, b: number) => a + b, 0);
+        if (!s) return null;
+        const pct = realism(v.map((x: number) => (x / s) * 100), q.id + row + salt, used);
+        const dist = q.options.map((label, k) => ({ label, pct: pct[k] }));
+        const t2b = r1(pct[pct.length - 1] + pct[pct.length - 2]);
+        const mean = Math.round((pct.reduce((a: number, p: number, k: number) => a + p * (k + 1), 0) / 100) * 100) / 100;
+        return { row, dist, t2b, mean };
+      }).filter(Boolean) as { row: string; dist: any[]; t2b: number; mean: number }[];
+      if (rows.length < 2) { byId.set(q.id, hyp); continue; }
+      const best = [...rows].sort((a, b) => b.t2b - a.t2b)[0];
+      byId.set(q.id, { ...common, grid: rows, kpi: { label: 'Υψηλότερο', value: best.t2b, note: best.row },
+        summary: `top-2-box ανά γραμμή: ${[...rows].sort((a, b) => b.t2b - a.t2b).map((r) => `${r.row} ${r.t2b}% (μ.ό. ${r.mean})`).join(', ')}` });
+    } else if (q.type === 'open' && Array.isArray(e.themes)) {
+      const themes = e.themes.slice(0, 7).map((t: any) => ({
+        theme: String(t?.theme ?? '').slice(0, 80),
+        pct: r1(Math.min(95, Math.max(0.5, Number(t?.pct) || 0))),
+        quotes: (Array.isArray(t?.quotes) ? t.quotes : []).slice(0, 2).map((x: any) => String(x).slice(0, 180))
+      })).filter((t: any) => t.theme).sort((a: any, b: any) => b.pct - a.pct);
+      if (!themes.length) { byId.set(q.id, hyp); continue; }
+      const none = r1(Math.min(90, Math.max(0, Number(e.none_pct) || 0)));
+      byId.set(q.id, { ...common, themes, none_pct: none, kpi: { label: 'Κυρίαρχο θέμα', value: themes[0].pct, note: themes[0].theme },
+        summary: `ανοιχτή — θέματα: ${themes.map((t: any) => `${t.theme} ${t.pct}%`).join(', ')}; τίποτα/δεν ξέρω ${none}%` });
+    } else if (q.type === 'numeric' && e.median != null) {
+      let p25 = Number(e.p25), med = Number(e.median), p75 = Number(e.p75);
+      if (![p25, med, p75].every(Number.isFinite)) { byId.set(q.id, hyp); continue; }
+      [p25, med, p75] = [p25, med, p75].sort((a, b) => a - b);
+      const rd = (x: number) => (Math.abs(x) >= 100 ? Math.round(x) : Math.round(x * 100) / 100);
+      let buckets = (Array.isArray(e.buckets) ? e.buckets : []).slice(0, 7).map((b: any) => ({ label: String(b?.label ?? '').slice(0, 40), pct: Math.max(0, Number(b?.pct) || 0) })).filter((b: any) => b.label);
+      const bs = buckets.reduce((a: number, b: any) => a + b.pct, 0);
+      if (bs > 0) { const v = realism(buckets.map((b: any) => (b.pct / bs) * 100), q.id + salt, used); buckets = buckets.map((b: any, k: number) => ({ ...b, pct: v[k] })); }
+      const unit = q.unit || '';
+      byId.set(q.id, { ...common, numeric: { median: rd(med), p25: rd(p25), p75: rd(p75), unit }, distribution: buckets.length >= 2 ? buckets : null,
+        kpi: { label: 'Διάμεση τιμή', value: rd(med), unit, note: `μεσαίο 50%: ${rd(p25)}–${rd(p75)} ${unit}` },
+        summary: `αριθμητική: διάμεσος ${rd(med)} ${unit}, μεσαίο 50% ${rd(p25)}–${rd(p75)} ${unit}` });
+    } else byId.set(q.id, hyp);
+  }
+
+  return {
+    results: questions.map((q) => {
+      const r = byId.get(q.id);
+      if (!r) return { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Δεν στάθηκε δυνατή αξιόπιστη εκτίμηση εδώ.' };
+      // διατήρησε τα πεδία της βαθιάς έρευνας (ενότητα, βάση, concept) και στα βασικά
+      return { ...r, section: q.section ?? null, base: q.base ?? null, stimulus: q.stimulus ?? null, id: q.id };
+    })
+  };
+}
+
+// ---------- 4) Ολοκλήρωση ----------
+
+export function deepFinalize(results: any[], groupLabels: string[], publishedCount: number) {
+  let sum = 0, cnt = 0;
+  for (const r of results) {
+    cnt++;
+    if (r.kind === 'measured') sum += 7;
+    else if (r.kind === 'estimate') sum += r.confidence === 'μέτρια' ? 4 : 2;
+  }
+  const confidence = Math.min(95, Math.round(30 + (cnt ? (sum / cnt) * 10 : 0) + 4 * publishedCount));
+  const STAGES: [string, string][] = [['awareness', 'Γνώση / χρήση'], ['interest', 'Ενδιαφέρον'], ['intent', 'Πρόθεση'], ['purchase', 'Αγορά / σύσταση']];
+  const funnel = STAGES.map(([st, label]) => {
+    const qf = results.find((r) => r.funnel_stage === st && r.distribution && (r.type === 'likert' || r.type === 'binary'));
+    return qf ? { stage: label, pct: metricOf(qf.type, qf.distribution), question: qf.text, kind: qf.kind } : null;
+  }).filter(Boolean);
+  const heat = results.filter((r) => r.by_age && BASIC.includes(r.type)).slice(0, 15).map((r) => {
+    const ref = r.type === 'single' ? dominantIndex(r.distribution) : undefined;
+    return { question: r.text, kind: r.kind, cells: groupLabels.map((gl) => ({ group: gl, pct: r.by_age[gl] ? metricOf(r.type, r.by_age[gl], ref) : null })) };
+  });
+  return {
+    confidence,
+    confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
+    funnel: funnel.length >= 2 ? funnel : null,
+    heatmap: heat.length >= 2 ? { groups: groupLabels, rows: heat } : null,
+    disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
+  };
+}
+

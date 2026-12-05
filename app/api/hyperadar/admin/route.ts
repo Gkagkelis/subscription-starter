@@ -117,7 +117,7 @@ export async function GET(req: NextRequest) {
     const [leads, credits, usage] = await Promise.all([
       get('hyperadar_leads?select=*&order=created_at.desc&limit=1000'),
       get('hyperadar_credits?select=user_id,plan,credits&limit=5000'),
-      get('hyperadar_usage?select=user_id&result_type=eq.run&limit=20000')
+      get('hyperadar_usage?select=user_id&result_type=in.(run,deep_run)&limit=20000')
     ]);
     const cr = new Map((credits as any[]).map((c) => [c.user_id, c]));
     const runs = new Map<string, number>();

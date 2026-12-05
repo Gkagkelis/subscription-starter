@@ -8,6 +8,42 @@ import { getCaller, spendCredit, publicCaller, trialProActive, PLANS, TESTER_VIE
 import { reconcileUser } from '@/lib/hyperadar/polar';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
+import { importQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS } from '@/lib/hyperadar/deep';
+
+// ---- Βαθιά έρευνα: αποθήκευση «job» (κοινά anchors) στο hyperadar_usage ----
+const SB = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL || '', key: process.env.SUPABASE_SERVICE_ROLE_KEY || '' });
+async function saveJob(userId: string, job: any): Promise<string | null> {
+  const { url, key } = SB(); if (!url || !key) return null;
+  const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let id = 'j'; for (let i = 0; i < 15; i++) id += a[Math.floor(Math.random() * a.length)];
+  const r = await fetch(`${url}/rest/v1/hyperadar_usage`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ user_id: userId, var: id, result_type: 'deep_job', question: JSON.stringify(job), model: 'deep' }) });
+  return r.ok ? id : null;
+}
+async function loadJob(id: string, userId: string): Promise<any | null> {
+  const { url, key } = SB(); if (!url || !key) return null;
+  const clean = String(id ?? '').replace(/[^a-z0-9]/g, '').slice(0, 20);
+  const r = await fetch(`${url}/rest/v1/hyperadar_usage?select=question,user_id,created_at&result_type=eq.deep_job&var=eq.${clean}&limit=1`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
+  const rows = r.ok ? await r.json() : [];
+  const row = rows?.[0];
+  if (!row || row.user_id !== userId) return null;
+  if (Date.now() - new Date(row.created_at).getTime() > 3 * 3600 * 1000) return null;
+  try { return JSON.parse(row.question); } catch { return null; }
+}
+const DEEP_TYPES = ['likert', 'single', 'binary', 'multi', 'grid', 'open', 'numeric'];
+function cleanQ(x: any, i: number): SurveyQ | null {
+  if (!x || !x.text || !DEEP_TYPES.includes(x.type)) return null;
+  const arr = (v: any, n: number, len: number) => (Array.isArray(v) ? v.slice(0, n).map((o: any) => String(o).slice(0, len)).filter(Boolean) : []);
+  return {
+    id: String(x.id ?? 'd' + (i + 1)).replace(/[^a-z0-9_-]/gi, '').slice(0, 12) || 'd' + (i + 1),
+    text: String(x.text).slice(0, 400), type: x.type, purpose: String(x.purpose ?? '').slice(0, 200),
+    options: arr(x.options, 20, 80), rows: arr(x.rows, 20, 90), unit: x.unit ? String(x.unit).slice(0, 12) : null,
+    max_choices: Number(x.max_choices) > 0 ? Number(x.max_choices) : null, base: x.base ? String(x.base).slice(0, 160) : null,
+    stimulus: x.stimulus ? String(x.stimulus).slice(0, 1200) : null, screener: Boolean(x.screener), section: x.section ? String(x.section).slice(0, 80) : null,
+    link_var: null, web: false, funnel_stage: ['awareness', 'interest', 'intent', 'purchase'].includes(x.funnel_stage) ? x.funnel_stage : null
+  } as SurveyQ;
+}
+const deepAllowed = (c: any) => ['pro', 'custom', 'admin'].includes(c.plan);
+const DEEP_PAYWALL = 'Η Βαθιά έρευνα (δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις, πολλαπλές/ανοιχτές/πίνακες/αριθμητικές) περιλαμβάνεται στο Pro.';
 
 // Email στον διαχειριστή για κάθε νέα εγγραφή
 async function notifyNewLead(r: any) {
@@ -96,6 +132,52 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       });
       if (rr.ok && isNew) notifyNewLead(row).catch(() => {});
       return NextResponse.json({ ok: true, stored: rr.ok });
+    }
+
+    // ===== Βαθιά έρευνα (Pro) =====
+    if (action === 'import') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
+      const r: any = await importQuestionnaire(String(body.text ?? ''));
+      if (r.error === 'too_short') return NextResponse.json({ error: 'too_short', message: 'Το κείμενο είναι πολύ μικρό — κάνε επικόλληση ολόκληρο το ερωτηματολόγιο.' }, { status: 400 });
+      if (r.error) return NextResponse.json(dbg({ error: 'no_questions', message: 'Δεν βρήκα ερωτήσεις στο κείμενο — δοκίμασε ξανά ή κάνε επικόλληση μόνο το ερωτηματολόγιο.' }), { status: 422 });
+      return NextResponse.json(dbg({ ok: true, ...r, max_q: DEEP_MAX_Q, credits_needed: DEEP_CREDITS, me }));
+    }
+
+    if (action === 'deep_start') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
+      const qs = (Array.isArray(body.questions) ? body.questions : []).map(cleanQ).filter(Boolean).filter((q: any) => !q.screener).slice(0, DEEP_MAX_Q) as SurveyQ[];
+      if (qs.length < 3) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
+      const sample = { ...(body.sample ?? { n: 1000 }) };
+      sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n);
+      if (caller.plan !== 'admin' && !caller.tester && caller.credits < DEEP_CREDITS) return PAYWALL(`Η Βαθιά έρευνα χρειάζεται ${DEEP_CREDITS} πιστώσεις — σου έχουν μείνει ${caller.credits}.`);
+      const left = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, DEEP_CREDITS);
+      if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για Βαθιά έρευνα.');
+      const brief = String(body.brief ?? '').slice(0, 800);
+      const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: body.qualifier ? String(body.qualifier).slice(0, 200) : null });
+      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups };
+      const id = await saveJob(caller.user_id!, job);
+      if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
+      return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
+    }
+
+    if (action === 'deep_chunk') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      const job = await loadJob(body.job, caller.user_id!);
+      if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
+      const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 8).map(cleanQ).filter(Boolean) as SurveyQ[];
+      if (!qs.length || qs.some((q) => !job.context.includes(q.text))) return NextResponse.json({ error: 'bad_chunk' }, { status: 400 });
+      const out = await deepChunk(job, qs);
+      return NextResponse.json(dbg({ ok: true, results: out.results }));
+    }
+
+    if (action === 'deep_finalize') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      const job = await loadJob(body.job, caller.user_id!);
+      if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
+      const results = Array.isArray(body.results) ? body.results.slice(0, DEEP_MAX_Q) : [];
+      return NextResponse.json({ ok: true, ...deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length) });
     }
 
     if (action === 'design') {

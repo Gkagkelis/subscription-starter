@@ -39,7 +39,7 @@ function emailHtml(rep: any, from: string, note: string, link: string) {
   const s = run.sample ?? {};
   const rows = (run.results ?? []).filter((r: any) => r.kpi).slice(0, 8).map((r: any) =>
     `<tr><td style="padding:8px 0;border-top:1px solid #EEE9DF;font-size:13px;color:#1F1E1B">${esc(r.text)}</td>
-     <td style="padding:8px 0 8px 14px;border-top:1px solid #EEE9DF;font-size:15px;font-weight:bold;white-space:nowrap;color:#1F1E1B">${esc(r.kpi.value)}%<div style="font-size:10px;font-weight:normal;color:#6B675F">${esc(r.kpi.label)}</div></td></tr>`).join('');
+     <td style="padding:8px 0 8px 14px;border-top:1px solid #EEE9DF;font-size:15px;font-weight:bold;white-space:nowrap;color:#1F1E1B">${esc(r.kpi.value)}${r.kpi.unit ? ' ' + esc(r.kpi.unit) : '%'}<div style="font-size:10px;font-weight:normal;color:#6B675F">${esc(r.kpi.label)}</div></td></tr>`).join('');
   const adv = rep.advise;
   const recs = adv?.recommendations?.length
     ? `<p style="margin:22px 0 6px;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΤΙ ΝΑ ΚΑΝΕΙΣ</p><ol style="margin:0;padding-left:18px;font-size:13px;color:#1F1E1B">${adv.recommendations.slice(0, 5).map((f: string) => `<li style="margin:4px 0">${esc(String(f).replace(/^\s*\d+[.)]\s*/, ''))}</li>`).join('')}</ol>` : '';

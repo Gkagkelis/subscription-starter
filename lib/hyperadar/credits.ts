@@ -148,7 +148,7 @@ export async function getCaller(): Promise<Caller> {
 }
 
 // Ξόδεμα 1 πίστωσης — ατομικά (μόνο αν credits >= 1). Επιστρέφει το νέο υπόλοιπο ή null.
-export async function spendCredit(caller: Caller, meta: { brief: string; n: number }): Promise<number | null> {
+export async function spendCredit(caller: Caller, meta: { brief: string; n: number }, amount = 1): Promise<number | null> {
   if (caller.plan === 'admin') return caller.credits;
   if (caller.tester) {
     fetch(`${SR_URL()}/rest/v1/hyperadar_usage`, {
@@ -160,9 +160,9 @@ export async function spendCredit(caller: Caller, meta: { brief: string; n: numb
   if (!caller.user_id || caller.credits_unavailable) return caller.credits; // χωρίς πίνακες: επιτρέπουμε
   try {
     const r = await fetch(
-      `${SR_URL()}/rest/v1/hyperadar_credits?user_id=eq.${encodeURIComponent(caller.user_id)}&credits=gte.1`,
+      `${SR_URL()}/rest/v1/hyperadar_credits?user_id=eq.${encodeURIComponent(caller.user_id)}&credits=gte.${amount}`,
       { method: 'PATCH', headers: srHeaders({ Prefer: 'return=representation' }),
-        body: JSON.stringify({ credits: caller.credits - 1, updated_at: new Date().toISOString() }) }
+        body: JSON.stringify({ credits: caller.credits - amount, updated_at: new Date().toISOString() }) }
     );
     if (!r.ok) return null;
     const rows = await r.json();
@@ -170,7 +170,7 @@ export async function spendCredit(caller: Caller, meta: { brief: string; n: numb
     // Καταγραφή χρήσης (δεν μπλοκάρει)
     fetch(`${SR_URL()}/rest/v1/hyperadar_usage`, {
       method: 'POST', headers: srHeaders({ Prefer: 'return=minimal' }),
-      body: JSON.stringify({ user_id: caller.user_id, question: meta.brief.slice(0, 300), var: 'survey', match: String(meta.n), result_type: 'run', model: 'gpt-4.1+mini' })
+      body: JSON.stringify({ user_id: caller.user_id, question: meta.brief.slice(0, 300), var: 'survey', match: String(meta.n), result_type: amount > 1 ? 'deep_run' : 'run', model: 'gpt-4.1+mini' })
     }).catch(() => {});
     return Number(rows[0].credits);
   } catch { return null; }

@@ -78,7 +78,7 @@ export function resolveRegion(region?: string): { urban?: number[]; note: string
   return REGION_PRESETS[region.trim()] ?? { note: 'ελεύθερη περιοχή — λύνεται στο σχεδιασμό' };
 }
 
-async function resolveRegionFull(sample: Sample): Promise<{ urban?: number[]; note: string }> {
+export async function resolveRegionFull(sample: Sample): Promise<{ urban?: number[]; note: string }> {
   let rr = sample.urban?.length ? { urban: sample.urban, note: sample.region_note ?? '' } : resolveRegion(sample.region);
   if (rr.note.startsWith('ελεύθερη')) {
     const j = await llmJson(
@@ -95,7 +95,7 @@ async function resolveRegionFull(sample: Sample): Promise<{ urban?: number[]; no
 
 // ---------- 1) Σχεδιασμός ερωτηματολογίου ----------
 
-export type QType = 'likert' | 'single' | 'binary';
+export type QType = 'likert' | 'single' | 'binary' | 'multi' | 'grid' | 'open' | 'numeric';
 export type SurveyQ = {
   id: string;
   text: string;
@@ -105,8 +105,16 @@ export type SurveyQ = {
   link_var: string | null;  // μετρήσιμη μεταβλητή μας, ΜΟΝΟ αν η ερώτηση είναι κυριολεκτικά αυτή
   web: boolean;             // πιθανό δημοσιευμένο στοιχείο ως anchor
   funnel_stage: 'awareness' | 'interest' | 'intent' | 'purchase' | null; // στάδιο χοάνης
+  // Βαθιά έρευνα (δικό σου ερωτηματολόγιο)
+  section?: string | null;    // ενότητα (Α, Β, …)
+  rows?: string[];            // grid: γραμμές (χαρακτηριστικά) — options = κοινή κλίμακα
+  unit?: string | null;       // numeric: μονάδα (€, ml, …)
+  max_choices?: number | null;// multi: έως πόσες επιλογές
+  base?: string | null;       // ποιοι απαντούν (π.χ. «όσες ανέφεραν πρόβλημα»)
+  stimulus?: string | null;   // κείμενο concept που διαβάζει ο ερωτώμενος πριν απαντήσει
+  screener?: boolean;         // ερώτηση-φίλτρο → γίνεται δείγμα, δεν «τρέχει»
 };
-const STRONG = process.env.HYPERADAR_STRONG_MODEL || 'gpt-4.1';
+export const STRONG = process.env.HYPERADAR_STRONG_MODEL || 'gpt-4.1';
 
 const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγοράς στο Hyperadar (συνθετικές έρευνες για την ελληνική αγορά). Σχεδιάζεις ερωτηματολόγιο επιπέδου ινστιτούτου, ΟΧΙ γενικόλογες ερωτήσεις.
 
@@ -238,7 +246,7 @@ export async function designSurvey(brief: string, region?: string) {
 
 // ---------- 2) Τρέξιμο έρευνας ----------
 
-const AGE_GROUP_LABELS: Record<number, string> = { 1: '<25', 2: '25–39', 3: '40–54', 4: '55+' };
+export const AGE_GROUP_LABELS: Record<number, string> = { 1: '<25', 2: '25–39', 3: '40–54', 4: '55+' };
 
 function crosstab(v: string, base: any, sample: { n: number; seed: number }) {
   const byAge: any[] = [];
@@ -257,7 +265,7 @@ function crosstab(v: string, base: any, sample: { n: number; seed: number }) {
 }
 
 // Δείκτης-κλειδί ανά ερώτηση (γλώσσα αναλυτή)
-function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
+export function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
   if (!dist?.length) return null;
   if (type === 'likert' && dist.length >= 4) {
     const top2 = Math.round((dist[dist.length - 1].pct + dist[dist.length - 2].pct) * 10) / 10;
@@ -271,14 +279,14 @@ function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
 
 // Συγκρίσιμος δείκτης μιας κατανομής: T2B για κλίμακες, Ναι για δυαδικές,
 // μερίδιο της (συνολικά) κυρίαρχης επιλογής για κατηγορικές
-function metricOf(type: QType, dist: { label: string; pct: number }[], refIndex?: number): number {
+export function metricOf(type: QType, dist: { label: string; pct: number }[], refIndex?: number): number {
   if (!dist?.length) return 0;
   if (type === 'likert' && dist.length >= 4) return Math.round((dist[dist.length - 1].pct + dist[dist.length - 2].pct) * 10) / 10;
   if (type === 'binary') return dist[0].pct;
   const i = refIndex ?? dist.reduce((bi, d, k, arr) => (d.pct > arr[bi].pct ? k : bi), 0);
   return dist[i]?.pct ?? 0;
 }
-function dominantIndex(dist: { label: string; pct: number }[]): number {
+export function dominantIndex(dist: { label: string; pct: number }[]): number {
   return dist.reduce((bi, d, k, arr) => (d.pct > arr[bi].pct ? k : bi), 0);
 }
 
@@ -287,6 +295,9 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 - market: στοιχεία αγοράς (τιμές, πλήθος προϊόντων)
 - published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται
 - sample_profile: ηλικίες, φύλο, περιοχή — πρέπει να επηρεάζουν λογικά (νέοι σε μεγάλες πόλεις ≠ 55+ σε χωριά)
+- population_profile (αν δίνεται): βασικά χαρακτηριστικά του κοινού-στόχου — ΤΗΡΗΣΕ τα με συνέπεια σε ΚΑΘΕ ερώτηση
+- whole_questionnaire (αν δίνεται): όλο το ερωτηματολόγιο — οι απαντήσεις σου πρέπει να «δένουν» με τις υπόλοιπες ερωτήσεις
+- σε κάθε ερώτηση: base = ποιοι απαντούν (αν όχι όλοι), concept = περιγραφή προϊόντος που διάβασαν πριν απαντήσουν
 
 Απάντησε ΜΟΝΟ με έγκυρο JSON:
 {"estimates": [για ΚΑΘΕ ερώτηση με τη σειρά που δόθηκε:
@@ -307,6 +318,10 @@ export async function runSurvey(input: {
   category_label?: string | null;
   competitors?: string[];
   attributes?: string[];
+  // Βαθιά έρευνα: τα κομμάτια μοιράζονται τα ίδια anchors (χωρίς νέο ψάξιμο ανά κομμάτι)
+  published_override?: string[];
+  population_profile?: string[];
+  context_questions?: string[];
 }) {
   const seed = (Date.now() % 2147483647) >>> 0;
   const years: [number, number] = input.sample.years ?? [2015, 2025];
@@ -368,9 +383,10 @@ export async function runSurvey(input: {
     estIdx.push(i);
   });
 
-  const webRes = await Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief)));
+  const webRes = input.published_override ? [] : await Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief)));
   const published: string[] = [];
   const publishedInternal: any[] = [];
+  if (input.published_override) published.push(...input.published_override);
   webRes.forEach((w) => {
     if (w && w.found && w.source_url) {
       published.push(w.stat_text);
@@ -390,6 +406,7 @@ export async function runSurvey(input: {
       ],
       market: input.category ? stats(input.category) : null,
       published,
+      population_profile: input.population_profile ?? null,
       sample_profile: {
         n, ages: input.sample.bands?.length ? input.sample.bands.map((b) => AGE_BAND_LABELS[b]) : 'όλες',
         sex: input.sample.sex?.length === 1 ? (input.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα',
@@ -401,10 +418,11 @@ export async function runSurvey(input: {
       ESTIMATE_SYSTEM,
       JSON.stringify({
         brief: input.brief, goal: input.goal ?? null, anchors,
+        whole_questionnaire: input.context_questions ?? null,
         age_groups: wantAge ? groupLabels : null,
         competitors: input.competitors?.length ? input.competitors : null,
         attributes: input.attributes?.length ? input.attributes : null,
-        questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options }))
+        questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options, base: input.questions[i].base ?? undefined, concept: input.questions[i].stimulus ?? undefined }))
       }),
       wantAge ? 5000 : 3000, 40000, 0.35, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'
     );
@@ -538,8 +556,9 @@ export async function adviseSurvey(brief: string, runResult: any) {
     brief,
     sample: runResult.sample,
     results: (runResult.results ?? []).map((r: any) => ({
-      q: r.text, type: r.type, kind: r.kind, kpi: r.kpi ?? null,
-      distribution: r.distribution ?? null, crosstab: r.crosstab ?? null, confidence: r.confidence ?? null
+      q: r.text, type: r.type, kind: r.kind, kpi: r.kpi ?? null, section: r.section ?? undefined,
+      distribution: ['likert', 'single', 'binary'].includes(r.type) ? r.distribution ?? null : null,
+      summary: r.summary ?? undefined, crosstab: r.crosstab ?? null, confidence: r.confidence ?? null
     }))
   };
   const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null }), 2800, 40000, 0, STRONG);
