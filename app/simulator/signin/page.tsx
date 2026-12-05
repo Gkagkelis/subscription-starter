@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { createClient } from '@/utils/supabase/client';
 
 // Hyperadar — δική του είσοδος/εγγραφή (email + κωδικός). Χωρίς κωδικούς πρόσκλησης.
 const NEON = '#D9F21C';
@@ -29,27 +28,23 @@ export default function HyperadarSignin() {
 
   const go = async () => {
     setBusy(true); setMsg(null);
-    const supabase = createClient();
     try {
-      if (mode === 'in') {
-        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pass });
-        if (error) { setMsg({ ok: false, text: friendly(error.message) }); }
-        else { window.location.href = next; return; }
-      } else {
+      if (mode === 'up') {
         // Στοιχεία εγγραφής → δικός μας πίνακας (με συγκατάθεση για ενημερώσεις)
         try {
           await fetch('/api/hyperadar/survey', { method: 'POST', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ action: 'lead', email: email.trim(), name, company, role, region, source, purpose, consent }) });
         } catch { /* δεν μπλοκάρει την εγγραφή */ }
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(), password: pass,
-          options: { emailRedirectTo: `${window.location.origin}/simulator/signin?next=${encodeURIComponent(next)}` }
-        });
-        if (error) setMsg({ ok: false, text: friendly(error.message) });
-        else if (data.session) { window.location.href = next; return; }
-        else setMsg({ ok: true, text: 'Σου στείλαμε email επιβεβαίωσης. Πάτα τον σύνδεσμο μέσα στο email και μετά συνδέσου εδώ με τον κωδικό σου.' });
       }
-    } catch (e: any) {
+      const r = await fetch('/api/hyperadar/auth', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: mode === 'in' ? 'signin' : 'signup', email: email.trim(), password: pass, next })
+      });
+      const d = await r.json();
+      if (!d.ok) { setMsg({ ok: false, text: d.message ?? 'Δεν έγινε — δοκίμασε ξανά.' }); }
+      else if (d.session) { window.location.href = d.next || next; return; }
+      else setMsg({ ok: true, text: d.message ?? 'Έλεγξε το email σου.' });
+    } catch {
       setMsg({ ok: false, text: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' });
     }
     setBusy(false);
@@ -138,13 +133,4 @@ export default function HyperadarSignin() {
       </div>
     </main>
   );
-}
-
-function friendly(m: string) {
-  const s = m.toLowerCase();
-  if (s.includes('invalid login')) return 'Λάθος email ή κωδικός.';
-  if (s.includes('already registered') || s.includes('already exists')) return 'Υπάρχει ήδη λογαριασμός με αυτό το email — πάτα «Σύνδεση».';
-  if (s.includes('email not confirmed')) return 'Δεν έχει επιβεβαιωθεί το email — πάτα τον σύνδεσμο που σου στείλαμε.';
-  if (s.includes('password')) return 'Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες.';
-  return 'Δεν έγινε: ' + m;
 }
