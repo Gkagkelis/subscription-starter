@@ -1,7 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/utils/stripe/config';
 import { upsertProductRecord, upsertPriceRecord } from '@/utils/supabase/admin';
-import { getCaller } from '@/lib/hyperadar/credits';
+import { getCaller, type Plan } from '@/lib/hyperadar/credits';
+import { createClient as createAdmin } from '@supabase/supabase-js';
+import { polarConfigured, polarMode, ensurePackages, activatePrepaid } from '@/lib/hyperadar/polar';
+
+async function findUserIdByEmail(email: string): Promise<string | null> {
+  const ad = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
+  for (let page = 1; page <= 20; page++) {
+    const { data, error } = await ad.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) return null;
+    const u = data.users.find((x) => (x.email ?? '').toLowerCase() === email);
+    if (u) return u.id;
+    if (data.users.length < 1000) break;
+  }
+  return null;
+}
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -88,8 +102,32 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       supabase_ref: supaRef, postgres_ref: pgRef, same_database: Boolean(supaRef && pgRef && supaRef === pgRef),
       has_pg_url: Boolean(pgUrl), tables_exist: await tablesExist(),
-      stripe_mode: (process.env.STRIPE_SECRET_KEY_LIVE ?? process.env.STRIPE_SECRET_KEY ?? '').startsWith('sk_live') ? 'live' : 'test'
+      stripe_mode: (process.env.STRIPE_SECRET_KEY_LIVE ?? process.env.STRIPE_SECRET_KEY ?? '').startsWith('sk_live') ? 'live' : 'test',
+      polar: polarConfigured() ? polarMode() : 'not_configured',
+      polar_webhook: Boolean(process.env.POLAR_WEBHOOK_SECRET)
     });
+  }
+
+  if (action === 'polar') {
+    if (!polarConfigured()) return NextResponse.json({ error: 'polar_not_configured' }, { status: 400 });
+    try { return NextResponse.json({ ok: true, mode: polarMode(), products: await ensurePackages() }); }
+    catch (e: any) { return NextResponse.json({ error: 'polar_failed', message: String(e?.message ?? e).slice(0, 300) }, { status: 502 }); }
+  }
+
+  // Χειροκίνητη ενεργοποίηση (π.χ. πληρωμή με έμβασμα / Custom)
+  if (action === 'activate') {
+    const email = String(req.nextUrl.searchParams.get('email') ?? '').trim().toLowerCase();
+    const plan = String(req.nextUrl.searchParams.get('plan') ?? '') as Plan;
+    const months = Number(req.nextUrl.searchParams.get('months') ?? 0);
+    if (!email.includes('@') || !['starter', 'pro', 'custom'].includes(plan) || !(months >= 1 && months <= 24)) {
+      return NextResponse.json({ error: 'bad_input' }, { status: 400 });
+    }
+    const userId = await findUserIdByEmail(email);
+    if (!userId) return NextResponse.json({ error: 'user_not_found', message: 'Ο πελάτης πρέπει πρώτα να κάνει εγγραφή με αυτό το email.' }, { status: 404 });
+    try {
+      const r = await activatePrepaid({ userId, plan, months, orderRef: `manual:${Date.now()}` });
+      return NextResponse.json({ ok: true, email, plan: r.prepaid?.plan, until: r.prepaid?.until });
+    } catch (e: any) { return NextResponse.json({ error: 'activate_failed', message: String(e?.message ?? e) }, { status: 500 }); }
   }
 
   if (action === 'migrate') {

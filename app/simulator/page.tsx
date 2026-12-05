@@ -273,7 +273,7 @@ export default function Simulator() {
           {me && (
             me.logged_in ? (
               <span className="rounded-full border px-3 py-1 text-xs font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
-                {me.plan_label}{me.credits != null ? ` · ${me.credits} πιστώσεις` : ''}
+                {me.plan_label}{me.plan_until ? ` έως ${new Date(me.plan_until).toLocaleDateString('el-GR', { day: 'numeric', month: 'short' })}` : ''}{me.credits != null ? ` · ${me.credits} πιστώσεις` : ''}
               </span>
             ) : (
               <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-3 py-1 text-xs font-bold" style={{ background: '#141413', color: NEON }}>

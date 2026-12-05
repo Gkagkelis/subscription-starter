@@ -40,7 +40,15 @@ export type Caller = {
   credits: number;          // υπόλοιπο (admin: 999999)
   features: Features;
   credits_unavailable?: boolean; // οι πίνακες δεν υπάρχουν — επιτρέπουμε, αλλά το λέμε
+  plan_until?: string | null;     // προπληρωμένο πακέτο (Polar/τιμολόγιο): ισχύει έως
 };
+
+// Προπληρωμένο πακέτο (εφάπαξ, χωρίς αυτόματη ανανέωση) — αποθηκεύεται στο app_metadata του χρήστη
+function prepaidOf(user: any): { plan: Plan; until: string } | null {
+  const p = user?.app_metadata?.hyperadar_prepaid;
+  if (!p || !p.until || !(p.plan in PLANS)) return null;
+  return new Date(p.until).getTime() > Date.now() ? { plan: p.plan as Plan, until: String(p.until) } : null;
+}
 
 const SR_URL = () => process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SR_KEY = () => process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -94,9 +102,10 @@ export async function getCaller(): Promise<Caller> {
     const rows = await r.json();
     let row = Array.isArray(rows) ? rows[0] : null;
 
-    // Πακέτο: η συνδρομή Stripe υπερισχύει του αποθηκευμένου plan
+    // Πακέτο: συνδρομή Stripe → προπληρωμένο πακέτο → custom (χειροκίνητο) → δωρεάν
     const subPlan = await planFromSubscription(user.id);
-    let plan: Plan = (subPlan ?? (row?.plan as Plan) ?? 'free');
+    const pre = prepaidOf(user);
+    let plan: Plan = (subPlan ?? pre?.plan ?? (row?.plan === 'custom' ? 'custom' : 'free'));
     if (!(plan in PLANS)) plan = 'free';
 
     if (!row) {
@@ -121,7 +130,7 @@ export async function getCaller(): Promise<Caller> {
         body: JSON.stringify({ plan, updated_at: new Date().toISOString() })
       });
     }
-    return { user_id: user.id, email: user.email, plan, credits: Number(row.credits) || 0, features: PLANS[plan] };
+    return { user_id: user.id, email: user.email, plan, credits: Number(row.credits) || 0, features: PLANS[plan], plan_until: !subPlan && pre ? pre.until : null };
   } catch {
     return { user_id: user.id, email: user.email, plan: 'free', credits: PLANS.free.credits_month, features: PLANS.free, credits_unavailable: true };
   }
@@ -156,6 +165,7 @@ export function publicCaller(c: Caller) {
     plan_label: PLANS[c.plan].label,
     credits: c.plan === 'admin' ? null : c.credits,
     features: c.features,
-    credits_unavailable: Boolean(c.credits_unavailable)
+    credits_unavailable: Boolean(c.credits_unavailable),
+    plan_until: c.plan_until ?? null
   };
 }
