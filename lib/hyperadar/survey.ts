@@ -616,6 +616,17 @@ const PERSONAS_SYSTEM = `Δημιουργείς ταυτότητες ΣΥΝΘΕ�
 
 type Cand = { seed: number; p: any; city: string; origin: { el: string; en: string } | null; stance: Stance; range: [number, number] };
 
+// Ακριβή όρια ηλικίας από τις ζώνες του δείγματος (π.χ. 25–34 + 35–44 → 25–44)
+const BAND_LIMITS: Record<string, [number, number]> = { 'u18': [18, 18], '18-24': [18, 24], '25-34': [25, 34], '35-44': [35, 44], '45-54': [45, 54], '55-64': [55, 64], '65plus': [65, 80] };
+function clampRange(r: [number, number], bands?: AgeBand[]): [number, number] {
+  if (!bands || !bands.length) return r;
+  const lims = bands.map((b) => BAND_LIMITS[b]).filter(Boolean);
+  if (!lims.length) return r;
+  const lo = Math.max(r[0], Math.min(...lims.map((l) => l[0])));
+  const hi = Math.min(r[1], Math.max(...lims.map((l) => l[1])));
+  return lo <= hi ? [lo, hi] : r;
+}
+
 function drawCandidate(opts: { sample: Sample; urban?: number[]; seed: number; sex?: number[]; ageGroups?: number[]; city?: string; stance: Stance; exactAge?: number }): Cand | null {
   const p = drawRespondent({ age: opts.ageGroups, sex: opts.sex, urban: opts.urban, years: opts.sample.years ?? [2015, 2025], seed: opts.seed });
   if (!p) return null;
@@ -624,7 +635,7 @@ function drawCandidate(opts: { sample: Sample; urban?: number[]; seed: number; s
   const isFree = Boolean(region) && !REGION_PRESETS[region];
   const pool = CITY_BY_URBAN[p.urban as number] ?? CITY_BY_URBAN[2];
   const city = opts.city || (isCity || isFree ? region : pool[opts.seed % pool.length]);
-  const range: [number, number] = opts.exactAge ? [opts.exactAge, opts.exactAge] : (AGE_RANGE[p.age_group as number] ?? [25, 60]);
+  const range: [number, number] = opts.exactAge ? [opts.exactAge, opts.exactAge] : clampRange(AGE_RANGE[p.age_group as number] ?? [25, 60], opts.sample.bands);
   return { seed: opts.seed, p, city, origin: pickOrigin(opts.seed), stance: opts.stance, range };
 }
 
