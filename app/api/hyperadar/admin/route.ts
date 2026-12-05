@@ -108,6 +108,23 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  // Λίστα εγγραφών (leads) με πακέτο, πιστώσεις και πλήθος ερευνών
+  if (action === 'leads') {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const h = { apikey: key || '', Authorization: `Bearer ${key}` };
+    const get = async (q: string) => { const r = await fetch(`${url}/rest/v1/${q}`, { headers: h, cache: 'no-store' }); return r.ok ? r.json() : []; };
+    const [leads, credits, usage] = await Promise.all([
+      get('hyperadar_leads?select=*&order=created_at.desc&limit=1000'),
+      get('hyperadar_credits?select=user_id,plan,credits&limit=5000'),
+      get('hyperadar_usage?select=user_id&result_type=eq.run&limit=20000')
+    ]);
+    const cr = new Map((credits as any[]).map((c) => [c.user_id, c]));
+    const runs = new Map<string, number>();
+    for (const u of usage as any[]) if (u.user_id) runs.set(u.user_id, (runs.get(u.user_id) ?? 0) + 1);
+    const rows = (leads as any[]).map((l) => ({ ...l, plan: cr.get(l.user_id)?.plan ?? '—', credits: cr.get(l.user_id)?.credits ?? null, runs: runs.get(l.user_id) ?? 0 }));
+    return NextResponse.json({ ok: true, rows });
+  }
+
   if (action === 'polar') {
     if (!polarConfigured()) return NextResponse.json({ error: 'polar_not_configured' }, { status: 400 });
     try { return NextResponse.json({ ok: true, mode: polarMode(), products: await ensurePackages() }); }

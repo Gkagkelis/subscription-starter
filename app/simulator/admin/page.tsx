@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 
 // Hyperadar — σελίδα διαχειριστή (μόνο για admin emails): στήσιμο πινάκων πιστώσεων + προϊόντων Stripe
 const NEON = '#D9F21C';
@@ -13,6 +14,20 @@ export default function HyperadarAdmin() {
   const [log, setLog] = useState<string[]>([]);
   const [busy, setBusy] = useState('');
   const [act, setAct] = useState({ email: '', plan: 'pro', months: '3' });
+  const [leads, setLeads] = useState<any[] | null>(null);
+  const loadLeads = async () => {
+    try { const r = await fetch('/api/hyperadar/admin?action=leads', { cache: 'no-store' }); const d = await r.json(); if (d.ok) setLeads(d.rows); } catch { /* */ }
+  };
+  const csv = () => {
+    if (!leads) return;
+    const cols = ['created_at', 'name', 'email', 'company', 'role', 'region', 'purpose', 'source', 'consent_marketing', 'plan', 'credits', 'runs'];
+    const val = (r: any, c: string) => c === 'role' ? lbl(ROLE, r.role) : c === 'purpose' ? lbl(PURPOSE, r.purpose) : c === 'source' ? lbl(SOURCE, r.source) : c === 'consent_marketing' ? (r.consent_marketing ? 'Ναι' : 'Όχι') : (r[c] ?? '');
+    const body = [cols.join(';'), ...leads.map((r) => cols.map((c) => `"${String(val(r, c)).replace(/"/g, '""')}"`).join(';'))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + body], { type: 'text/csv;charset=utf-8' }));
+    a.download = `hyperadar-εγγραφές-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  };
 
   const call = async (action: string, extra = '') => {
     setBusy(action);
@@ -28,15 +43,15 @@ export default function HyperadarAdmin() {
     setBusy('');
   };
 
-  useEffect(() => { call('diag'); // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { call('diag'); loadLeads(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const notAdmin = diag && diag.error === 'not_found';
 
   return (
     <main className="min-h-screen px-6 py-10" style={{ background: '#FAF7F2', color: INK }}>
-      <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Literata, Georgia, serif' }}>Hyperadar — Στήσιμο</h1>
+      <div className="mx-auto max-w-5xl">
+        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Literata, Georgia, serif' }}>Hyperadar — Διαχείριση</h1>
         <p className="mt-1 text-sm" style={{ color: MUT }}>Μία φορά, από τον διαχειριστή. Τρέχει με τα κλειδιά που έχει ήδη ο server — δεν χρειάζεται να επικολλήσεις τίποτα.</p>
 
         {notAdmin && (
@@ -71,6 +86,51 @@ export default function HyperadarAdmin() {
             <button onClick={() => call('diag')} disabled={!!busy} className="text-sm underline" style={{ color: MUT }}>↻ Έλεγχος</button>
           </div>
         )}
+
+        {!notAdmin && leads && (() => {
+          const today = new Date().toISOString().slice(0, 10);
+          const week = Date.now() - 7 * 864e5;
+          const d = (x: string) => new Date(x).toLocaleString('el-GR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+          return (
+            <div className="mt-8 rounded-2xl border bg-white p-5 text-sm" style={{ borderColor: LINE }}>
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 className="text-lg font-semibold" style={{ fontFamily: 'Literata, Georgia, serif' }}>Εγγραφές</h2>
+                <span className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: NEON }}>{leads.length} σύνολο</span>
+                <span className="text-xs" style={{ color: MUT }}>σήμερα {leads.filter((l) => String(l.created_at).slice(0, 10) === today).length} · 7 μέρες {leads.filter((l) => new Date(l.created_at).getTime() > week).length} · θέλουν ενημερώσεις {leads.filter((l) => l.consent_marketing).length}</span>
+                <span className="ml-auto flex gap-3">
+                  <button onClick={loadLeads} className="text-xs underline" style={{ color: MUT }}>↻ Ανανέωση</button>
+                  <button onClick={csv} className="rounded-lg px-3 py-1.5 text-xs font-bold" style={{ background: '#141413', color: NEON }}>Λήψη Excel (CSV)</button>
+                </span>
+              </div>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[900px] text-left text-xs">
+                  <thead style={{ color: MUT }}>
+                    <tr>{['Ημερομηνία', 'Όνομα', 'Email', 'Εταιρεία', 'Ιδιότητα', 'Περιοχή', 'Γιατί', 'Πώς μας βρήκε', 'Ενημ.', 'Πακέτο', 'Έρευνες'].map((h) => <th key={h} className="border-b py-2 pr-3 font-semibold" style={{ borderColor: LINE }}>{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {leads.map((l) => (
+                      <tr key={l.email} className="border-b" style={{ borderColor: LINE }}>
+                        <td className="py-2 pr-3 whitespace-nowrap">{d(l.created_at)}</td>
+                        <td className="py-2 pr-3">{l.name || '—'}</td>
+                        <td className="py-2 pr-3"><a className="underline" href={`mailto:${l.email}`}>{l.email}</a></td>
+                        <td className="py-2 pr-3">{l.company || '—'}</td>
+                        <td className="py-2 pr-3">{lbl(ROLE, l.role)}</td>
+                        <td className="py-2 pr-3">{l.region || '—'}</td>
+                        <td className="py-2 pr-3">{lbl(PURPOSE, l.purpose)}</td>
+                        <td className="py-2 pr-3">{lbl(SOURCE, l.source)}</td>
+                        <td className="py-2 pr-3">{l.consent_marketing ? '✓' : '—'}</td>
+                        <td className="py-2 pr-3">{l.plan}</td>
+                        <td className="py-2 pr-3">{l.runs}</td>
+                      </tr>
+                    ))}
+                    {!leads.length && <tr><td colSpan={11} className="py-6 text-center" style={{ color: MUT }}>Καμία εγγραφή ακόμη.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-[11px]" style={{ color: MUT }}>Για κάθε νέα εγγραφή σού έρχεται και email. Χρησιμοποίησε για ενημερώσεις/προσφορές μόνο όσους έχουν ✓ στη στήλη «Ενημ.».</p>
+            </div>
+          );
+        })()}
 
         {!notAdmin && diag && (
           <div className="mt-8 rounded-2xl border bg-white p-5 text-sm" style={{ borderColor: LINE }}>

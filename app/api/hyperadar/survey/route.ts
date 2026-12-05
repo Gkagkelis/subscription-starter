@@ -6,6 +6,27 @@ import {
 import type { SurveyQ } from '@/lib/hyperadar/survey';
 import { getCaller, spendCredit, publicCaller, trialProActive, PLANS } from '@/lib/hyperadar/credits';
 import { reconcileUser } from '@/lib/hyperadar/polar';
+import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
+
+// Email στον διαχειριστή για κάθε νέα εγγραφή
+async function notifyNewLead(r: any) {
+  const key = process.env.RESEND_API_KEY;
+  const to = (process.env.NORAYA_ADMIN_EMAILS || '').split(',').map((e) => e.trim()).filter(Boolean);
+  if (!key || !to.length) return;
+  const esc = (v: any) => String(v ?? '').replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' } as any)[c]);
+  const line = (k: string, v: string) => `<tr><td style="color:#6B675F;padding:4px 12px 4px 0">${k}</td><td style="padding:4px 0"><b>${esc(v) || '—'}</b></td></tr>`;
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.HYPERADAR_FROM || 'Hyperadar <noreply@hyperadar.eu>', to,
+      subject: `Νέα εγγραφή στο Hyperadar: ${r.name || r.email}${r.company ? ' · ' + r.company : ''}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;padding:24px;color:#1F1E1B">
+        <p style="font-size:14px;color:#6B675F">hyperadar · νέα εγγραφή</p>
+        <table style="font-size:14px">${line('Όνομα', r.name)}${line('Email', r.email)}${line('Εταιρεία', r.company)}${line('Ιδιότητα', lbl(ROLE, r.role))}${line('Περιοχή', r.region)}${line('Γιατί', lbl(PURPOSE, r.purpose))}${line('Πώς μας βρήκε', lbl(SOURCE, r.source))}${line('Ενημερώσεις', r.consent_marketing ? 'Ναι' : 'Όχι')}</table>
+        <p style="margin-top:18px"><a href="https://hyperadar.eu/simulator/admin" style="color:#1F1E1B">Όλες οι εγγραφές →</a></p></div>`
+    })
+  });
+}
 
 const TRIAL_COOKIE = 'hr_trial';
 const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?next=/simulator' }, { status: 401 });
@@ -58,10 +79,17 @@ export async function POST(req: NextRequest) {
         role: String(body.role ?? '').slice(0, 60), region: String(body.region ?? '').slice(0, 80), purpose: String(body.purpose ?? '').slice(0, 60),
         source: String(body.source ?? '').slice(0, 80), consent_marketing: Boolean(body.consent), user_id: caller.user_id
       };
+      // Νέα εγγραφή; (για ειδοποίηση του διαχειριστή μόνο την πρώτη φορά)
+      let isNew = false;
+      try {
+        const ex = await fetch(`${url}/rest/v1/hyperadar_leads?select=email&email=eq.${encodeURIComponent(email)}&limit=1`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
+        isNew = ex.ok && (await ex.json()).length === 0;
+      } catch { /* */ }
       const rr = await fetch(`${url}/rest/v1/hyperadar_leads?on_conflict=email`, {
         method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify(row)
       });
+      if (rr.ok && isNew) notifyNewLead(row).catch(() => {});
       return NextResponse.json({ ok: true, stored: rr.ok });
     }
 
