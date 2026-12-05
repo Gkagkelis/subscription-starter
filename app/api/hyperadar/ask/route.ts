@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ask, matchQuestion } from '@/lib/hyperadar/engine';
-import { concept, findCategory } from '@/lib/hyperadar/concept';
+import { ask, matchQuestion, VARS } from '@/lib/hyperadar/engine';
+import { concept, findCategory, prettyCat } from '@/lib/hyperadar/concept';
+import { stats } from '@/lib/hyperadar/market';
 import { brain, brainErrors } from '@/lib/hyperadar/brain';
+import { webStat, webErrors } from '@/lib/hyperadar/web';
 
 // --- Αυτόματη αναγνώριση πρόθεσης: προϊόν ή ερώτηση στάσης; ---
 const PRODUCT_SIGNALS = ['προιον', 'προϊόν', 'λανσαρ', 'βγαλω', 'δημιουργ', 'φτιαξ', 'πουλ', 'κυκλοφορ', 'συσκευασ', 'μαρκα', 'μάρκα', 'brand', 'ml', 'γρ ', 'gr ', 'lt', 'λιτρ'];
 function deacc(s: string) {
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 function extractPrice(text: string): number | undefined {
   const m =
@@ -24,8 +26,9 @@ function looksLikeProduct(text: string, matchKind: string): boolean {
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-// Hyperadar κανόνας: ο κώδικας μετράει — το κείμενο εδώ απλώς περιγράφει
-// τα έτοιμα νούμερα. Κανένα ποσοστό δεν γεννιέται από LLM.
+// Hyperadar κανόνας: ο κώδικας μετράει — το AI σχεδιάζει & μιλάει.
+// Ποσοστά στο αποτέλεσμα: ΜΕΤΡΗΜΕΝΑ (δικά μας δεδομένα), ΠΗΓΗ (με link),
+// ή ΥΠΟΘΕΣΗ (ρητά χωρίς νούμερο). Ποτέ εφευρημένα.
 
 function narrate(out: any): string {
   const r = out.result;
@@ -64,6 +67,91 @@ function advise(out: any): { text: string; action: object } | null {
   return null;
 }
 
+type Aud = { age?: number[]; sex?: number[]; edu?: number[]; urban?: number[]; years?: [number, number] };
+
+// --- Πλήρης ροή «ιδέας» (προϊόν/περιεχόμενο/καμπάνια): GWI-style ---
+// 1) υποψήφιες κατηγορίες → 2) ο εγκέφαλος διαλέγει κατηγορία & σχεδιάζει
+// ερωτηματολόγιο πάνω στο θέμα → 3) ο κώδικας μετράει ό,τι αντιστοιχεί σε
+// μεταβλητές, το web βρίσκει δημοσιευμένα στοιχεία με πηγή, τα υπόλοιπα
+// μένουν ρητά υποθέσεις.
+async function conceptPipeline(question: string, price: number | undefined, aud: Aud, debug: boolean) {
+  const auto = findCategory(question);
+  const cands = [auto.category, ...(auto.alternatives ?? [])].filter(Boolean).slice(0, 5) as string[];
+  const candInfo = cands.map((s) => {
+    const st: any = stats(s);
+    return {
+      slug: s,
+      label: prettyCat(s),
+      n_products: st?.status === 'ok' ? st.n_products : null,
+      price_median: st?.status === 'ok' ? st.price_median : null,
+      sample_brands: st?.status === 'ok' ? (st.top_brands ?? []).slice(0, 3).map((b: any) => b.brand) : []
+    };
+  });
+
+  // Βασικά ΜΕΤΡΗΜΕΝΑ facts για να πατήσει η απάντηση
+  const coreVars = ['bills', 'economy', 'dem_sat_gr'];
+  const facts: any[] = [];
+  for (const v of coreVars) {
+    const r: any = ask({ var: v, ...aud });
+    if (r.status === 'ok')
+      facts.push({ what: r.label, var: v, value_pct: r.value, n: r.n, type: r.type, national: r.national });
+  }
+
+  const b = await brain({ user_text: question, price: price ?? null, candidates: candInfo, facts });
+
+  // Κατηγορία: μόνο αν ο εγκέφαλος τη θεωρεί πραγματικά σχετική
+  const picked = b
+    ? (b.category_slug && cands.includes(b.category_slug) ? b.category_slug : null)
+    : (auto.category ?? null);
+
+  const c: any = concept({ description: question, price, ...aud }, picked);
+
+  if (b) {
+    c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+
+    if (b.questionnaire.length >= 3) {
+      const qn: any[] = [];
+      const webQs: { i: number; text: string }[] = [];
+      for (const item of b.questionnaire) {
+        if (item.var && item.var in VARS) {
+          qn.push({ kind: 'measured', question: item.text, relevance: 'close', ...ask({ var: item.var, ...aud }) });
+        } else if (item.web && webQs.length < 3) {
+          webQs.push({ i: qn.length, text: item.text });
+          qn.push(null);
+        } else {
+          qn.push({ kind: 'hypothesis', status: 'ok', question: item.text, hypothesis: item.hypothesis });
+        }
+      }
+      const webRes = await Promise.all(webQs.map((w) => webStat(w.text, question)));
+      webQs.forEach((w, k) => {
+        const r = webRes[k];
+        qn[w.i] =
+          r && r.found && r.source_url
+            ? { kind: 'web', status: 'ok', question: w.text, stat_text: r.stat_text, pct: r.pct, source_title: r.source_title, source_url: r.source_url, year: r.year }
+            : { kind: 'hypothesis', status: 'ok', question: w.text, hypothesis: null, note: 'Δεν βρέθηκε δημοσιευμένη έρευνα — θέλει πραγματική μέτρηση' };
+      });
+      c.questionnaire = qn.filter(Boolean);
+    }
+  }
+
+  // Χωρίς εγκέφαλο (ή χωρίς ερωτηματολόγιο): το βασικό μετρημένο σετ
+  if (!c.questionnaire) {
+    c.questionnaire = (c.audience ?? []).map((x: any) => ({ kind: 'measured', ...x }));
+  }
+
+  // Βεβαιότητα v2: μετράει ΤΙ είδους απαντήσεις έχει το ερωτηματολόγιο
+  let conf = 35 + (picked ? 20 : 0) + (price != null ? 5 : 0);
+  for (const x of c.questionnaire) {
+    if (x.kind === 'measured' && x.status === 'ok') conf += x.type === 'measured' ? 8 : 4;
+    else if (x.kind === 'web') conf += 6;
+  }
+  c.confidence = Math.min(95, conf);
+  c.confidence_label = c.confidence >= 75 ? 'Υψηλή' : c.confidence >= 55 ? 'Μέτρια' : 'Χαμηλή';
+
+  if (debug) c.ai_debug = [...brainErrors, ...webErrors];
+  return c;
+}
+
 export async function POST(req: NextRequest) {
   let body: any;
   try {
@@ -72,7 +160,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
   const question = String(body.question ?? '').slice(0, 500);
-  const aud = { age: body.age, sex: body.sex, edu: body.edu, urban: body.urban, years: body.years };
+  const aud: Aud = { age: body.age, sex: body.sex, edu: body.edu, urban: body.urban, years: body.years };
 
   // Ρητή μεταβλητή (κουμπιά εναλλακτικών) → ερώτηση στάσης
   if (body.var) {
@@ -84,28 +172,11 @@ export async function POST(req: NextRequest) {
 
   const m = matchQuestion(question);
 
-  // ΑΥΤΟΜΑΤΗ απόφαση: μοιάζει με προϊόν; → πλήρης γείωση σε αγορά + κοινό
+  // ΑΥΤΟΜΑΤΗ απόφαση: μοιάζει με ιδέα/προϊόν; → πλήρης ροή
   if (looksLikeProduct(question, m.match)) {
     const price = body.price != null ? Number(body.price) : extractPrice(question);
-    const c: any = concept({ description: question, price, ...aud });
-    if (c.category || m.match === 'none') {
-      const b = await brain({
-        user_text: question,
-        detected: { category: c.category, market: c.market, price_position: c.price_position },
-        measured: c.audience?.map((x: any) =>
-          x.status === 'ok'
-            ? { q: x.question, var: x.var, value_pct: x.value, n: x.n, type: x.type, distribution: x.distribution }
-            : { q: x.question, var: x.var, status: x.status }
-        )
-      });
-      if (b) {
-        c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
-        for (const v of b.extra_vars) {
-          if (!c.audience.some((x: any) => x.var === v)) {
-            c.audience.push({ question: null, relevance: 'close', ...ask({ var: v, ...aud }) });
-          }
-        }
-      }
+    const c = await conceptPipeline(question, price, aud, Boolean(body.debug));
+    if (c.category || c.ai || m.match === 'none') {
       return NextResponse.json({ kind: 'concept', ...c });
     }
   }
@@ -120,8 +191,9 @@ export async function POST(req: NextRequest) {
   const b = await brain({
     user_text: question,
     detected: { matched_var: m.var, match: m.match },
-    measured: out.result && out.result.status === 'ok'
-      ? [{ var: out.result.var, label: out.result.label, value_pct: out.result.value, n: out.result.n, type: out.result.type, national: out.result.national, distribution: out.result.distribution }]
+    candidates: [],
+    facts: out.result && out.result.status === 'ok'
+      ? [{ what: out.result.label, var: out.result.var, value_pct: out.result.value, n: out.result.n, type: out.result.type, national: out.result.national }]
       : []
   });
   if (b) out.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
@@ -137,20 +209,19 @@ export async function GET(req: NextRequest) {
   const v = sp.get('var');
   const q = sp.get('q');
   if (q) {
+    const aud: Aud = { age: nums('age'), sex: nums('sex'), urban: nums('urban') };
     const m = matchQuestion(q);
     if (looksLikeProduct(q, m.match)) {
-      const c: any = concept({ description: q, price: extractPrice(q), age: nums('age'), sex: nums('sex'), urban: nums('urban') });
-      if (c.category || m.match === 'none') {
-        const b = await brain({ user_text: q, detected: { category: c.category, market: c.market }, measured: c.audience });
-        if (b) c.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
-        if (sp.get('debug')) c.ai_debug = [...brainErrors];
+      const c = await conceptPipeline(q, extractPrice(q), aud, Boolean(sp.get('debug')));
+      if (c.category || c.ai || m.match === 'none') {
         return NextResponse.json({ kind: 'concept', ...c });
       }
     }
     const out: any = { kind: 'ask', ...m };
-    out.result = m.var ? ask({ var: m.var, age: nums('age'), sex: nums('sex'), urban: nums('urban') }) : null;
-    const b = await brain({ user_text: q, detected: { matched_var: m.var }, measured: out.result ? [out.result] : [] });
+    out.result = m.var ? ask({ var: m.var, ...aud }) : null;
+    const b = await brain({ user_text: q, detected: { matched_var: m.var }, candidates: [], facts: [] });
     if (b) out.ai = { intent: b.intent, reply: b.reply, followups: b.followups };
+    if (sp.get('debug')) out.ai_debug = [...brainErrors, ...webErrors];
     return NextResponse.json(out);
   }
   if (!v) return NextResponse.json({ ok: true, service: 'hyperadar' });

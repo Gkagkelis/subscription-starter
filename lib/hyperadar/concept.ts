@@ -105,13 +105,15 @@ export type ConceptQuery = {
   years?: [number, number];
 };
 
-function prettyCat(slug: string | null): string | null {
+export function prettyCat(slug: string | null): string | null {
   if (!slug) return slug;
   return slug.split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w).join(' ');
 }
 
-export function concept(q: ConceptQuery) {
-  const { category, alternatives } = findCategory(q.description ?? '');
+export function concept(q: ConceptQuery, forced?: string | null) {
+  const auto = findCategory(q.description ?? '');
+  const category = forced === undefined ? auto.category : forced;
+  const alternatives = auto.alternatives;
   const years = q.years ?? [2015, 2025];
   const aud = { age: q.age, sex: q.sex, edu: q.edu, urban: q.urban, years };
 

@@ -1,27 +1,41 @@
-// Hyperadar «εγκέφαλος»: το LLM καταλαβαίνει την πρόθεση, απαντά με πλαίσιο,
-// ρωτάει το σωστό επόμενο, και προτείνει ΜΟΝΟ υπαρκτές μεταβλητές.
-// ΙΕΡΟΣ ΚΑΝΟΝΑΣ: κανένα νούμερο δεν γεννιέται εδώ — μόνο όσα του δίνουμε.
+// Hyperadar «εγκέφαλος» v2: καταλαβαίνει την πρόθεση, διαλέγει τη ΣΩΣΤΗ κατηγορία
+// αγοράς (ή καμία), σχεδιάζει ερωτηματολόγιο ΠΑΝΩ στο θέμα του χρήστη, απαντά
+// με πλαίσιο και κάνει follow-ups σαν ερευνητής.
+// ΙΕΡΟΣ ΚΑΝΟΝΑΣ: κανένα νούμερο δεν γεννιέται εδώ — μόνο όσα του δίνουμε
+// (μετρημένα) ή όσα βρεθούν με πηγή (web.ts).
 
 import { VARS } from './engine';
 
 const SYSTEM = `Είσαι ο ερευνητικός σύμβουλος του Hyperadar, πλατφόρμας συνθετικών ερευνών για την ελληνική αγορά.
-Σου δίνεται JSON με: το κείμενο του χρήστη, τι εντόπισε το σύστημα (κατηγορία αγοράς, στατιστικά, αποτελέσματα ερωτήσεων σε 74.503 πραγματικούς Έλληνες ερωτώμενους), και τη λίστα ΔΙΑΘΕΣΙΜΩΝ μεταβλητών.
+Σου δίνεται JSON με: user_text (τι έγραψε ο χρήστης), candidates (υποψήφιες κατηγορίες αγοράς από ελληνικό e-commerce, με στατιστικά), facts (ΜΕΤΡΗΜΕΝΑ αποτελέσματα σε 74.503 πραγματικούς Έλληνες ερωτώμενους 2000–2025), allowed_vars (οι μετρήσιμες μεταβλητές μας).
 
 Απάντησε ΜΟΝΟ με έγκυρο JSON:
 {
  "intent": "product" | "content" | "campaign" | "question" | "other",
- "reply": "2-4 προτάσεις στα ελληνικά, στον ενικό, ζεστά και επαγγελματικά: τι καταλαβαίνεις ότι θέλει, τι του λένε ΤΑ ΝΟΥΜΕΡΑ ΠΟΥ ΣΟΥ ΔΟΘΗΚΑΝ (ανάφερέ τα ακριβώς όπως δόθηκαν), και μία πρακτική παρατήρηση.",
- "followups": ["έως 3 σύντομες ερωτήσεις προς τον χρήστη που θα έκανε ένας καλός ερευνητής για να τον βοηθήσει στο επόμενο βήμα"],
- "extra_vars": ["έως 2 ονόματα ΜΟΝΟ από τη λίστα allowed_vars που αξίζει να μετρηθούν ακόμα"]
+ "category_slug": "ένα slug ΑΠΟ τα candidates ΜΟΝΟ αν ταιριάζει πραγματικά στο θέμα, αλλιώς null",
+ "reply": "2-4 προτάσεις στα ελληνικά, στον ενικό, ζεστά κι επαγγελματικά: τι καταλαβαίνεις ότι θέλει, τι λένε ΤΑ FACTS (αντέγραψε τα ποσοστά ΑΚΡΙΒΩΣ με τη σημασία τους — μην αλλάζεις τι μετράει το νούμερο), και μία πρακτική παρατήρηση.",
+ "followups": ["έως 3 σύντομες ερωτήσεις που θα έκανε καλός ερευνητής για το επόμενο βήμα"],
+ "questionnaire": [
+   {"text": "ερώτηση έρευνας ΠΑΝΩ στο συγκεκριμένο θέμα του χρήστη, όπως θα τη ρωτούσε ινστιτούτο ερευνών",
+    "var": "όνομα από allowed_vars ΑΝ η ερώτηση απαντιέται από αυτή τη μεταβλητή, αλλιώς null",
+    "web": true/false — true αν είναι πιθανό να υπάρχει ΔΗΜΟΣΙΕΥΜΕΝΗ έρευνα/στατιστικό (Ελλάδα ή ΕΕ) που την απαντά,
+    "hypothesis": "ΜΟΝΟ όταν var=null και web=false: ποιοτική υπόθεση ΧΩΡΙΣ κανένα νούμερο, προς έλεγχο με πραγματική έρευνα"}
+ ]
 }
 
-ΑΠΑΓΟΡΕΥΕΤΑΙ: να εφεύρεις ποσοστά, τιμές ή μεγέθη που δεν σου δόθηκαν· να προτείνεις μεταβλητή εκτός allowed_vars· να υπόσχεσαι δεδομένα που δεν υπάρχουν (π.χ. μάρκες, πόλεις). Αν η ιδέα είναι περιεχόμενο/βίντεο, πες καθαρά ότι η κατηγορία αγοράς που βρέθηκε είναι η ΣΧΕΤΙΚΗ εμπορική αγορά της νίκης (χορηγοί/συνεργασίες), όχι "το προϊόν του".`;
+ΚΑΝΟΝΕΣ ΕΡΩΤΗΜΑΤΟΛΟΓΙΟΥ: 5-7 ερωτήσεις, ΟΛΕΣ δεμένες με το θέμα του χρήστη — πρόθεση αγοράς/θέασης, συχνότητα, διάθεση πληρωμής, κανάλια, εμπόδια, ποιο κοινό. Χρησιμοποίησε var από allowed_vars όπου πραγματικά ταιριάζει (π.χ. οικονομική δυσκολία → bills), όχι με το ζόρι. Βάλε web:true σε 2-3 ερωτήσεις όπου λογικά υπάρχουν δημοσιευμένα στοιχεία (μέγεθος αγοράς, ποσοστά χρήσης/κατοχής, τάσεις).
 
+ΚΑΝΟΝΑΣ ΚΑΤΗΓΟΡΙΑΣ: αν ΚΑΝΕΝΑ candidate δεν αφορά το θέμα (π.χ. θέμα για σκύλους και candidates για μωρά), βάλε category_slug:null — ΠΟΤΕ άσχετη κατηγορία. Αν το θέμα είναι περιεχόμενο/βίντεο, η κατηγορία είναι η ΣΧΕΤΙΚΗ εμπορική αγορά (χορηγοί/συνεργασίες), όχι «το προϊόν του».
+
+ΑΠΑΓΟΡΕΥΕΤΑΙ: να εφεύρεις ποσοστά, τιμές ή μεγέθη· να παραφράσεις τι μετράει ένα fact (αν λέει «δυσκολεύεται να πληρώσει λογαριασμούς: 36.3%», δεν γράφεις «το 36.3% τα βγάζει πέρα»)· να προτείνεις var εκτός allowed_vars· να υποσχεθείς δεδομένα που δεν υπάρχουν (μάρκες, πόλεις).`;
+
+export type BrainQ = { text: string; var: string | null; web: boolean; hypothesis: string | null };
 export type BrainOut = {
   intent: string;
   reply: string;
   followups: string[];
-  extra_vars: string[];
+  category_slug: string | null;
+  questionnaire: BrainQ[];
 };
 
 function parseJson(text: string): BrainOut | null {
@@ -29,13 +43,20 @@ function parseJson(text: string): BrainOut | null {
     const m = text.match(/\{[\s\S]*\}/);
     if (!m) return null;
     const j = JSON.parse(m[0]);
+    const qn: BrainQ[] = Array.isArray(j.questionnaire)
+      ? j.questionnaire.slice(0, 7).map((x: any) => ({
+          text: String(x?.text ?? '').slice(0, 300),
+          var: x?.var && String(x.var) in VARS ? String(x.var) : null,
+          web: Boolean(x?.web),
+          hypothesis: x?.hypothesis ? String(x.hypothesis).slice(0, 400) : null
+        })).filter((x: BrainQ) => x.text)
+      : [];
     return {
       intent: String(j.intent ?? 'other'),
       reply: String(j.reply ?? '').slice(0, 1200),
       followups: Array.isArray(j.followups) ? j.followups.slice(0, 3).map(String) : [],
-      extra_vars: Array.isArray(j.extra_vars)
-        ? j.extra_vars.map(String).filter((v: string) => v in VARS).slice(0, 2)
-        : []
+      category_slug: j.category_slug ? String(j.category_slug) : null,
+      questionnaire: qn
     };
   } catch {
     return null;
@@ -57,7 +78,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
     allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
   });
 
-  // 1η επιλογή: OpenAI (γρήγορο)
+  // 1η επιλογή: OpenAI (γρήγορο/φτηνό)
   const ok = process.env.OPENAI_API_KEY;
   if (ok) {
     try {
@@ -68,7 +89,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
             headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
             body: JSON.stringify({
               model: process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
-              [tokenParam]: 1200,
+              [tokenParam]: 1600,
               response_format: { type: 'json_object' },
               messages: [
                 { role: 'system', content: SYSTEM },
@@ -76,7 +97,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
               ]
             })
           }),
-          22000
+          20000
         );
       let r = await mk('max_completion_tokens');
       if (!r.ok) {
@@ -109,7 +130,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
           },
           body: JSON.stringify({
             model: process.env.HYPERADAR_MODEL ?? 'claude-haiku-5-5',
-            max_tokens: 700,
+            max_tokens: 1600,
             system: SYSTEM,
             messages: [{ role: 'user', content: user }]
           })

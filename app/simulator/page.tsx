@@ -193,14 +193,17 @@ export default function Simulator() {
             )}
             {!cres.category && (
               <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <p className="font-semibold">Δεν αναγνώρισα κατηγορία αγοράς.</p>
-                <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>Γράψε πιο συγκεκριμένα το προϊόν (π.χ. «μπύρα», «άρωμα», «σοκολάτα»).</p>
+                <p className="font-semibold">{cres.ai ? 'Δεν υπάρχει άμεσα σχετική αγορά προϊόντων στα δεδομένα.' : 'Δεν αναγνώρισα κατηγορία αγοράς.'}</p>
+                <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>{cres.ai ? 'Το ερωτηματολόγιο και ο σύμβουλος παρακάτω ισχύουν κανονικά.' : 'Γράψε πιο συγκεκριμένα το προϊόν (π.χ. «μπύρα», «άρωμα», «σοκολάτα»).'}</p>
               </div>
             )}
-            {cres.audience && cres.audience.length > 0 && (
+            {(() => {
+              const list = (cres.questionnaire ?? cres.audience) as any[];
+              if (!list || list.length === 0) return null;
+              return (
               <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className="flex-1 text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>ΕΡΩΤΗΜΑΤΟΛΟΓΙΟ</p>
+                  <p className="flex-1 text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>ΕΡΩΤΗΜΑΤΟΛΟΓΙΟ · πάνω στο θέμα σου</p>
                   {cres.confidence != null && (
                     <span className="rounded-full px-3 py-1 text-xs font-bold"
                       style={cres.confidence >= 75 ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
@@ -209,7 +212,7 @@ export default function Simulator() {
                   )}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {cres.audience.map((b: any, i: number) => (
+                  {list.map((b: any, i: number) => (
                     <button key={i} onClick={() => setQi(i)}
                       className="rounded-full border px-4 py-1.5 text-sm font-semibold"
                       style={i === qi ? { borderColor: NEON, color: NEON, background: '#1A2208' } : { borderColor: '#2A3442', color: '#9BA7B4' }}>
@@ -218,23 +221,34 @@ export default function Simulator() {
                   ))}
                 </div>
                 {(() => {
-                  const b = cres.audience[qi];
+                  const b = list[qi];
                   if (!b) return null;
+                  const kind = b.kind ?? 'measured';
                   return (
                     <div className="mt-4">
                       <div className="flex flex-wrap items-center gap-3">
                         <p className="flex-1 text-sm font-semibold">{b.question ?? b.label}</p>
-                        {b.relevance === 'close' && (
-                          <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ background: '#332A10', color: '#F0B429' }}>Κοντινή αντιστοίχιση</span>
+                        {kind === 'measured' && b.relevance === 'close' && (
+                          <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ background: '#1C2531', color: '#9BA7B4' }}>Κοντινή αντιστοίχιση</span>
                         )}
-                        {b.status === 'ok' && (
+                        {kind === 'measured' && b.status === 'ok' && (
                           <span className="rounded-full px-3 py-1 text-xs font-semibold"
                             style={b.type === 'measured' ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
                             {b.type === 'measured' ? `ΜΕΤΡΗΜΕΝΟ · n=${b.n?.toLocaleString('el-GR')}` : `ΜΟΝΤΕΛΟ · ±${b.error_margin}`}
                           </span>
                         )}
+                        {kind === 'web' && (
+                          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#10213A', color: '#8FBDFB' }}>
+                            ΠΗΓΗ{b.year ? ` · ${b.year}` : ''}
+                          </span>
+                        )}
+                        {kind === 'hypothesis' && (
+                          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#332A10', color: '#F0B429' }}>
+                            ΥΠΟΘΕΣΗ · προς έλεγχο
+                          </span>
+                        )}
                       </div>
-                      {b.status === 'ok' && b.distribution && (
+                      {kind === 'measured' && b.status === 'ok' && b.distribution && (
                         <div className="mt-4 flex flex-col gap-2">
                           <p className="text-xs" style={{ color: '#717D8A' }}>Κατανομή απαντήσεων στο κοινό σου</p>
                           {b.distribution.map((d: any) => (
@@ -248,7 +262,7 @@ export default function Simulator() {
                           ))}
                         </div>
                       )}
-                      {b.status === 'ok' && !b.distribution && (
+                      {kind === 'measured' && b.status === 'ok' && !b.distribution && (
                         <div className="mt-3 flex items-center gap-4">
                           <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
                             <div className="h-4 rounded" style={{ width: `${Math.min(100, b.value)}%`, background: '#F0B429' }} />
@@ -256,14 +270,40 @@ export default function Simulator() {
                           <span className="text-lg font-bold">{b.value}%</span>
                         </div>
                       )}
-                      {b.status !== 'ok' && (
+                      {kind === 'measured' && b.status !== 'ok' && (
                         <p className="mt-3 text-sm" style={{ color: '#9BA7B4' }}>Λίγα δεδομένα για αυτή την ερώτηση σε τόσο στενό κοινό.</p>
+                      )}
+                      {kind === 'web' && (
+                        <div className="mt-3">
+                          {b.pct != null && (
+                            <div className="flex items-center gap-4">
+                              <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
+                                <div className="h-4 rounded" style={{ width: `${Math.min(100, b.pct)}%`, background: '#3E8EF7' }} />
+                              </div>
+                              <span className="text-lg font-bold">{b.pct}%</span>
+                            </div>
+                          )}
+                          <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{b.stat_text}</p>
+                          <a href={b.source_url} target="_blank" rel="noopener noreferrer"
+                            className="mt-1 inline-block text-xs underline" style={{ color: '#8FBDFB' }}>
+                            Πηγή: {b.source_title} ↗
+                          </a>
+                        </div>
+                      )}
+                      {kind === 'hypothesis' && (
+                        <div className="mt-3">
+                          {b.hypothesis && <p className="text-sm" style={{ color: '#E8ECF1' }}>{b.hypothesis}</p>}
+                          <p className="mt-1 text-xs" style={{ color: '#9BA7B4' }}>
+                            {b.note ?? 'Δεν υπάρχει μέτρηση ή δημοσιευμένη πηγή γι’ αυτό — είναι υπόθεση εργασίας για πραγματική έρευνα.'}
+                          </p>
+                        </div>
                       )}
                     </div>
                   );
                 })()}
               </div>
-            )}
+              );
+            })()}
             {cres.advice && (
               <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
                 <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ ΠΡΟΤΕΙΝΕΙ</p>
