@@ -7,7 +7,7 @@ import type { SurveyQ } from '@/lib/hyperadar/survey';
 import { getCaller, spendCredit, publicCaller } from '@/lib/hyperadar/credits';
 
 const TRIAL_COOKIE = 'hr_trial';
-const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/signin?next=/simulator' }, { status: 401 });
+const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?next=/simulator' }, { status: 401 });
 const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/account' }, { status: 402 });
 
 export const runtime = 'nodejs';

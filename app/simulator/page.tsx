@@ -276,7 +276,7 @@ export default function Simulator() {
                 {me.plan_label}{me.credits != null ? ` · ${me.credits} πιστώσεις` : ''}
               </span>
             ) : (
-              <a href="/signin?next=/simulator" className="rounded-full px-3 py-1 text-xs font-bold" style={{ background: '#141413', color: NEON }}>
+              <a href="/simulator/signin?next=/simulator" className="rounded-full px-3 py-1 text-xs font-bold" style={{ background: '#141413', color: NEON }}>
                 {trialUsed ? 'Σύνδεση' : '1 δωρεάν έρευνα · Σύνδεση για 3'}
               </a>
             )

@@ -27,7 +27,7 @@ type Notice = {
   eur?: number;
 };
 
-const HIDDEN_PREFIXES = ["/signin", "/choose-role", "/invite", "/demo", "/about", "/terms", "/privacy", "/auth"];
+const HIDDEN_PREFIXES = ["/signin", "/choose-role", "/invite", "/demo", "/about", "/terms", "/privacy", "/auth", "/simulator", "/hyperadar"];
 
 declare global {
   interface Window {

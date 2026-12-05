@@ -40,7 +40,7 @@ export default function HyperadarAdmin() {
 
         {notAdmin && (
           <div className="mt-6 rounded-2xl px-5 py-4 text-sm" style={{ background: '#141413', color: '#fff' }}>
-            Πρέπει να είσαι συνδεδεμένος με λογαριασμό διαχειριστή. <a href="/signin?next=/simulator/admin" className="font-bold underline" style={{ color: NEON }}>Σύνδεση →</a>
+            Πρέπει να είσαι συνδεδεμένος με λογαριασμό διαχειριστή. <a href="/simulator/simulator/signin?next=/simulator/admin" className="font-bold underline" style={{ color: NEON }}>Σύνδεση →</a>
           </div>
         )}
 
