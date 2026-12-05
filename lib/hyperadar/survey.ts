@@ -579,6 +579,145 @@ export async function personaStart(opts: { brief: string; sample: Sample }) {
   };
 }
 
+
+// ——— Συνθετικές Personas: κάρτες επιλογής + ρεαλιστικό πορτρέτο ———
+// Μετανάστες/ριες στον πληθυσμό (≈10%) με κατανομή καταγωγής· οι υπόλοιποι Έλληνες/ίδες.
+const MIGRANT_SHARE = 0.1;
+const ORIGINS: { el: string; en: string; w: number }[] = [
+  { el: 'Αλβανία', en: 'Albania', w: 0.45 }, { el: 'Γεωργία', en: 'Georgia', w: 0.1 }, { el: 'Βουλγαρία', en: 'Bulgaria', w: 0.1 },
+  { el: 'Ρουμανία', en: 'Romania', w: 0.08 }, { el: 'Ουκρανία', en: 'Ukraine', w: 0.08 }, { el: 'Πακιστάν', en: 'Pakistan', w: 0.07 },
+  { el: 'Συρία', en: 'Syria', w: 0.06 }, { el: 'Αίγυπτο', en: 'Egypt', w: 0.06 }
+];
+function rnd01(seed: number, salt: number) {
+  let s = ((seed ^ (salt * 2654435761)) >>> 0) || 1;
+  s ^= s << 13; s ^= s >>> 17; s ^= s << 5;
+  return ((s >>> 0) % 100000) / 100000;
+}
+function pickOrigin(seed: number) {
+  if (rnd01(seed, 11) >= MIGRANT_SHARE) return null;
+  let r = rnd01(seed, 23), acc = 0;
+  for (const o of ORIGINS) { acc += o.w; if (r <= acc) return o; }
+  return ORIGINS[0];
+}
+export type Stance = 'positive' | 'neutral' | 'negative';
+const STANCE_L: Record<Stance, string> = { positive: 'θετική', neutral: 'διστακτική', negative: 'αρνητική' };
+
+const PERSONAS_SYSTEM = `Δημιουργείς ταυτότητες ΣΥΝΘΕΤΙΚΩΝ PERSONAS για πλατφόρμα ερευνών αγοράς στην Ελλάδα. Κάθε persona είναι ΑΠΛΟΣ ΚΑΤΑΝΑΛΩΤΗΣ / πολίτης του κοινού-στόχου — ΠΟΤΕ εργαζόμενος ή συνεργάτης της εταιρείας/μάρκας του brief.
+Για κάθε persona σου δίνονται ΠΡΑΓΜΑΤΙΚΑ χαρακτηριστικά (από ανώνυμο ερωτώμενο), εύρος ηλικίας, η ΣΤΑΣΗ της απέναντι στο θέμα του brief (θετική/διστακτική/αρνητική) και, αν υπάρχει, χώρα καταγωγής (μετανάστης/ρια που ζει χρόνια στην Ελλάδα). ΜΕΙΝΕ ΑΠΟΛΥΤΑ ΣΥΝΕΠΗΣ με όλα αυτά.
+Απάντησε ΜΟΝΟ με JSON: {"personas":[ για ΚΑΘΕ είσοδο με την ίδια σειρά:
+{"name": "μικρό όνομα + αρχικό επωνύμου, σωστού φύλου, εποχής για την ηλικία και ΤΑΙΡΙΑΣΤΟ με την καταγωγή (Έλληνες: ελληνικό, π.χ. «Ελένη Π.»· από Αλβανία π.χ. «Ερμίρα Κ.», «Αρμπέν Χ.»· από Γεωργία «Νίνο Μ.» κ.λπ.)",
+ "age": αριθμός ΜΕΣΑ στο εύρος,
+ "occupation": "συγκεκριμένο επάγγελμα συμβατό με εργασία+μόρφωση+ηλικία (Φοιτητής/τρια ΜΟΝΟ έως 26· συνταξιούχος ΜΟΝΟ 60+· αν δεν εργάζεται και είναι 27-59 → άνεργος/η, οικιακά ή περιστασιακή εργασία)",
+ "occupation_en": "το ίδιο στα αγγλικά",
+ "bio": "2 προτάσεις σε πρώτο πρόσωπο: ποιος είμαι, πώς ζω (αν είναι μετανάστης/ρια: πόσα χρόνια στην Ελλάδα)",
+ "view": "1 πρόταση σε πρώτο πρόσωπο για το θέμα του brief, ΣΥΜΦΩΝΗ με τη στάση του",
+ "traits": ["3 σύντομα χαρακτηριστικά προσωπικότητας"],
+ "look": "1 πρόταση ΣΤΑ ΑΓΓΛΙΚΑ μόνο για την εμφάνιση: μαλλιά, στυλ, ρούχα, αξεσουάρ — ρεαλιστικά για ηλικία, επάγγελμα, οικονομική κατάσταση και τόπο· ΧΩΡΙΣ λέξεις για εθνικότητα ή φυλή"}]}`;
+
+type Cand = { seed: number; p: any; city: string; origin: { el: string; en: string } | null; stance: Stance; range: [number, number] };
+
+function drawCandidate(opts: { sample: Sample; urban?: number[]; seed: number; sex?: number[]; ageGroups?: number[]; city?: string; stance: Stance; exactAge?: number }): Cand | null {
+  const p = drawRespondent({ age: opts.ageGroups, sex: opts.sex, urban: opts.urban, years: opts.sample.years ?? [2015, 2025], seed: opts.seed });
+  if (!p) return null;
+  const region = opts.sample.region ?? '';
+  const isCity = Boolean(region) && Boolean(REGION_PRESETS[region]?.urban) && !region.includes('(') && region !== 'Πανελλαδικά';
+  const isFree = Boolean(region) && !REGION_PRESETS[region];
+  const pool = CITY_BY_URBAN[p.urban as number] ?? CITY_BY_URBAN[2];
+  const city = opts.city || (isCity || isFree ? region : pool[opts.seed % pool.length]);
+  const range: [number, number] = opts.exactAge ? [opts.exactAge, opts.exactAge] : (AGE_RANGE[p.age_group as number] ?? [25, 60]);
+  return { seed: opts.seed, p, city, origin: pickOrigin(opts.seed), stance: opts.stance, range };
+}
+
+async function identities(brief: string, cands: Cand[]) {
+  const input = cands.map((c) => ({ facts: profileFacts(c.p, c.city), age_range: c.range, stance: STANCE_L[c.stance], origin: c.origin?.el ?? null }));
+  const j = await llmJson(PERSONAS_SYSTEM, JSON.stringify({ topic: brief, personas: input }), 2600, 40000, 0.9);
+  const arr: any[] = Array.isArray(j?.personas) ? j.personas : [];
+  return cands.map((c, i) => {
+    const x = arr[i] ?? {};
+    const age = Number(x.age) >= c.range[0] && Number(x.age) <= c.range[1] ? Number(x.age) : c.range[0] + (c.seed % (c.range[1] - c.range[0] + 1));
+    const facts = profileFacts(c.p, c.city);
+    if (c.origin) facts.splice(1, 0, `καταγωγή: ${c.origin.el} — ζει χρόνια στην Ελλάδα`);
+    const view = String(x.view ?? '').slice(0, 300);
+    facts.push(`στάση απέναντι στο θέμα: ${STANCE_L[c.stance]}${view ? ` — «${view}»` : ''}`);
+    return {
+      id: String(c.seed),
+      seed: c.seed,
+      stance: c.stance,
+      profile: { sex: c.p.sex, age_group: AGE_GROUP_LABELS[c.p.age_group as number] ?? '—', city: c.city, urban: URBAN_L[c.p.urban as number] ?? '—', origin: c.origin?.el ?? null, facts: facts.slice(0, 14) },
+      identity: {
+        name: String(x.name ?? (c.p.sex === 2 ? 'Ερωτώμενη' : 'Ερωτώμενος')).slice(0, 60), age,
+        occupation: String(x.occupation ?? '').slice(0, 80), bio: String(x.bio ?? '').slice(0, 500), view,
+        traits: Array.isArray(x.traits) ? x.traits.slice(0, 3).map(String) : []
+      },
+      photo: { sex: c.p.sex, age, origin: c.origin?.en ?? null, city: c.city, occupation: String(x.occupation_en ?? '').slice(0, 80), look: String(x.look ?? '').slice(0, 300) },
+      disclaimer: 'Συνθετική Persona — βασισμένη σε πραγματικό, ανώνυμο προφίλ ερωτώμενου'
+    };
+  });
+}
+
+// 4 κάρτες από το δείγμα, με διαφορετικούς ανθρώπους και στάσεις (κατανομή από την πρόθεση αγοράς της έρευνας)
+export async function personaCandidates(opts: { brief: string; sample: Sample; intent?: number; count?: number }) {
+  const count = Math.min(Math.max(opts.count ?? 4, 1), 6);
+  const ageGroups = bandsToGroups(opts.sample.bands);
+  const rr = await resolveRegionFull(opts.sample);
+  const base = (Date.now() % 2147483647) >>> 0;
+  const intent = typeof opts.intent === 'number' && opts.intent >= 0 && opts.intent <= 1 ? opts.intent : 0.4;
+  const stances: Stance[] = ['positive', 'neutral', 'negative', intent >= 0.5 ? 'positive' : intent <= 0.25 ? 'negative' : 'neutral', 'neutral', 'positive'].slice(0, count) as Stance[];
+  const sexes = opts.sample.sex && opts.sample.sex.length ? opts.sample.sex : undefined;
+  const cands: Cand[] = [];
+  for (let i = 0; i < count; i++) {
+    const sex = sexes ? sexes : [i % 2 === 0 ? 2 : 1];
+    const c = drawCandidate({ sample: opts.sample, urban: rr.urban, seed: (base + i * 7919) >>> 0, sex, ageGroups, stance: stances[i] })
+      ?? drawCandidate({ sample: opts.sample, urban: rr.urban, seed: (base + i * 7919 + 1) >>> 0, sex: sexes, ageGroups, stance: stances[i] });
+    if (c) cands.push(c);
+  }
+  if (!cands.length) return null;
+  return identities(opts.brief, cands);
+}
+
+// «Θέλω κάποιον συγκεκριμένο»: φύλο, ακριβής ηλικία, πόλη, στάση
+export async function personaCustom(opts: { brief: string; sample: Sample; sex?: number; age?: number; city?: string; stance?: Stance }) {
+  const age = opts.age && opts.age >= 18 && opts.age <= 85 ? Math.round(opts.age) : undefined;
+  const ageGroups = age ? [age < 25 ? 1 : age < 40 ? 2 : age < 55 ? 3 : 4] : bandsToGroups(opts.sample.bands);
+  const cityUrban = opts.city && REGION_PRESETS[opts.city]?.urban ? REGION_PRESETS[opts.city].urban : (await resolveRegionFull(opts.sample)).urban;
+  const city = opts.city && REGION_PRESETS[opts.city] && !opts.city.includes('(') && opts.city !== 'Πανελλαδικά' ? opts.city : undefined;
+  const seed = (Date.now() % 2147483647) >>> 0;
+  const stance: Stance = (['positive', 'neutral', 'negative'] as Stance[]).includes(opts.stance as Stance) ? (opts.stance as Stance) : 'neutral';
+  const c = drawCandidate({ sample: opts.sample, urban: cityUrban, seed, sex: opts.sex ? [opts.sex] : undefined, ageGroups, city, stance, exactAge: age })
+    ?? drawCandidate({ sample: { ...opts.sample, years: [2000, 2025] }, urban: undefined, seed, sex: opts.sex ? [opts.sex] : undefined, ageGroups, city, stance, exactAge: age });
+  if (!c) return null;
+  return (await identities(opts.brief, [c]))[0];
+}
+
+// Ρεαλιστικό πορτρέτο (OpenAI Images) — το prompt χτίζεται ΜΟΝΟ εδώ, από περιορισμένα πεδία
+export async function personaPhoto(f: { sex: number; age: number; origin?: string | null; city?: string; occupation?: string; look?: string }) {
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) return null;
+  const clean = (v: any, n: number) => String(v ?? '').replace(/[^\p{L}\p{N}\s,.'()\-\/]/gu, ' ').slice(0, n).trim();
+  const age = Math.min(85, Math.max(18, Math.round(Number(f.age) || 35)));
+  const who = `${age}-year-old ${Number(f.sex) === 2 ? 'woman' : 'man'}`;
+  const origin = f.origin ? `originally from ${clean(f.origin, 30)}, who has lived in Greece for many years` : 'Greek, born and raised in Greece';
+  const prompt = `Realistic candid portrait photograph of an ordinary ${who}, ${origin}, living in ${clean(f.city, 60) || 'Greece'}. ${f.occupation ? `Works as: ${clean(f.occupation, 80)}.` : ''} ${clean(f.look, 300)} Head and shoulders, looking at the camera with a natural expression, everyday setting in Greece softly blurred in the background, natural daylight, authentic skin texture, not a model, documentary photography style. No text, no logos, no watermark.`;
+  const models = (process.env.HYPERADAR_IMAGE_MODEL || 'gpt-image-2.6-flare,gpt-image-2.5-flare,gpt-image-1').split(',').map((m) => m.trim()).filter(Boolean);
+  for (const model of models) {
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 55000);
+      const r = await fetch('https://api.openai.com/v1/images/generations', {
+        method: 'POST', signal: ctl.signal,
+        headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ model, prompt, size: '1024x1024', quality: process.env.HYPERADAR_IMAGE_QUALITY || 'medium', output_format: 'webp', output_compression: 72, n: 1 })
+      });
+      clearTimeout(t);
+      if (!r.ok) { brainErrors.push(`image ${model}: ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
+      const d = await r.json();
+      const b64 = d?.data?.[0]?.b64_json;
+      if (b64) return `data:image/webp;base64,${b64}`;
+    } catch (e: any) { brainErrors.push(`image ${model}: ${String(e?.message ?? e).slice(0, 120)}`); }
+  }
+  return null;
+}
+
 export async function personaChat(opts: {
   brief: string;
   identity: any;

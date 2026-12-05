@@ -158,6 +158,11 @@ export default function Simulator() {
   const [run, setRun] = useState<any>(null);
   const [advise, setAdvise] = useState<any>(null);
   const [persona, setPersona] = useState<any>(null);
+  const [cands, setCands] = useState<any[]>([]);
+  const [photos, setPhotos] = useState<Record<string, string>>({});
+  const [multi, setMulti] = useState(false);
+  const [customOpen, setCustomOpen] = useState(false);
+  const [custom, setCustom] = useState<{ sex: string; age: string; city: string; stance: string }>({ sex: '', age: '35', city: '', stance: 'neutral' });
   const [chat, setChat] = useState<{ role: 'user' | 'assistant'; content: string }[]>([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState('');
@@ -188,7 +193,7 @@ export default function Simulator() {
 
   const designGo = async () => {
     if (!brief.trim()) return;
-    setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]);
+    setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
     try {
       const d = await api({ action: 'design', brief });
       if (d.ok) { setDesign(d); setQs(d.questions); setStep(1); }
@@ -216,12 +221,48 @@ export default function Simulator() {
     setBusy('');
   };
 
+  // Πρόθεση αγοράς της έρευνας → κατανομή στάσεων στις κάρτες
+  const intentOf = () => {
+    const f = Array.isArray(run?.funnel) ? run.funnel : [];
+    const last = f.length ? Number(f[f.length - 1]?.pct) : NaN;
+    return Number.isFinite(last) ? last / 100 : 0.4;
+  };
+
+  const loadPhoto = async (c: any) => {
+    setPhotos((p) => ({ ...p, [c.id]: 'loading' }));
+    try {
+      const d = await api({ action: 'persona_photo', photo: c.photo });
+      setPhotos((p) => ({ ...p, [c.id]: d?.ok && d.image ? d.image : 'error' }));
+    } catch { setPhotos((p) => ({ ...p, [c.id]: 'error' })); }
+  };
+
   const personaGo = async () => {
     setBusy('persona'); setErr(''); setGate(null);
     try {
-      const d = await api({ action: 'persona_start', brief, sample: sampleBody() });
-      if (d.ok) { setPersona(d); setChat([]); }
-      else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν βρέθηκε ερωτώμενος.');
+      const d = await api({ action: 'persona_candidates', brief, sample: sampleBody(), intent: intentOf() });
+      if (d.ok) {
+        setCands(d.candidates); setMulti(Boolean(d.multi)); setPersona(null); setChat([]);
+        d.candidates.forEach((c: any) => loadPhoto(c));
+      } else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν βρέθηκαν ερωτώμενοι.');
+    } catch { setErr('Πρόβλημα σύνδεσης.'); }
+    setBusy('');
+  };
+
+  const pick = (c: any) => {
+    if (persona && persona.id !== c.id && !multi) {
+      setGate({ kind: 'paywall', message: 'Στο Starter μιλάς με μία Persona ανά έρευνα. Στο Pro μιλάς με όλες — και διαλέγεις ακριβώς ποιον θέλεις.', href: '/simulator/pricing' });
+      return;
+    }
+    setPersona(c); setChat([]);
+    setTimeout(() => document.getElementById('persona-chat')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  };
+
+  const customGo = async () => {
+    setBusy('custom'); setErr(''); setGate(null);
+    try {
+      const d = await api({ action: 'persona_custom', brief, sample: sampleBody(), filters: { sex: custom.sex ? Number(custom.sex) : undefined, age: Number(custom.age) || undefined, city: custom.city || undefined, stance: custom.stance } });
+      if (d.ok && d.candidate) { setCands((cs) => [d.candidate, ...cs]); loadPhoto(d.candidate); pick(d.candidate); setCustomOpen(false); }
+      else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν βρέθηκε τέτοιος ερωτώμενος.');
     } catch { setErr('Πρόβλημα σύνδεσης.'); }
     setBusy('');
   };
@@ -551,7 +592,7 @@ export default function Simulator() {
               </button>
               <button onClick={personaGo} disabled={busy === 'persona'}
                 className="rounded-xl border px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>
-                {busy === 'persona' ? 'Έρχεται…' : '🗣 Μίλα με συνθετικό ερωτώμενο'}
+                {busy === 'persona' ? 'Βρίσκω ανθρώπους από το δείγμα…' : '🗣 Μίλα με συνθετική Persona'}
               </button>
               <button onClick={() => window.print()}
                 className="rounded-xl border px-6 py-3 text-sm font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
@@ -598,47 +639,113 @@ export default function Simulator() {
               </div>
             )}
 
-            {/* Συνθετικός ερωτώμενος */}
-            {persona && (
-              <div className="no-print mt-6 rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
-                <div className="flex items-start gap-4">
-                  <Face seed={persona.seed ?? 1} sex={Number(persona.profile?.sex) || 1} age={Number(persona.identity?.age) || 35} />
-                  <div className="flex-1">
-                    <p className="text-lg font-semibold" style={{ fontFamily: SERIF }}>
-                      {persona.identity?.name ?? 'Συνθετικός ερωτώμενος'}{persona.identity?.age ? `, ${persona.identity.age}` : ''}
-                    </p>
-                    <p className="text-sm" style={{ color: MUT }}>
-                      {persona.identity?.occupation} · {persona.profile?.city}
-                    </p>
-                    {persona.identity?.bio && <p className="mt-2 text-sm italic" style={{ color: INK }}>«{persona.identity.bio}»</p>}
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {persona.identity?.traits?.map((t: string, i: number) => (
-                        <span key={i} className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ background: '#F3F1EC', color: MUT }}>{t}</span>
-                      ))}
-                    </div>
+            {/* Συνθετικές Personas: επιλογή */}
+            {cands.length > 0 && (() => {
+              const ST = { positive: { t: 'Θετική', bg: '#E4F2E9', fg: '#1D7A5F' }, neutral: { t: 'Διστακτική', bg: '#FBF0D4', fg: '#8A6400' }, negative: { t: 'Αρνητική', bg: '#F6E3E3', fg: '#9A4343' } } as Record<string, { t: string; bg: string; fg: string }>;
+              const Photo = ({ c, big }: { c: any; big?: boolean }) => {
+                const ph = photos[c.id];
+                const cls = big ? 'h-28 w-28 rounded-2xl' : 'aspect-square w-full rounded-2xl';
+                if (ph && ph !== 'loading' && ph !== 'error') return <img src={ph} alt={c.identity?.name} className={`${cls} object-cover`} />;
+                if (ph === 'error') return <div className={`${cls} flex items-center justify-center overflow-hidden`} style={{ background: '#F3F1EC' }}><Face seed={c.seed ?? 1} sex={Number(c.profile?.sex) || 1} age={Number(c.identity?.age) || 35} /></div>;
+                return <div className={`${cls} animate-pulse`} style={{ background: '#EDEAE2' }} />;
+              };
+              return (
+                <div className="no-print mt-6 rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Με ποιον θέλεις να μιλήσεις;</h3>
+                    <span className="text-xs" style={{ color: MUT }}>Συνθετικές Personas από το δείγμα σου{multi ? '' : ' · στο Starter διαλέγεις μία'}</span>
+                    <span className="ml-auto flex gap-2">
+                      <button onClick={() => (multi ? setCustomOpen((v) => !v) : setGate({ kind: 'paywall', message: 'Στο Pro διαλέγεις ακριβώς με ποιον θα μιλήσεις: φύλο, ηλικία, πόλη, στάση.', href: '/simulator/pricing' }))}
+                        className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: '#141413', color: INK }}>＋ Θέλω κάποιον συγκεκριμένο{multi ? '' : ' · Pro'}</button>
+                      {multi && <button onClick={personaGo} disabled={busy === 'persona'} className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: LINE, color: MUT }}>↻ Άλλοι</button>}
+                    </span>
                   </div>
-                  <button onClick={personaGo} title="Άλλος ερωτώμενος" className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: LINE, color: MUT }}>↻ Άλλος</button>
-                </div>
-                <p className="mt-3 text-[11px]" style={{ color: MUT }}>{persona.disclaimer}</p>
-                <div className="mt-4 flex max-h-80 flex-col gap-2 overflow-y-auto rounded-2xl p-3" style={{ background: '#FAF7F2' }}>
-                  {chat.length === 0 && <p className="text-sm" style={{ color: MUT }}>Ρώτησέ τον ό,τι θα ρωτούσες σε ποιοτική συνέντευξη — π.χ. «Θα το αγόραζες; Τι θα σε κρατούσε πίσω;»</p>}
-                  {chat.map((m, i) => (
-                    <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.role === 'user' ? 'self-end' : 'self-start'}`}
-                      style={m.role === 'user' ? { background: '#141413', color: '#fff' } : { background: '#fff', border: `1px solid ${LINE}` }}>
-                      {m.content}
+
+                  {gate && (
+                    <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-3" style={{ background: '#141413', color: '#fff' }}>
+                      <p className="flex-1 text-sm">{gate.message}</p>
+                      <a href={gate.href} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Δες το Pro →</a>
                     </div>
-                  ))}
-                  {busy === 'chat' && <p className="text-xs" style={{ color: MUT }}>γράφει…</p>}
+                  )}
+
+                  {customOpen && (
+                    <div className="mt-4 grid gap-2 rounded-2xl p-4 sm:grid-cols-5" style={{ background: '#FAF7F2' }}>
+                      <select value={custom.sex} onChange={(e) => setCustom({ ...custom, sex: e.target.value })} className="rounded-xl border px-3 py-2 text-sm" style={{ borderColor: LINE }}>
+                        <option value="">Φύλο: όποιο</option><option value="2">Γυναίκα</option><option value="1">Άνδρας</option>
+                      </select>
+                      <input type="number" min={18} max={85} value={custom.age} onChange={(e) => setCustom({ ...custom, age: e.target.value })} placeholder="Ηλικία" className="rounded-xl border px-3 py-2 text-sm" style={{ borderColor: LINE }} />
+                      <select value={custom.city} onChange={(e) => setCustom({ ...custom, city: e.target.value })} className="rounded-xl border px-3 py-2 text-sm" style={{ borderColor: LINE }}>
+                        <option value="">Πόλη: από το δείγμα</option>
+                        {REGIONS.filter((r) => r !== 'Πανελλαδικά').map((r) => <option key={r} value={r}>{r}</option>)}
+                      </select>
+                      <select value={custom.stance} onChange={(e) => setCustom({ ...custom, stance: e.target.value })} className="rounded-xl border px-3 py-2 text-sm" style={{ borderColor: LINE }}>
+                        <option value="positive">Θετικός/ή στο θέμα</option><option value="neutral">Διστακτικός/ή</option><option value="negative">Αρνητικός/ή</option>
+                      </select>
+                      <button onClick={customGo} disabled={busy === 'custom'} className="rounded-xl px-4 py-2 text-sm font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>{busy === 'custom' ? 'Ψάχνω…' : 'Βρες τον/την →'}</button>
+                    </div>
+                  )}
+
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {cands.map((c) => {
+                      const st = ST[c.stance] ?? ST.neutral;
+                      const active = persona?.id === c.id;
+                      const locked = !multi && persona && !active;
+                      return (
+                        <button key={c.id} onClick={() => pick(c)} className="flex flex-col rounded-2xl border p-3 text-left transition hover:shadow-md"
+                          style={{ borderColor: active ? '#141413' : LINE, background: active ? '#FFFEF8' : '#fff', opacity: locked ? 0.55 : 1 }}>
+                          <Photo c={c} />
+                          <p className="mt-3 font-semibold" style={{ fontFamily: SERIF }}>{c.identity?.name}, {c.identity?.age}</p>
+                          <p className="text-xs" style={{ color: MUT }}>{c.identity?.occupation} · {c.profile?.city}</p>
+                          <span className="mt-2 w-fit rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>{st.t} στάση</span>
+                          {c.identity?.view && <p className="mt-2 text-xs italic" style={{ color: INK }}>«{c.identity.view}»</p>}
+                          <span className="mt-auto pt-3 text-xs font-bold" style={{ color: INK }}>{active ? '● Μιλάτε τώρα' : locked ? 'Στο Pro μιλάς με όλους' : 'Μίλα μαζί μου →'}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {persona && (() => {
+                    const st = ST[persona.stance] ?? ST.neutral;
+                    return (
+                      <div id="persona-chat" className="mt-6 rounded-2xl border p-5" style={{ borderColor: LINE }}>
+                        <div className="flex items-start gap-4">
+                          <Photo c={persona} big />
+                          <div className="flex-1">
+                            <p className="text-lg font-semibold" style={{ fontFamily: SERIF }}>{persona.identity?.name}, {persona.identity?.age}</p>
+                            <p className="text-sm" style={{ color: MUT }}>{persona.identity?.occupation} · {persona.profile?.city}</p>
+                            <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>{st.t} στάση</span>
+                            {persona.identity?.bio && <p className="mt-2 text-sm italic" style={{ color: INK }}>«{persona.identity.bio}»</p>}
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {persona.identity?.traits?.map((t: string, i: number) => (
+                                <span key={i} className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ background: '#F3F1EC', color: MUT }}>{t}</span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-[11px]" style={{ color: MUT }}>{persona.disclaimer}</p>
+                        <div className="mt-4 flex max-h-80 flex-col gap-2 overflow-y-auto rounded-2xl p-3" style={{ background: '#FAF7F2' }}>
+                          {chat.length === 0 && <p className="text-sm" style={{ color: MUT }}>Ρώτησέ τον/την ό,τι θα ρωτούσες σε ποιοτική συνέντευξη — π.χ. «Θα το αγόραζες; Τι θα σε κρατούσε πίσω;»</p>}
+                          {chat.map((m, i) => (
+                            <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.role === 'user' ? 'self-end' : 'self-start'}`}
+                              style={m.role === 'user' ? { background: '#141413', color: '#fff' } : { background: '#fff', border: `1px solid ${LINE}` }}>
+                              {m.content}
+                            </div>
+                          ))}
+                          {busy === 'chat' && <p className="text-xs" style={{ color: MUT }}>γράφει…</p>}
+                        </div>
+                        <div className="mt-3 flex gap-2">
+                          <input value={msg} onChange={(e) => setMsg(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && chatSend()}
+                            placeholder="Γράψε την ερώτησή σου…" className="flex-1 rounded-xl border px-4 py-2.5 text-sm outline-none"
+                            style={{ borderColor: LINE, background: '#FDFCFA' }} />
+                          <button onClick={chatSend} disabled={busy === 'chat'} className="rounded-xl px-5 py-2.5 text-sm font-bold disabled:opacity-60"
+                            style={{ background: '#141413', color: NEON }}>Στείλε</button>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
-                <div className="mt-3 flex gap-2">
-                  <input value={msg} onChange={(e) => setMsg(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && chatSend()}
-                    placeholder="Γράψε την ερώτησή σου…" className="flex-1 rounded-xl border px-4 py-2.5 text-sm outline-none"
-                    style={{ borderColor: LINE, background: '#FDFCFA' }} />
-                  <button onClick={chatSend} disabled={busy === 'chat'} className="rounded-xl px-5 py-2.5 text-sm font-bold disabled:opacity-60"
-                    style={{ background: '#141413', color: NEON }}>Στείλε</button>
-                </div>
-              </div>
-            )}
+              );
+            })()}
 
             <p className="mt-8 text-center text-xs" style={{ color: MUT }}>{run.disclaimer}</p>
           </div>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  designSurvey, runSurvey, adviseSurvey, personaStart, personaChat,
+  designSurvey, runSurvey, adviseSurvey, personaStart, personaChat, personaCandidates, personaCustom, personaPhoto,
   brainErrors, webErrors, marginOfError
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
@@ -151,6 +151,46 @@ export async function POST(req: NextRequest) {
       const p = await personaStart({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 } });
       if (!p) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκε ερωτώμενος για αυτά τα φίλτρα.' }), { status: 404 });
       return NextResponse.json(dbg({ ok: true, ...p, persona_msgs: caller.features.persona_msgs }));
+    }
+
+    // Κάρτες επιλογής: 4 διαφορετικές Personas από το δείγμα
+    if (action === 'persona_candidates') {
+      if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με συνθετική Persona.');
+      if (!caller.features.persona) return PAYWALL('Οι συνθετικές Personas περιλαμβάνονται από το Starter και πάνω.');
+      const list = await personaCandidates({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 }, intent: Number(body.intent) });
+      if (!list?.length) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκαν ερωτώμενοι για αυτά τα φίλτρα.' }), { status: 404 });
+      const pro = caller.plan === 'pro' || caller.plan === 'custom' || caller.plan === 'admin' || trialProActive(caller, 'after');
+      return NextResponse.json(dbg({ ok: true, candidates: list, multi: pro, persona_msgs: pro ? PLANS.pro.persona_msgs : caller.features.persona_msgs }));
+    }
+
+    // «Θέλω κάποιον συγκεκριμένο» — Pro
+    if (action === 'persona_custom') {
+      if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με συνθετική Persona.');
+      const pro = caller.plan === 'pro' || caller.plan === 'custom' || caller.plan === 'admin' || trialProActive(caller, 'after');
+      if (!pro) return PAYWALL('Στο Pro διαλέγεις ακριβώς με ποιον θα μιλήσεις: φύλο, ηλικία, πόλη, στάση.');
+      const f = body.filters ?? {};
+      const c = await personaCustom({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 },
+        sex: [1, 2].includes(Number(f.sex)) ? Number(f.sex) : undefined, age: Number(f.age) || undefined,
+        city: f.city ? String(f.city).slice(0, 60) : undefined, stance: f.stance });
+      if (!c) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκε τέτοιος ερωτώμενος — άλλαξε λίγο τα χαρακτηριστικά.' }), { status: 404 });
+      return NextResponse.json(dbg({ ok: true, candidate: c }));
+    }
+
+    // Ρεαλιστικό πορτρέτο της Persona (όριο ανά χρήστη/ημέρα)
+    if (action === 'persona_photo') {
+      if (anonymous) return LOGIN('Συνδέσου για να δεις τις Personas.');
+      const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      if (url && key && caller.plan !== 'admin') {
+        const since = new Date(Date.now() - 864e5).toISOString();
+        const r = await fetch(`${url}/rest/v1/hyperadar_usage?select=id&user_id=eq.${caller.user_id}&result_type=eq.photo&created_at=gte.${since}`, { headers: { apikey: key, Authorization: `Bearer ${key}`, Prefer: 'count=exact', Range: '0-0' }, cache: 'no-store' });
+        const total = Number((r.headers.get('content-range') ?? '').split('/')[1] ?? 0);
+        if (total >= 60) return NextResponse.json({ ok: false, error: 'photo_limit' }, { status: 429 });
+      }
+      const f = body.photo ?? {};
+      const img = await personaPhoto({ sex: Number(f.sex), age: Number(f.age), origin: f.origin ?? null, city: f.city, occupation: f.occupation, look: f.look });
+      if (url && key) fetch(`${url}/rest/v1/hyperadar_usage`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: caller.user_id, var: 'persona', result_type: 'photo', model: 'image' }) }).catch(() => {});
+      if (!img) return NextResponse.json(dbg({ ok: false, error: 'photo_failed' }), { status: 502 });
+      return NextResponse.json({ ok: true, image: img });
     }
 
     if (action === 'persona_chat') {
