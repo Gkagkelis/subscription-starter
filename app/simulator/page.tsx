@@ -405,7 +405,14 @@ export default function Simulator() {
             doneB += g.length; setProgress({ done: doneB, total: blocks.length });
           }
         }));
-        const qsAll = parsed.sort((a, b) => a.block - b.block).map((q, k) => ({ ...q, id: 'd' + (k + 1) }));
+        const sortedQ = parsed.sort((a, b) => a.block - b.block);
+        sortedQ.forEach((q, k) => {
+          if (q.options_from_previous && !(q.options?.length >= 2)) {
+            const prev = sortedQ.slice(0, k).reverse().find((x) => (x.type === 'multi' || x.type === 'single') && x.options?.length >= 3);
+            if (prev) q.options = prev.options.filter((o: string) => !/κανένα|κανενα|τίποτα/i.test(o));
+          }
+        });
+        const qsAll = sortedQ.filter((q) => q.type === 'open' || q.type === 'numeric' || q.type === 'grid' || q.options?.length >= 2).map((q, k) => ({ ...q, id: 'd' + (k + 1) }));
         setProgress(null);
         if (!qsAll.length) { setErr('Δεν μπόρεσα να διαβάσω τις ερωτήσεις — δοκίμασε ξανά.'); setBusy(''); return; }
         setDeep(true); setImportInfo(d); setBrief(d.brief || d.title || ''); setDesign({ goal: d.goal, title: d.title });

@@ -49,6 +49,7 @@ const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματο
 - Van Westendorp (τόσο φθηνό/οικονομικό/ακριβό/τόσο ακριβό) → 4 numeric ερωτήσεις σε € (μία για κάθε σημείο).
 - screener: true για ερωτήσεις φύλου/ηλικίας/περιοχής/κριτηρίου συμμετοχής που χρησιμεύουν ως φίλτρο δείγματος.
 - Επιλογές «Δεν γνωρίζω/Δεν απαντώ» κράτα τες μόνο αν είναι ουσιαστικές. Κείμενα επιλογών σύντομα (έως ~60 χαρακτήρες).
+- Αν οι επιλογές μιας ερώτησης ΠΑΡΑΠΕΜΠΟΥΝ σε προηγούμενη ερώτηση (π.χ. «εμφανίζονται οι επιλογές της Ε7»), βάλε options: [] και "options_from_previous": true.
 - ΜΗΝ εφευρίσκεις ερωτήσεις· μόνο ό,τι υπάρχει στα blocks.
 - Για συντομία: ΠΑΡΑΛΕΙΨΕ τα πεδία που είναι null ή κενά.`;
 
@@ -123,7 +124,9 @@ export async function parseBlocks(blocks: { i: number; section: string | null; t
     const rows = (Array.isArray(q.rows) ? q.rows : []).map((o: any) => String(o).slice(0, 90)).filter(Boolean).slice(0, 20);
     if (type === 'binary') options = ['Ναι', 'Όχι'];
     if ((type === 'likert' || type === 'grid') && options.length < 3) options = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
-    if ((type === 'single' || type === 'multi') && options.length < 2) continue;
+    if (type === 'likert' || type === 'grid') options = options.filter((o: string) => !DK.test(o));
+    const fromPrev = Boolean(q.options_from_previous) && (type === 'single' || type === 'multi');
+    if ((type === 'single' || type === 'multi') && options.length < 2 && !fromPrev) continue;
     if (type === 'grid' && rows.length < 2) continue;
     const bi = Number(q.block);
     out.push({
@@ -138,10 +141,61 @@ export async function parseBlocks(blocks: { i: number; section: string | null; t
       screener: Boolean(q.screener),
       section: sec.get(bi) ?? null,
       link_var: null, web: false,
-      funnel_stage: ['interest', 'intent', 'purchase'].includes(q.funnel_stage) ? q.funnel_stage : null
+      funnel_stage: ['interest', 'intent', 'purchase'].includes(q.funnel_stage) ? q.funnel_stage : null,
+      options_from_previous: fromPrev || undefined
     });
   }
-  return { ok: Boolean(j), questions: out };
+  return { ok: Boolean(j), questions: mergeGrids(out, blocks) };
+}
+
+const DK = /δεν\s+(γνωρ|ξερ|ξέρ|εφαρμ|απαντ|θυμ)/i;
+const SCALE5 = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
+
+// Ο κώδικας (όχι το AI) εξασφαλίζει τη σωστή δομή:
+// 1) ≥3 ερωτήσεις του ίδιου block με ΙΔΙΑ κλίμακα → ένας πίνακας (grid)
+// 2) MaxDiff/Best-Worst → πίνακας «πόσο αυξάνει το ενδιαφέρον»
+function mergeGrids(qs: any[], blocks: { i: number; text: string }[]) {
+  const byBlock = new Map<number, any[]>();
+  for (const q of qs) { if (!byBlock.has(q.block)) byBlock.set(q.block, []); byBlock.get(q.block)!.push(q); }
+  const out: any[] = [];
+  for (const [bi, list] of Array.from(byBlock.entries()).sort((a, b) => a[0] - b[0])) {
+    const raw = blocks.find((b) => b.i === bi)?.text ?? '';
+    if (/max\s*diff|best\s*\/\s*worst/i.test(raw)) {
+      const src = [...list].sort((a, b) => (b.options?.length ?? 0) - (a.options?.length ?? 0))[0];
+      const rows = (src?.rows?.length ? src.rows : src?.options ?? []).filter((o: string) => !DK.test(o)).slice(0, 20);
+      if (rows.length >= 3) {
+        const head = raw.split('\n')[0].replace(/^\s*[A-Za-zΑ-Ωα-ω]{0,3}\d+[.)]\s*/, '').trim();
+        out.push({ ...src, type: 'grid', rows, options: SCALE5, text: (head || src.text).slice(0, 400) + ' (πόσο θα αύξανε το ενδιαφέρον σας καθένα)', max_choices: null });
+        continue;
+      }
+    }
+    const cand = list.filter((q) => (q.type === 'single' || q.type === 'likert') && !q.screener);
+    const key = (q: any) => (q.options ?? []).filter((o: string) => !DK.test(o)).join('|');
+    const groups = new Map<string, any[]>();
+    for (const q of cand) { const k = key(q); if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(q); }
+    const merged = new Set<any>();
+    const gridsHere: any[] = [];
+    for (const [k, g] of Array.from(groups.entries())) {
+      const opts = k.split('|').filter(Boolean);
+      if (g.length < 3 || opts.length < 3 || opts.length > 7) continue;
+      const texts = g.map((q) => String(q.text));
+      let pre = texts[0];
+      for (const t of texts) { let i = 0; while (i < pre.length && i < t.length && pre[i] === t[i]) i++; pre = pre.slice(0, i); }
+      const rows = texts.map((t) => {
+        const dash = t.split(/\s[—–-]\s/); if (dash.length > 1) return dash[dash.length - 1].trim();
+        return t.slice(pre.length).replace(/^[\s:,;—–-]+/, '').replace(/[;?;]+$/, '').trim() || t;
+      });
+      const head = (texts[0].split(/\s[—–-]\s/)[0] || pre).replace(/[\s:,—–-]+$/, '').trim();
+      g.forEach((q) => merged.add(q));
+      gridsHere.push({ ...g[0], type: 'grid', text: head || g[0].text, rows: rows.slice(0, 20), options: opts });
+    }
+    let placed = false;
+    for (const q of list) {
+      if (merged.has(q)) { if (!placed) { out.push(...gridsHere); placed = true; } continue; }
+      out.push(q);
+    }
+  }
+  return out;
 }
 
 // ---------- 2) Έναρξη: κοινά anchors για όλη την έρευνα ----------
