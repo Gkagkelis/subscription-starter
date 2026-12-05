@@ -1106,25 +1106,25 @@ export default function Simulator() {
                   <div>
                     <p className="text-xs font-bold" style={{ color: '#1D7A5F' }}>ΤΙ ΔΕΙΧΝΕΙ Η ΕΡΕΥΝΑ</p>
                     <ul className="mt-2 flex flex-col gap-1.5 text-sm">
-                      {advise.findings?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                      {advise.findings?.map((f: string, i: number) => <li key={i}>• {String(f).replace(/^\s*\d+[.)]\s*/, '')}</li>)}
                     </ul>
                   </div>
                   <div>
                     <p className="text-xs font-bold" style={{ color: '#9A4343' }}>ΚΟΚΚΙΝΕΣ ΣΗΜΑΙΕΣ</p>
                     <ul className="mt-2 flex flex-col gap-1.5 text-sm">
-                      {advise.risks?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                      {advise.risks?.map((f: string, i: number) => <li key={i}>• {String(f).replace(/^\s*\d+[.)]\s*/, '')}</li>)}
                     </ul>
                     {advise.segments?.length > 0 && (
                       <>
                         <p className="mt-4 text-xs font-bold" style={{ color: '#8A6400' }}>ΠΟΙΟΙ ΕΙΝΑΙ ΘΕΡΜΟΙ / ΨΥΧΡΟΙ</p>
                         <ul className="mt-2 flex flex-col gap-1.5 text-sm">
-                          {advise.segments.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                          {advise.segments.map((f: string, i: number) => <li key={i}>• {String(f).replace(/^\s*\d+[.)]\s*/, '')}</li>)}
                         </ul>
                       </>
                     )}
                     <p className="mt-4 text-xs font-bold" style={{ color: '#2E5EAA' }}>ΕΠΟΜΕΝΑ ΒΗΜΑΤΑ</p>
                     <ul className="mt-2 flex flex-col gap-1.5 text-sm">
-                      {advise.next_steps?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                      {advise.next_steps?.map((f: string, i: number) => <li key={i}>• {String(f).replace(/^\s*\d+[.)]\s*/, '')}</li>)}
                     </ul>
                   </div>
                 </div>
