@@ -63,7 +63,7 @@ export default function HyperadarSignin() {
           {mode === 'in' ? 'Σύνδεση' : 'Δημιούργησε λογαριασμό'}
         </h1>
         <p className="mt-1 text-sm" style={{ color: MUT }}>
-          {mode === 'in' ? 'Με το email και τον κωδικό σου.' : 'Παίρνεις 3 δωρεάν έρευνες με όλα τα χαρακτηριστικά.'}
+          {mode === 'in' ? 'Με το email και τον κωδικό σου.' : 'Παίρνεις 4 δωρεάν έρευνες — η πρώτη με όλα τα Pro.'}
         </p>
 
         <div className="mt-5 flex gap-2">
