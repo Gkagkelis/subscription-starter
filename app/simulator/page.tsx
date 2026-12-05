@@ -68,18 +68,96 @@ function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () 
   );
 }
 
-function Bars({ dist, color }: { dist: { label: string; pct: number }[]; color: string }) {
+const CAT_COLORS = ['#141413', '#D9A62E', '#3E8E6E', '#4C7FD6', '#C9637A', '#8A7BD6', '#E3A08A'];
+const LIKERT5 = ['#C9637A', '#E3A08A', '#CFCBC0', '#8FC2A9', '#3E8E6E'];
+const LIKERT4 = ['#C9637A', '#E3A08A', '#8FC2A9', '#3E8E6E'];
+const LIKERT3 = ['#C9637A', '#CFCBC0', '#3E8E6E'];
+
+// Αποκλίνουσες μπάρες για κλίμακες (αρνητικό → θετικό)
+function LikertBars({ dist }: { dist: { label: string; pct: number }[] }) {
+  const pal = dist.length === 5 ? LIKERT5 : dist.length === 4 ? LIKERT4 : dist.length === 3 ? LIKERT3 : CAT_COLORS;
   return (
     <div className="mt-3 flex flex-col gap-2">
       {dist.map((d, i) => (
         <div key={i} className="flex items-center gap-3">
           <span className="w-52 text-xs" style={{ color: INK }}>{d.label}</span>
           <div className="h-4 flex-1 rounded-full" style={{ background: '#F0EDE6' }}>
-            <div className="h-4 rounded-full" style={{ width: `${Math.min(100, d.pct)}%`, background: color }} />
+            <div className="h-4 rounded-full" style={{ width: `${Math.min(100, d.pct)}%`, background: pal[i] ?? '#999' }} />
           </div>
           <span className="w-14 text-right text-sm font-bold" style={{ color: INK }}>{d.pct}%</span>
         </div>
       ))}
+    </div>
+  );
+}
+
+// Δακτύλιος (πίτα) για κατηγορικές απαντήσεις
+function Donut({ dist }: { dist: { label: string; pct: number }[] }) {
+  const R = 42, C = 2 * Math.PI * R;
+  let acc = 0;
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-6">
+      <svg viewBox="0 0 120 120" className="h-40 w-40 shrink-0">
+        <circle cx="60" cy="60" r={R} fill="none" stroke="#F0EDE6" strokeWidth="18" />
+        {dist.map((d, i) => {
+          const len = (d.pct / 100) * C;
+          const el = (
+            <circle key={i} cx="60" cy="60" r={R} fill="none" stroke={CAT_COLORS[i % CAT_COLORS.length]} strokeWidth="18"
+              strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-acc} transform="rotate(-90 60 60)" />
+          );
+          acc += len;
+          return el;
+        })}
+        <text x="60" y="57" textAnchor="middle" fontSize="16" fontWeight="700" fill={INK} fontFamily="Georgia, serif">{dist[0]?.pct}%</text>
+        <text x="60" y="72" textAnchor="middle" fontSize="7" fill={MUT}>{(dist[0]?.label ?? '').slice(0, 18)}</text>
+      </svg>
+      <div className="flex flex-1 flex-col gap-1.5">
+        {dist.map((d, i) => (
+          <div key={i} className="flex items-center gap-2 text-sm">
+            <span className="h-3 w-3 shrink-0 rounded-sm" style={{ background: CAT_COLORS[i % CAT_COLORS.length] }} />
+            <span className="flex-1" style={{ color: INK }}>{d.label}</span>
+            <span className="font-bold">{d.pct}%</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Μεγάλο νούμερο + μίνι δακτύλιος για Ναι/Όχι
+function YesNo({ dist }: { dist: { label: string; pct: number }[] }) {
+  const yes = dist[0]?.pct ?? 0, R = 30, C = 2 * Math.PI * R;
+  return (
+    <div className="mt-3 flex items-center gap-6">
+      <svg viewBox="0 0 80 80" className="h-24 w-24 shrink-0">
+        <circle cx="40" cy="40" r={R} fill="none" stroke="#F0EDE6" strokeWidth="12" />
+        <circle cx="40" cy="40" r={R} fill="none" stroke="#3E8E6E" strokeWidth="12"
+          strokeDasharray={`${(yes / 100) * C} ${C}`} transform="rotate(-90 40 40)" />
+      </svg>
+      <div>
+        <p className="text-4xl font-bold" style={{ fontFamily: SERIF }}>{yes}%</p>
+        <p className="text-sm" style={{ color: MUT }}>{dist[0]?.label} · {dist[1]?.label} {dist[1]?.pct}%</p>
+      </div>
+    </div>
+  );
+}
+
+// Κάθετο ραβδόγραμμα για σπασίματα (ηλικία/φύλο)
+function GroupBars({ rows, title }: { rows: { group: string; pct: number }[]; title: string }) {
+  if (!rows?.length) return null;
+  const max = Math.max(...rows.map((r) => r.pct), 1);
+  return (
+    <div className="min-w-[180px] flex-1">
+      <p className="text-[11px] font-bold tracking-wide" style={{ color: MUT }}>{title}</p>
+      <div className="mt-2 flex items-end gap-3" style={{ height: 96 }}>
+        {rows.map((r, i) => (
+          <div key={i} className="flex flex-1 flex-col items-center justify-end" style={{ height: '100%' }}>
+            <span className="text-[11px] font-bold">{r.pct}%</span>
+            <div className="w-full rounded-t-md" style={{ height: `${(r.pct / max) * 70}%`, background: '#4C7FD6', minHeight: 4 }} />
+            <span className="mt-1 text-[10px]" style={{ color: MUT }}>{r.group}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -248,7 +326,11 @@ export default function Simulator() {
                     </span>
                     <button onClick={() => setQs(qs.filter((_, k) => k !== i))} className="text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
                   </div>
+                  {q.purpose && <p className="mt-1 pl-8 text-[12px]" style={{ color: MUT }}>Γιατί: {q.purpose}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5 pl-8">
+                    <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: '#F3F1EC', color: MUT }}>
+                      {q.type === 'likert' ? 'ΚΛΙΜΑΚΑ' : q.type === 'binary' ? 'ΝΑΙ/ΟΧΙ' : 'ΕΠΙΛΟΓΗ'}
+                    </span>
                     {(q.options ?? []).map((o: string, k: number) => (
                       <span key={k} className="rounded-full border px-2.5 py-0.5 text-[11px]" style={{ borderColor: LINE, color: MUT }}>{o}</span>
                     ))}
@@ -315,12 +397,6 @@ export default function Simulator() {
                 )}
               </div>
 
-              <p className="mt-6 text-xs font-bold tracking-wide" style={{ color: MUT }}>ΠΕΡΙΟΔΟΣ ΔΕΔΟΜΕΝΩΝ</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Chip on={years[0] === 2015} label="Πρόσφατα (2015–2025)" onClick={() => setYears([2015, 2025])} />
-                <Chip on={years[0] === 2020} label="Τελευταία 5ετία" onClick={() => setYears([2020, 2025])} />
-                <Chip on={years[0] === 2000} label="Όλο το βάθος (2000–2025)" onClick={() => setYears([2000, 2025])} />
-              </div>
             </div>
 
             <div className="mt-6 flex items-center justify-between">
@@ -354,43 +430,51 @@ export default function Simulator() {
             <div className="mt-5 flex flex-col gap-4">
               {run.results.map((r: any, i: number) => {
                 const st = SRC_STYLE[r.kind] ?? SRC_STYLE.hypothesis;
+                const dist = r.distribution as { label: string; pct: number }[] | null;
+                const chartType = !dist ? null : dist.length === 2 ? 'binary' : r.type === 'single' ? 'single' : 'likert';
                 return (
                   <div key={i} className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
                     <div className="flex flex-wrap items-start gap-3">
-                      <p className="flex-1 text-sm font-semibold">Q{i + 1}. {r.text}</p>
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold">Q{i + 1}. {r.text}</p>
+                        {r.purpose && <p className="mt-0.5 text-[11px]" style={{ color: MUT }}>{r.purpose}</p>}
+                      </div>
                       <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>
                         {r.source_label}
                       </span>
                     </div>
-                    {r.distribution && <Bars dist={r.distribution} color={st.bar} />}
-                    {r.kind === 'web' && (
-                      <div className="mt-3">
-                        {r.pct != null && <p className="text-2xl font-bold">{r.pct}%</p>}
-                        <p className="mt-1 text-sm">{r.stat_text}</p>
+                    {r.kpi && (
+                      <div className="mt-3 inline-flex items-baseline gap-2 rounded-xl px-3 py-1.5" style={{ background: '#FAF7F2' }}>
+                        <span className="text-[11px] font-bold" style={{ color: MUT }}>{r.kpi.label}</span>
+                        <span className="text-xl font-bold" style={{ fontFamily: SERIF }}>{r.kpi.value}%</span>
+                        {r.kpi.note && <span className="text-[11px]" style={{ color: MUT }}>{r.kpi.note}</span>}
                       </div>
                     )}
+                    {chartType === 'binary' && dist && <YesNo dist={dist} />}
+                    {chartType === 'single' && dist && <Donut dist={dist} />}
+                    {chartType === 'likert' && dist && <LikertBars dist={dist} />}
                     {r.kind === 'hypothesis' && <p className="mt-2 text-sm" style={{ color: MUT }}>{r.note}</p>}
                     {r.kind === 'estimate' && r.rationale && (
-                      <p className="mt-2 text-[11px]" style={{ color: MUT }}>Βάση εκτίμησης: {r.rationale}</p>
+                      <p className="mt-3 text-[11px]" style={{ color: MUT }}>Βάση εκτίμησης: {r.rationale}</p>
                     )}
-                    {r.kind === 'measured' && r.crosstab && (r.crosstab.byAge?.length > 1 || r.crosstab.bySex?.length > 1) && (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {[...(r.crosstab.byAge ?? []), ...(r.crosstab.bySex ?? [])].map((c: any, k: number) => (
-                          <span key={k} className="rounded-full border px-3 py-1 text-[11px] font-semibold" style={{ borderColor: LINE, color: INK }}>
-                            {c.group}: <b>{c.pct}%</b>
-                          </span>
-                        ))}
+                    {r.kind === 'measured' && r.crosstab && (
+                      <div className="mt-4 flex flex-wrap gap-6 border-t pt-4" style={{ borderColor: LINE }}>
+                        <GroupBars rows={r.crosstab.byAge} title="ΑΝΑ ΗΛΙΚΙΑ" />
+                        <GroupBars rows={r.crosstab.bySex} title="ΑΝΑ ΦΥΛΟ" />
+                        {r.national != null && (
+                          <div className="min-w-[120px]">
+                            <p className="text-[11px] font-bold tracking-wide" style={{ color: MUT }}>ΕΘΝΙΚΟΣ ΜΕΣΟΣ</p>
+                            <p className="mt-2 text-2xl font-bold" style={{ fontFamily: SERIF }}>{r.national}%</p>
+                          </div>
+                        )}
                       </div>
-                    )}
-                    {r.kind === 'measured' && r.national != null && (
-                      <p className="mt-2 text-[11px]" style={{ color: MUT }}>Εθνικός μέσος: {r.national}%</p>
                     )}
                   </div>
                 );
               })}
             </div>
 
-            {/* Ενέργειες */}
+                        {/* Ενέργειες */}
             <div className="no-print mt-7 flex flex-wrap gap-3">
               <button onClick={adviseGo} disabled={busy === 'advise'}
                 className="rounded-xl px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
@@ -424,6 +508,14 @@ export default function Simulator() {
                     <ul className="mt-2 flex flex-col gap-1.5 text-sm">
                       {advise.risks?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
                     </ul>
+                    {advise.segments?.length > 0 && (
+                      <>
+                        <p className="mt-4 text-xs font-bold" style={{ color: '#8A6400' }}>ΠΟΙΟΙ ΕΙΝΑΙ ΘΕΡΜΟΙ / ΨΥΧΡΟΙ</p>
+                        <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+                          {advise.segments.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                        </ul>
+                      </>
+                    )}
                     <p className="mt-4 text-xs font-bold" style={{ color: '#2E5EAA' }}>ΕΠΟΜΕΝΑ ΒΗΜΑΤΑ</p>
                     <ul className="mt-2 flex flex-col gap-1.5 text-sm">
                       {advise.next_steps?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
@@ -447,7 +539,7 @@ export default function Simulator() {
                       {persona.identity?.name ?? 'Συνθετικός ερωτώμενος'}{persona.identity?.age ? `, ${persona.identity.age}` : ''}
                     </p>
                     <p className="text-sm" style={{ color: MUT }}>
-                      {persona.identity?.occupation} · {persona.profile?.urban} · ομάδα {persona.profile?.age_group}
+                      {persona.identity?.occupation} · {persona.profile?.city}
                     </p>
                     {persona.identity?.bio && <p className="mt-2 text-sm italic" style={{ color: INK }}>«{persona.identity.bio}»</p>}
                     <div className="mt-2 flex flex-wrap gap-1.5">

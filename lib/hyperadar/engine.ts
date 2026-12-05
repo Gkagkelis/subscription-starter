@@ -38,7 +38,7 @@ export const VALUE_LABELS: Record<string, Record<number, string>> = {
   me_immig: { 0: 'Όχι σημαντικό', 1: 'Σημαντικό' },
   voice_gr: { 1: 'Διαφωνώ απόλυτα', 2: 'Διαφωνώ', 3: 'Συμφωνώ', 4: 'Συμφωνώ απόλυτα' }
 };
-const COLS = [...DEMO, ...Object.keys(VARS)];
+const COLS = [...DEMO, 'social_class', ...Object.keys(VARS)];
 
 type Data = { n: number; col: Record<string, Float64Array> };
 let _data: Data | null = null;
@@ -326,7 +326,7 @@ export function drawRespondent(f: { age?: number[]; sex?: number[]; urban?: numb
   const g = (c: string) => (Number.isNaN(col[c]?.[i]) ? null : col[c][i]);
   return {
     year: g('year'), sex: g('sex'), age_group: g('age'), urban: g('urban'),
-    education: g('education'), household: g('household'), occupation: g('occupation'),
+    education: g('education'), household: g('household'), occupation: g('occupation'), social_class: g('social_class'),
     answers: Object.fromEntries(Object.keys(VARS).map((v) => [v, g(v)]))
   };
 }
