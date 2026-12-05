@@ -3,6 +3,7 @@ import {
   designSurvey, runSurvey, adviseSurvey, personaStart, personaChat,
   brainErrors, webErrors, marginOfError
 } from '@/lib/hyperadar/survey';
+import type { SurveyQ } from '@/lib/hyperadar/survey';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -76,8 +77,32 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  // Γρήγορος έλεγχος: /api/hyperadar/survey?moe=1000
-  const n = Number(req.nextUrl.searchParams.get('moe'));
-  if (n) return NextResponse.json({ n, margin_of_error: marginOfError(n) });
+  // Έλεγχοι: ?moe=1000 (περιθώριο σφάλματος) ή ?brief=...&n=700 (πλήρης δοκιμή design→run)
+  const sp = req.nextUrl.searchParams;
+  const moeN = Number(sp.get('moe'));
+  if (moeN) return NextResponse.json({ n: moeN, margin_of_error: marginOfError(moeN) });
+  const brief = sp.get('brief');
+  if (brief) {
+    const d = await designSurvey(brief.slice(0, 500), sp.get('region') ?? undefined);
+    if (!d) return NextResponse.json({ error: 'design_failed', ai_debug: [...brainErrors, ...webErrors] }, { status: 502 });
+    const run = await runSurvey({
+      brief: brief.slice(0, 500),
+      questions: d.questions as SurveyQ[],
+      sample: { n: Number(sp.get('n')) || 700, region: sp.get('region') ?? undefined },
+      category: d.category
+    });
+    return NextResponse.json({
+      ok: true,
+      design: { goal: d.goal, intent: d.intent, category: d.category, category_label: d.category_label, n_questions: d.questions.length },
+      sample: run.sample,
+      confidence: run.confidence,
+      results: run.results.map((x: any) => ({
+        q: x.text, kind: x.kind, label: x.source_label,
+        dist: x.distribution ? x.distribution.map((dd: any) => `${dd.label} ${dd.pct}%`) : null,
+        stat: x.stat_text ?? null, crosstab: x.crosstab ?? null
+      })),
+      ai_debug: sp.get('debug') ? [...brainErrors, ...webErrors] : undefined
+    });
+  }
   return NextResponse.json({ ok: true, service: 'hyperadar-survey' });
 }
