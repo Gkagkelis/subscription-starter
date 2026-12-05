@@ -508,7 +508,7 @@ export default function Simulator() {
               <div className="no-print mt-8 rounded-3xl border p-6" style={{ borderColor: LINE, background: '#FFFEF8' }}>
                 <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Αναλυτικά διαγράμματα</h3>
                 <p className="mt-1 text-sm" style={{ color: MUT }}>Χοάνη αγοραστικής συμπεριφοράς, heatmap ανά ηλικία, χάρτης ανταγωνισμού, radar και σπασίματα ανά ομάδα — περιλαμβάνονται στο <b>Pro</b>.</p>
-                <a href="/account" className="mt-3 inline-block rounded-xl px-5 py-2.5 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Αναβάθμιση σε Pro →</a>
+                <a href="/simulator/pricing" className="mt-3 inline-block rounded-xl px-5 py-2.5 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Αναβάθμιση σε Pro →</a>
               </div>
             )}
             {(run.funnel || run.heatmap || run.bubbles || run.radar) && (
