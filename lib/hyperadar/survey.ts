@@ -311,7 +311,7 @@ export async function runSurvey(input: {
           crosstab: crosstab(q.link_var, base, sample),
           by_age: Object.keys(by_age).length >= 2 ? by_age : null,
           trend: trend.length >= 2 ? trend : null,
-          source_label: `ΜΕΤΡΗΜΕΝΟ · n=${r.n.toLocaleString('el-GR')}`
+          source_label: `Μετρημένο στο πάνελ · n=${r.n.toLocaleString('el-GR')}`
         };
         return;
       }
@@ -405,9 +405,9 @@ export async function runSurvey(input: {
             ...q, kind: 'estimate', distribution: dist, kpi: kpiFor(q.type, dist), by_age,
             confidence: e.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή',
             rationale: String(e.rationale ?? '').slice(0, 220),
-            source_label: `ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ · βεβαιότητα ${e.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή'}`
+            source_label: `Μοντέλο Hyperadar · ${e.confidence === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}`
           }
-        : { ...q, kind: 'hypothesis', source_label: 'ΥΠΟΘΕΣΗ · προς έλεγχο', note: 'Δεν στάθηκε δυνατή αξιόπιστη εκτίμηση — θέλει πραγματική μέτρηση.' };
+        : { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Η ερώτηση αυτή πάει πέρα από όσα καλύπτουν τα δεδομένα μας — τη σημειώνουμε για μέτρηση με πραγματικούς ερωτώμενους, αντί να δώσουμε νούμερο χωρίς βάση.' };
     }
   }
 
@@ -465,7 +465,7 @@ export async function runSurvey(input: {
     radar,
     published_internal: publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,
-    confidence_label: confidence >= 75 ? 'Υψηλή' : confidence >= 55 ? 'Μέτρια' : 'Χαμηλή',
+    confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
     disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
   };
 }

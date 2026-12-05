@@ -165,7 +165,7 @@ export function concept(q: ConceptQuery, forced?: string | null) {
   }
   if (pricePos && pricePos.status === 'ok') conf += 5;
   const confidence = Math.min(95, conf);
-  const confidence_label = confidence >= 75 ? 'Υψηλή' : confidence >= 55 ? 'Μέτρια' : 'Χαμηλή';
+  const confidence_label = confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική';
 
   const lines: string[] = [];
   if (market && market.status === 'ok') {

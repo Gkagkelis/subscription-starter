@@ -42,7 +42,7 @@ export default function HyperadarLanding() {
         </nav>
         <div className="flex items-center gap-3">
           <a href="/simulator/signin" className="text-sm font-semibold">Σύνδεση</a>
-          <a href="/simulator" className="hidden text-sm font-semibold md:inline" style={{ color: MUT }}>Δες το ζωντανά</a>
+          <a href="/simulator?example=1" className="hidden text-sm font-semibold md:inline" style={{ color: MUT }}>Δες ένα παράδειγμα</a>
           <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή δωρεάν</a>
         </div>
       </header>
@@ -60,8 +60,8 @@ export default function HyperadarLanding() {
           <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-7 py-3.5 text-base font-bold" style={{ background: '#141413', color: NEON }}>
             Εγγραφή — 4 δωρεάν έρευνες
           </a>
-          <a href="/simulator" className="rounded-full border px-7 py-3.5 text-base font-bold" style={{ borderColor: '#141413', color: INK }}>
-            Δοκίμασε μία χωρίς εγγραφή
+          <a href="/simulator?example=1" className="rounded-full border px-7 py-3.5 text-base font-bold" style={{ borderColor: '#141413', color: INK }}>
+            Δες ένα παράδειγμα
           </a>
         </div>
         <p className="mt-3 text-xs" style={{ color: MUT }}>Η πρώτη έρευνα με όλα τα Pro. Χωρίς κάρτα.</p>
@@ -81,7 +81,7 @@ export default function HyperadarLanding() {
           <div>
             <h2 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Ένας νέος τρόπος να ακούς το κοινό σου</h2>
             <p className="mt-4 text-sm leading-relaxed" style={{ color: MUT }}>
-              Κάθε προσομοίωση ξεκινά από πραγματικούς ανθρώπους: 74.503 Έλληνες ερωτώμενους, από κάθε γωνιά της χώρας, επί 25 χρόνια. Κάθε απάντηση φέρει ετικέτα προέλευσης και δείκτη βεβαιότητας — ώστε να ξέρεις τι κρύβεται πίσω από κάθε νούμερο.
+              Κάθε προσομοίωση ξεκινά από πραγματικούς ανθρώπους: 74.503 Έλληνες ερωτώμενους, από κάθε γωνιά της χώρας, επί 25 χρόνια. Κάθε απάντηση φέρει ετικέτα προέλευσης και δείκτη τεκμηρίωσης — ώστε να ξέρεις τι κρύβεται πίσω από κάθε νούμερο.
             </p>
           </div>
         </div>
@@ -128,7 +128,7 @@ export default function HyperadarLanding() {
         <div className="mt-8 flex flex-col gap-3">
           {[
             ['Τι είναι η συνθετική έρευνα;', 'Κάνεις νέες ερωτήσεις σε ένα κοινό και παίρνεις εκτιμήσεις γειωμένες σε πραγματικές απαντήσεις Ελλήνων — χωρίς νέα δειγματοληψία. Δεν είναι δημοσκόπηση· είναι εργαλείο απόφασης.'],
-            ['Πόσο ακριβές είναι;', 'Κάθε απάντηση φέρει ετικέτα: ΜΕΤΡΗΜΕΝΟ όταν προέρχεται απευθείας από τους ερωτώμενούς μας, ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ όταν προκύπτει από το μοντέλο — πάντα με δείκτη βεβαιότητας και περιθώριο σφάλματος του δείγματος.'],
+            ['Πόσο ακριβές είναι;', 'Κάθε απάντηση φέρει ετικέτα: «Μετρημένο στο πάνελ» όταν προέρχεται απευθείας από τους ερωτώμενούς μας, «Μοντέλο Hyperadar» όταν προκύπτει από το μοντέλο — πάντα με δείκτη τεκμηρίωσης και περιθώριο σφάλματος του δείγματος.'],
             ['Πώς επικυρώνονται οι εκτιμήσεις;', 'Το μοντέλο ελέγχεται σε γνωστές απαντήσεις: εκπαιδεύεται σε παλιότερα χρόνια και δοκιμάζεται στα πρόσφατα. Ό,τι δεν μπορεί να εκτιμήσει αξιόπιστα, το δηλώνει ως υπόθεση.'],
             ['Είναι το ίδιο με έρευνα πεδίου;', 'Όχι — και δεν το λέμε. Είναι ο γρηγορότερος τρόπος να πάρεις μια τεκμηριωμένη πρώτη απάντηση, να σχεδιάσεις καλύτερα την επόμενη έρευνα πεδίου ή να αποφασίσεις όταν δεν υπάρχει χρόνος για μία.']
           ].map(([q, a], i) => (
@@ -144,10 +144,10 @@ export default function HyperadarLanding() {
       <section className="mx-auto max-w-6xl px-6 pb-16">
         <div className="rounded-3xl p-12 text-center" style={{ background: '#141413', color: '#fff' }}>
           <h2 className="text-4xl font-semibold" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Οι πρώτες σου έρευνες είναι δωρεάν. Χωρίς κάρτα, χωρίς δέσμευση — μόνο μια απάντηση που δεν είχες πριν.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή — 4 δωρεάν έρευνες</a>
-            <a href="/simulator/pricing" className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες τα πακέτα</a>
+            <a href="/simulator?example=1" className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες ένα παράδειγμα</a>
           </div>
         </div>
       </section>

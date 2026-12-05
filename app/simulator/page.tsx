@@ -17,9 +17,32 @@ const SERIF = 'Literata, Georgia, serif';
 const SRC_STYLE: Record<string, { bg: string; fg: string; bar: string }> = {
   measured: { bg: '#E4F2E9', fg: '#1D7A5F', bar: '#3E8E6E' },
   web: { bg: '#E6EDFB', fg: '#2E5EAA', bar: '#4C7FD6' },
-  estimate: { bg: '#FBF0D4', fg: '#8A6400', bar: '#D9A62E' },
+  estimate: { bg: '#EEEDF8', fg: '#4B4699', bar: '#6E68C2' },
   hypothesis: { bg: '#F3F1EC', fg: '#6B675F', bar: '#B9B4AA' }
 };
+
+// Τεκμηρίωση (αντί για «βεβαιότητα»): 3 μπάρες τύπου σήματος — διαφάνεια χωρίς να φαίνεται αδυναμία
+function evidenceOf(r: any): { level: 1 | 2 | 3; label: string; tip: string } {
+  if (r.kind === 'measured') return { level: 3, label: `Μετρημένο στο πάνελ${r.n ? ` · n=${Number(r.n).toLocaleString('el-GR')}` : ''}`, tip: 'Απευθείας από τις απαντήσεις πραγματικών ερωτώμενων του πάνελ, στο δείγμα που όρισες.' };
+  if (r.kind === 'estimate' || r.kind === 'web') {
+    const strong = r.confidence === 'μέτρια' || r.kind === 'web';
+    return strong
+      ? { level: 2, label: 'Μοντέλο Hyperadar · τεκμηριωμένο', tip: 'Εκτίμηση του μοντέλου που στηρίζεται σε σχετικές μετρήσεις του πάνελ ή σε δημοσιευμένα στοιχεία.' }
+      : { level: 1, label: 'Μοντέλο Hyperadar · κατευθυντικό', tip: 'Εκτίμηση του μοντέλου για νέο θέμα — δείχνει την κατεύθυνση και τις σχετικές διαφορές· ιδανική για να επιλέξεις τι θα μετρήσεις στο πεδίο.' };
+  }
+  return { level: 1, label: 'Προτείνεται μέτρηση πεδίου', tip: 'Εδώ δεν δίνουμε νούμερο χωρίς βάση — η ερώτηση σημειώνεται για μέτρηση με πραγματικούς ερωτώμενους.' };
+}
+
+function Bars({ level, color }: { level: number; color: string }) {
+  return (
+    <span className="inline-flex items-end gap-[2px]" aria-hidden>
+      {[1, 2, 3].map((k) => (
+        <span key={k} className="inline-block w-[3px] rounded-sm"
+          style={{ height: 4 + k * 3, background: color, opacity: k <= level ? 1 : 0.22 }} />
+      ))}
+    </span>
+  );
+}
 
 const REGIONS = [
   'Πανελλαδικά',
@@ -171,6 +194,15 @@ export default function Simulator() {
   const [gate, setGate] = useState<{ kind: 'login' | 'paywall'; message: string; href: string } | null>(null);
   const [byAgeOpen, setByAgeOpen] = useState<Record<number, boolean>>({});
   const [err, setErr] = useState('');
+  // «Δες ένα παράδειγμα»: πραγματική έρευνα, μόνο για ανάγνωση
+  const [example, setExample] = useState(false);
+  const [exChats, setExChats] = useState<Record<string, { role: 'user' | 'assistant'; content: string }[]>>({});
+  const [saving, setSaving] = useState('');
+  const SIGNUP = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
+  const exGate = () => {
+    setGate({ kind: 'login', message: SIGNUP, href: '/simulator/signin?mode=up&next=/simulator' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const api = async (payload: any) => {
     const r = await fetch('/api/hyperadar/survey', {
@@ -185,6 +217,16 @@ export default function Simulator() {
 
   useEffect(() => {
     api({ action: 'me' }).then((d) => { if (d?.ok) { setMe(d.me); setTrialUsed(Boolean(d.trial_used)); } }).catch(() => {});
+    if (new URLSearchParams(window.location.search).get('example')) {
+      setExample(true); setBusy('example');
+      fetch('/api/hyperadar/example').then((r) => r.json()).then((d) => {
+        const ex = d?.example;
+        if (!ex) { setErr('Το παράδειγμα δεν είναι διαθέσιμο αυτή τη στιγμή.'); return; }
+        setBrief(ex.brief ?? ''); setDesign(ex.design ?? null); setQs(ex.qs ?? []);
+        setRun(ex.run); setAdvise(ex.advise ?? null); setCands(ex.cands ?? []); setPhotos(ex.photos ?? {});
+        setExChats(ex.chats ?? {}); setMulti(true); setStep(3);
+      }).catch(() => setErr('Το παράδειγμα δεν φορτώθηκε — δοκίμασε ξανά.')).finally(() => setBusy(''));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -193,6 +235,7 @@ export default function Simulator() {
 
   const designGo = async () => {
     if (!brief.trim()) return;
+    if (me && !me.logged_in) { exGate(); return; }
     setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
     try {
       const d = await api({ action: 'design', brief });
@@ -213,6 +256,7 @@ export default function Simulator() {
   };
 
   const adviseGo = async () => {
+    if (example) { document.getElementById('advise')?.scrollIntoView({ behavior: 'smooth' }); return; }
     setBusy('advise'); setErr(''); setGate(null);
     try {
       const d = await api({ action: 'advise', brief, run });
@@ -237,6 +281,7 @@ export default function Simulator() {
   };
 
   const personaGo = async () => {
+    if (example) { if (cands.length) document.getElementById('personas')?.scrollIntoView({ behavior: 'smooth' }); else exGate(); return; }
     setBusy('persona'); setErr(''); setGate(null);
     try {
       const d = await api({ action: 'persona_candidates', brief, sample: sampleBody(), intent: intentOf() });
@@ -253,11 +298,12 @@ export default function Simulator() {
       setGate({ kind: 'paywall', message: 'Στο Starter μιλάς με μία Persona ανά έρευνα. Στο Pro μιλάς με όλες — και διαλέγεις ακριβώς ποιον θέλεις.', href: '/simulator/pricing' });
       return;
     }
-    setPersona(c); setChat([]);
+    setPersona(c); setChat(example ? exChats[c.id] ?? [] : []);
     setTimeout(() => document.getElementById('persona-chat')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   };
 
   const customGo = async () => {
+    if (example) { exGate(); return; }
     setBusy('custom'); setErr(''); setGate(null);
     try {
       const d = await api({ action: 'persona_custom', brief, sample: sampleBody(), filters: { sex: custom.sex ? Number(custom.sex) : undefined, age: Number(custom.age) || undefined, city: custom.city || undefined, stance: custom.stance } });
@@ -270,6 +316,7 @@ export default function Simulator() {
   const chatSend = async () => {
     const text = msg.trim();
     if (!text || !persona) return;
+    if (example) { exGate(); return; }
     const hist = [...chat, { role: 'user' as const, content: text }];
     setChat(hist); setMsg(''); setBusy('chat');
     try {
@@ -280,11 +327,37 @@ export default function Simulator() {
     setBusy('');
   };
 
+  const shrink = (src: string) => new Promise<string>((res) => {
+    if (!src || !src.startsWith('data:')) return res(src);
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 420;
+      c.getContext('2d')?.drawImage(im, 0, 0, 420, 420);
+      res(c.toDataURL('image/webp', 0.8));
+    };
+    im.onerror = () => res('');
+    im.src = src;
+  });
+  const saveExample = async () => {
+    setSaving('…');
+    try {
+      const ph: Record<string, string> = {};
+      for (const c of cands) { const v = photos[c.id]; if (v && v.startsWith('data:')) ph[c.id] = await shrink(v); }
+      const chats = { ...exChats, ...(persona && chat.length ? { [persona.id]: chat } : {}) };
+      const r = await fetch('/api/hyperadar/example', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ example: { brief, design, qs, run, advise, cands, photos: ph, chats } })
+      });
+      const d = await r.json();
+      setSaving(d.ok ? `✓ Αποθηκεύτηκε (${Math.round(d.size / 1024)} KB)` : `Σφάλμα: ${d.error}`);
+    } catch { setSaving('Σφάλμα σύνδεσης'); }
+  };
+
   const toggle = (arr: any[], v: any, set: (x: any[]) => void) =>
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   const StepDot = ({ i, label }: { i: number; label: string }) => (
-    <button onClick={() => { if (i < step || (i === 2 && qs.length)) setStep(i); }}
+    <button onClick={() => { if (example) return; if (i < step || (i === 2 && qs.length)) setStep(i); }}
       className="flex items-center gap-2 text-sm font-semibold"
       style={{ color: step === i ? INK : MUT, cursor: i < step ? 'pointer' : 'default' }}>
       <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
@@ -318,7 +391,7 @@ export default function Simulator() {
               </span>
             ) : (
               <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-3 py-1 text-xs font-bold" style={{ background: '#141413', color: NEON }}>
-                {trialUsed ? 'Σύνδεση' : '1 δωρεάν έρευνα · Σύνδεση για 3'}
+                Εγγραφή · 4 δωρεάν έρευνες
               </a>
             )
           )}
@@ -340,6 +413,17 @@ export default function Simulator() {
           </div>
         )}
 
+        {example && (
+          <div className="no-print mb-5 rounded-2xl border bg-white px-5 py-4" style={{ borderColor: LINE }}>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full px-3 py-1 text-[11px] font-bold tracking-wide" style={{ background: NEON, color: '#141413' }}>ΠΑΡΑΔΕΙΓΜΑ</span>
+              <p className="flex-1 text-sm" style={{ color: MUT }}>Μια πραγματική έρευνα του Hyperadar, έτσι ακριβώς όπως θα τη δεις κι εσύ. Το αρχικό ερώτημα: <b style={{ color: INK }}>«{brief}»</b></p>
+              <a href={'/simulator/signin?mode=up&next=/simulator'} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Κάνε τη δική σου →</a>
+            </div>
+          </div>
+        )}
+        {busy === 'example' && <p className="mt-10 text-center text-sm" style={{ color: MUT }}>Φορτώνω το παράδειγμα…</p>}
+
         {/* ΒΗΜΑ 0: Brief */}
         {step === 0 && (
           <div className="mx-auto mt-10 max-w-2xl rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: LINE }}>
@@ -357,6 +441,9 @@ export default function Simulator() {
               {busy === 'design' ? 'Σχεδιάζω το ερωτηματολόγιο…' : 'Σχεδίασε το ερωτηματολόγιο →'}
             </button>
             <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · 74.503 πραγματικοί ερωτώμενοι</p>
+            {me && !me.logged_in && (
+              <p className="mt-2 text-center text-sm"><a href="/simulator?example=1" className="font-semibold underline" style={{ color: INK }}>Θες να δεις πρώτα πώς μοιάζει; Δες ένα παράδειγμα →</a></p>
+            )}
           </div>
         )}
 
@@ -373,12 +460,16 @@ export default function Simulator() {
                     <input value={q.text}
                       onChange={(e) => setQs(qs.map((x, k) => (k === i ? { ...x, text: e.target.value } : x)))}
                       className="flex-1 rounded-lg border-0 bg-transparent text-sm font-semibold outline-none" />
-                    <span className="rounded-full px-2.5 py-1 text-[11px] font-bold"
-                      style={q.link_var ? { background: SRC_STYLE.measured.bg, color: SRC_STYLE.measured.fg }
-                        : q.web ? { background: SRC_STYLE.web.bg, color: SRC_STYLE.web.fg }
-                        : { background: SRC_STYLE.estimate.bg, color: SRC_STYLE.estimate.fg }}>
-                      {q.link_var ? 'ΜΕΤΡΙΕΤΑΙ ΣΤΟ ΠΑΝΕΛ' : q.web ? 'ΕΚΤΙΜΗΣΗ · ΜΕ ΔΗΜΟΣΙΕΥΜΕΝΑ ΣΤΟΙΧΕΙΑ' : 'ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ'}
-                    </span>
+                    {(() => {
+                      const s = q.link_var ? SRC_STYLE.measured : q.web ? SRC_STYLE.web : SRC_STYLE.estimate;
+                      return (
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold"
+                          style={{ background: s.bg, color: s.fg }}>
+                          <Bars level={q.link_var ? 3 : q.web ? 2 : 1} color={s.fg} />
+                          {q.link_var ? 'Μετριέται στο πάνελ' : q.web ? 'Μοντέλο + δημοσιευμένα στοιχεία' : 'Μοντέλο Hyperadar'}
+                        </span>
+                      );
+                    })()}
                     <button onClick={() => setQs(qs.filter((_, k) => k !== i))} className="text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
                   </div>
                   {q.purpose && <p className="mt-1 pl-8 text-[12px]" style={{ color: MUT }}>Γιατί: {q.purpose}</p>}
@@ -476,10 +567,26 @@ export default function Simulator() {
                 </p>
                 {run.sample.region_note && <p className="text-xs" style={{ color: MUT }}>({run.sample.region_note})</p>}
               </div>
-              <span className="rounded-full px-4 py-1.5 text-sm font-bold"
-                style={run.confidence >= 75 ? { background: '#E4F2E9', color: '#1D7A5F' } : { background: '#FBF0D4', color: '#8A6400' }}>
-                Βεβαιότητα: {run.confidence_label} · {run.confidence}%
-              </span>
+              {(() => {
+                const lvl = run.confidence >= 75 ? 3 : run.confidence >= 55 ? 2 : 1;
+                const word = lvl === 3 ? 'Ισχυρή' : lvl === 2 ? 'Καλή' : 'Κατευθυντική';
+                const meas = run.results.filter((x: any) => x.kind === 'measured').length;
+                const mod = run.results.filter((x: any) => x.kind === 'estimate' || x.kind === 'web').length;
+                const fg = lvl === 3 ? SRC_STYLE.measured.fg : SRC_STYLE.estimate.fg;
+                return (
+                  <div className="rounded-2xl border bg-white px-4 py-2.5" style={{ borderColor: LINE }}
+                    title="Η τεκμηρίωση δείχνει πόσο από την έρευνα στηρίζεται απευθείας σε μετρήσεις του πάνελ και πόσο στο μοντέλο. Δεν είναι βαθμός ακρίβειας — είναι πλήρης διαφάνεια για την προέλευση κάθε νούμερου.">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wide" style={{ color: MUT }}>Τεκμηρίωση</span>
+                      <Bars level={lvl} color={fg} />
+                      <span className="text-sm font-bold" style={{ color: fg }}>{word}</span>
+                    </div>
+                    <p className="mt-0.5 text-[11px]" style={{ color: MUT }}>
+                      {meas} μετρημένες στο πάνελ · {mod} από το μοντέλο
+                    </p>
+                  </div>
+                );
+              })()}
             </div>
 
             <div className="mt-5 flex flex-col gap-4">
@@ -494,9 +601,16 @@ export default function Simulator() {
                         <p className="text-sm font-semibold">Q{i + 1}. {r.text}</p>
                         {r.purpose && <p className="mt-0.5 text-[11px]" style={{ color: MUT }}>{r.purpose}</p>}
                       </div>
-                      <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>
-                        {r.source_label}
-                      </span>
+                      {(() => {
+                        const ev = evidenceOf(r);
+                        return (
+                          <span title={ev.tip} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold"
+                            style={{ background: st.bg, color: st.fg }}>
+                            <Bars level={ev.level} color={st.fg} />
+                            {ev.label}
+                          </span>
+                        );
+                      })()}
                     </div>
                     {r.kpi && (
                       <div className="mt-3 inline-flex items-baseline gap-2 rounded-xl px-3 py-1.5" style={{ background: '#FAF7F2' }}>
@@ -510,7 +624,7 @@ export default function Simulator() {
                     {chartType === 'likert' && dist && <LikertBars dist={dist} />}
                     {r.kind === 'hypothesis' && <p className="mt-2 text-sm" style={{ color: MUT }}>{r.note}</p>}
                     {r.kind === 'estimate' && r.rationale && (
-                      <p className="mt-3 text-[11px]" style={{ color: MUT }}>Βάση εκτίμησης: {r.rationale}</p>
+                      <p className="mt-3 text-[11px]" style={{ color: MUT }}><b>Πού στηρίζεται:</b> {r.rationale}</p>
                     )}
                     {r.by_age && (
                       <div className="mt-3">
@@ -598,12 +712,19 @@ export default function Simulator() {
                 className="rounded-xl border px-6 py-3 text-sm font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
                 ⤓ Λήψη PDF
               </button>
-              <button onClick={() => setStep(2)} className="no-print ml-auto text-sm font-semibold underline" style={{ color: MUT }}>← Άλλαξε δείγμα</button>
+              {me?.plan === 'admin' && !example && (
+                <button onClick={saveExample} className="rounded-xl border px-4 py-3 text-xs font-bold" style={{ borderColor: LINE, color: MUT, background: '#fff' }}>
+                  {saving || '★ Ορισμός ως δημόσιο παράδειγμα'}
+                </button>
+              )}
+              {example
+                ? <a href={'/simulator/signin?mode=up&next=/simulator'} className="no-print ml-auto rounded-xl px-5 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή — 4 δωρεάν έρευνες →</a>
+                : <button onClick={() => setStep(2)} className="no-print ml-auto text-sm font-semibold underline" style={{ color: MUT }}>← Άλλαξε δείγμα</button>}
             </div>
 
             {/* Συμβουλή σε βάθος */}
             {advise && (
-              <div className="mt-6 rounded-3xl border p-6" style={{ borderColor: '#141413', background: '#FFFEF8' }}>
+              <div id="advise" className="mt-6 rounded-3xl border p-6" style={{ borderColor: '#141413', background: '#FFFEF8' }}>
                 <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>Η ΣΥΜΒΟΥΛΗ ΤΟΥ HYPERADAR</p>
                 <h3 className="mt-2 text-xl font-semibold" style={{ fontFamily: SERIF }}>{advise.headline}</h3>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
@@ -650,21 +771,21 @@ export default function Simulator() {
                 return <div className={`${cls} animate-pulse`} style={{ background: '#EDEAE2' }} />;
               };
               return (
-                <div className="no-print mt-6 rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
+                <div id="personas" className="no-print mt-6 rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
                   <div className="flex flex-wrap items-baseline gap-3">
                     <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Με ποιον θέλεις να μιλήσεις;</h3>
                     <span className="text-xs" style={{ color: MUT }}>Συνθετικές Personas από το δείγμα σου{multi ? '' : ' · στο Starter διαλέγεις μία'}</span>
                     <span className="ml-auto flex gap-2">
-                      <button onClick={() => (multi ? setCustomOpen((v) => !v) : setGate({ kind: 'paywall', message: 'Στο Pro διαλέγεις ακριβώς με ποιον θα μιλήσεις: φύλο, ηλικία, πόλη, στάση.', href: '/simulator/pricing' }))}
+                      <button onClick={() => (example ? exGate() : multi ? setCustomOpen((v) => !v) : setGate({ kind: 'paywall', message: 'Στο Pro διαλέγεις ακριβώς με ποιον θα μιλήσεις: φύλο, ηλικία, πόλη, στάση.', href: '/simulator/pricing' }))}
                         className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: '#141413', color: INK }}>＋ Θέλω κάποιον συγκεκριμένο{multi ? '' : ' · Pro'}</button>
-                      {multi && <button onClick={personaGo} disabled={busy === 'persona'} className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: LINE, color: MUT }}>↻ Άλλοι</button>}
+                      {multi && !example && <button onClick={personaGo} disabled={busy === 'persona'} className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: LINE, color: MUT }}>↻ Άλλοι</button>}
                     </span>
                   </div>
 
                   {gate && (
                     <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-3" style={{ background: '#141413', color: '#fff' }}>
                       <p className="flex-1 text-sm">{gate.message}</p>
-                      <a href={gate.href} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Δες το Pro →</a>
+                      <a href={gate.href} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>{gate.kind === 'login' ? 'Εγγραφή →' : 'Δες το Pro →'}</a>
                     </div>
                   )}
 

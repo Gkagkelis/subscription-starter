@@ -171,7 +171,7 @@ async function conceptPipeline(question: string, price: number | undefined, aud:
     else if (x.kind === 'web') conf += 6;
   }
   c.confidence = Math.min(95, conf);
-  c.confidence_label = c.confidence >= 75 ? 'Υψηλή' : c.confidence >= 55 ? 'Μέτρια' : 'Χαμηλή';
+  c.confidence_label = c.confidence >= 75 ? 'Ισχυρή' : c.confidence >= 55 ? 'Καλή' : 'Κατευθυντική';
 
   if (debug) c.ai_debug = [...brainErrors, ...webErrors];
   return c;

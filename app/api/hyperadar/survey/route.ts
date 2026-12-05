@@ -29,7 +29,8 @@ async function notifyNewLead(r: any) {
 }
 
 const TRIAL_COOKIE = 'hr_trial';
-const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?next=/simulator' }, { status: 401 });
+const SIGNUP_MSG = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
+const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?mode=up&next=/simulator' }, { status: 401 });
 const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/simulator/pricing' }, { status: 402 });
 
 export const runtime = 'nodejs';
@@ -96,7 +97,7 @@ export async function POST(req: NextRequest) {
     if (action === 'design') {
       const brief = String(body.brief ?? '').slice(0, 800);
       if (!brief.trim()) return NextResponse.json({ error: 'empty_brief' }, { status: 400 });
-      if (anonymous && trialUsed) return LOGIN('Η δωρεάν δοκιμή σου χρησιμοποιήθηκε. Συνδέσου για να συνεχίσεις — παίρνεις 4 δωρεάν έρευνες — η πρώτη με όλα τα Pro.');
+      if (anonymous) return LOGIN(SIGNUP_MSG);
       if (!anonymous && caller.plan !== 'admin' && caller.credits < 1) return PAYWALL('Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
       const d = await designSurvey(brief, body.region ? String(body.region).slice(0, 80) : undefined);
       if (!d) return NextResponse.json(dbg({ error: 'design_failed', message: 'Ο σχεδιαστής δεν απάντησε — δοκίμασε ξανά σε λίγο.' }), { status: 502 });
@@ -106,7 +107,7 @@ export async function POST(req: NextRequest) {
     if (action === 'run') {
       const questions = Array.isArray(body.questions) ? body.questions.slice(0, 12) : [];
       if (questions.length < 3) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
-      if (anonymous && trialUsed) return LOGIN('Η δωρεάν δοκιμή σου χρησιμοποιήθηκε. Συνδέσου για να συνεχίσεις — παίρνεις 4 δωρεάν έρευνες — η πρώτη με όλα τα Pro.');
+      if (anonymous) return LOGIN(SIGNUP_MSG);
       const sample = { ...(body.sample ?? { n: 1000 }) };
       sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n); // όριο δείγματος ανά πακέτο
       // Χρέωση ΠΡΙΝ το τρέξιμο (1 πίστωση)
