@@ -104,7 +104,8 @@ export async function GET(req: NextRequest) {
       has_pg_url: Boolean(pgUrl), tables_exist: await tablesExist(),
       stripe_mode: (process.env.STRIPE_SECRET_KEY_LIVE ?? process.env.STRIPE_SECRET_KEY ?? '').startsWith('sk_live') ? 'live' : 'test',
       polar: polarConfigured() ? polarMode() : 'not_configured',
-      polar_webhook: Boolean(process.env.POLAR_WEBHOOK_SECRET)
+      polar_webhook: Boolean(process.env.POLAR_WEBHOOK_SECRET),
+      openai: process.env.HYPERADAR_OPENAI_KEY ? 'own' : process.env.OPENAI_API_KEY ? 'shared' : 'none'
     });
   }
 

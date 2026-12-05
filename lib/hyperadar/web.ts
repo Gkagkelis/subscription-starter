@@ -53,7 +53,7 @@ async function withTimeout(p: Promise<Response>, ms: number): Promise<Response> 
 }
 
 export async function webStat(question: string, topic: string): Promise<WebStat | null> {
-  const key = process.env.OPENAI_API_KEY;
+  const key = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (!key) return null;
   const prompt = `Είσαι βοηθός ερευνητή αγοράς. Ψάξε στο διαδίκτυο για ΠΡΑΓΜΑΤΙΚΟ, πρόσφατο, δημοσιευμένο στατιστικό ή έρευνα (προτίμηση: Ελλάδα· αλλιώς ΕΕ ή διεθνές) που απαντά στην ερώτηση: «${question}» (θέμα: ${topic}).
 Απάντησε ΜΟΝΟ με JSON:

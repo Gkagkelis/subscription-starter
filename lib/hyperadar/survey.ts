@@ -744,7 +744,7 @@ export async function personaCustom(opts: { brief: string; sample: Sample; sex?:
 
 // Ρεαλιστικό πορτρέτο (OpenAI Images) — το prompt χτίζεται ΜΟΝΟ εδώ, από περιορισμένα πεδία
 export async function personaPhoto(f: { sex: number; age: number; origin?: string | null; city?: string; occupation?: string; look?: string }) {
-  const key = process.env.OPENAI_API_KEY;
+  const key = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (!key) return null;
   const clean = (v: any, n: number) => String(v ?? '').replace(/[^A-Za-z0-9:À-ɏͰ-Ͽἀ-῿\s,.'()\-\/]/g, ' ').slice(0, n).trim();
   const age = Math.min(85, Math.max(18, Math.round(Number(f.age) || 35)));

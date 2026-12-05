@@ -66,6 +66,7 @@ export default function HyperadarAdmin() {
             <p className="mt-1"><b>Πίνακες πιστώσεων:</b> {diag.tables_exist === true ? '✅ υπάρχουν' : diag.tables_exist === false ? '❌ δεν υπάρχουν' : '—'}</p>
             <p className="mt-1"><b>Stripe:</b> {diag.stripe_mode === 'live' ? 'ζωντανό (live)' : 'δοκιμαστικό (test)'}</p>
             <p className="mt-1"><b>Polar:</b> {diag.polar === 'production' ? '🟢 ζωντανό (πραγματικές πληρωμές)' : diag.polar === 'sandbox' ? 'δοκιμαστικό (sandbox)' : '❌ δεν έχει μπει το POLAR_ACCESS_TOKEN'}{diag.polar !== 'not_configured' && ' · αυτόματη ενεργοποίηση ✅'}</p>
+            <p className="mt-1"><b>OpenAI:</b> {diag.openai === 'own' ? '🟢 δικό του κλειδί Hyperadar (HYPERADAR_OPENAI_KEY)' : diag.openai === 'shared' ? 'κοινό κλειδί με το Noraya (OPENAI_API_KEY)' : '❌ δεν υπάρχει κλειδί'}</p>
           </div>
         )}
 

@@ -81,7 +81,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
   });
 
   // 1η επιλογή: OpenAI (γρήγορο/φτηνό)
-  const ok = process.env.OPENAI_API_KEY;
+  const ok = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (ok) {
     try {
       const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
@@ -159,7 +159,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
 // Γενικό κανάλι JSON προς LLM (OpenAI πρώτα, Anthropic εφεδρεία) — για τη
 // μηχανή έρευνας. Επιστρέφει το πρώτο έγκυρο JSON αντικείμενο ή null.
 export async function llmJson(system: string, user: string, maxTokens = 2000, timeoutMs = 25000, temperature = 0, model?: string): Promise<any | null> {
-  const ok = process.env.OPENAI_API_KEY;
+  const ok = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (ok) {
     try {
       const fast = process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini';
@@ -236,7 +236,7 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
 
 // Ελεύθερο κείμενο (όχι JSON) — για τη συνομιλία με τον συνθετικό ερωτώμενο.
 export async function llmText(system: string, messages: { role: 'user' | 'assistant'; content: string }[], maxTokens = 700, timeoutMs = 22000): Promise<string | null> {
-  const ok = process.env.OPENAI_API_KEY;
+  const ok = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (ok) {
     try {
       const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
