@@ -68,6 +68,8 @@ function load(): Data {
     }
     m++;
   }
+  // Φύλο: στο αρχείο 1=άνδρας, 0=γυναίκα· στην εφαρμογή 1=άνδρας, 2=γυναίκα
+  if (col.sex) for (let i = 0; i < m; i++) if (col.sex[i] === 0) col.sex[i] = 2;
   _data = { n: m, col };
   return _data;
 }
@@ -231,7 +233,8 @@ function modeled(q: Query, base: any, y0: number, y1: number) {
     ) continue;
     let z = params.bias + params.delta;
     for (const c of MODEL_DEMO) {
-      const v = col[c][i];
+      let v = col[c][i];
+      if (c === 'sex' && v === 2) v = 0; // πίσω στην κωδικοποίηση του μοντέλου (0=γυναίκα)
       let w = params.weights[`${c}_${pyStr(v)}`];
       if (w === undefined && !Number.isNaN(v)) w = params.weights[`${c}_${String(Math.round(v))}`];
       if (w !== undefined) z += w;

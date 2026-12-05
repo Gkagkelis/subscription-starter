@@ -607,7 +607,7 @@ const PERSONAS_SYSTEM = `Δημιουργείς ταυτότητες ΣΥΝΘΕ�
 Απάντησε ΜΟΝΟ με JSON: {"personas":[ για ΚΑΘΕ είσοδο με την ίδια σειρά:
 {"name": "μικρό όνομα + αρχικό επωνύμου, σωστού φύλου, εποχής για την ηλικία και ΤΑΙΡΙΑΣΤΟ με την καταγωγή (Έλληνες: ελληνικό, π.χ. «Ελένη Π.»· από Αλβανία π.χ. «Ερμίρα Κ.», «Αρμπέν Χ.»· από Γεωργία «Νίνο Μ.» κ.λπ.)",
  "age": αριθμός ΜΕΣΑ στο εύρος,
- "occupation": "συγκεκριμένο επάγγελμα συμβατό με εργασία+μόρφωση+ηλικία (Φοιτητής/τρια ΜΟΝΟ έως 26· συνταξιούχος ΜΟΝΟ 60+· αν δεν εργάζεται και είναι 27-59 → άνεργος/η, οικιακά ή περιστασιακή εργασία)",
+ "occupation": "ΣΥΓΚΕΚΡΙΜΕΝΟ επάγγελμα (ΠΟΤΕ σκέτο «εργαζόμενος/η» — π.χ. «νοσηλεύτρια σε δημόσιο νοσοκομείο», «οδηγός ταξί», «λογίστρια σε μικρή εταιρεία», «ιδιοκτήτης περιπτέρου») συμβατό με εργασία+μόρφωση+ηλικία (Φοιτητής/τρια ΜΟΝΟ έως 26· συνταξιούχος ΜΟΝΟ 60+· αν δεν εργάζεται και είναι 27-59 → άνεργος/η, οικιακά ή περιστασιακή εργασία)",
  "occupation_en": "το ίδιο στα αγγλικά",
  "bio": "2 προτάσεις σε πρώτο πρόσωπο: ποιος είμαι, πώς ζω (αν είναι μετανάστης/ρια: πόσα χρόνια στην Ελλάδα)",
  "view": "1 πρόταση σε πρώτο πρόσωπο για το θέμα του brief, ΣΥΜΦΩΝΗ με τη στάση του",
@@ -630,7 +630,7 @@ function drawCandidate(opts: { sample: Sample; urban?: number[]; seed: number; s
 
 async function identities(brief: string, cands: Cand[]) {
   const input = cands.map((c) => ({ facts: profileFacts(c.p, c.city), age_range: c.range, stance: STANCE_L[c.stance], origin: c.origin?.el ?? null }));
-  const j = await llmJson(PERSONAS_SYSTEM, JSON.stringify({ topic: brief, personas: input }), 2600, 40000, 0.9);
+  const j = await llmJson(PERSONAS_SYSTEM, JSON.stringify({ topic: brief, personas: input }), 2600, 40000, 0.8, STRONG);
   const arr: any[] = Array.isArray(j?.personas) ? j.personas : [];
   return cands.map((c, i) => {
     const x = arr[i] ?? {};
