@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StackedBars, Heatmap, Funnel, TrendLine, BubbleMap, Radar, Face } from './charts';
 
 // Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
@@ -161,6 +161,9 @@ export default function Simulator() {
   const [chat, setChat] = useState<{ role: 'user' | 'assistant'; content: string }[]>([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState('');
+  const [me, setMe] = useState<any>(null);
+  const [trialUsed, setTrialUsed] = useState(false);
+  const [gate, setGate] = useState<{ kind: 'login' | 'paywall'; message: string; href: string } | null>(null);
   const [byAgeOpen, setByAgeOpen] = useState<Record<number, boolean>>({});
   const [err, setErr] = useState('');
 
@@ -168,48 +171,57 @@ export default function Simulator() {
     const r = await fetch('/api/hyperadar/survey', {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
     });
-    return r.json();
+    const d = await r.json();
+    if (r.status === 401 && d?.error === 'login') setGate({ kind: 'login', message: d.message, href: d.login ?? '/signin' });
+    else if (r.status === 402 && d?.error === 'paywall') setGate({ kind: 'paywall', message: d.message, href: d.upgrade ?? '/account' });
+    if (d?.me) setMe(d.me);
+    return d;
   };
+
+  useEffect(() => {
+    api({ action: 'me' }).then((d) => { if (d?.ok) { setMe(d.me); setTrialUsed(Boolean(d.trial_used)); } }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const regionValue = () => (region === '__free' ? regionFree.trim() || 'Πανελλαδικά' : region);
   const sampleBody = () => ({ n, bands, sex, region: regionValue(), years });
 
   const designGo = async () => {
     if (!brief.trim()) return;
-    setBusy('design'); setErr(''); setRun(null); setAdvise(null); setPersona(null); setChat([]);
+    setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]);
     try {
       const d = await api({ action: 'design', brief });
       if (d.ok) { setDesign(d); setQs(d.questions); setStep(1); }
-      else setErr(d.message ?? 'Κάτι πήγε στραβά — δοκίμασε ξανά.');
+      else if (!d.error || (d.error !== 'login' && d.error !== 'paywall')) setErr(d.message ?? 'Κάτι πήγε στραβά — δοκίμασε ξανά.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
     setBusy('');
   };
 
   const runGo = async () => {
-    setBusy('run'); setErr(''); setAdvise(null);
+    setBusy('run'); setErr(''); setGate(null); setAdvise(null);
     try {
       const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody() });
       if (d.ok) { setRun(d); setStep(3); }
-      else setErr(d.message ?? 'Η έρευνα δεν έτρεξε — δοκίμασε ξανά.');
+      else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η έρευνα δεν έτρεξε — δοκίμασε ξανά.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
     setBusy('');
   };
 
   const adviseGo = async () => {
-    setBusy('advise'); setErr('');
+    setBusy('advise'); setErr(''); setGate(null);
     try {
       const d = await api({ action: 'advise', brief, run });
-      if (d.ok) setAdvise(d); else setErr(d.message ?? 'Ο σύμβουλος δεν απάντησε.');
+      if (d.ok) setAdvise(d); else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Ο σύμβουλος δεν απάντησε.');
     } catch { setErr('Πρόβλημα σύνδεσης.'); }
     setBusy('');
   };
 
   const personaGo = async () => {
-    setBusy('persona'); setErr('');
+    setBusy('persona'); setErr(''); setGate(null);
     try {
       const d = await api({ action: 'persona_start', brief, sample: sampleBody() });
       if (d.ok) { setPersona(d); setChat([]); }
-      else setErr(d.message ?? 'Δεν βρέθηκε ερωτώμενος.');
+      else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν βρέθηκε ερωτώμενος.');
     } catch { setErr('Πρόβλημα σύνδεσης.'); }
     setBusy('');
   };
@@ -258,6 +270,17 @@ export default function Simulator() {
           <span className="ml-2 rounded-full border px-2.5 py-0.5 text-xs font-semibold" style={{ borderColor: LINE, color: MUT }}>Studio</span>
         </div>
         <div className="flex items-center gap-5">
+          {me && (
+            me.logged_in ? (
+              <span className="rounded-full border px-3 py-1 text-xs font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
+                {me.plan_label}{me.credits != null ? ` · ${me.credits} πιστώσεις` : ''}
+              </span>
+            ) : (
+              <a href="/signin?next=/simulator" className="rounded-full px-3 py-1 text-xs font-bold" style={{ background: '#141413', color: NEON }}>
+                {trialUsed ? 'Σύνδεση' : '1 δωρεάν έρευνα · Σύνδεση για 3'}
+              </a>
+            )
+          )}
           <StepDot i={0} label="Ερώτημα" />
           <StepDot i={1} label="Ερωτηματολόγιο" />
           <StepDot i={2} label="Δείγμα" />
@@ -267,6 +290,14 @@ export default function Simulator() {
 
       <div className="mx-auto max-w-5xl px-6 pb-20">
         {err && <div className="no-print mb-4 rounded-xl border px-4 py-3 text-sm" style={{ borderColor: '#E3B9B9', background: '#FBF0F0', color: '#8A3B3B' }}>{err}</div>}
+        {gate && (
+          <div className="no-print mb-4 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-4" style={{ background: '#141413', color: '#fff' }}>
+            <p className="flex-1 text-sm">{gate.message}</p>
+            <a href={gate.href} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>
+              {gate.kind === 'login' ? 'Σύνδεση / Εγγραφή →' : 'Δες τα πακέτα →'}
+            </a>
+          </div>
+        )}
 
         {/* ΒΗΜΑ 0: Brief */}
         {step === 0 && (
@@ -472,7 +503,14 @@ export default function Simulator() {
               })}
             </div>
 
-                        {/* Αναλυτικά διαγράμματα */}
+                        {/* Αναλυτικά διαγράμματα — κλειδωμένα στο Starter */}
+            {run.analytics_locked && (
+              <div className="no-print mt-8 rounded-3xl border p-6" style={{ borderColor: LINE, background: '#FFFEF8' }}>
+                <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Αναλυτικά διαγράμματα</h3>
+                <p className="mt-1 text-sm" style={{ color: MUT }}>Χοάνη αγοραστικής συμπεριφοράς, heatmap ανά ηλικία, χάρτης ανταγωνισμού, radar και σπασίματα ανά ομάδα — περιλαμβάνονται στο <b>Pro</b>.</p>
+                <a href="/account" className="mt-3 inline-block rounded-xl px-5 py-2.5 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Αναβάθμιση σε Pro →</a>
+              </div>
+            )}
             {(run.funnel || run.heatmap || run.bubbles || run.radar) && (
               <div className="mt-8">
                 <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Αναλυτικά διαγράμματα</h3>
@@ -509,7 +547,7 @@ export default function Simulator() {
             <div className="no-print mt-7 flex flex-wrap gap-3">
               <button onClick={adviseGo} disabled={busy === 'advise'}
                 className="rounded-xl px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
-                {busy === 'advise' ? 'Αναλύω σε βάθος…' : '✦ Η συμβουλή του Hyperadar'}
+                {busy === 'advise' ? 'Αναλύω σε βάθος…' : `✦ Η συμβουλή του Hyperadar${me && me.logged_in && !me.features?.advise ? ' · Pro' : ''}`}
               </button>
               <button onClick={personaGo} disabled={busy === 'persona'}
                 className="rounded-xl border px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>

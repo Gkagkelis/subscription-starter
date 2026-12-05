@@ -4,6 +4,11 @@ import {
   brainErrors, webErrors, marginOfError
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
+import { getCaller, spendCredit, publicCaller } from '@/lib/hyperadar/credits';
+
+const TRIAL_COOKIE = 'hr_trial';
+const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/signin?next=/simulator' }, { status: 401 });
+const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/account' }, { status: 402 });
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -25,43 +30,77 @@ export async function POST(req: NextRequest) {
   const debug = Boolean(body.debug);
   const dbg = (out: any) => (debug ? { ...out, ai_debug: [...brainErrors, ...webErrors] } : out);
 
+  // Ποιος ρωτάει; (πακέτο, πιστώσεις, δικαιώματα) — η μία αλήθεια είναι εδώ, όχι στο UI
+  const caller = await getCaller();
+  const me = publicCaller(caller);
+  const trialUsed = req.cookies.get(TRIAL_COOKIE)?.value === '1';
+  const anonymous = !caller.user_id;
+
   try {
+    if (action === 'me') return NextResponse.json({ ok: true, me, trial_used: trialUsed });
+
     if (action === 'design') {
       const brief = String(body.brief ?? '').slice(0, 800);
       if (!brief.trim()) return NextResponse.json({ error: 'empty_brief' }, { status: 400 });
+      if (anonymous && trialUsed) return LOGIN('Η δωρεάν δοκιμή σου χρησιμοποιήθηκε. Συνδέσου για να συνεχίσεις — παίρνεις 3 δωρεάν έρευνες.');
+      if (!anonymous && caller.plan !== 'admin' && caller.credits < 1) return PAYWALL('Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
       const d = await designSurvey(brief, body.region ? String(body.region).slice(0, 80) : undefined);
       if (!d) return NextResponse.json(dbg({ error: 'design_failed', message: 'Ο σχεδιαστής δεν απάντησε — δοκίμασε ξανά σε λίγο.' }), { status: 502 });
-      return NextResponse.json(dbg({ ok: true, ...d }));
+      return NextResponse.json(dbg({ ok: true, ...d, me }));
     }
 
     if (action === 'run') {
       const questions = Array.isArray(body.questions) ? body.questions.slice(0, 12) : [];
       if (questions.length < 3) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
-      const out = await runSurvey({
+      if (anonymous && trialUsed) return LOGIN('Η δωρεάν δοκιμή σου χρησιμοποιήθηκε. Συνδέσου για να συνεχίσεις — παίρνεις 3 δωρεάν έρευνες.');
+      const sample = { ...(body.sample ?? { n: 1000 }) };
+      sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n); // όριο δείγματος ανά πακέτο
+      // Χρέωση ΠΡΙΝ το τρέξιμο (1 πίστωση)
+      let creditsLeft: number | null = caller.credits;
+      if (!anonymous) {
+        creditsLeft = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n });
+        if (creditsLeft === null) return PAYWALL('Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
+      }
+      const out: any = await runSurvey({
         brief: String(body.brief ?? '').slice(0, 800),
         goal: body.goal ? String(body.goal) : undefined,
         questions,
-        sample: body.sample ?? { n: 1000 },
+        sample,
         category: body.category ?? null,
         competitors: Array.isArray(body.competitors) ? body.competitors.slice(0, 5).map(String) : [],
         attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : []
       });
-      return NextResponse.json(dbg({ ok: true, ...out }));
+      // Αναλυτικά διαγράμματα: μόνο όπου το πακέτο τα περιλαμβάνει
+      if (!caller.features.analytics) {
+        out.analytics_locked = true;
+        out.funnel = null; out.heatmap = null; out.bubbles = null; out.radar = null;
+        for (const r of out.results) { r.by_age = null; }
+      }
+      const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' ? null : creditsLeft } }));
+      if (anonymous) res.cookies.set(TRIAL_COOKIE, '1', { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
+      return res;
     }
 
     if (action === 'advise') {
+      if (anonymous) return LOGIN('Η συμβουλή σε βάθος είναι διαθέσιμη σε συνδεδεμένους χρήστες — συνδέσου και πάρε 3 δωρεάν έρευνες.');
+      if (!caller.features.advise) return PAYWALL('Η «Συμβουλή του Hyperadar» σε βάθος περιλαμβάνεται στο Pro.');
       const a = await adviseSurvey(String(body.brief ?? '').slice(0, 800), body.run ?? {});
       if (!a) return NextResponse.json(dbg({ error: 'advise_failed', message: 'Ο σύμβουλος δεν απάντησε — δοκίμασε ξανά.' }), { status: 502 });
       return NextResponse.json(dbg({ ok: true, ...a }));
     }
 
     if (action === 'persona_start') {
+      if (anonymous) return LOGIN('Ο συνθετικός ερωτώμενος είναι διαθέσιμος σε συνδεδεμένους χρήστες — συνδέσου και πάρε 3 δωρεάν έρευνες.');
+      if (!caller.features.persona) return PAYWALL('Ο συνθετικός ερωτώμενος περιλαμβάνεται από το Starter και πάνω.');
       const p = await personaStart({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 } });
       if (!p) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκε ερωτώμενος για αυτά τα φίλτρα.' }), { status: 404 });
-      return NextResponse.json(dbg({ ok: true, ...p }));
+      return NextResponse.json(dbg({ ok: true, ...p, persona_msgs: caller.features.persona_msgs }));
     }
 
     if (action === 'persona_chat') {
+      if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με τον συνθετικό ερωτώμενο.');
+      const userMsgs = (Array.isArray(body.history) ? body.history : []).filter((m: any) => m?.role === 'user').length;
+      if (userMsgs > caller.features.persona_msgs) return PAYWALL(`Το πακέτο σου επιτρέπει ${caller.features.persona_msgs} μηνύματα ανά συνθετικό ερωτώμενο. Στο Pro η κουβέντα είναι απεριόριστη.`);
       const reply = await personaChat({
         brief: String(body.brief ?? '').slice(0, 800),
         identity: body.identity ?? {},
