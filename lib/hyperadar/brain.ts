@@ -12,6 +12,7 @@ const SYSTEM = `Είσαι ο ερευνητικός σύμβουλος του H
 Απάντησε ΜΟΝΟ με έγκυρο JSON:
 {
  "intent": "product" | "content" | "campaign" | "question" | "other",
+ "category_reason": "ΠΡΩΤΑ αυτό: μία πρόταση — τι πουλάει κάθε candidate (κρίνε από label ΚΑΙ sample_brands) και ποιο ταιριάζει στο θέμα",
  "category_slug": "ένα slug ΑΠΟ τα candidates ΜΟΝΟ αν ταιριάζει πραγματικά στο θέμα, αλλιώς null",
  "reply": "2-4 προτάσεις στα ελληνικά, στον ενικό, ζεστά κι επαγγελματικά: τι καταλαβαίνεις ότι θέλει, τι λένε ΤΑ FACTS (αντέγραψε τα ποσοστά ΑΚΡΙΒΩΣ με τη σημασία τους — μην αλλάζεις τι μετράει το νούμερο), και μία πρακτική παρατήρηση.",
  "followups": ["έως 3 σύντομες ερωτήσεις που θα έκανε καλός ερευνητής για το επόμενο βήμα"],
@@ -91,6 +92,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
             headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
             body: JSON.stringify({
               model: process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
+              temperature: 0,
               [tokenParam]: 1600,
               response_format: { type: 'json_object' },
               messages: [
