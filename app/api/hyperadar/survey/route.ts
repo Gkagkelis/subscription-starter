@@ -8,7 +8,7 @@ import { getCaller, spendCredit, publicCaller, trialProActive, PLANS, TESTER_VIE
 import { reconcileUser } from '@/lib/hyperadar/polar';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
-import { importQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS } from '@/lib/hyperadar/deep';
+import { outlineQuestionnaire, parseBlocks, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS } from '@/lib/hyperadar/deep';
 
 // ---- Βαθιά έρευνα: αποθήκευση «job» (κοινά anchors) στο hyperadar_usage ----
 const SB = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL || '', key: process.env.SUPABASE_SERVICE_ROLE_KEY || '' });
@@ -138,10 +138,21 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
     if (action === 'import') {
       if (anonymous) return LOGIN(SIGNUP_MSG);
       if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
-      const r: any = await importQuestionnaire(String(body.text ?? ''));
+      const r: any = await outlineQuestionnaire(String(body.text ?? ''));
       if (r.error === 'too_short') return NextResponse.json({ error: 'too_short', message: 'Το κείμενο είναι πολύ μικρό — κάνε επικόλληση ολόκληρο το ερωτηματολόγιο.' }, { status: 400 });
       if (r.error) return NextResponse.json(dbg({ error: 'no_questions', message: 'Δεν βρήκα ερωτήσεις στο κείμενο — δοκίμασε ξανά ή κάνε επικόλληση μόνο το ερωτηματολόγιο.' }), { status: 422 });
       return NextResponse.json(dbg({ ok: true, ...r, max_q: DEEP_MAX_Q, credits_needed: DEEP_CREDITS, me }));
+    }
+
+    if (action === 'import_parse') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
+      const blocks = (Array.isArray(body.blocks) ? body.blocks : []).slice(0, 4)
+        .map((b: any) => ({ i: Number(b?.i) || 0, section: b?.section ? String(b.section).slice(0, 80) : null, text: String(b?.text ?? '').slice(0, 6000) }))
+        .filter((b: any) => b.text);
+      if (!blocks.length) return NextResponse.json({ error: 'empty' }, { status: 400 });
+      const r = await parseBlocks(blocks);
+      return NextResponse.json(dbg({ ok: r.ok, questions: r.questions }));
     }
 
     if (action === 'deep_start') {

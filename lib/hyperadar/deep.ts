@@ -1,5 +1,5 @@
 // Hyperadar — Βαθιά έρευνα (Pro): ο πελάτης φέρνει το ΔΙΚΟ του ερωτηματολόγιο (έως 50 ερωτήσεις).
-// 1) importQuestionnaire: κείμενο → δομημένες ερωτήσεις (ενότητες, είδη, φίλτρα → δείγμα)
+// 1) outlineQuestionnaire + parseBlocks: κείμενο → δομημένες ερωτήσεις (ενότητες, είδη, φίλτρα → δείγμα)
 // 2) deepStart: κοινά anchors για όλη την έρευνα (μετρημένα, δημοσιευμένα, προφίλ κοινού) → job
 // 3) deepChunk: ένα κομμάτι ερωτήσεων (παράλληλα από τον browser, με μπάρα προόδου)
 // 4) deepFinalize: τεκμηρίωση, heatmap, χοάνη
@@ -49,7 +49,8 @@ const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματο
 - Van Westendorp (τόσο φθηνό/οικονομικό/ακριβό/τόσο ακριβό) → 4 numeric ερωτήσεις σε € (μία για κάθε σημείο).
 - screener: true για ερωτήσεις φύλου/ηλικίας/περιοχής/κριτηρίου συμμετοχής που χρησιμεύουν ως φίλτρο δείγματος.
 - Επιλογές «Δεν γνωρίζω/Δεν απαντώ» κράτα τες μόνο αν είναι ουσιαστικές. Κείμενα επιλογών σύντομα (έως ~60 χαρακτήρες).
-- ΜΗΝ εφευρίσκεις ερωτήσεις· μόνο ό,τι υπάρχει στα blocks.`;
+- ΜΗΝ εφευρίσκεις ερωτήσεις· μόνο ό,τι υπάρχει στα blocks.
+- Για συντομία: ΠΑΡΑΛΕΙΨΕ τα πεδία που είναι null ή κενά.`;
 
 const deaccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 function normWithMap(text: string): { norm: string; map: number[] } {
@@ -64,14 +65,13 @@ function normWithMap(text: string): { norm: string; map: number[] } {
 }
 function normStr(s: string) { return normWithMap(s).norm.trim(); }
 
-export async function importQuestionnaire(raw: string) {
+// Βήμα 1α: περίγραμμα (μεταδεδομένα + εντοπισμός κάθε ερώτησης στο κείμενο → blocks)
+export async function outlineQuestionnaire(raw: string) {
   const text = String(raw ?? '').replace(/\r/g, '').slice(0, 60000);
   if (text.trim().length < 80) return { error: 'too_short' as const };
-  const outline = await llmJson(OUTLINE_SYSTEM, text, 4000, 40000, 0, MINI);
+  const outline = await llmJson(OUTLINE_SYSTEM, text, 4000, 45000, 0, MINI);
   const items: { start: string; section: string | null }[] = Array.isArray(outline?.items) ? outline.items.filter((x: any) => x?.start) : [];
   if (!items.length) return { error: 'no_questions' as const };
-
-  // Εντοπισμός κάθε ερώτησης στο κείμενο → blocks
   const { norm, map } = normWithMap(text);
   const pos: { at: number; section: string | null }[] = [];
   let from = 0;
@@ -80,8 +80,7 @@ export async function importQuestionnaire(raw: string) {
     let at = -1;
     for (const k of [6, 4, 3]) {
       if (words.length < Math.min(k, 2)) continue;
-      const needle = words.slice(0, k).join(' ');
-      const idx = norm.indexOf(needle, from);
+      const idx = norm.indexOf(words.slice(0, k).join(' '), from);
       if (idx >= 0) { at = idx; break; }
     }
     if (at >= 0) { pos.push({ at, section: it.section ?? null }); from = at + 1; }
@@ -90,21 +89,35 @@ export async function importQuestionnaire(raw: string) {
   const blocks = pos.map((p, i) => {
     const a = map[p.at] ?? 0;
     const b = i + 1 < pos.length ? (map[pos[i + 1].at] ?? text.length) : text.length;
-    return { section: p.section, text: text.slice(a, Math.min(b, a + 6000)).trim() };
+    return { i, section: p.section, text: text.slice(a, Math.min(b, a + 6000)).trim() };
   });
+  const S = outline?.sample ?? {};
+  const okBands = ['18-24', '25-34', '35-44', '45-54', '55-64', '65plus'];
+  const sex = Array.isArray(S.sex) ? S.sex.map(Number).filter((x: number) => x === 1 || x === 2) : [];
+  let bands = (Array.isArray(S.bands) ? S.bands : []).filter((b: string) => okBands.includes(b));
+  if (bands.length >= okBands.length) bands = []; // «18+» = όλες
+  return {
+    title: String(outline?.title ?? '').slice(0, 140),
+    brief: String(outline?.brief ?? '').slice(0, 800),
+    goal: String(outline?.goal ?? '').slice(0, 300),
+    sample: {
+      sex: sex.length === 1 ? sex : [], bands,
+      region: String(S.region ?? 'Πανελλαδικά').slice(0, 80) || 'Πανελλαδικά',
+      n: Number(S.n) > 0 ? Math.min(5000, Math.round(Number(S.n))) : null,
+      qualifier: S.qualifier ? String(S.qualifier).slice(0, 200) : null
+    },
+    blocks, found: items.length
+  };
+}
 
-  // Ανάλυση των blocks παράλληλα (ομάδες των 5)
-  const groups: number[][] = [];
-  for (let i = 0; i < blocks.length; i += 5) groups.push(Array.from({ length: Math.min(5, blocks.length - i) }, (_, k) => i + k));
-  const parsed = await Promise.all(groups.map((g) =>
-    llmJson(PARSE_SYSTEM, JSON.stringify({ blocks: g.map((i) => ({ block: i, text: blocks[i].text })) }), 4000, 45000, 0, MINI)
-  ));
-  const out: SurveyQ[] = [];
+// Βήμα 1β: ανάλυση λίγων blocks (καλείται παράλληλα από τη σελίδα)
+export async function parseBlocks(blocks: { i: number; section: string | null; text: string }[]) {
+  const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, MINI);
   const TYPES: QType[] = ['single', 'multi', 'likert', 'binary', 'grid', 'open', 'numeric'];
-  const all = parsed.flatMap((p) => (Array.isArray(p?.questions) ? p.questions : []))
-    .filter((q: any) => q && q.text)
-    .sort((a: any, b: any) => (Number(a.block) || 0) - (Number(b.block) || 0));
-  for (const q of all) {
+  const sec = new Map(blocks.map((b) => [b.i, b.section]));
+  const out: any[] = [];
+  for (const q of Array.isArray(j?.questions) ? j.questions : []) {
+    if (!q?.text) continue;
     const type: QType = TYPES.includes(q.type) ? q.type : 'single';
     let options = (Array.isArray(q.options) ? q.options : []).map((o: any) => String(o).slice(0, 80)).filter(Boolean).slice(0, 20);
     const rows = (Array.isArray(q.rows) ? q.rows : []).map((o: any) => String(o).slice(0, 90)).filter(Boolean).slice(0, 20);
@@ -112,9 +125,10 @@ export async function importQuestionnaire(raw: string) {
     if ((type === 'likert' || type === 'grid') && options.length < 3) options = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
     if ((type === 'single' || type === 'multi') && options.length < 2) continue;
     if (type === 'grid' && rows.length < 2) continue;
-    const blk = blocks[Number(q.block)] ?? null;
+    const bi = Number(q.block);
     out.push({
-      id: 'd' + (out.length + 1), text: String(q.text).slice(0, 400), type, purpose: '',
+      block: Number.isFinite(bi) ? bi : blocks[0]?.i ?? 0,
+      text: String(q.text).slice(0, 400), type, purpose: '',
       options: type === 'open' || type === 'numeric' ? [] : options,
       rows: type === 'grid' ? rows : undefined,
       unit: type === 'numeric' ? String(q.unit ?? '').slice(0, 12) || null : null,
@@ -122,31 +136,12 @@ export async function importQuestionnaire(raw: string) {
       base: q.base ? String(q.base).slice(0, 160) : null,
       stimulus: q.stimulus ? String(q.stimulus).slice(0, 1200) : null,
       screener: Boolean(q.screener),
-      section: blk?.section ?? null,
+      section: sec.get(bi) ?? null,
       link_var: null, web: false,
       funnel_stage: ['interest', 'intent', 'purchase'].includes(q.funnel_stage) ? q.funnel_stage : null
     });
-    if (out.length >= DEEP_MAX_Q + 10) break; // + φίλτρα
   }
-  const S = outline?.sample ?? {};
-  const okBands = ['18-24', '25-34', '35-44', '45-54', '55-64', '65plus'];
-  const sex = Array.isArray(S.sex) ? S.sex.map(Number).filter((x: number) => x === 1 || x === 2) : [];
-  const runnable = out.filter((q) => !q.screener);
-  return {
-    title: String(outline?.title ?? '').slice(0, 140),
-    brief: String(outline?.brief ?? '').slice(0, 800),
-    goal: String(outline?.goal ?? '').slice(0, 300),
-    sample: {
-      sex: sex.length === 1 ? sex : [],
-      bands: (Array.isArray(S.bands) ? S.bands : []).filter((b: string) => okBands.includes(b)),
-      region: String(S.region ?? 'Πανελλαδικά').slice(0, 80) || 'Πανελλαδικά',
-      n: Number(S.n) > 0 ? Math.min(5000, Math.round(Number(S.n))) : null,
-      qualifier: S.qualifier ? String(S.qualifier).slice(0, 200) : null
-    },
-    questions: out,
-    truncated: runnable.length > DEEP_MAX_Q,
-    found: items.length
-  };
+  return { ok: Boolean(j), questions: out };
 }
 
 // ---------- 2) Έναρξη: κοινά anchors για όλη την έρευνα ----------

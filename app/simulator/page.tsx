@@ -390,8 +390,25 @@ export default function Simulator() {
     try {
       const d = await api({ action: 'import', text: importText });
       if (d.ok) {
+        // ανάλυση των ερωτήσεων σε μικρά κομμάτια, παράλληλα
+        const blocks: any[] = d.blocks ?? [];
+        const groups: any[][] = []; for (let i = 0; i < blocks.length; i += 2) groups.push(blocks.slice(i, i + 2));
+        let doneB = 0; setProgress({ done: 0, total: blocks.length });
+        const parsed: any[] = []; let gi = 0;
+        await Promise.all(Array.from({ length: Math.min(6, groups.length) }, async () => {
+          while (gi < groups.length) {
+            const g = groups[gi++];
+            for (let attempt = 0; attempt < 2; attempt++) {
+              try { const r = await api({ action: 'import_parse', blocks: g }); if (r.ok && r.questions?.length) { parsed.push(...r.questions); break; } } catch { /* ξανά */ }
+            }
+            doneB += g.length; setProgress({ done: doneB, total: blocks.length });
+          }
+        }));
+        const qsAll = parsed.sort((a, b) => a.block - b.block).map((q, k) => ({ ...q, id: 'd' + (k + 1) }));
+        setProgress(null);
+        if (!qsAll.length) { setErr('Δεν μπόρεσα να διαβάσω τις ερωτήσεις — δοκίμασε ξανά.'); setBusy(''); return; }
         setDeep(true); setImportInfo(d); setBrief(d.brief || d.title || ''); setDesign({ goal: d.goal, title: d.title });
-        setQs(d.questions); setQualifier(d.sample?.qualifier ?? null);
+        setQs(qsAll); setQualifier(d.sample?.qualifier ?? null);
         setSex(d.sample?.sex ?? []); setBands(d.sample?.bands ?? []);
         const reg = d.sample?.region || 'Πανελλαδικά';
         if (REGIONS.includes(reg)) setRegion(reg); else { setRegion('__free'); setRegionFree(reg); }
@@ -688,8 +705,19 @@ export default function Simulator() {
                 </div>
                 <button onClick={importGo} disabled={busy === 'import' || importText.trim().length < 80}
                   className="mt-4 w-full rounded-xl py-3.5 text-base font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
-                  {busy === 'import' ? 'Διαβάζω το ερωτηματολόγιο — ~30 δευτερόλεπτα…' : 'Διάβασε το ερωτηματολόγιο →'}
+                  {busy === 'import' ? 'Διαβάζω το ερωτηματολόγιο…' : 'Διάβασε το ερωτηματολόγιο →'}
                 </button>
+                {busy === 'import' && (
+                  <div className="mt-3">
+                    <div className="flex justify-between text-xs font-bold" style={{ color: MUT }}>
+                      <span>{progress ? 'Αναγνωρίζω τις ερωτήσεις…' : 'Βρίσκω ενότητες και ερωτήσεις…'}</span>
+                      {progress && <span>{progress.done}/{progress.total}</span>}
+                    </div>
+                    <div className="mt-1.5 h-2 rounded-full" style={{ background: '#F0EDE6' }}>
+                      <div className="h-2 rounded-full transition-all" style={{ width: `${progress ? Math.max(8, (progress.done / Math.max(1, progress.total)) * 100) : 5}%`, background: '#141413' }} />
+                    </div>
+                  </div>
+                )}
                 <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Η Βαθιά έρευνα χρεώνει 3 πιστώσεις · Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</p>
               </>
             ) : (<>
