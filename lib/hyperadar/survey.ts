@@ -693,7 +693,7 @@ export async function personaCustom(opts: { brief: string; sample: Sample; sex?:
 export async function personaPhoto(f: { sex: number; age: number; origin?: string | null; city?: string; occupation?: string; look?: string }) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
-  const clean = (v: any, n: number) => String(v ?? '').replace(/[^\p{L}\p{N}\s,.'()\-\/]/gu, ' ').slice(0, n).trim();
+  const clean = (v: any, n: number) => String(v ?? '').replace(/[^A-Za-z0-9À-ɏͰ-Ͽἀ-῿\s,.'()\-\/]/g, ' ').slice(0, n).trim();
   const age = Math.min(85, Math.max(18, Math.round(Number(f.age) || 35)));
   const who = `${age}-year-old ${Number(f.sex) === 2 ? 'woman' : 'man'}`;
   const origin = f.origin ? `originally from ${clean(f.origin, 30)}, who has lived in Greece for many years` : 'Greek, born and raised in Greece';
