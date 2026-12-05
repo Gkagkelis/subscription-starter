@@ -21,6 +21,7 @@ export async function GET() {
   let data: any = null;
   try { data = JSON.parse(rows[0].question); } catch { /* */ }
   if (!data) return NextResponse.json({ ok: false, error: 'bad_example' }, { status: 500 });
+  if (data.run) delete data.run.published_internal;
   cache = { at: Date.now(), data };
   return NextResponse.json({ ok: true, example: data });
 }
@@ -32,6 +33,10 @@ export async function POST(req: NextRequest) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'invalid_json' }, { status: 400 }); }
   const ex = body?.example;
   if (!ex?.run?.results?.length) return NextResponse.json({ error: 'need_run' }, { status: 400 });
+  // Δημόσιο → χωρίς εσωτερικά στοιχεία (πηγές, πιστώσεις, debug)
+  if (ex.run) { delete ex.run.published_internal; delete ex.run.me; delete ex.run.ai_debug; }
+  if (ex.design) { delete ex.design.me; delete ex.design.ai_debug; }
+  if (ex.advise) { delete ex.advise.me; delete ex.advise.ai_debug; }
   const text = JSON.stringify(ex);
   if (text.length > 1_500_000) return NextResponse.json({ error: 'too_big', size: text.length }, { status: 413 });
   const r = await fetch(`${URL_()}/rest/v1/hyperadar_usage`, {

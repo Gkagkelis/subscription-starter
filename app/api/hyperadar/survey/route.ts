@@ -133,6 +133,7 @@ export async function POST(req: NextRequest) {
         for (const r of out.results) { r.by_age = null; }
       }
       if (proTrial) out.trial_pro = true;
+      if (caller.plan !== 'admin') delete out.published_internal; // οι πηγές μένουν εσωτερικές
       const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' ? null : creditsLeft, trial_pro: proTrial } }));
       if (anonymous) res.cookies.set(TRIAL_COOKIE, '1', { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
       return res;
