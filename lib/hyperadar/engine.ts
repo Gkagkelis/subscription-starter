@@ -79,7 +79,18 @@ export type Query = {
   edu?: number[];
   urban?: number[];
   years?: [number, number];
+  // Πραγματική δειγματοληψία: τράβηξε n τυχαίους ερωτώμενους (με seed για αναπαραγωγή)
+  sample?: { n: number; seed: number };
 };
+
+// xorshift32 — φτηνό, αναπαραγώγιμο «ζάρι»
+function rng(seed: number) {
+  let s = (seed >>> 0) || 1;
+  return () => {
+    s ^= s << 13; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+    return s / 4294967296;
+  };
+}
 
 export function ask(q: Query) {
   const spec = VARS[q.var];
@@ -95,6 +106,29 @@ export function ask(q: Query) {
   const counts = new Map<number, number>();
   const { col } = d;
   const vv = col[q.var];
+
+  // Αν ζητήθηκε δείγμα: μάζεψε τους επιλέξιμους, ανακάτεψε με seed, κράτα n
+  let pick: Set<number> | null = null;
+  if (q.sample && q.sample.n > 0) {
+    const idxs: number[] = [];
+    for (let i = 0; i < d.n; i++) {
+      const yr = col.year[i];
+      if (!(yr >= y0 && yr <= y1)) continue;
+      if (Number.isNaN(vv[i])) continue;
+      if (inSet(q.age, col.age[i]) && inSet(q.sex, col.sex[i]) && inSet(q.edu, col.education[i]) && inSet(q.urban, col.urban[i]))
+        idxs.push(i);
+    }
+    if (idxs.length > q.sample.n) {
+      const r = rng(q.sample.seed);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      idxs.length = q.sample.n;
+    }
+    pick = new Set(idxs);
+  }
+
   for (let i = 0; i < d.n; i++) {
     const yr = col.year[i];
     if (!(yr >= y0 && yr <= y1)) continue;
@@ -110,7 +144,7 @@ export function ask(q: Query) {
       inSet(q.urban, col.urban[i])
     ) {
       audN++;
-      if (!Number.isNaN(val)) {
+      if (!Number.isNaN(val) && (!pick || pick.has(i))) {
         obsN++;
         if (val >= spec.thr) obsHit++;
         counts.set(val, (counts.get(val) ?? 0) + 1);
@@ -267,5 +301,32 @@ export function matchQuestion(question: string) {
     var: v,
     relevance: Math.round(sc * 100),
     candidates: cand(scores.slice(0, 3).map((x) => x[0]))
+  };
+}
+
+
+// Τράβηξε έναν πραγματικό ερωτώμενο που ταιριάζει στα φίλτρα — για τον
+// «συνθετικό ερωτώμενο». Επιστρέφει τις πραγματικές του απαντήσεις.
+export function drawRespondent(f: { age?: number[]; sex?: number[]; urban?: number[]; years?: [number, number]; seed: number }) {
+  const d = load();
+  const { col } = d;
+  const [y0, y1] = f.years ?? [2015, 2025];
+  const inSet = (arr: number[] | undefined, v: number) => !arr || arr.length === 0 || arr.includes(v);
+  const idxs: number[] = [];
+  for (let i = 0; i < d.n; i++) {
+    const yr = col.year[i];
+    if (!(yr >= y0 && yr <= y1)) continue;
+    if (Number.isNaN(col.age[i]) || Number.isNaN(col.sex[i])) continue;
+    if (inSet(f.age, col.age[i]) && inSet(f.sex, col.sex[i]) && inSet(f.urban, col.urban[i])) idxs.push(i);
+  }
+  if (!idxs.length) return null;
+  let s = (f.seed >>> 0) || 1;
+  s ^= s << 13; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+  const i = idxs[Math.floor((s / 4294967296) * idxs.length)];
+  const g = (c: string) => (Number.isNaN(col[c]?.[i]) ? null : col[c][i]);
+  return {
+    year: g('year'), sex: g('sex'), age_group: g('age'), urban: g('urban'),
+    education: g('education'), household: g('household'), occupation: g('occupation'),
+    answers: Object.fromEntries(Object.keys(VARS).map((v) => [v, g(v)]))
   };
 }

@@ -2,411 +2,487 @@
 
 import { useState } from 'react';
 
-// Hyperadar /simulator — πιστό στη μακέτα: σκούρο φόντο, neon accent,
-// σήμανση ΜΕΤΡΗΜΕΝΟ/ΜΟΝΤΕΛΟ σε κάθε νούμερο, σύμβουλος με «Να το τρέξω;».
+// Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
+// Brief → Ερωτηματολόγιο (επεξεργάσιμο) → Δείγμα → Αποτελέσματα
+// Αισθητική: λευκό/κρεμ, serif τίτλοι, μαύρα κουμπιά με neon — σαν τη landing.
 
 const NEON = '#D9F21C';
+const INK = '#1F1E1B';
+const MUT = '#6B675F';
+const LINE = '#E8E3D9';
+const BG = '#FAF7F2';
+const SERIF = 'Literata, Georgia, serif';
 
-const AGE = [
-  { v: 1, label: '<25' },
-  { v: 2, label: '25–39' },
-  { v: 3, label: '40–54' },
-  { v: 4, label: '55+' }
-];
-const SEX = [
-  { v: 1, label: 'Άνδρες' },
-  { v: 0, label: 'Γυναίκες' }
-];
-const URBAN = [
-  { v: 3, label: 'Μεγάλη πόλη' },
-  { v: 2, label: 'Μικρή πόλη' },
-  { v: 1, label: 'Αγροτική' }
+const SRC_STYLE: Record<string, { bg: string; fg: string; bar: string }> = {
+  measured: { bg: '#E4F2E9', fg: '#1D7A5F', bar: '#3E8E6E' },
+  web: { bg: '#E6EDFB', fg: '#2E5EAA', bar: '#4C7FD6' },
+  estimate: { bg: '#FBF0D4', fg: '#8A6400', bar: '#D9A62E' },
+  hypothesis: { bg: '#F3F1EC', fg: '#6B675F', bar: '#B9B4AA' }
+};
+
+const REGIONS = [
+  'Πανελλαδικά',
+  'Αθήνα', 'Θεσσαλονίκη', 'Πάτρα', 'Ηράκλειο', 'Λάρισα',
+  'Βόλος', 'Ιωάννινα', 'Χανιά', 'Καβάλα', 'Καλαμάτα', 'Ρόδος', 'Χαλκίδα',
+  'Αλεξανδρούπολη', 'Κέρκυρα', 'Τρίκαλα', 'Σέρρες',
+  'Μεγάλη πόλη (πάνω από 100 χιλ. κατοίκους)',
+  'Μεσαία/μικρή πόλη (10–100 χιλ. κατοίκους)',
+  'Αγροτική περιοχή / χωριό (έως 10 χιλ. κατοίκους)'
 ];
 
-function Chip({
-  active,
-  onClick,
-  children
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
+const BANDS: [string, string][] = [
+  ['u18', 'Κάτω των 18'], ['18-24', '18–24'], ['25-34', '25–34'], ['35-44', '35–44'],
+  ['45-54', '45–54'], ['55-64', '55–64'], ['65plus', '65+']
+];
+const SIZES = [500, 700, 1000, 2000];
+const moe = (n: number) => (1.96 * Math.sqrt(0.25 / n) * 100).toFixed(1);
+
+function Avatar({ seed, name }: { seed: number; name: string }) {
+  const h1 = seed % 360, h2 = (seed * 7 + 120) % 360, h3 = (seed * 13 + 240) % 360;
+  const cx = 22 + (seed % 56), cy = 28 + ((seed >> 3) % 44);
+  const initials = (name || 'Σ').split(' ').map((w) => w[0]).join('').slice(0, 2);
   return (
-    <button
-      onClick={onClick}
-      className="rounded-full border px-4 py-1.5 text-sm transition"
-      style={
-        active
-          ? { background: '#12263C', borderColor: '#3E8EF7', color: '#B9D6FD' }
-          : { background: '#161B22', borderColor: '#2A3442', color: '#9BA7B4' }
-      }
-    >
-      {children}
+    <svg viewBox="0 0 100 100" className="h-20 w-20 shrink-0 rounded-2xl shadow-sm">
+      <defs>
+        <linearGradient id={'g' + seed} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={`hsl(${h1},72%,80%)`} />
+          <stop offset="100%" stopColor={`hsl(${h2},62%,60%)`} />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" fill={`url(#g${seed})`} />
+      <circle cx={cx} cy={cy} r={16 + (seed % 14)} fill={`hsl(${h3},68%,72%)`} opacity="0.75" />
+      <circle cx={100 - cx} cy={92 - cy} r={9 + ((seed >> 2) % 10)} fill="#fff" opacity="0.4" />
+      <path d={`M0 ${68 + (seed % 20)} Q 50 ${48 + (seed % 28)}, 100 ${74 - (seed % 14)} V100 H0 Z`} fill="rgba(20,20,19,0.22)" />
+      <text x="50" y="62" textAnchor="middle" fontSize="30" fontWeight="700" fill="#141413" fontFamily="Georgia, serif" opacity="0.85">{initials}</text>
+    </svg>
+  );
+}
+
+function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
+  return (
+    <button onClick={onClick}
+      className="rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors"
+      style={on ? { background: '#141413', color: NEON, borderColor: '#141413' } : { background: '#fff', color: INK, borderColor: LINE }}>
+      {label}
     </button>
   );
 }
 
-export default function Simulator() {
-  const [question, setQuestion] = useState('');
-  const [cres, setCres] = useState<any>(null);
-  const [qi, setQi] = useState(0);
-  const [age, setAge] = useState<number[]>([]);
-  const [sex, setSex] = useState<number[]>([]);
-  const [urban, setUrban] = useState<number[]>([]);
-  const [years, setYears] = useState<[number, number]>([2015, 2025]);
-  const [loading, setLoading] = useState(false);
-  const [res, setRes] = useState<any>(null);
-  const [error, setError] = useState<string | null>(null);
+function Bars({ dist, color }: { dist: { label: string; pct: number }[]; color: string }) {
+  return (
+    <div className="mt-3 flex flex-col gap-2">
+      {dist.map((d, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <span className="w-52 text-xs" style={{ color: INK }}>{d.label}</span>
+          <div className="h-4 flex-1 rounded-full" style={{ background: '#F0EDE6' }}>
+            <div className="h-4 rounded-full" style={{ width: `${Math.min(100, d.pct)}%`, background: color }} />
+          </div>
+          <span className="w-14 text-right text-sm font-bold" style={{ color: INK }}>{d.pct}%</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
-  const toggle = (arr: number[], set: (a: number[]) => void, v: number) =>
+export default function Simulator() {
+  const [step, setStep] = useState(0);
+  const [brief, setBrief] = useState('');
+  const [design, setDesign] = useState<any>(null);
+  const [qs, setQs] = useState<any[]>([]);
+  const [n, setN] = useState(1000);
+  const [bands, setBands] = useState<string[]>([]);
+  const [sex, setSex] = useState<number[]>([]);
+  const [region, setRegion] = useState('Πανελλαδικά');
+  const [regionFree, setRegionFree] = useState('');
+  const [years, setYears] = useState<[number, number]>([2015, 2025]);
+  const [run, setRun] = useState<any>(null);
+  const [advise, setAdvise] = useState<any>(null);
+  const [persona, setPersona] = useState<any>(null);
+  const [chat, setChat] = useState<{ role: 'user' | 'assistant'; content: string }[]>([]);
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState('');
+  const [err, setErr] = useState('');
+
+  const api = async (payload: any) => {
+    const r = await fetch('/api/hyperadar/survey', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    return r.json();
+  };
+
+  const regionValue = () => (region === '__free' ? regionFree.trim() || 'Πανελλαδικά' : region);
+  const sampleBody = () => ({ n, bands, sex, region: regionValue(), years });
+
+  const designGo = async () => {
+    if (!brief.trim()) return;
+    setBusy('design'); setErr(''); setRun(null); setAdvise(null); setPersona(null); setChat([]);
+    try {
+      const d = await api({ action: 'design', brief });
+      if (d.ok) { setDesign(d); setQs(d.questions); setStep(1); }
+      else setErr(d.message ?? 'Κάτι πήγε στραβά — δοκίμασε ξανά.');
+    } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
+    setBusy('');
+  };
+
+  const runGo = async () => {
+    setBusy('run'); setErr(''); setAdvise(null);
+    try {
+      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, sample: sampleBody() });
+      if (d.ok) { setRun(d); setStep(3); }
+      else setErr(d.message ?? 'Η έρευνα δεν έτρεξε — δοκίμασε ξανά.');
+    } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
+    setBusy('');
+  };
+
+  const adviseGo = async () => {
+    setBusy('advise'); setErr('');
+    try {
+      const d = await api({ action: 'advise', brief, run });
+      if (d.ok) setAdvise(d); else setErr(d.message ?? 'Ο σύμβουλος δεν απάντησε.');
+    } catch { setErr('Πρόβλημα σύνδεσης.'); }
+    setBusy('');
+  };
+
+  const personaGo = async () => {
+    setBusy('persona'); setErr('');
+    try {
+      const d = await api({ action: 'persona_start', brief, sample: sampleBody() });
+      if (d.ok) { setPersona(d); setChat([]); }
+      else setErr(d.message ?? 'Δεν βρέθηκε ερωτώμενος.');
+    } catch { setErr('Πρόβλημα σύνδεσης.'); }
+    setBusy('');
+  };
+
+  const chatSend = async () => {
+    const text = msg.trim();
+    if (!text || !persona) return;
+    const hist = [...chat, { role: 'user' as const, content: text }];
+    setChat(hist); setMsg(''); setBusy('chat');
+    try {
+      const d = await api({ action: 'persona_chat', brief, identity: persona.identity, facts: persona.profile?.facts ?? [], history: hist });
+      if (d.ok) setChat([...hist, { role: 'assistant', content: d.reply }]);
+      else setChat([...hist, { role: 'assistant', content: '…συγγνώμη, μου κόπηκε η σκέψη. Ξαναρώτησέ με;' }]);
+    } catch { /* σιωπηλά */ }
+    setBusy('');
+  };
+
+  const toggle = (arr: any[], v: any, set: (x: any[]) => void) =>
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
-  async function run(extra?: any) {
-    if (!extra && question.trim().length < 5) {
-      setError('Γράψε πρώτα την ερώτησή σου.');
-      return;
-    }
-    setError(null);
-    setLoading(true);
-    setRes(null);
-    try {
-      const body: any = extra ?? { question };
-      if (!extra) {
-        if (age.length) body.age = age;
-        if (sex.length) body.sex = sex;
-        if (urban.length) body.urban = urban;
-        body.years = years;
-      }
-      const r = await fetch('/api/hyperadar/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.detail ?? j.error ?? 'Σφάλμα');
-      setCres(null); setRes(null);
-      if (j.kind === 'concept') { setCres(j); setQi(0); } else setRes(j);
-    } catch (e: any) {
-      setError(String(e?.message ?? e));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  const result = res?.result;
+  const StepDot = ({ i, label }: { i: number; label: string }) => (
+    <button onClick={() => { if (i < step || (i === 2 && qs.length)) setStep(i); }}
+      className="flex items-center gap-2 text-sm font-semibold"
+      style={{ color: step === i ? INK : MUT, cursor: i < step ? 'pointer' : 'default' }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
+        style={step >= i ? { background: '#141413', color: NEON } : { background: '#EDEAE2', color: MUT }}>{i + 1}</span>
+      {label}
+    </button>
+  );
 
   return (
-    <div className="min-h-screen" style={{ background: '#0E1116', color: '#F5F2EA' }}>
-      <div
-        className="flex flex-wrap items-center gap-4 border-b px-8 py-4"
-        style={{ borderColor: '#222B36' }}
-      >
-        <span className="text-lg font-bold">hyperadar</span>
-        <span className="ml-auto rounded-full border px-3 py-1 text-xs" style={{ borderColor: '#2A3442', color: '#9BA7B4' }}>
-          Beta — εσωτερική δοκιμή
-        </span>
-      </div>
+    <main className="min-h-screen" style={{ background: BG, color: INK }}>
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media print {
+          body * { visibility: hidden !important; }
+          #report, #report * { visibility: visible !important; }
+          #report { position: absolute; left: 0; top: 0; width: 100%; }
+          .no-print { display: none !important; }
+        }` }} />
 
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-10">
-        <div>
-          <h1 className="text-2xl font-bold">Ρώτησε το κοινό σου.</h1>
-          <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>
-            Προϊόν, τιμή, στάση, ιδέα — γράψ' το όπως το σκέφτεσαι. Π.χ. «Νέα μπύρα lager στα 2,50€» ή «Πόσοι δυσκολεύονται με τους λογαριασμούς;»
-          </p>
+      {/* Κεφαλίδα */}
+      <header className="no-print mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+        <div className="flex items-center gap-2">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg text-lg font-black" style={{ background: NEON, color: '#141413' }}>h</span>
+          <span className="text-lg font-bold tracking-tight">hyperadar</span>
+          <span className="ml-2 rounded-full border px-2.5 py-0.5 text-xs font-semibold" style={{ borderColor: LINE, color: MUT }}>Studio</span>
         </div>
+        <div className="flex items-center gap-5">
+          <StepDot i={0} label="Ερώτημα" />
+          <StepDot i={1} label="Ερωτηματολόγιο" />
+          <StepDot i={2} label="Δείγμα" />
+          <StepDot i={3} label="Αποτελέσματα" />
+        </div>
+      </header>
 
-        <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-          <textarea
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            rows={2}
-            className="w-full resize-none bg-transparent text-base outline-none"
-            placeholder="Η ερώτησή σου…"
-            style={{ color: '#F5F2EA' }}
-          />
-          <div className="mt-3 flex items-center gap-3">
-            <button
-              onClick={() => run()}
-              disabled={loading}
-              className="rounded-lg px-5 py-2.5 text-sm font-bold"
-              style={{ background: NEON, color: '#141413', opacity: loading ? 0.6 : 1 }}
-            >
-              {loading ? 'Μετράω…' : 'Ρώτα'}
+      <div className="mx-auto max-w-5xl px-6 pb-20">
+        {err && <div className="no-print mb-4 rounded-xl border px-4 py-3 text-sm" style={{ borderColor: '#E3B9B9', background: '#FBF0F0', color: '#8A3B3B' }}>{err}</div>}
+
+        {/* ΒΗΜΑ 0: Brief */}
+        {step === 0 && (
+          <div className="mx-auto mt-10 max-w-2xl rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: LINE }}>
+            <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Σχεδίασε την έρευνά σου</h1>
+            <p className="mt-2 text-sm" style={{ color: MUT }}>
+              Γράψε με δικά σου λόγια τι θέλεις να μάθεις και ποιος είναι ο στόχος σου. Το ερωτηματολόγιο φτιάχνεται αυτόματα — και το πειράζεις πριν τρέξει.
+            </p>
+            <textarea value={brief} onChange={(e) => setBrief(e.target.value)} rows={4}
+              placeholder="π.χ. Θέλω να βγάλω νέα craft μπύρα στα 2,50€ για νέους σε μεγάλες πόλεις — αξίζει; Ή: Σκέφτομαι κανάλι με βίντεο εκπαίδευσης σκύλων, τι περιεχόμενο να κάνω;"
+              className="mt-5 w-full rounded-2xl border p-4 text-base outline-none"
+              style={{ borderColor: LINE, background: '#FDFCFA' }} />
+            <button onClick={designGo} disabled={busy === 'design' || !brief.trim()}
+              className="mt-4 w-full rounded-xl py-3.5 text-base font-bold disabled:opacity-50"
+              style={{ background: '#141413', color: NEON }}>
+              {busy === 'design' ? 'Σχεδιάζω το ερωτηματολόγιο…' : 'Σχεδίασε το ερωτηματολόγιο →'}
             </button>
-            {error && <span className="text-sm" style={{ color: '#F09595' }}>{error}</span>}
+            <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · 74.503 πραγματικοί ερωτώμενοι</p>
           </div>
-        </div>
+        )}
 
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-semibold tracking-wider" style={{ color: '#9BA7B4' }}>ΤΟ ΚΟΙΝΟ ΣΟΥ</p>
-          <div className="flex flex-wrap gap-2">
-            {SEX.map((o) => (
-              <Chip key={o.v} active={sex.includes(o.v)} onClick={() => toggle(sex, setSex, o.v)}>{o.label}</Chip>
-            ))}
-            {AGE.map((o) => (
-              <Chip key={o.v} active={age.includes(o.v)} onClick={() => toggle(age, setAge, o.v)}>{o.label}</Chip>
-            ))}
-            {URBAN.map((o) => (
-              <Chip key={o.v} active={urban.includes(o.v)} onClick={() => toggle(urban, setUrban, o.v)}>{o.label}</Chip>
-            ))}
-            <Chip active={years[0] === 2000} onClick={() => setYears(years[0] === 2000 ? [2015, 2025] : [2000, 2025])}>
-              {years[0] === 2000 ? 'Όλα τα χρόνια (2000–2025)' : 'Πρόσφατα (2015–2025)'}
-            </Chip>
-          </div>
-        </div>
-
-        {cres && (
-          <div className="flex flex-col gap-4">
-            {cres.ai && (
-              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
-                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ</p>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: '#E8ECF1' }}>{cres.ai.reply}</p>
-                {cres.ai.followups?.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {cres.ai.followups.map((f: string, i: number) => (
-                      <button key={i} onClick={() => setQuestion(question + ' — ' + f + ' ')}
-                        className="rounded-full border px-4 py-1.5 text-left text-sm"
-                        style={{ borderColor: NEON, color: NEON }}>
-                        {f}
-                      </button>
+        {/* ΒΗΜΑ 1: Ερωτηματολόγιο */}
+        {step === 1 && (
+          <div className="mt-8">
+            <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Το ερωτηματολόγιό σου</h2>
+            {design?.goal && <p className="mt-1 text-sm" style={{ color: MUT }}>Στόχος: {design.goal}</p>}
+            <div className="mt-5 flex flex-col gap-3">
+              {qs.map((q, i) => (
+                <div key={q.id ?? i} className="rounded-2xl border bg-white p-4" style={{ borderColor: LINE }}>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-1 text-xs font-bold" style={{ color: MUT }}>Q{i + 1}</span>
+                    <input value={q.text}
+                      onChange={(e) => setQs(qs.map((x, k) => (k === i ? { ...x, text: e.target.value } : x)))}
+                      className="flex-1 rounded-lg border-0 bg-transparent text-sm font-semibold outline-none" />
+                    <span className="rounded-full px-2.5 py-1 text-[11px] font-bold"
+                      style={q.link_var ? { background: SRC_STYLE.measured.bg, color: SRC_STYLE.measured.fg }
+                        : q.web ? { background: SRC_STYLE.web.bg, color: SRC_STYLE.web.fg }
+                        : { background: SRC_STYLE.estimate.bg, color: SRC_STYLE.estimate.fg }}>
+                      {q.link_var ? 'ΜΕΤΡΙΕΤΑΙ ΣΤΟ ΠΑΝΕΛ' : q.web ? 'ΖΩΝΤΑΝΟ ΨΑΞΙΜΟ' : 'ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ'}
+                    </span>
+                    <button onClick={() => setQs(qs.filter((_, k) => k !== i))} className="text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5 pl-8">
+                    {(q.options ?? []).map((o: string, k: number) => (
+                      <span key={k} className="rounded-full border px-2.5 py-0.5 text-[11px]" style={{ borderColor: LINE, color: MUT }}>{o}</span>
                     ))}
                   </div>
-                )}
-              </div>
-            )}
-            {cres.market && cres.market.status === 'ok' && (
-              <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <p className="text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>{cres.ai && cres.ai.intent === 'content' ? 'ΣΧΕΤΙΚΗ ΑΓΟΡΑ' : 'Η ΑΓΟΡΑ'} · {cres.category_label || cres.category}</p>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div><p className="text-xl font-bold">{cres.market.n_products}</p><p className="text-xs" style={{ color: '#717D8A' }}>προϊόντα</p></div>
-                  <div><p className="text-xl font-bold">{cres.market.price_median}€</p><p className="text-xs" style={{ color: '#717D8A' }}>διάμεση τιμή</p></div>
-                  <div><p className="text-xl font-bold">{cres.market.price_p25}–{cres.market.price_p75}€</p><p className="text-xs" style={{ color: '#717D8A' }}>τυπικό εύρος</p></div>
-                  <div><p className="text-xl font-bold">{cres.market.n_brands}</p><p className="text-xs" style={{ color: '#717D8A' }}>μάρκες</p></div>
                 </div>
-                {cres.price_position && cres.price_position.status === 'ok' && (
-                  <p className="mt-3 text-sm" style={{ color: '#E8ECF1' }}>
-                    Η τιμή σου <b>{cres.price_position.price}€</b> → <b>{cres.price_position.percentile}ο εκατοστημόριο</b> της κατηγορίας.
-                  </p>
-                )}
-              </div>
-            )}
-            {!cres.category && (
-              <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <p className="font-semibold">{cres.ai ? 'Δεν υπάρχει άμεσα σχετική αγορά προϊόντων στα δεδομένα.' : 'Δεν αναγνώρισα κατηγορία αγοράς.'}</p>
-                <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>{cres.ai ? 'Το ερωτηματολόγιο και ο σύμβουλος παρακάτω ισχύουν κανονικά.' : 'Γράψε πιο συγκεκριμένα το προϊόν (π.χ. «μπύρα», «άρωμα», «σοκολάτα»).'}</p>
-              </div>
-            )}
-            {(() => {
-              const list = (cres.questionnaire ?? cres.audience) as any[];
-              if (!list || list.length === 0) return null;
-              return (
-              <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="flex-1 text-xs font-bold tracking-wider" style={{ color: '#9BA7B4' }}>ΕΡΩΤΗΜΑΤΟΛΟΓΙΟ · πάνω στο θέμα σου</p>
-                  {cres.confidence != null && (
-                    <span className="rounded-full px-3 py-1 text-xs font-bold"
-                      style={cres.confidence >= 75 ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
-                      Βεβαιότητα: {cres.confidence_label} · {cres.confidence}%
-                    </span>
-                  )}
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {list.map((b: any, i: number) => (
-                    <button key={i} onClick={() => setQi(i)}
-                      className="rounded-full border px-4 py-1.5 text-sm font-semibold"
-                      style={i === qi ? { borderColor: NEON, color: NEON, background: '#1A2208' } : { borderColor: '#2A3442', color: '#9BA7B4' }}>
-                      Q{i + 1}
-                    </button>
-                  ))}
-                </div>
-                {(() => {
-                  const b = list[qi];
-                  if (!b) return null;
-                  const kind = b.kind ?? 'measured';
-                  return (
-                    <div className="mt-4">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <p className="flex-1 text-sm font-semibold">{b.question ?? b.label}</p>
-                        {kind === 'measured' && b.relevance === 'close' && (
-                          <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ background: '#1C2531', color: '#9BA7B4' }}>Κοντινή αντιστοίχιση</span>
-                        )}
-                        {kind === 'measured' && b.status === 'ok' && (
-                          <span className="rounded-full px-3 py-1 text-xs font-semibold"
-                            style={b.type === 'measured' ? { background: '#0F2E24', color: '#2DD4A7' } : { background: '#332A10', color: '#F0B429' }}>
-                            {b.type === 'measured' ? `ΜΕΤΡΗΜΕΝΟ · n=${b.n?.toLocaleString('el-GR')}` : `ΜΟΝΤΕΛΟ · ±${b.error_margin}`}
-                          </span>
-                        )}
-                        {kind === 'web' && (
-                          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#10213A', color: '#8FBDFB' }}>
-                            ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ{b.year ? ` · ${b.year}` : ''}
-                          </span>
-                        )}
-                        {kind === 'hypothesis' && (
-                          <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#332A10', color: '#F0B429' }}>
-                            ΥΠΟΘΕΣΗ · προς έλεγχο
-                          </span>
-                        )}
-                      </div>
-                      {kind === 'measured' && b.status === 'ok' && b.distribution && (
-                        <div className="mt-4 flex flex-col gap-2">
-                          <p className="text-xs" style={{ color: '#717D8A' }}>Κατανομή απαντήσεων στο κοινό σου</p>
-                          {b.distribution.map((d: any) => (
-                            <div key={d.value} className="flex items-center gap-3">
-                              <span className="w-44 text-xs" style={{ color: '#C9CFD8' }}>{d.label}</span>
-                              <div className="h-3.5 flex-1 rounded" style={{ background: '#0E1116' }}>
-                                <div className="h-3.5 rounded" style={{ width: `${Math.min(100, d.pct)}%`, background: '#3E8EF7' }} />
-                              </div>
-                              <span className="w-12 text-right text-sm font-bold">{d.pct}%</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      {kind === 'measured' && b.status === 'ok' && !b.distribution && (
-                        <div className="mt-3 flex items-center gap-4">
-                          <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
-                            <div className="h-4 rounded" style={{ width: `${Math.min(100, b.value)}%`, background: '#F0B429' }} />
-                          </div>
-                          <span className="text-lg font-bold">{b.value}%</span>
-                        </div>
-                      )}
-                      {kind === 'measured' && b.status !== 'ok' && (
-                        <p className="mt-3 text-sm" style={{ color: '#9BA7B4' }}>Λίγα δεδομένα για αυτή την ερώτηση σε τόσο στενό κοινό.</p>
-                      )}
-                      {kind === 'web' && (
-                        <div className="mt-3">
-                          {b.pct != null && (
-                            <div className="flex items-center gap-4">
-                              <div className="h-4 flex-1 rounded" style={{ background: '#0E1116' }}>
-                                <div className="h-4 rounded" style={{ width: `${Math.min(100, b.pct)}%`, background: '#3E8EF7' }} />
-                              </div>
-                              <span className="text-lg font-bold">{b.pct}%</span>
-                            </div>
-                          )}
-                          <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{b.stat_text}</p>
-                        </div>
-                      )}
-                      {kind === 'hypothesis' && (
-                        <div className="mt-3">
-                          {b.hypothesis && <p className="text-sm" style={{ color: '#E8ECF1' }}>{b.hypothesis}</p>}
-                          <p className="mt-1 text-xs" style={{ color: '#9BA7B4' }}>
-                            {b.note ?? 'Δεν υπάρχει μέτρηση ή δημοσιευμένη πηγή γι’ αυτό — είναι υπόθεση εργασίας για πραγματική έρευνα.'}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
-              </div>
-              );
-            })()}
-            {cres.advice && (
-              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
-                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ ΠΡΟΤΕΙΝΕΙ</p>
-                <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{cres.advice.text}</p>
-                {cres.advice.action && (
-                  <button onClick={() => run(cres.advice.action)}
-                    className="mt-3 rounded-lg px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>
-                    Να το τρέξω;
+              ))}
+            </div>
+            <div className="mt-6 flex items-center justify-between">
+              <button onClick={() => setStep(0)} className="text-sm font-semibold underline" style={{ color: MUT }}>← Άλλαξε το ερώτημα</button>
+              <button onClick={() => setStep(2)} disabled={qs.length < 3}
+                className="rounded-xl px-8 py-3 text-base font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
+                Συνέχεια: Διάλεξε δείγμα →
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ΒΗΜΑ 2: Δείγμα */}
+        {step === 2 && (
+          <div className="mx-auto mt-8 max-w-3xl">
+            <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Διάλεξε το δείγμα σου</h2>
+            <p className="mt-1 text-sm" style={{ color: MUT }}>Τραβάμε πραγματικούς ερωτώμενους από τη δεξαμενή των 74.503 — όσο μεγαλύτερο το δείγμα, τόσο μικρότερο το περιθώριο σφάλματος.</p>
+
+            <div className="mt-6 rounded-3xl border bg-white p-6 shadow-sm" style={{ borderColor: LINE }}>
+              <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΜΕΓΕΘΟΣ ΔΕΙΓΜΑΤΟΣ</p>
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {SIZES.map((s) => (
+                  <button key={s} onClick={() => setN(s)}
+                    className="rounded-2xl border px-4 py-3 text-center"
+                    style={n === s ? { borderColor: '#141413', background: '#141413', color: '#fff' } : { borderColor: LINE, background: '#FDFCFA' }}>
+                    <p className="text-lg font-bold" style={{ color: n === s ? NEON : INK }}>{s.toLocaleString('el-GR')}</p>
+                    <p className="text-[11px]" style={{ color: n === s ? '#CFCBC0' : MUT }}>±{moe(s)} μονάδες</p>
                   </button>
+                ))}
+              </div>
+
+              <p className="mt-6 text-xs font-bold tracking-wide" style={{ color: MUT }}>ΦΥΛΟ</p>
+              <div className="mt-2 flex gap-2">
+                <Chip on={sex.length === 0} label="Όλα" onClick={() => setSex([])} />
+                <Chip on={sex.includes(1)} label="Άνδρες" onClick={() => toggle(sex, 1, setSex)} />
+                <Chip on={sex.includes(2)} label="Γυναίκες" onClick={() => toggle(sex, 2, setSex)} />
+              </div>
+
+              <p className="mt-6 text-xs font-bold tracking-wide" style={{ color: MUT }}>ΗΛΙΚΙΑΚΕΣ ΖΩΝΕΣ</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Chip on={bands.length === 0} label="Όλες" onClick={() => setBands([])} />
+                {BANDS.map(([v, l]) => (
+                  <Chip key={v} on={bands.includes(v)} label={l} onClick={() => toggle(bands, v, setBands)} />
+                ))}
+              </div>
+              <p className="mt-1.5 text-[11px]" style={{ color: MUT }}>Οι έρευνες μετρούν τις ομάδες &lt;25 / 25–39 / 40–54 / 55+ — οι λεπτές ζώνες πατούν στις κοντινότερες.</p>
+
+              <p className="mt-6 text-xs font-bold tracking-wide" style={{ color: MUT }}>ΠΕΡΙΟΧΗ</p>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <select value={region} onChange={(e) => setRegion(e.target.value)}
+                  className="rounded-xl border px-4 py-2.5 text-sm font-semibold outline-none"
+                  style={{ borderColor: LINE, background: '#FDFCFA', color: INK }}>
+                  {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+                  <option value="__free">Άλλη περιοχή…</option>
+                </select>
+                {region === '__free' && (
+                  <input value={regionFree} onChange={(e) => setRegionFree(e.target.value)} placeholder="π.χ. Ξάνθη, Κυκλάδες…"
+                    className="rounded-xl border px-4 py-2.5 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
                 )}
               </div>
-            )}
+
+              <p className="mt-6 text-xs font-bold tracking-wide" style={{ color: MUT }}>ΠΕΡΙΟΔΟΣ ΔΕΔΟΜΕΝΩΝ</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Chip on={years[0] === 2015} label="Πρόσφατα (2015–2025)" onClick={() => setYears([2015, 2025])} />
+                <Chip on={years[0] === 2020} label="Τελευταία 5ετία" onClick={() => setYears([2020, 2025])} />
+                <Chip on={years[0] === 2000} label="Όλο το βάθος (2000–2025)" onClick={() => setYears([2000, 2025])} />
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between">
+              <button onClick={() => setStep(1)} className="text-sm font-semibold underline" style={{ color: MUT }}>← Πίσω στις ερωτήσεις</button>
+              <button onClick={runGo} disabled={busy === 'run'}
+                className="rounded-xl px-8 py-3.5 text-base font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
+                {busy === 'run' ? 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…' : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')})`}
+              </button>
+            </div>
           </div>
         )}
 
-        {res && (
-          <div className="flex flex-col gap-4">
-            {res.ai && (
-              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
-                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ</p>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: '#E8ECF1' }}>{res.ai.reply}</p>
-                {res.ai.followups?.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {res.ai.followups.map((f: string, i: number) => (
-                      <button key={i} onClick={() => setQuestion(question + ' — ' + f + ' ')}
-                        className="rounded-full border px-4 py-1.5 text-left text-sm"
-                        style={{ borderColor: NEON, color: NEON }}>
-                        {f}
-                      </button>
-                    ))}
+        {/* ΒΗΜΑ 3: Αποτελέσματα */}
+        {step === 3 && run && (
+          <div className="mt-8" id="report">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Αποτελέσματα έρευνας</h2>
+                <p className="mt-1 text-sm" style={{ color: MUT }}>
+                  Δείγμα {run.sample.n.toLocaleString('el-GR')} · ±{run.sample.margin_of_error} μονάδες · {run.sample.region}
+                  {run.sample.ages?.length ? ` · ${run.sample.ages.join(', ')}` : ''} · {run.sample.sex} · {run.sample.years[0]}–{run.sample.years[1]}
+                </p>
+                {run.sample.region_note && <p className="text-xs" style={{ color: MUT }}>({run.sample.region_note})</p>}
+              </div>
+              <span className="rounded-full px-4 py-1.5 text-sm font-bold"
+                style={run.confidence >= 75 ? { background: '#E4F2E9', color: '#1D7A5F' } : { background: '#FBF0D4', color: '#8A6400' }}>
+                Βεβαιότητα: {run.confidence_label} · {run.confidence}%
+              </span>
+            </div>
+
+            <div className="mt-5 flex flex-col gap-4">
+              {run.results.map((r: any, i: number) => {
+                const st = SRC_STYLE[r.kind] ?? SRC_STYLE.hypothesis;
+                return (
+                  <div key={i} className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+                    <div className="flex flex-wrap items-start gap-3">
+                      <p className="flex-1 text-sm font-semibold">Q{i + 1}. {r.text}</p>
+                      <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: st.bg, color: st.fg }}>
+                        {r.source_label}
+                      </span>
+                    </div>
+                    {r.distribution && <Bars dist={r.distribution} color={st.bar} />}
+                    {r.kind === 'web' && (
+                      <div className="mt-3">
+                        {r.pct != null && <p className="text-2xl font-bold">{r.pct}%</p>}
+                        <p className="mt-1 text-sm">{r.stat_text}</p>
+                      </div>
+                    )}
+                    {r.kind === 'hypothesis' && <p className="mt-2 text-sm" style={{ color: MUT }}>{r.note}</p>}
+                    {r.kind === 'estimate' && r.rationale && (
+                      <p className="mt-2 text-[11px]" style={{ color: MUT }}>Βάση εκτίμησης: {r.rationale}</p>
+                    )}
+                    {r.kind === 'measured' && r.crosstab && (r.crosstab.byAge?.length > 1 || r.crosstab.bySex?.length > 1) && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {[...(r.crosstab.byAge ?? []), ...(r.crosstab.bySex ?? [])].map((c: any, k: number) => (
+                          <span key={k} className="rounded-full border px-3 py-1 text-[11px] font-semibold" style={{ borderColor: LINE, color: INK }}>
+                            {c.group}: <b>{c.pct}%</b>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {r.kind === 'measured' && r.national != null && (
+                      <p className="mt-2 text-[11px]" style={{ color: MUT }}>Εθνικός μέσος: {r.national}%</p>
+                    )}
                   </div>
-                )}
+                );
+              })}
+            </div>
+
+            {/* Ενέργειες */}
+            <div className="no-print mt-7 flex flex-wrap gap-3">
+              <button onClick={adviseGo} disabled={busy === 'advise'}
+                className="rounded-xl px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
+                {busy === 'advise' ? 'Αναλύω σε βάθος…' : '✦ Η συμβουλή του Hyperadar'}
+              </button>
+              <button onClick={personaGo} disabled={busy === 'persona'}
+                className="rounded-xl border px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>
+                {busy === 'persona' ? 'Έρχεται…' : '🗣 Μίλα με συνθετικό ερωτώμενο'}
+              </button>
+              <button onClick={() => window.print()}
+                className="rounded-xl border px-6 py-3 text-sm font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
+                ⤓ Λήψη PDF
+              </button>
+              <button onClick={() => setStep(2)} className="no-print ml-auto text-sm font-semibold underline" style={{ color: MUT }}>← Άλλαξε δείγμα</button>
+            </div>
+
+            {/* Συμβουλή σε βάθος */}
+            {advise && (
+              <div className="mt-6 rounded-3xl border p-6" style={{ borderColor: '#141413', background: '#FFFEF8' }}>
+                <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>Η ΣΥΜΒΟΥΛΗ ΤΟΥ HYPERADAR</p>
+                <h3 className="mt-2 text-xl font-semibold" style={{ fontFamily: SERIF }}>{advise.headline}</h3>
+                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-bold" style={{ color: '#1D7A5F' }}>ΤΙ ΔΕΙΧΝΕΙ Η ΕΡΕΥΝΑ</p>
+                    <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+                      {advise.findings?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold" style={{ color: '#9A4343' }}>ΚΟΚΚΙΝΕΣ ΣΗΜΑΙΕΣ</p>
+                    <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+                      {advise.risks?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                    </ul>
+                    <p className="mt-4 text-xs font-bold" style={{ color: '#2E5EAA' }}>ΕΠΟΜΕΝΑ ΒΗΜΑΤΑ</p>
+                    <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+                      {advise.next_steps?.map((f: string, i: number) => <li key={i}>• {f}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <p className="mt-5 text-xs font-bold" style={{ color: MUT }}>ΤΙ ΝΑ ΚΑΝΕΙΣ</p>
+                <ol className="mt-2 flex flex-col gap-1.5 text-sm font-medium">
+                  {advise.recommendations?.map((f: string, i: number) => <li key={i}>{i + 1}. {f}</li>)}
+                </ol>
               </div>
             )}
-            {res.match === 'none' && (
-              <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <p className="font-semibold">Αυτό δεν υπάρχει στα δεδομένα μας.</p>
-                <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>Δοκίμασε κάτι από αυτά που ΥΠΑΡΧΟΥΝ:</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {res.candidates?.map((c: any) => (
-                    <button key={c.var} onClick={() => run({ var: c.var, age, sex, urban, years })}
-                      className="rounded-full border px-4 py-1.5 text-sm"
-                      style={{ borderColor: '#3A4654', color: '#F5F2EA' }}>
-                      {c.label}
-                    </button>
+
+            {/* Συνθετικός ερωτώμενος */}
+            {persona && (
+              <div className="no-print mt-6 rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
+                <div className="flex items-start gap-4">
+                  <Avatar seed={persona.seed ?? 1} name={persona.identity?.name ?? 'Σ'} />
+                  <div className="flex-1">
+                    <p className="text-lg font-semibold" style={{ fontFamily: SERIF }}>
+                      {persona.identity?.name ?? 'Συνθετικός ερωτώμενος'}{persona.identity?.age ? `, ${persona.identity.age}` : ''}
+                    </p>
+                    <p className="text-sm" style={{ color: MUT }}>
+                      {persona.identity?.occupation} · {persona.profile?.urban} · ομάδα {persona.profile?.age_group}
+                    </p>
+                    {persona.identity?.bio && <p className="mt-2 text-sm italic" style={{ color: INK }}>«{persona.identity.bio}»</p>}
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {persona.identity?.traits?.map((t: string, i: number) => (
+                        <span key={i} className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ background: '#F3F1EC', color: MUT }}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <button onClick={personaGo} title="Άλλος ερωτώμενος" className="rounded-full border px-3 py-1.5 text-xs font-bold" style={{ borderColor: LINE, color: MUT }}>↻ Άλλος</button>
+                </div>
+                <p className="mt-3 text-[11px]" style={{ color: MUT }}>{persona.disclaimer}</p>
+                <div className="mt-4 flex max-h-80 flex-col gap-2 overflow-y-auto rounded-2xl p-3" style={{ background: '#FAF7F2' }}>
+                  {chat.length === 0 && <p className="text-sm" style={{ color: MUT }}>Ρώτησέ τον ό,τι θα ρωτούσες σε ποιοτική συνέντευξη — π.χ. «Θα το αγόραζες; Τι θα σε κρατούσε πίσω;»</p>}
+                  {chat.map((m, i) => (
+                    <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.role === 'user' ? 'self-end' : 'self-start'}`}
+                      style={m.role === 'user' ? { background: '#141413', color: '#fff' } : { background: '#fff', border: `1px solid ${LINE}` }}>
+                      {m.content}
+                    </div>
                   ))}
+                  {busy === 'chat' && <p className="text-xs" style={{ color: MUT }}>γράφει…</p>}
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <input value={msg} onChange={(e) => setMsg(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && chatSend()}
+                    placeholder="Γράψε την ερώτησή σου…" className="flex-1 rounded-xl border px-4 py-2.5 text-sm outline-none"
+                    style={{ borderColor: LINE, background: '#FDFCFA' }} />
+                  <button onClick={chatSend} disabled={busy === 'chat'} className="rounded-xl px-5 py-2.5 text-sm font-bold disabled:opacity-60"
+                    style={{ background: '#141413', color: NEON }}>Στείλε</button>
                 </div>
               </div>
             )}
 
-            {result && result.status === 'ok' && (
-              <div className="rounded-2xl border p-6" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="flex-1 font-semibold">{result.label}</p>
-                  {result.type === 'measured' ? (
-                    <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#0F2E24', color: '#2DD4A7' }}>
-                      ΜΕΤΡΗΜΕΝΟ · n={result.n?.toLocaleString('el-GR')}
-                    </span>
-                  ) : (
-                    <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: '#332A10', color: '#F0B429' }}>
-                      ΜΟΝΤΕΛΟ · ±{result.error_margin} μονάδες
-                    </span>
-                  )}
-                  {res.match === 'close' && (
-                    <span className="rounded-full px-3 py-1 text-xs" style={{ background: '#332A10', color: '#F0B429' }}>
-                      Κοντινή αντιστοίχιση {res.relevance}%
-                    </span>
-                  )}
-                </div>
-                <div className="mt-4 flex items-center gap-4">
-                  <div className="h-5 flex-1 rounded" style={{ background: '#0E1116' }}>
-                    <div className="h-5 rounded" style={{ width: `${Math.min(100, result.value)}%`, background: result.type === 'measured' ? '#3E8EF7' : '#F0B429' }} />
-                  </div>
-                  <span className="text-2xl font-bold">{result.value}%</span>
-                </div>
-                <p className="mt-3 text-sm" style={{ color: '#9BA7B4' }}>{res.narrative}</p>
-                {result.type === 'modeled' && result.range && (
-                  <p className="mt-1 text-xs" style={{ color: '#717D8A' }}>Εύρος: {result.range[0]}%–{result.range[1]}%</p>
-                )}
-              </div>
-            )}
-
-            {result && result.status === 'insufficient_data' && (
-              <div className="rounded-2xl border p-5" style={{ background: '#161B22', borderColor: '#2A3442' }}>
-                <p className="font-semibold">Λίγα δεδομένα για αυτόν τον συνδυασμό.</p>
-                <p className="mt-1 text-sm" style={{ color: '#9BA7B4' }}>Δοκίμασε ευρύτερο κοινό ή περισσότερα χρόνια — δεν μαντεύουμε.</p>
-              </div>
-            )}
-
-            {res.advice && (
-              <div className="rounded-2xl border p-5" style={{ background: '#10213A', borderColor: '#3E8EF7' }}>
-                <p className="text-xs font-bold tracking-wider" style={{ color: '#8FBDFB' }}>Ο ΣΥΜΒΟΥΛΟΣ ΠΡΟΤΕΙΝΕΙ</p>
-                <p className="mt-2 text-sm" style={{ color: '#E8ECF1' }}>{res.advice.text}</p>
-                <button onClick={() => run(res.advice.action)}
-                  className="mt-3 rounded-lg px-4 py-2 text-sm font-bold"
-                  style={{ background: NEON, color: '#141413' }}>
-                  Να το τρέξω;
-                </button>
-              </div>
-            )}
+            <p className="mt-8 text-center text-xs" style={{ color: MUT }}>{run.disclaimer}</p>
           </div>
         )}
       </div>
-
-      <div className="border-t px-8 py-3 text-xs" style={{ borderColor: '#222B36', color: '#717D8A' }}>
-        Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών
-      </div>
-    </div>
+    </main>
   );
 }
