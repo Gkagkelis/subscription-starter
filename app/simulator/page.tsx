@@ -425,7 +425,7 @@ export default function Simulator() {
         {busy === 'example' && <p className="mt-10 text-center text-sm" style={{ color: MUT }}>Φορτώνω το παράδειγμα…</p>}
 
         {/* ΒΗΜΑ 0: Brief */}
-        {step === 0 && (
+        {step === 0 && !example && (
           <div className="mx-auto mt-10 max-w-2xl rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: LINE }}>
             <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Σχεδίασε την έρευνά σου</h1>
             <p className="mt-2 text-sm" style={{ color: MUT }}>
@@ -582,7 +582,7 @@ export default function Simulator() {
                       <span className="text-sm font-bold" style={{ color: fg }}>{word}</span>
                     </div>
                     <p className="mt-0.5 text-[11px]" style={{ color: MUT }}>
-                      {meas} μετρημένες στο πάνελ · {mod} από το μοντέλο
+                      {meas} {meas === 1 ? 'μετρημένη' : 'μετρημένες'} στο πάνελ · {mod} από το μοντέλο
                     </p>
                   </div>
                 );
@@ -755,7 +755,7 @@ export default function Simulator() {
                 </div>
                 <p className="mt-5 text-xs font-bold" style={{ color: MUT }}>ΤΙ ΝΑ ΚΑΝΕΙΣ</p>
                 <ol className="mt-2 flex flex-col gap-1.5 text-sm font-medium">
-                  {advise.recommendations?.map((f: string, i: number) => <li key={i}>{i + 1}. {f}</li>)}
+                  {advise.recommendations?.map((f: string, i: number) => <li key={i}>{i + 1}. {String(f).replace(/^\s*\d+[.)]\s*/, '')}</li>)}
                 </ol>
               </div>
             )}
