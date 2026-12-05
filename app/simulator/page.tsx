@@ -577,8 +577,12 @@ export default function Simulator() {
     setShareMsg('Φτιάχνω τον σύνδεσμο…');
     try {
       const id = await ensureShare();
-      try { await navigator.clipboard.writeText(shareUrl(id)); setShareMsg('✓ Ο σύνδεσμος αντιγράφηκε — κάνε επικόλληση όπου θες (email, Slack, Viber).'); }
-      catch { setShareMsg(`Ο σύνδεσμος: ${shareUrl(id)}`); }
+      setShareMsg(`Ο σύνδεσμος: ${shareUrl(id)}`);
+      const copied = await Promise.race([
+        navigator.clipboard?.writeText(shareUrl(id)).then(() => true).catch(() => false) ?? Promise.resolve(false),
+        new Promise<boolean>((r) => setTimeout(() => r(false), 1500))
+      ]);
+      if (copied) setShareMsg(`✓ Αντιγράφηκε: ${shareUrl(id)}`);
     } catch { setShareMsg('Δεν έγινε — δοκίμασε ξανά.'); }
   };
   const sendEmail = async () => {
