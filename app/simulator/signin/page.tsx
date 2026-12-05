@@ -14,6 +14,9 @@ export default function HyperadarSignin() {
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mode') === 'up' ? 'up' : 'in'
   );
   const [purpose, setPurpose] = useState('');
+  const [codeStep, setCodeStep] = useState<null | 'signup' | 'recovery'>(null);
+  const [code, setCode] = useState('');
+  const [newPass, setNewPass] = useState('');
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,6 +46,7 @@ export default function HyperadarSignin() {
       const d = await r.json();
       if (!d.ok) { setMsg({ ok: false, text: d.message ?? 'Δεν έγινε — δοκίμασε ξανά.' }); }
       else if (d.session) { window.location.href = d.next || next; return; }
+      else if (d.need_code) { setCodeStep(d.kind === 'signup' ? 'signup' : 'recovery'); setMsg({ ok: true, text: d.message }); }
       else setMsg({ ok: true, text: d.message ?? 'Έλεγξε το email σου.' });
     } catch {
       setMsg({ ok: false, text: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' });
@@ -71,6 +75,35 @@ export default function HyperadarSignin() {
             style={mode === 'up' ? { background: '#141413', color: NEON, borderColor: '#141413' } : { borderColor: LINE, color: INK }}>Εγγραφή</button>
         </div>
 
+        {codeStep && (
+          <div className="mt-5 rounded-2xl p-4" style={{ background: '#FAF7F2' }}>
+            <p className="text-sm font-semibold">Γράψε τον 6ψήφιο κωδικό από το email</p>
+            <p className="mt-1 text-xs" style={{ color: MUT }}>Email: <b>{email}</b></p>
+            <input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" placeholder="123456"
+              className="mt-3 w-full rounded-xl border px-4 py-3 text-center text-2xl font-bold tracking-[0.4em] outline-none" style={{ borderColor: LINE, background: '#fff' }} />
+            {codeStep === 'recovery' && (
+              <input value={newPass} onChange={(e) => setNewPass(e.target.value)} type="password" placeholder="νέος κωδικός (τουλάχιστον 6 χαρακτήρες)"
+                className="mt-3 w-full rounded-xl border px-4 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#fff' }} />
+            )}
+            <button onClick={async () => {
+                setBusy(true); setMsg(null);
+                try {
+                  const r = await fetch('/api/hyperadar/auth', { method: 'POST', headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify({ action: 'verify_code', kind: codeStep, email: email.trim(), code, password: codeStep === 'recovery' ? newPass : pass, next }) });
+                  const d = await r.json();
+                  if (d.ok && d.session) { window.location.href = d.next || next; return; }
+                  setMsg({ ok: Boolean(d.ok), text: d.message ?? 'Δεν έγινε — δοκίμασε ξανά.' });
+                } catch { setMsg({ ok: false, text: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }); }
+                setBusy(false);
+              }}
+              disabled={busy || code.replace(/\D/g, '').length < 6 || (codeStep === 'recovery' && newPass.length < 6)}
+              className="mt-3 w-full rounded-xl py-3 text-sm font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
+              {busy ? 'Μια στιγμή…' : codeStep === 'recovery' ? 'Όρισε νέο κωδικό και μπες →' : 'Επιβεβαίωση και είσοδος →'}
+            </button>
+            <button onClick={() => { setCodeStep(null); setCode(''); setMsg(null); }} className="mt-2 text-xs underline" style={{ color: MUT }}>Πίσω</button>
+          </div>
+        )}
+        {!codeStep && (<>
         {mode === 'up' && (
           <div className="mt-5 grid grid-cols-2 gap-3">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ονοματεπώνυμο" className="col-span-2 rounded-xl border px-4 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
@@ -131,14 +164,16 @@ export default function HyperadarSignin() {
               if (!email.trim()) { setMsg({ ok: false, text: 'Γράψε πρώτα το email σου.' }); return; }
               setBusy(true); setMsg(null);
               try {
-                const r = await fetch('/api/hyperadar/auth', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'reset', email: email.trim(), next }) });
+                const r = await fetch('/api/hyperadar/auth', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'send_code', kind: 'recovery', email: email.trim(), next }) });
                 const d = await r.json();
+                if (d.ok) setCodeStep('recovery');
                 setMsg({ ok: Boolean(d.ok), text: d.message ?? (d.ok ? 'Έλεγξε το email σου.' : 'Δεν έγινε — δοκίμασε ξανά.') });
               } catch { setMsg({ ok: false, text: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }); }
               setBusy(false);
             }}
             className="mt-3 text-xs underline" style={{ color: MUT }}>Ξέχασα τον κωδικό μου</button>
         )}
+        </>)}
         {msg && (
           <p className="mt-4 rounded-xl px-4 py-3 text-sm" style={msg.ok ? { background: '#E4F2E9', color: '#1D7A5F' } : { background: '#FBF0F0', color: '#8A3B3B' }}>{msg.text}</p>
         )}
