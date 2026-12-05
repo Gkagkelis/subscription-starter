@@ -1,9 +1,23 @@
 import type { Metadata } from 'next';
 
 // Hyperadar — Αρχική (από τη μακέτα «Landing»): hero, πώς δουλεύει, χρήσεις, δεδομένα, FAQ, CTA
+const OG_TITLE = 'Hyperadar — Ρώτησε το κοινό σου. Πάρε απαντήσεις σε δευτερόλεπτα.';
+const OG_DESC = 'Συνθετικές έρευνες για την ελληνική αγορά, γειωμένες σε 74.503 πραγματικούς Έλληνες ερωτώμενους.';
+
+// Προεπισκόπηση link (Viber, Facebook, LinkedIn): δικά του στοιχεία, όχι του προτύπου
 export const metadata: Metadata = {
-  title: 'Hyperadar — Ρώτησε το κοινό σου. Πάρε απαντήσεις σε δευτερόλεπτα.',
-  description: 'Συνθετικές έρευνες για την ελληνική αγορά, γειωμένες σε 74.503 πραγματικούς Έλληνες ερωτώμενους.'
+  metadataBase: new URL('https://hyperadar.eu'),
+  title: OG_TITLE,
+  description: OG_DESC,
+  openGraph: {
+    type: 'website',
+    siteName: 'Hyperadar',
+    locale: 'el_GR',
+    url: 'https://hyperadar.eu/',
+    title: OG_TITLE,
+    description: OG_DESC
+  },
+  twitter: { card: 'summary_large_image', title: OG_TITLE, description: OG_DESC }
 };
 
 const NEON = '#D9F21C';

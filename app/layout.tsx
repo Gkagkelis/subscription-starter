@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
   const host = (headers().get('host') ?? '').toLowerCase();
   const hyperadarHost = host.includes('hyperadar');
   return (
-    <html lang="en">
+    <html lang={hyperadarHost ? 'el' : 'en'}>
       <body className="bg-black">
         <ChromeGate hide={hyperadarHost}><Navbar /></ChromeGate>
         <main
