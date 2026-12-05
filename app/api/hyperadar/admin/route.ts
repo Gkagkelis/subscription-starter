@@ -32,11 +32,12 @@ alter table hyperadar_credits add column if not exists period_start date not nul
 create table if not exists hyperadar_leads (
   email text primary key,
   user_id uuid references auth.users(id) on delete set null,
-  name text, company text, role text, region text, source text,
+  name text, company text, role text, region text, source text, purpose text,
   consent_marketing boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table hyperadar_leads add column if not exists purpose text;
 alter table hyperadar_leads enable row level security;
 alter table hyperadar_credits enable row level security;
 alter table hyperadar_usage enable row level security;

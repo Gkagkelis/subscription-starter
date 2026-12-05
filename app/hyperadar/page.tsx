@@ -28,7 +28,8 @@ export default function HyperadarLanding() {
         </nav>
         <div className="flex items-center gap-3">
           <a href="/simulator/signin" className="text-sm font-semibold">Σύνδεση</a>
-          <a href="/simulator" className="rounded-full px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Δες το ζωντανά</a>
+          <a href="/simulator" className="hidden text-sm font-semibold md:inline" style={{ color: MUT }}>Δες το ζωντανά</a>
+          <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή δωρεάν</a>
         </div>
       </header>
 
@@ -41,10 +42,15 @@ export default function HyperadarLanding() {
         <p className="mx-auto mt-6 max-w-2xl text-base" style={{ color: MUT }}>
           Μια νέα ερώτηση συνήθως σημαίνει νέα έρευνα πεδίου, περισσότερο χρόνο — ή απόφαση χωρίς απάντηση. Εδώ ρωτάς το κοινό σου και παίρνεις συνθετικές απαντήσεις σε δευτερόλεπτα, γειωμένες σε πραγματικές απαντήσεις Ελλήνων. Για προϊόντα, τιμές, καμπάνιες, περιεχόμενο.
         </p>
-        <a href="/simulator" className="mt-8 inline-block rounded-full px-7 py-3.5 text-base font-bold" style={{ background: '#141413', color: NEON }}>
-          Κάνε την πρώτη σου έρευνα δωρεάν
-        </a>
-        <p className="mt-3 text-xs" style={{ color: MUT }}>4 δωρεάν έρευνες — η πρώτη με όλα τα Pro. Χωρίς κάρτα.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-7 py-3.5 text-base font-bold" style={{ background: '#141413', color: NEON }}>
+            Εγγραφή — 4 δωρεάν έρευνες
+          </a>
+          <a href="/simulator" className="rounded-full border px-7 py-3.5 text-base font-bold" style={{ borderColor: '#141413', color: INK }}>
+            Δοκίμασε μία χωρίς εγγραφή
+          </a>
+        </div>
+        <p className="mt-3 text-xs" style={{ color: MUT }}>Η πρώτη έρευνα με όλα τα Pro. Χωρίς κάρτα.</p>
       </section>
 
       {/* Ένας νέος τρόπος */}
@@ -126,7 +132,7 @@ export default function HyperadarLanding() {
           <h2 className="text-4xl font-semibold" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Οι πρώτες σου έρευνες είναι δωρεάν. Χωρίς κάρτα, χωρίς δέσμευση — μόνο μια απάντηση που δεν είχες πριν.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href="/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Κάνε την πρώτη σου έρευνα</a>
+            <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή — 4 δωρεάν έρευνες</a>
             <a href="/simulator/pricing" className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες τα πακέτα</a>
           </div>
         </div>

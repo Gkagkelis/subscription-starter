@@ -11,7 +11,10 @@ const LINE = '#E8E3D9';
 const SERIF = 'Literata, Georgia, serif';
 
 export default function HyperadarSignin() {
-  const [mode, setMode] = useState<'in' | 'up'>('in');
+  const [mode, setMode] = useState<'in' | 'up'>(
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mode') === 'up' ? 'up' : 'in'
+  );
+  const [purpose, setPurpose] = useState('');
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [busy, setBusy] = useState(false);
@@ -36,7 +39,7 @@ export default function HyperadarSignin() {
         // Στοιχεία εγγραφής → δικός μας πίνακας (με συγκατάθεση για ενημερώσεις)
         try {
           await fetch('/api/hyperadar/survey', { method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ action: 'lead', email: email.trim(), name, company, role, region, source, consent }) });
+            body: JSON.stringify({ action: 'lead', email: email.trim(), name, company, role, region, source, purpose, consent }) });
         } catch { /* δεν μπλοκάρει την εγγραφή */ }
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(), password: pass,
@@ -90,6 +93,16 @@ export default function HyperadarSignin() {
             <select value={region} onChange={(e) => setRegion(e.target.value)} className="rounded-xl border px-3 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA', color: region ? INK : MUT }}>
               <option value="">Περιοχή…</option>
               {['Αττική', 'Θεσσαλονίκη', 'Κρήτη', 'Πελοπόννησος', 'Κεντρική Μακεδονία', 'Θεσσαλία', 'Ήπειρος', 'Δυτική Ελλάδα', 'Στερεά Ελλάδα', 'Ανατ. Μακεδονία & Θράκη', 'Δυτική Μακεδονία', 'Νησιά Αιγαίου', 'Ιόνια Νησιά', 'Κύπρος', 'Εξωτερικό'].map((r) => <option key={r} value={r}>{r}</option>)}
+            </select>
+            <select value={purpose} onChange={(e) => setPurpose(e.target.value)} className="col-span-2 rounded-xl border px-3 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA', color: purpose ? INK : MUT }}>
+              <option value="">Γιατί εγγράφεσαι;</option>
+              <option value="product">Νέο προϊόν / λανσάρισμα</option>
+              <option value="research">Έρευνα αγοράς</option>
+              <option value="campaign">Καμπάνια / διαφήμιση</option>
+              <option value="content">Περιεχόμενο / κανάλι</option>
+              <option value="pricing">Τιμολόγηση</option>
+              <option value="academic">Ακαδημαϊκή χρήση</option>
+              <option value="curious">Απλώς περιέργεια</option>
             </select>
             <select value={source} onChange={(e) => setSource(e.target.value)} className="rounded-xl border px-3 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA', color: source ? INK : MUT }}>
               <option value="">Πώς μας βρήκες;</option>

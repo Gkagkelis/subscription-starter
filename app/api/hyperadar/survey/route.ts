@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
       if (!url || !key) return NextResponse.json({ ok: true, stored: false });
       const row = {
         email, name: String(body.name ?? '').slice(0, 120), company: String(body.company ?? '').slice(0, 120),
-        role: String(body.role ?? '').slice(0, 60), region: String(body.region ?? '').slice(0, 80),
+        role: String(body.role ?? '').slice(0, 60), region: String(body.region ?? '').slice(0, 80), purpose: String(body.purpose ?? '').slice(0, 60),
         source: String(body.source ?? '').slice(0, 80), consent_marketing: Boolean(body.consent), user_id: caller.user_id
       };
       const rr = await fetch(`${url}/rest/v1/hyperadar_leads?on_conflict=email`, {
