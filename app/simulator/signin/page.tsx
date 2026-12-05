@@ -15,6 +15,12 @@ export default function HyperadarSignin() {
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [busy, setBusy] = useState(false);
+  const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [role, setRole] = useState('');
+  const [region, setRegion] = useState('');
+  const [source, setSource] = useState('');
+  const [consent, setConsent] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const next = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('next') || '/simulator' : '/simulator';
 
@@ -27,6 +33,11 @@ export default function HyperadarSignin() {
         if (error) { setMsg({ ok: false, text: friendly(error.message) }); }
         else { window.location.href = next; return; }
       } else {
+        // Στοιχεία εγγραφής → δικός μας πίνακας (με συγκατάθεση για ενημερώσεις)
+        try {
+          await fetch('/api/hyperadar/survey', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ action: 'lead', email: email.trim(), name, company, role, region, source, consent }) });
+        } catch { /* δεν μπλοκάρει την εγγραφή */ }
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(), password: pass,
           options: { emailRedirectTo: `${window.location.origin}/simulator/signin?next=${encodeURIComponent(next)}` }
@@ -62,11 +73,46 @@ export default function HyperadarSignin() {
             style={mode === 'up' ? { background: '#141413', color: NEON, borderColor: '#141413' } : { borderColor: LINE, color: INK }}>Εγγραφή</button>
         </div>
 
+        {mode === 'up' && (
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ονοματεπώνυμο" className="col-span-2 rounded-xl border px-4 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
+            <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Εταιρεία / brand" className="rounded-xl border px-4 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
+            <select value={role} onChange={(e) => setRole(e.target.value)} className="rounded-xl border px-3 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA', color: role ? INK : MUT }}>
+              <option value="">Ιδιότητα…</option>
+              <option value="brand">Brand / εταιρεία</option>
+              <option value="agency">Διαφημιστική / agency</option>
+              <option value="creator">Creator / influencer</option>
+              <option value="consultant">Σύμβουλος / ερευνητής</option>
+              <option value="media">ΜΜΕ</option>
+              <option value="student">Φοιτητής / ακαδημαϊκός</option>
+              <option value="other">Άλλο</option>
+            </select>
+            <select value={region} onChange={(e) => setRegion(e.target.value)} className="rounded-xl border px-3 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA', color: region ? INK : MUT }}>
+              <option value="">Περιοχή…</option>
+              {['Αττική', 'Θεσσαλονίκη', 'Κρήτη', 'Πελοπόννησος', 'Κεντρική Μακεδονία', 'Θεσσαλία', 'Ήπειρος', 'Δυτική Ελλάδα', 'Στερεά Ελλάδα', 'Ανατ. Μακεδονία & Θράκη', 'Δυτική Μακεδονία', 'Νησιά Αιγαίου', 'Ιόνια Νησιά', 'Κύπρος', 'Εξωτερικό'].map((r) => <option key={r} value={r}>{r}</option>)}
+            </select>
+            <select value={source} onChange={(e) => setSource(e.target.value)} className="rounded-xl border px-3 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA', color: source ? INK : MUT }}>
+              <option value="">Πώς μας βρήκες;</option>
+              <option value="viewscope">Από το viewscope.gr</option>
+              <option value="social">Social media</option>
+              <option value="referral">Σύσταση</option>
+              <option value="search">Αναζήτηση</option>
+              <option value="event">Εκδήλωση / παρουσίαση</option>
+              <option value="other">Άλλο</option>
+            </select>
+          </div>
+        )}
         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="email"
           className="mt-5 w-full rounded-xl border px-4 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
         <input value={pass} onChange={(e) => setPass(e.target.value)} type="password" placeholder="κωδικός (τουλάχιστον 6 χαρακτήρες)"
           onKeyDown={(e) => e.key === 'Enter' && go()}
           className="mt-3 w-full rounded-xl border px-4 py-3 text-sm outline-none" style={{ borderColor: LINE, background: '#FDFCFA' }} />
+        {mode === 'up' && (
+          <label className="mt-3 flex items-start gap-2 text-[12px]" style={{ color: MUT }}>
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+            <span>Θέλω να λαμβάνω ενημερώσεις και προσφορές του Hyperadar στο email μου. Μπορώ να το αλλάξω όποτε θέλω.</span>
+          </label>
+        )}
         <button onClick={go} disabled={busy || !email.trim() || pass.length < 6}
           className="mt-4 w-full rounded-xl py-3 text-sm font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
           {busy ? 'Μια στιγμή…' : mode === 'in' ? 'Σύνδεση →' : 'Δημιουργία λογαριασμού →'}

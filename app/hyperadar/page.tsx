@@ -1,0 +1,141 @@
+import type { Metadata } from 'next';
+
+// Hyperadar — Αρχική (από τη μακέτα «Landing»): hero, πώς δουλεύει, χρήσεις, δεδομένα, FAQ, CTA
+export const metadata: Metadata = {
+  title: 'Hyperadar — Ρώτησε το κοινό σου. Πάρε απαντήσεις σε δευτερόλεπτα.',
+  description: 'Συνθετικές έρευνες για την ελληνική αγορά, γειωμένες σε 74.503 πραγματικούς Έλληνες ερωτώμενους.'
+};
+
+const NEON = '#D9F21C';
+const INK = '#1F1E1B';
+const MUT = '#6B675F';
+const LINE = '#E8E3D9';
+const SERIF = 'Literata, Georgia, serif';
+
+export default function HyperadarLanding() {
+  return (
+    <main className="min-h-screen" style={{ background: '#FAF7F2', color: INK }}>
+      {/* Μπάρα */}
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <a href="/hyperadar" className="flex items-center gap-2">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg text-lg font-black" style={{ background: NEON, color: '#141413' }}>h</span>
+          <span className="text-lg font-bold tracking-tight">hyperadar</span>
+        </a>
+        <nav className="hidden gap-6 text-sm font-semibold md:flex" style={{ color: MUT }}>
+          <a href="#how">Πώς δουλεύει</a>
+          <a href="#data">Τα δεδομένα μας</a>
+          <a href="/simulator/pricing">Τιμές</a>
+        </nav>
+        <div className="flex items-center gap-3">
+          <a href="/simulator/signin" className="text-sm font-semibold">Σύνδεση</a>
+          <a href="/simulator" className="rounded-full px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Δες το ζωντανά</a>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="mx-auto max-w-3xl px-6 pb-16 pt-14 text-center">
+        <span className="rounded-full border px-3 py-1 text-xs font-semibold" style={{ borderColor: LINE, color: MUT }}>Συνθετικές έρευνες</span>
+        <h1 className="mt-6 text-5xl font-semibold leading-tight md:text-6xl" style={{ fontFamily: SERIF }}>
+          Ρώτησε το κοινό σου.<br />Πάρε απαντήσεις σε δευτερόλεπτα.
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-base" style={{ color: MUT }}>
+          Μια νέα ερώτηση συνήθως σημαίνει νέα έρευνα πεδίου, περισσότερο χρόνο — ή απόφαση χωρίς απάντηση. Εδώ ρωτάς το κοινό σου και παίρνεις συνθετικές απαντήσεις σε δευτερόλεπτα, γειωμένες σε πραγματικές απαντήσεις Ελλήνων. Για προϊόντα, τιμές, καμπάνιες, περιεχόμενο.
+        </p>
+        <a href="/simulator" className="mt-8 inline-block rounded-full px-7 py-3.5 text-base font-bold" style={{ background: '#141413', color: NEON }}>
+          Κάνε την πρώτη σου έρευνα δωρεάν
+        </a>
+        <p className="mt-3 text-xs" style={{ color: MUT }}>4 δωρεάν έρευνες — η πρώτη με όλα τα Pro. Χωρίς κάρτα.</p>
+      </section>
+
+      {/* Ένας νέος τρόπος */}
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-10 rounded-3xl p-10 md:grid-cols-2" style={{ background: '#F3EEE3' }}>
+          <div className="grid grid-cols-2 gap-3">
+            {[['74.503', 'Έλληνες ερωτώμενοι', '#F7E4EA', '#7A2E4C'], ['25', 'χρόνια δεδομένων', '#EAF2C8', '#3C4F12'], ['33', 'δείκτες ανά προφίλ', '#F9E3D6', '#8A4A2B'], ['5.398', 'κατηγορίες αγοράς', '#ECEBE7', '#3C3A36']].map(([n, l, bg, fg]) => (
+              <div key={l} className="rounded-2xl p-5" style={{ background: bg }}>
+                <p className="text-xs" style={{ color: fg }}>{l}</p>
+                <p className="mt-6 text-4xl font-bold" style={{ fontFamily: SERIF, color: fg }}>{n}</p>
+              </div>
+            ))}
+          </div>
+          <div>
+            <h2 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Ένας νέος τρόπος να ακούς την Ελλάδα</h2>
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: MUT }}>
+              Κάθε προσομοίωση ξεκινά από πραγματικούς ανθρώπους: 74.503 Έλληνες ερωτώμενους, από κάθε γωνιά της χώρας, επί 25 χρόνια. Κάθε απάντηση φέρει ετικέτα προέλευσης και δείκτη βεβαιότητας — ώστε να ξέρεις τι κρύβεται πίσω από κάθε νούμερο.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Πώς δουλεύει */}
+      <section id="how" className="mx-auto max-w-4xl px-6 py-20">
+        <h2 className="text-center text-3xl font-semibold" style={{ fontFamily: SERIF }}>Πώς δουλεύει</h2>
+        <div className="mt-8 divide-y" style={{ borderColor: LINE }}>
+          {[
+            ['Γράψε τι θες να μάθεις', 'Με δικά σου λόγια. Το ερωτηματολόγιο των 10 ερωτήσεων φτιάχνεται αυτόματα, επιπέδου ινστιτούτου — και το πειράζεις πριν τρέξει.'],
+            ['Διάλεξε το δείγμα σου', 'Μέγεθος (500–2.000), φύλο, ηλικίες, πόλη ή περιοχή. Τραβάμε πραγματικούς ερωτώμενους από τη δεξαμενή μας.'],
+            ['Δες τα αποτελέσματα', 'Κατανομές ανά ερώτηση, χοάνη αγοράς, heatmap ανά ηλικία, χάρτης ανταγωνισμού. Μετά: η συμβουλή σε βάθος, κουβέντα με συνθετικό ερωτώμενο, PDF για την ομάδα σου.']
+          ].map(([t, d]) => (
+            <div key={t} className="grid gap-2 py-6 md:grid-cols-[260px_1fr]" style={{ borderColor: LINE }}>
+              <p className="text-lg font-semibold">{t}</p>
+              <p className="text-sm" style={{ color: MUT }}>{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Χρήσεις */}
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <h2 className="text-center text-3xl font-semibold" style={{ fontFamily: SERIF }}>Τρόποι να το χρησιμοποιήσεις</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-4">
+          {[
+            ['Νέο προϊόν', 'Θα το αγόραζαν; Σε ποια τιμή; Ποιος ακριβώς;'],
+            ['Καμπάνια & μήνυμα', 'Πρώτη εικόνα για το πώς θα αντιδράσει ένα κοινό, πριν ξοδέψεις.'],
+            ['Περιεχόμενο & creators', 'Τι θέμα, σε ποια πλατφόρμα, για ποιο κοινό — και ποιοι χορηγοί ταιριάζουν.'],
+            ['Κάλυψε ένα κενό', 'Πάρε απάντηση σε ό,τι δεν καλύπτει η υπάρχουσα έρευνά σου.']
+          ].map(([t, d]) => (
+            <div key={t} className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+              <p className="font-semibold">{t}</p>
+              <p className="mt-2 text-sm" style={{ color: MUT }}>{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Δεδομένα + FAQ */}
+      <section id="data" className="mx-auto max-w-4xl px-6 pb-20">
+        <h2 className="text-center text-3xl font-semibold" style={{ fontFamily: SERIF }}>Έχεις ερωτήσεις; Έχουμε απαντήσεις</h2>
+        <div className="mt-8 flex flex-col gap-3">
+          {[
+            ['Τι είναι η συνθετική έρευνα;', 'Κάνεις νέες ερωτήσεις σε ένα κοινό και παίρνεις εκτιμήσεις γειωμένες σε πραγματικές απαντήσεις Ελλήνων — χωρίς νέα δειγματοληψία. Δεν είναι δημοσκόπηση· είναι εργαλείο απόφασης.'],
+            ['Πόσο ακριβές είναι;', 'Κάθε απάντηση φέρει ετικέτα: ΜΕΤΡΗΜΕΝΟ όταν προέρχεται απευθείας από τους ερωτώμενούς μας, ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ όταν προκύπτει από το μοντέλο — πάντα με δείκτη βεβαιότητας και περιθώριο σφάλματος του δείγματος.'],
+            ['Πώς επικυρώνονται οι εκτιμήσεις;', 'Το μοντέλο ελέγχεται σε γνωστές απαντήσεις: εκπαιδεύεται σε παλιότερα χρόνια και δοκιμάζεται στα πρόσφατα. Ό,τι δεν μπορεί να εκτιμήσει αξιόπιστα, το δηλώνει ως υπόθεση.'],
+            ['Είναι το ίδιο με έρευνα πεδίου;', 'Όχι — και δεν το λέμε. Είναι ο γρηγορότερος τρόπος να πάρεις μια τεκμηριωμένη πρώτη απάντηση, να σχεδιάσεις καλύτερα την επόμενη έρευνα πεδίου ή να αποφασίσεις όταν δεν υπάρχει χρόνος για μία.']
+          ].map(([q, a], i) => (
+            <div key={q} className="rounded-2xl p-5" style={i === 0 ? { background: '#EAF2C8' } : { background: '#fff', border: `1px solid ${LINE}` }}>
+              <p className="font-semibold">{q}</p>
+              <p className="mt-1 text-sm" style={{ color: MUT }}>{a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <div className="rounded-3xl p-12 text-center" style={{ background: '#141413', color: '#fff' }}>
+          <h2 className="text-4xl font-semibold" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Οι πρώτες σου έρευνες είναι δωρεάν. Χωρίς κάρτα, χωρίς δέσμευση — μόνο μια απάντηση που δεν είχες πριν.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Κάνε την πρώτη σου έρευνα</a>
+            <a href="/simulator/pricing" className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες τα πακέτα</a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 pb-10 text-xs" style={{ color: MUT }}>
+        <span>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · Ένα προϊόν της Viewscope</span>
+        <span className="flex gap-4"><a href="/simulator/pricing">Από 99€/μήνα</a><a href="/terms">Όροι</a><a href="/privacy">Απόρρητο</a></span>
+      </footer>
+    </main>
+  );
+}

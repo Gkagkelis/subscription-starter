@@ -18,12 +18,20 @@ export type Features = {
 };
 
 export const PLANS: Record<Plan, Features & { label: string; price: string }> = {
-  free:    { label: 'Δοκιμή',  price: 'δωρεάν', advise: true,  analytics: true,  persona: true, persona_msgs: 6,   max_n: 1000, credits_month: 3 },
+  free:    { label: 'Δοκιμή',  price: 'δωρεάν', advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 4 }, // η 1η έρευνα παίρνει Pro (βλ. FREE_TOTAL)
   starter: { label: 'Starter', price: '99€',    advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 200 },
   pro:     { label: 'Pro',     price: '290€',   advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 2000, credits_month: 600 },
   custom:  { label: 'Custom',  price: '—',      advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 5000, credits_month: 2000 },
   admin:   { label: 'Admin',   price: '—',      advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 5000, credits_month: 999999 }
 };
+
+export const FREE_TOTAL = 4; // 1 Pro + 3 Starter
+
+// Δοκιμή: η πρώτη έρευνα τρέχει με όλα τα Pro· μετά Starter-επίπεδο
+export function trialProActive(c: Caller, stage: 'run' | 'after'): boolean {
+  if (c.plan !== 'free' || !c.user_id) return false;
+  return stage === 'run' ? c.credits === FREE_TOTAL : c.credits === FREE_TOTAL - 1;
+}
 
 export type Caller = {
   user_id: string | null;

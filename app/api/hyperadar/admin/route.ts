@@ -29,6 +29,15 @@ create table if not exists hyperadar_usage (
   tokens_in integer default 0, tokens_out integer default 0, model text
 );
 alter table hyperadar_credits add column if not exists period_start date not null default current_date;
+create table if not exists hyperadar_leads (
+  email text primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  name text, company text, role text, region text, source text,
+  consent_marketing boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table hyperadar_leads enable row level security;
 alter table hyperadar_credits enable row level security;
 alter table hyperadar_usage enable row level security;
 do $$ begin
@@ -108,13 +117,27 @@ export async function GET(req: NextRequest) {
       if (!product) {
         product = await stripe.products.create({ name: w.name, description: w.description, metadata: { hyperadar: '1', hyperadar_plan: w.plan } });
       }
-      const prices = await stripe.prices.list({ product: product.id, active: true, limit: 10 });
-      let price = prices.data.find((p) => p.currency === 'eur' && p.recurring?.interval === 'month' && p.unit_amount === w.amount);
-      if (!price) {
-        price = await stripe.prices.create({ product: product.id, currency: 'eur', unit_amount: w.amount, recurring: { interval: 'month' }, metadata: { hyperadar_plan: w.plan } });
+      const prices = await stripe.prices.list({ product: product.id, active: true, limit: 20 });
+      // Τρεις περίοδοι: μήνας (πλήρης) · 6μηνο (−30%) · έτος (−40%) — τιμές λανσαρίσματος
+      // Λανσάρισμα (3 μήνες): 6μηνο −30%, έτος −40% · Κανονικές (μετά): 6μηνο −15%, έτος −20%
+      const periods: { key: string; interval: 'month' | 'year'; count: number; amount: number }[] = [
+        { key: 'month', interval: 'month', count: 1, amount: w.amount },
+        { key: 'semester', interval: 'month', count: 6, amount: Math.round(w.amount * 6 * 0.7 / 100) * 100 },
+        { key: 'year', interval: 'year', count: 1, amount: Math.round(w.amount * 12 * 0.6 / 100) * 100 },
+        { key: 'semester_std', interval: 'month', count: 6, amount: Math.round(w.amount * 6 * 0.85 / 100) * 100 },
+        { key: 'year_std', interval: 'year', count: 1, amount: Math.round(w.amount * 12 * 0.8 / 100) * 100 }
+      ];
+      try { await upsertProductRecord(product); } catch (e: any) { out.push({ warn: 'db_product_failed', message: String(e?.message ?? e) }); }
+      const made: any[] = [];
+      for (const per of periods) {
+        let price = prices.data.find((p) => p.currency === 'eur' && p.recurring?.interval === per.interval && (p.recurring?.interval_count ?? 1) === per.count && p.unit_amount === per.amount);
+        if (!price) {
+          price = await stripe.prices.create({ product: product.id, currency: 'eur', unit_amount: per.amount, recurring: { interval: per.interval, interval_count: per.count }, nickname: `${w.name} · ${per.key}`, metadata: { hyperadar_plan: w.plan, period: per.key } });
+        }
+        try { await upsertPriceRecord(price); } catch (e: any) { out.push({ warn: 'db_price_failed', message: String(e?.message ?? e) }); }
+        made.push({ period: per.key, price: price.id, amount: per.amount / 100 });
       }
-      try { await upsertProductRecord(product); await upsertPriceRecord(price); } catch (e: any) { out.push({ warn: 'db_upsert_failed', message: String(e?.message ?? e) }); }
-      out.push({ plan: w.plan, product: product.id, price: price.id, amount: w.amount / 100 });
+      out.push({ plan: w.plan, product: product.id, prices: made });
     }
     return NextResponse.json({ ok: true, products: out });
   }

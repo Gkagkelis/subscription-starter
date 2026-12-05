@@ -28,3 +28,15 @@ create policy "own usage" on hyperadar_usage for select using (auth.uid() = user
 alter table hyperadar_credits add column if not exists period_start date not null default current_date;
 alter table hyperadar_credits alter column credits set default 3;
 -- Το service role γράφει· οι χρήστες μόνο διαβάζουν τα δικά τους (policies από v1)
+
+-- v3: στοιχεία εγγραφής (leads) με συγκατάθεση για ενημερώσεις
+create table if not exists hyperadar_leads (
+  email text primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  name text, company text, role text, region text, source text,
+  consent_marketing boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table hyperadar_leads enable row level security;
+alter table hyperadar_credits alter column credits set default 4;
