@@ -121,9 +121,9 @@ async function conceptPipeline(question: string, price: number | undefined, aud:
   const c: any = concept({ description: question, price, ...aud }, picked);
 
   if (b) {
+    // ΜΟΝΟ ποσοστά εδώ — ποτέ τιμές σε ευρώ (αλλιώς «36.6€» νομιμοποιεί «36.6%»)
     const allowed: number[] = [];
     for (const f of facts) { allowed.push(f.value_pct); if (f.national != null) allowed.push(f.national); }
-    for (const ci of candInfo) { if (ci.price_median != null) allowed.push(ci.price_median); }
     let reply = sanitizeReply(b.reply, allowed);
     if (!reply && facts.length) reply = `Με βάση τα μετρημένα δεδομένα: ${facts.map((f) => `${f.what} ${f.value_pct}%`).join(' · ')}.`;
     c.ai = { intent: b.intent, reply: reply || b.reply.replace(/\d+(?:[.,]\d+)?\s*%/g, ''), followups: b.followups };
