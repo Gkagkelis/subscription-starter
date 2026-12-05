@@ -937,26 +937,6 @@ export default function Simulator() {
                 </p>
                 {run.sample.region_note && <p className="text-xs" style={{ color: MUT }}>({run.sample.region_note})</p>}
               </div>
-              {(() => {
-                const lvl = run.confidence >= 75 ? 3 : run.confidence >= 55 ? 2 : 1;
-                const word = lvl === 3 ? 'Ισχυρή' : lvl === 2 ? 'Καλή' : 'Κατευθυντική';
-                const meas = run.results.filter((x: any) => x.kind === 'measured').length;
-                const mod = run.results.filter((x: any) => x.kind === 'estimate' || x.kind === 'web').length;
-                const fg = lvl === 3 ? SRC_STYLE.measured.fg : SRC_STYLE.estimate.fg;
-                return (
-                  <div className="rounded-2xl border bg-white px-4 py-2.5" style={{ borderColor: LINE }}
-                    title="Η τεκμηρίωση δείχνει πόσο από την έρευνα στηρίζεται απευθείας σε μετρήσεις του πάνελ και πόσο στο μοντέλο. Δεν είναι βαθμός ακρίβειας — είναι πλήρης διαφάνεια για την προέλευση κάθε νούμερου.">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wide" style={{ color: MUT }}>Τεκμηρίωση</span>
-                      <Bars level={lvl} color={fg} />
-                      <span className="text-sm font-bold" style={{ color: fg }}>{word}</span>
-                    </div>
-                    <p className="mt-0.5 text-[11px]" style={{ color: MUT }}>
-                      {meas} {meas === 1 ? 'μετρημένη' : 'μετρημένες'} στο πάνελ · {mod} από το μοντέλο
-                    </p>
-                  </div>
-                );
-              })()}
             </div>
 
             <div className="mt-5 flex flex-col gap-4">
