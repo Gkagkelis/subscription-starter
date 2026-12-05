@@ -388,7 +388,8 @@ export default function Simulator() {
     if (me && !me.logged_in) { exGate(); return; }
     setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
     try {
-      const d = await api({ action: 'import', text: importText });
+      let d = await api({ action: 'import', text: importText }).catch(() => ({ ok: false }));
+      if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text: importText }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
       if (d.ok) {
         // ανάλυση των ερωτήσεων σε μικρά κομμάτια, παράλληλα
         const blocks: any[] = d.blocks ?? [];
