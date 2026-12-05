@@ -293,10 +293,17 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
     const j = await llmJson(EXT_SYSTEM, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.35, MINI);
     return Array.isArray(j?.estimates) ? j.estimates : [];
   };
-  // Μεγάλοι πίνακες απαντιούνται ΜΟΝΟΙ τους (αλλιώς το μοντέλο «πνίγεται»)
+  // Μεγάλοι πίνακες: σπάνε σε κομμάτια έως 8 γραμμών που απαντιούνται παράλληλα και ενώνονται
   const bigGrids = ext.filter((q) => q.type === 'grid' && (q.rows?.length ?? 0) > 6);
   const restExt = ext.filter((q) => !bigGrids.includes(q));
-  const extGroups: SurveyQ[][] = [...bigGrids.map((g) => [g]), ...(restExt.length ? [restExt] : [])];
+  const parts: { q: SurveyQ; part: SurveyQ }[] = [];
+  for (const g of bigGrids) {
+    const rows = g.rows ?? [];
+    const k = Math.ceil(rows.length / 8);
+    const size = Math.ceil(rows.length / k);
+    for (let i = 0; i < k; i++) parts.push({ q: g, part: { ...g, id: `${g.id}#${i}`, rows: rows.slice(i * size, (i + 1) * size) } });
+  }
+  const extGroups: SurveyQ[][] = [...parts.map((p) => [p.part]), ...(restExt.length ? [restExt] : [])];
 
   const [basicRun, extLists] = await Promise.all([
     basic.length
@@ -304,11 +311,33 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
       : Promise.resolve(null),
     Promise.all(extGroups.map(callExt))
   ]);
-  const extJ = { estimates: extLists.flat() };
-  // Δεύτερη προσπάθεια για πίνακες που δεν ήρθαν σωστά
-  const gridOk = (q: SurveyQ) => { const e = extJ.estimates.find((x: any) => String(x?.id) === q.id); return e && rowsOf(e, q).filter(Boolean).length >= 2; };
-  const retry = ext.filter((q) => q.type === 'grid' && !gridOk(q));
-  if (retry.length && Date.now() - t0 < 25000) { const again = (await Promise.all(retry.map((q) => callExt([q])))).flat(); extJ.estimates = extJ.estimates.filter((x: any) => !retry.some((q) => q.id === String(x?.id))).concat(again); }
+  const flat: any[] = extLists.flat();
+  // ένωση κομματιών πίνακα → μία εκτίμηση
+  const joinGrid = (g: SurveyQ, list: any[]) => {
+    const ps = parts.filter((p) => p.q === g);
+    const rows: any[] = []; let conf = 'μέτρια'; let why = '';
+    for (const p of ps) {
+      const e = list.find((x: any) => String(x?.id) === p.part.id);
+      const rr = e ? rowsOf(e, p.part) : (p.part.rows ?? []).map(() => null);
+      rows.push(...rr);
+      if (e?.confidence !== 'μέτρια') conf = 'χαμηλή';
+      if (!why && e?.rationale) why = e.rationale;
+    }
+    return { id: g.id, rows, confidence: conf, rationale: why };
+  };
+  const extJ = { estimates: [...flat.filter((x: any) => !String(x?.id ?? '').includes('#')), ...bigGrids.map((g) => joinGrid(g, flat))] };
+  // Δεύτερη προσπάθεια για (κομμάτια) πινάκων που δεν ήρθαν σωστά
+  const partOk = (p: { part: SurveyQ }) => { const e = flat.find((x: any) => String(x?.id) === p.part.id); return e && rowsOf(e, p.part).filter(Boolean).length >= Math.max(1, (p.part.rows?.length ?? 0) - 1); };
+  const badParts = parts.filter((p) => !partOk(p));
+  if (badParts.length && Date.now() - t0 < 25000) {
+    const again = (await Promise.all(badParts.map((p) => callExt([p.part])))).flat();
+    flat.push(...again.filter((x: any) => x?.id));
+    for (const g of bigGrids) {
+      if (!badParts.some((p) => p.q === g)) continue;
+      const fixed = joinGrid(g, [...again, ...flat]);
+      extJ.estimates = extJ.estimates.filter((x: any) => String(x?.id) !== g.id).concat(fixed);
+    }
+  }
 
   const byId = new Map<string, any>();
   for (const r of basicRun?.results ?? []) byId.set(r.id, r);

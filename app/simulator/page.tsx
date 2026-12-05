@@ -449,6 +449,13 @@ export default function Simulator() {
       };
       let k = 0;
       await Promise.all(Array.from({ length: Math.min(4, chunks.length) }, async () => { while (k < chunks.length) { const c = chunks[k++]; await runChunk(c); } }));
+      // ξαναδοκιμή μία-μία για όσες δεν απαντήθηκαν
+      const missing = runnable.filter((q) => !byId[q.id] || byId[q.id].kind === 'hypothesis');
+      if (missing.length && missing.length <= 8) {
+        await Promise.all(missing.map(async (q) => {
+          try { const d = await api({ action: 'deep_chunk', job: st.job, questions: [q] }); if (d.ok && d.results?.[0] && d.results[0].kind !== 'hypothesis') byId[q.id] = d.results[0]; } catch { /* */ }
+        }));
+      }
       const results = runnable.map((q) => byId[q.id] ?? { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Αυτό το κομμάτι δεν ολοκληρώθηκε — τρέξε ξανά την έρευνα.' });
       const fin = await api({ action: 'deep_finalize', job: st.job, results });
       setRun({ ok: true, deep: true, title: design?.title, sample: st.sample, results, age_groups: st.age_groups, ...(fin.ok ? fin : {}) });
