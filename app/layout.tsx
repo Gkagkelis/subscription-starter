@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/Toasts/toaster';
 import PilotGuard from '@/components/PilotGuard';
 import ChromeGate from '@/components/hyperadar/ChromeGate';
 import { PropsWithChildren, Suspense } from 'react';
+import { headers } from 'next/headers';
 import { getURL } from '@/utils/helpers';
 import 'styles/main.css';
 
@@ -22,21 +23,24 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: PropsWithChildren) {
+  // Στο δικό του domain (hyperadar.eu) το Hyperadar δεν δείχνει ποτέ το κέλυφος του Noraya
+  const host = (headers().get('host') ?? '').toLowerCase();
+  const hyperadarHost = host.includes('hyperadar');
   return (
     <html lang="en">
       <body className="bg-black">
-        <ChromeGate><Navbar /></ChromeGate>
+        <ChromeGate hide={hyperadarHost}><Navbar /></ChromeGate>
         <main
           id="skip"
           className="min-h-[calc(100dvh-4rem)] md:min-h[calc(100dvh-5rem)]"
         >
           {children}
         </main>
-        <ChromeGate><Footer /></ChromeGate>
+        <ChromeGate hide={hyperadarHost}><Footer /></ChromeGate>
         <Suspense>
           <Toaster />
         </Suspense>
-        <PilotGuard />
+        {!hyperadarHost && <PilotGuard />}
       </body>
     </html>
   );
