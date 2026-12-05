@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const email = String(body.email ?? '').trim().toLowerCase();
   const password = String(body.password ?? '');
   const next = String(body.next ?? '/simulator');
-  if (!email.includes('@') || password.length < 6) return NextResponse.json({ ok: false, message: 'Έλεγξε email και κωδικό (τουλάχιστον 6 χαρακτήρες).' }, { status: 400 });
+  if (!email.includes('@') || (action !== 'reset' && password.length < 6)) return NextResponse.json({ ok: false, message: 'Έλεγξε email και κωδικό (τουλάχιστον 6 χαρακτήρες).' }, { status: 400 });
 
   const supabase = createClient();
   try {
@@ -31,6 +31,13 @@ export async function POST(req: NextRequest) {
       // Αν η Supabase δεν απαιτεί επιβεβαίωση email, υπάρχει ήδη συνεδρία
       return NextResponse.json({ ok: true, session: Boolean(data.session), next,
         message: data.session ? null : 'Σου στείλαμε email επιβεβαίωσης. Πάτα τον σύνδεσμο μέσα στο email και μετά συνδέσου εδώ με τον κωδικό σου.' });
+    }
+    if (action === 'reset') {
+      // Σύνδεσμος επαναφοράς κωδικού → η υπάρχουσα ροή της εφαρμογής (/auth/reset_password → /signin/update_password)
+      const origin = req.nextUrl.origin;
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/reset_password` });
+      if (error) return NextResponse.json({ ok: false, message: friendly(error.message) }, { status: 400 });
+      return NextResponse.json({ ok: true, session: false, message: 'Σου στείλαμε email με σύνδεσμο επαναφοράς κωδικού. Πάτα τον, όρισε νέο κωδικό και μετά συνδέσου εδώ.' });
     }
     if (action === 'signout') {
       await supabase.auth.signOut();

@@ -126,6 +126,19 @@ export default function HyperadarSignin() {
           {busy ? 'Μια στιγμή…' : mode === 'in' ? 'Σύνδεση →' : 'Δημιουργία λογαριασμού →'}
         </button>
 
+        {mode === 'in' && (
+          <button onClick={async () => {
+              if (!email.trim()) { setMsg({ ok: false, text: 'Γράψε πρώτα το email σου.' }); return; }
+              setBusy(true); setMsg(null);
+              try {
+                const r = await fetch('/api/hyperadar/auth', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'reset', email: email.trim(), next }) });
+                const d = await r.json();
+                setMsg({ ok: Boolean(d.ok), text: d.message ?? (d.ok ? 'Έλεγξε το email σου.' : 'Δεν έγινε — δοκίμασε ξανά.') });
+              } catch { setMsg({ ok: false, text: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }); }
+              setBusy(false);
+            }}
+            className="mt-3 text-xs underline" style={{ color: MUT }}>Ξέχασα τον κωδικό μου</button>
+        )}
         {msg && (
           <p className="mt-4 rounded-xl px-4 py-3 text-sm" style={msg.ok ? { background: '#E4F2E9', color: '#1D7A5F' } : { background: '#FBF0F0', color: '#8A3B3B' }}>{msg.text}</p>
         )}
