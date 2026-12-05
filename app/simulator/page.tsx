@@ -433,7 +433,7 @@ export default function Simulator() {
       const st = await api({ action: 'deep_start', brief, goal: design?.goal, questions: runnable, sample: sampleBody(), qualifier });
       if (!st.ok) { if (st.error !== 'login' && st.error !== 'paywall') setErr(st.message ?? 'Η έρευνα δεν ξεκίνησε — δοκίμασε ξανά.'); setBusy(''); setProgress(null); return; }
       // κομμάτια ~6 «μονάδων» (πίνακας/ανοιχτή μετράνε περισσότερο)
-      const w = (q: any) => (q.type === 'grid' ? Math.max(2, Math.ceil((q.rows?.length ?? 4) / 3)) : q.type === 'open' ? 2 : 1);
+      const w = (q: any) => (q.type === 'grid' ? Math.max(2, Math.ceil((q.rows?.length ?? 4) / 2)) : q.type === 'open' ? 2 : 1);
       const chunks: any[][] = []; let cur: any[] = [], cw = 0;
       for (const q of runnable) { if (cur.length && (cw + w(q) > 6 || cur.length >= 8)) { chunks.push(cur); cur = []; cw = 0; } cur.push(q); cw += w(q); }
       if (cur.length) chunks.push(cur);

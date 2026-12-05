@@ -250,29 +250,53 @@ const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτί
   ΑΝ type=numeric: "median", "p25", "p75" (αριθμοί στη μονάδα unit), "buckets": [4-6 διαστήματα {"label": "π.χ. 3–5 €", "pct"} με άθροισμα 100],
   "confidence": "μέτρια" | "χαμηλή",
   "rationale": "μία σύντομη πρόταση: σε τι στηρίχθηκε"}]}
-ΚΑΝΟΝΕΣ: ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.`;
+ΚΑΝΟΝΕΣ: στο rationale ΜΟΝΟ ελληνικά — ΠΟΤΕ αγγλικοί όροι (measured, anchors, published, profile)· γράψε «μετρημένα δεδομένα του δείγματος», «δημοσιευμένα στοιχεία», «χαρακτηριστικά του κοινού». Ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.`;
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
+// Γραμμές πίνακα: δεχόμαστε [[..],[..]] ή [{row, distribution}] ή {"γραμμή": [..]}
+function rowsOf(e: any, q: SurveyQ): (number[] | null)[] {
+  const rows = q.rows ?? [];
+  const src = e?.rows ?? e?.grid ?? e?.distribution;
+  const asArr = (v: any) => (Array.isArray(v) ? v : Array.isArray(v?.distribution) ? v.distribution : Array.isArray(v?.values) ? v.values : Array.isArray(v?.pct) ? v.pct : null);
+  if (Array.isArray(src)) return rows.map((_, i) => asArr(src[i]));
+  if (src && typeof src === 'object') return rows.map((r) => asArr(src[r]) ?? asArr(Object.entries(src).find(([k]) => k.trim().toLowerCase() === r.trim().toLowerCase())?.[1]));
+  return rows.map(() => null);
+}
+const deJargon = (t: string) => t.replace(/\bmeasured\b/gi, 'μετρημένα δεδομένα').replace(/\banchors?\b/gi, 'στοιχεία αναφοράς').replace(/\bpublished\b/gi, 'δημοσιευμένα στοιχεία').replace(/population[_ ]profile/gi, 'χαρακτηριστικά του κοινού').replace(/sample[_ ]profile/gi, 'προφίλ δείγματος');
 const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
 export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[] }, questions: SurveyQ[]) {
   const basic = questions.filter((q) => BASIC.includes(q.type));
   const ext = questions.filter((q) => !BASIC.includes(q.type));
   const salt = (Date.now() % 100000).toString();
+  const t0 = Date.now();
 
-  const [basicRun, extJ] = await Promise.all([
+  const extPayload = (list: SurveyQ[]) => JSON.stringify({
+    brief: job.brief, goal: job.goal ?? null,
+    anchors: { published: job.published, population_profile: job.facts, sample_profile: { ages: job.sample.bands?.length ? job.sample.bands : 'όλες', sex: job.sample.sex?.length === 1 ? (job.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: job.sample.region ?? 'Πανελλαδικά' } },
+    whole_questionnaire: job.context,
+    questions: list.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
+  });
+  const callExt = async (list: SurveyQ[]) => {
+    const j = await llmJson(EXT_SYSTEM, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.35, MINI);
+    return Array.isArray(j?.estimates) ? j.estimates : [];
+  };
+  // Μεγάλοι πίνακες απαντιούνται ΜΟΝΟΙ τους (αλλιώς το μοντέλο «πνίγεται»)
+  const bigGrids = ext.filter((q) => q.type === 'grid' && (q.rows?.length ?? 0) > 6);
+  const restExt = ext.filter((q) => !bigGrids.includes(q));
+  const extGroups: SurveyQ[][] = [...bigGrids.map((g) => [g]), ...(restExt.length ? [restExt] : [])];
+
+  const [basicRun, extLists] = await Promise.all([
     basic.length
       ? runSurvey({ brief: job.brief, goal: job.goal, questions: basic, sample: job.sample, published_override: job.published, population_profile: job.facts, context_questions: job.context })
       : Promise.resolve(null),
-    ext.length
-      ? llmJson(EXT_SYSTEM, JSON.stringify({
-          brief: job.brief, goal: job.goal ?? null,
-          anchors: { published: job.published, population_profile: job.facts, sample_profile: { ages: job.sample.bands?.length ? job.sample.bands : 'όλες', sex: job.sample.sex?.length === 1 ? (job.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: job.sample.region ?? 'Πανελλαδικά' } },
-          whole_questionnaire: job.context,
-          questions: ext.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
-        }), 6000, 50000, 0.35, MINI)
-      : Promise.resolve(null)
+    Promise.all(extGroups.map(callExt))
   ]);
+  const extJ = { estimates: extLists.flat() };
+  // Δεύτερη προσπάθεια για πίνακες που δεν ήρθαν σωστά
+  const gridOk = (q: SurveyQ) => { const e = extJ.estimates.find((x: any) => String(x?.id) === q.id); return e && rowsOf(e, q).filter(Boolean).length >= 2; };
+  const retry = ext.filter((q) => q.type === 'grid' && !gridOk(q));
+  if (retry.length && Date.now() - t0 < 25000) { const again = (await Promise.all(retry.map((q) => callExt([q])))).flat(); extJ.estimates = extJ.estimates.filter((x: any) => !retry.some((q) => q.id === String(x?.id))).concat(again); }
 
   const byId = new Map<string, any>();
   for (const r of basicRun?.results ?? []) byId.set(r.id, r);
@@ -283,7 +307,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
   for (const q of ext) {
     const e = est.get(q.id);
     const conf = e?.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή';
-    const common = { ...q, kind: 'estimate', confidence: conf, rationale: String(e?.rationale ?? '').slice(0, 220), source_label: `Μοντέλο Hyperadar · ${conf === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}` };
+    const common = { ...q, kind: 'estimate', confidence: conf, rationale: deJargon(String(e?.rationale ?? '')).slice(0, 220), source_label: `Μοντέλο Hyperadar · ${conf === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}` };
     const hyp = { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Η ερώτηση αυτή πάει πέρα από όσα καλύπτουν τα δεδομένα μας — τη σημειώνουμε για μέτρηση με πραγματικούς ερωτώμενους, αντί να δώσουμε νούμερο χωρίς βάση.' };
     if (!e) { byId.set(q.id, hyp); continue; }
 
@@ -299,9 +323,10 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
       const avg = r1(final.reduce((a, b) => a + b, 0) / 100);
       byId.set(q.id, { ...common, distribution: dist, kpi: { label: 'Συχνότερη απάντηση', value: top.pct, note: top.label }, multi_avg: avg,
         summary: `πολλαπλές: ${[...dist].sort((a, b) => b.pct - a.pct).slice(0, 6).map((d) => `${d.label} ${d.pct}%`).join(', ')}` });
-    } else if (q.type === 'grid' && Array.isArray(e.rows) && q.rows?.length) {
+    } else if (q.type === 'grid' && q.rows?.length) {
+      const rr = rowsOf(e, q);
       const rows = q.rows.map((row, i) => {
-        const arr = Array.isArray(e.rows[i]) ? e.rows[i].slice(0, q.options.length) : null;
+        const arr = Array.isArray(rr[i]) ? rr[i].slice(0, q.options.length) : null;
         if (!arr || arr.length < 2) return null;
         while (arr.length < q.options.length) arr.push(0);
         const v = arr.map((x: any) => Math.max(0, Number(x) || 0));
@@ -347,7 +372,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
       const r = byId.get(q.id);
       if (!r) return { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Δεν στάθηκε δυνατή αξιόπιστη εκτίμηση εδώ.' };
       // διατήρησε τα πεδία της βαθιάς έρευνας (ενότητα, βάση, concept) και στα βασικά
-      return { ...r, section: q.section ?? null, base: q.base ?? null, stimulus: q.stimulus ?? null, id: q.id };
+      return { ...r, rationale: r.rationale ? deJargon(String(r.rationale)) : r.rationale, section: q.section ?? null, base: q.base ?? null, stimulus: q.stimulus ?? null, id: q.id };
     })
   };
 }
