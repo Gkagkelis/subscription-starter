@@ -14,6 +14,7 @@ export default function HyperadarAdmin() {
   const [log, setLog] = useState<string[]>([]);
   const [busy, setBusy] = useState('');
   const [act, setAct] = useState({ email: '', plan: 'pro', months: '3' });
+  const [testerEmail, setTesterEmail] = useState('');
   const [leads, setLeads] = useState<any[] | null>(null);
   const loadLeads = async () => {
     try { const r = await fetch('/api/hyperadar/admin?action=leads', { cache: 'no-store' }); const d = await r.json(); if (d.ok) setLeads(d.rows); } catch { /* */ }
@@ -150,6 +151,27 @@ export default function HyperadarAdmin() {
                 onClick={() => call('activate', `&email=${encodeURIComponent(act.email)}&plan=${act.plan}&months=${act.months}`)}
                 className="rounded-xl px-4 py-2 font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
                 {busy === 'activate' ? '…' : 'Ενεργοποίηση'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {!notAdmin && diag && (
+          <div className="mt-6 rounded-2xl border bg-white p-5 text-sm" style={{ borderColor: LINE }}>
+            <h2 className="text-lg font-semibold" style={{ fontFamily: 'Literata, Georgia, serif' }}>Λογαριασμός δοκιμών (συνεργάτες)</h2>
+            <p className="mt-1 text-xs" style={{ color: MUT }}>Απεριόριστες έρευνες και διακόπτης «Starter ⇄ Pro» πάνω δεξιά στο Studio — βλέπει ακριβώς ό,τι ο πελάτης κάθε πακέτου. Αν δεν έχει λογαριασμό, φτιάχνεται τώρα· μπαίνει από το hyperadar.eu → Σύνδεση με τον 6ψήφιο κωδικό που έρχεται στο email του.</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <input value={testerEmail} onChange={(e) => setTesterEmail(e.target.value)} placeholder="email συνεργάτη"
+                className="min-w-[220px] flex-1 rounded-lg border px-3 py-2" style={{ borderColor: LINE }} />
+              <button disabled={!!busy || !testerEmail.includes('@')}
+                onClick={() => call('tester', `&email=${encodeURIComponent(testerEmail.trim())}`)}
+                className="rounded-xl px-4 py-2 font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
+                {busy === 'tester' ? '…' : 'Δώσε πρόσβαση δοκιμών'}
+              </button>
+              <button disabled={!!busy || !testerEmail.includes('@')}
+                onClick={() => call('tester_off', `&email=${encodeURIComponent(testerEmail.trim())}`)}
+                className="rounded-xl border px-4 py-2 font-bold disabled:opacity-50" style={{ borderColor: LINE, color: MUT }}>
+                Αφαίρεση
               </button>
             </div>
           </div>

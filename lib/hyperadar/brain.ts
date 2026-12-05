@@ -4,6 +4,7 @@
 // ΙΕΡΟΣ ΚΑΝΟΝΑΣ: κανένα νούμερο δεν γεννιέται εδώ — μόνο όσα του δίνουμε
 // (μετρημένα) ή όσα βρεθούν με πηγή (web.ts).
 
+import { oaFetch } from './meter';
 import { VARS } from './engine';
 
 const SYSTEM = `Είσαι ο ερευνητικός σύμβουλος του Hyperadar, πλατφόρμας συνθετικών ερευνών για την ελληνική αγορά.
@@ -86,7 +87,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
     try {
       const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
         withTimeout(
-          fetch('https://api.openai.com/v1/chat/completions', {
+          oaFetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
             body: JSON.stringify({
@@ -165,7 +166,7 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
       const fast = process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini';
       const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens', modelName: string) =>
         withTimeout(
-          fetch('https://api.openai.com/v1/chat/completions', {
+          oaFetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
             body: JSON.stringify({
@@ -241,7 +242,7 @@ export async function llmText(system: string, messages: { role: 'user' | 'assist
     try {
       const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens') =>
         withTimeout(
-          fetch('https://api.openai.com/v1/chat/completions', {
+          oaFetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
             body: JSON.stringify({

@@ -1,3 +1,4 @@
+import { oaFetch } from './meter';
 // Hyperadar ζωντανό ψάξιμο: πραγματικές δημοσιευμένες έρευνες/στατιστικά
 // την ώρα της ερώτησης, μέσω του web search της OpenAI.
 // ΚΑΝΟΝΑΣ: νούμερο από εδώ εμφανίζεται ΜΟΝΟ με πηγή (τίτλος + link).
@@ -62,7 +63,7 @@ export async function webStat(question: string, topic: string): Promise<WebStat 
 
   const call = (toolType: string) =>
     withTimeout(
-      fetch('https://api.openai.com/v1/responses', {
+      oaFetch('https://api.openai.com/v1/responses', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
         body: JSON.stringify({

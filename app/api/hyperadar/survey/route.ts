@@ -4,9 +4,10 @@ import {
   brainErrors, webErrors, marginOfError
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
-import { getCaller, spendCredit, publicCaller, trialProActive, PLANS } from '@/lib/hyperadar/credits';
+import { getCaller, spendCredit, publicCaller, trialProActive, PLANS, TESTER_VIEW_COOKIE } from '@/lib/hyperadar/credits';
 import { reconcileUser } from '@/lib/hyperadar/polar';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
+import { meterReset, meterSnapshot } from '@/lib/hyperadar/meter';
 
 // Email στον διαχειριστή για κάθε νέα εγγραφή
 async function notifyNewLead(r: any) {
@@ -42,16 +43,11 @@ export const maxDuration = 60;
 // advise  → ανάλυση σε βάθος + συστάσεις
 // persona → συνθετικός ερωτώμενος (start/chat)
 
-export async function POST(req: NextRequest) {
-  let body: any;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
-  }
+async function handle(req: NextRequest, body: any): Promise<NextResponse> {
   const action = String(body.action ?? '');
   const debug = Boolean(body.debug);
   const dbg = (out: any) => (debug ? { ...out, ai_debug: [...brainErrors, ...webErrors] } : out);
+  meterReset();
 
   // Ποιος ρωτάει; (πακέτο, πιστώσεις, δικαιώματα) — η μία αλήθεια είναι εδώ, όχι στο UI
   let caller = await getCaller();
@@ -68,6 +64,15 @@ export async function POST(req: NextRequest) {
 
   try {
     if (action === 'me') return NextResponse.json({ ok: true, me, trial_used: trialUsed });
+
+    // Λογαριασμός δοκιμών: διακόπτης «Δες το σαν Starter / Pro»
+    if (action === 'view') {
+      if (!caller.tester) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
+      const v = body.plan === 'starter' ? 'starter' : 'pro';
+      const res = NextResponse.json({ ok: true, view: v });
+      res.cookies.set(TESTER_VIEW_COOKIE, v, { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
+      return res;
+    }
 
     if (action === 'lead') {
       // Στοιχεία εγγραφής → hyperadar_leads (με ρητή συγκατάθεση για ενημερώσεις)
@@ -134,7 +139,7 @@ export async function POST(req: NextRequest) {
       }
       if (proTrial) out.trial_pro = true;
       if (caller.plan !== 'admin') delete out.published_internal; // οι πηγές μένουν εσωτερικές
-      const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' ? null : creditsLeft, trial_pro: proTrial } }));
+      const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : creditsLeft, trial_pro: proTrial } }));
       if (anonymous) res.cookies.set(TRIAL_COOKIE, '1', { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
       return res;
     }
@@ -249,4 +254,20 @@ export async function GET(req: NextRequest) {
     });
   }
   return NextResponse.json({ ok: true, service: 'hyperadar-survey' });
+}
+
+// Περιτύλιγμα: για τον διαχειριστή (debug) επισυνάπτει την κατανάλωση OpenAI της κλήσης
+export async function POST(req: NextRequest) {
+  let body: any;
+  try { body = await req.json(); } catch { return NextResponse.json({ error: 'invalid_json' }, { status: 400 }); }
+  const res = await handle(req, body);
+  if (!body?.meter) return res;
+  const caller = await getCaller();
+  if (caller.plan !== 'admin') return res;
+  try {
+    const j = await res.clone().json();
+    const out = NextResponse.json({ ...j, ai_usage: await meterSnapshot() }, { status: res.status });
+    res.cookies.getAll().forEach((c) => out.cookies.set(c));
+    return out;
+  } catch { return res; }
 }

@@ -198,6 +198,12 @@ export default function Simulator() {
   const [example, setExample] = useState(false);
   const [exChats, setExChats] = useState<Record<string, { role: 'user' | 'assistant'; content: string }[]>>({});
   const [saving, setSaving] = useState('');
+  const [shared, setShared] = useState(false); // ανοίχτηκε από σύνδεσμο κοινοποίησης
+  const [shareId, setShareId] = useState('');
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareTo, setShareTo] = useState('');
+  const [shareNote, setShareNote] = useState('');
+  const [shareMsg, setShareMsg] = useState('');
   const SIGNUP = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
   const exGate = () => {
     setGate({ kind: 'login', message: SIGNUP, href: '/simulator/signin?mode=up&next=/simulator' });
@@ -217,11 +223,16 @@ export default function Simulator() {
 
   useEffect(() => {
     api({ action: 'me' }).then((d) => { if (d?.ok) { setMe(d.me); setTrialUsed(Boolean(d.trial_used)); } }).catch(() => {});
-    if (new URLSearchParams(window.location.search).get('example')) {
-      setExample(true); setBusy('example');
-      fetch('/api/hyperadar/example').then((r) => r.json()).then((d) => {
+    const qp = new URLSearchParams(window.location.search);
+    const shareQ = (qp.get('share') ?? '').replace(/[^a-z0-9]/g, '');
+    if (shareQ || qp.get('example')) {
+      setExample(true); setShared(Boolean(shareQ)); setBusy('example');
+      (shareQ
+        ? fetch(`/api/hyperadar/share?id=${shareQ}`).then((r) => r.json()).then((d) => ({ example: d?.report }))
+        : fetch('/api/hyperadar/example').then((r) => r.json())
+      ).then((d: any) => {
         const ex = d?.example;
-        if (!ex) { setErr('Το παράδειγμα δεν είναι διαθέσιμο αυτή τη στιγμή.'); return; }
+        if (!ex) { setErr(shareQ ? 'Αυτή η έρευνα δεν βρέθηκε — ζήτα νέο σύνδεσμο από όποιον σου την έστειλε.' : 'Το παράδειγμα δεν είναι διαθέσιμο αυτή τη στιγμή.'); return; }
         setBrief(ex.brief ?? ''); setDesign(ex.design ?? null); setQs(ex.qs ?? []);
         setRun(ex.run); setAdvise(ex.advise ?? null); setCands(ex.cands ?? []); setPhotos(ex.photos ?? {});
         setExChats(ex.chats ?? {}); setMulti(true); setStep(3);
@@ -229,6 +240,8 @@ export default function Simulator() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => { if (!example) { setShareId(''); setShareMsg(''); } }, [run, advise, example]);
 
   const regionValue = () => (region === '__free' ? regionFree.trim() || 'Πανελλαδικά' : region);
   const sampleBody = () => ({ n, bands, sex, region: regionValue(), years });
@@ -338,6 +351,40 @@ export default function Simulator() {
     im.onerror = () => res('');
     im.src = src;
   });
+  const reportPayload = async () => {
+    const ph: Record<string, string> = {};
+    for (const c of cands) { const v = photos[c.id]; if (v && v.startsWith('data:')) ph[c.id] = await shrink(v); }
+    return { brief, design, qs, run, advise, cands, photos: ph, chats: {} };
+  };
+  const ensureShare = async (): Promise<string> => {
+    if (shareId) return shareId;
+    const r = await fetch('/api/hyperadar/share', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'create', report: await reportPayload() }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.message ?? d.error ?? 'share');
+    setShareId(d.id);
+    return d.id;
+  };
+  const shareUrl = (id: string) => `${window.location.origin}/simulator?share=${id}`;
+  const copyLink = async () => {
+    if (example) { exGate(); return; }
+    setShareMsg('Φτιάχνω τον σύνδεσμο…');
+    try {
+      const id = await ensureShare();
+      try { await navigator.clipboard.writeText(shareUrl(id)); setShareMsg('✓ Ο σύνδεσμος αντιγράφηκε — κάνε επικόλληση όπου θες (email, Slack, Viber).'); }
+      catch { setShareMsg(`Ο σύνδεσμος: ${shareUrl(id)}`); }
+    } catch { setShareMsg('Δεν έγινε — δοκίμασε ξανά.'); }
+  };
+  const sendEmail = async () => {
+    setShareMsg('Στέλνω…');
+    try {
+      const id = await ensureShare();
+      const r = await fetch('/api/hyperadar/share', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'email', id, to: shareTo, note: shareNote }) });
+      const d = await r.json();
+      if (d.ok) { setShareMsg(`✓ Στάλθηκε σε ${d.sent} ${d.sent === 1 ? 'παραλήπτη' : 'παραλήπτες'}.`); setShareTo(''); setShareNote(''); setShareOpen(false); }
+      else setShareMsg(d.message ?? 'Η αποστολή δεν έγινε.');
+    } catch { setShareMsg('Η αποστολή δεν έγινε — δοκίμασε ξανά.'); }
+  };
+
   const saveExample = async () => {
     setSaving('…');
     try {
@@ -374,7 +421,11 @@ export default function Simulator() {
           #report, #report * { visibility: visible !important; }
           #report { position: absolute; left: 0; top: 0; width: 100%; }
           .no-print { display: none !important; }
-        }` }} />
+          .print-only { display: block !important; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          @page { margin: 14mm; }
+        }
+        .print-only { display: none; }` }} />
 
       {/* Κεφαλίδα */}
       <header className="no-print mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
@@ -385,7 +436,18 @@ export default function Simulator() {
         </div>
         <div className="flex items-center gap-5">
           {me && (
-            me.logged_in ? (
+            me.logged_in && me.tester ? (
+              <span className="flex items-center gap-1 rounded-full border p-0.5 text-xs font-bold" style={{ borderColor: LINE, background: '#fff' }}
+                title="Λογαριασμός δοκιμών: δες το Studio ακριβώς όπως ο πελάτης κάθε πακέτου — χωρίς όριο ερευνών">
+                <span className="px-2" style={{ color: MUT }}>Δοκιμή ως</span>
+                {(['starter', 'pro'] as const).map((v) => (
+                  <button key={v} onClick={async () => { await api({ action: 'view', plan: v }); const d = await api({ action: 'me' }); if (d?.me) setMe(d.me); }}
+                    className="rounded-full px-3 py-1" style={me.plan === v ? { background: '#141413', color: NEON } : { color: INK }}>
+                    {v === 'starter' ? 'Starter' : 'Pro'}
+                  </button>
+                ))}
+              </span>
+            ) : me.logged_in ? (
               <span className="rounded-full border px-3 py-1 text-xs font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
                 {me.plan_label}{me.plan_until ? ` έως ${new Date(me.plan_until).toLocaleDateString('el-GR', { day: 'numeric', month: 'short' })}` : ''}{me.credits != null ? ` · ${me.credits} πιστώσεις` : ''}
               </span>
@@ -416,8 +478,8 @@ export default function Simulator() {
         {example && (
           <div className="no-print mb-5 rounded-2xl border bg-white px-5 py-4" style={{ borderColor: LINE }}>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full px-3 py-1 text-[11px] font-bold tracking-wide" style={{ background: NEON, color: '#141413' }}>ΠΑΡΑΔΕΙΓΜΑ</span>
-              <p className="flex-1 text-sm" style={{ color: MUT }}>Μια πραγματική έρευνα του Hyperadar, έτσι ακριβώς όπως θα τη δεις κι εσύ. Το αρχικό ερώτημα: <b style={{ color: INK }}>«{brief}»</b></p>
+              <span className="rounded-full px-3 py-1 text-[11px] font-bold tracking-wide" style={{ background: NEON, color: '#141413' }}>{shared ? 'ΚΟΙΝΟΠΟΙΗΣΗ' : 'ΠΑΡΑΔΕΙΓΜΑ'}</span>
+              <p className="flex-1 text-sm" style={{ color: MUT }}>{shared ? 'Έρευνα που μοιράστηκαν μαζί σου μέσω Hyperadar. Το ερώτημα:' : 'Μια πραγματική έρευνα του Hyperadar, έτσι ακριβώς όπως θα τη δεις κι εσύ. Το αρχικό ερώτημα:'} <b style={{ color: INK }}>«{brief}»</b></p>
               <a href={'/simulator/signin?mode=up&next=/simulator'} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Κάνε τη δική σου →</a>
             </div>
           </div>
@@ -558,6 +620,30 @@ export default function Simulator() {
         {/* ΒΗΜΑ 3: Αποτελέσματα */}
         {step === 3 && run && (
           <div className="mt-8" id="report">
+            <div className="print-only mb-6 border-b pb-4" style={{ borderColor: LINE }}>
+              <p className="text-sm font-bold"><span className="mr-1.5 rounded px-1.5" style={{ background: NEON }}>h</span>hyperadar · Έρευνα</p>
+              <p className="mt-2 text-lg font-semibold" style={{ fontFamily: SERIF }}>«{brief}»</p>
+              <p className="text-xs" style={{ color: MUT }}>{new Date().toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })} · hyperadar.eu</p>
+            </div>
+
+            <div className="no-print mb-5 flex flex-wrap items-center gap-2 rounded-2xl border bg-white px-4 py-3" style={{ borderColor: LINE }}>
+              <span className="mr-1 text-xs font-bold" style={{ color: MUT }}>ΜΟΙΡΑΣΟΥ ΤΗΝ ΕΡΕΥΝΑ</span>
+              <button onClick={() => window.print()} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>⤓ PDF</button>
+              <button onClick={() => { if (example) { exGate(); return; } setShareOpen((v) => !v); setShareMsg(''); }} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>✉ Στείλε στην ομάδα</button>
+              <button onClick={copyLink} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: LINE, color: INK }}>🔗 Αντιγραφή συνδέσμου</button>
+              {shareMsg && <span className="text-xs" style={{ color: MUT }}>{shareMsg}</span>}
+              {shareOpen && (
+                <div className="mt-2 grid w-full gap-2 sm:grid-cols-[1fr_1fr_auto]">
+                  <input value={shareTo} onChange={(e) => setShareTo(e.target.value)} placeholder="email συνεργατών (έως 5, με κόμμα)"
+                    className="rounded-xl border px-3 py-2 text-sm outline-none" style={{ borderColor: LINE }} />
+                  <input value={shareNote} onChange={(e) => setShareNote(e.target.value)} placeholder="σύντομο μήνυμα (προαιρετικό)"
+                    className="rounded-xl border px-3 py-2 text-sm outline-none" style={{ borderColor: LINE }} />
+                  <button onClick={sendEmail} disabled={!shareTo.includes('@')} className="rounded-xl px-4 py-2 text-sm font-bold disabled:opacity-50" style={{ background: NEON, color: '#141413' }}>Αποστολή →</button>
+                  <p className="text-[11px] sm:col-span-3" style={{ color: MUT }}>Θα λάβουν τα βασικά νούμερα, το συμπέρασμα και σύνδεσμο για ολόκληρη την έρευνα. Αν απαντήσουν, η απάντηση έρχεται σε σένα.</p>
+                </div>
+              )}
+            </div>
+
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Αποτελέσματα έρευνας</h2>

@@ -148,6 +148,28 @@ export async function GET(req: NextRequest) {
     } catch (e: any) { return NextResponse.json({ error: 'activate_failed', message: String(e?.message ?? e) }, { status: 500 }); }
   }
 
+  // Λογαριασμός δοκιμών (π.χ. συνεργάτης): απεριόριστες έρευνες + διακόπτης Starter/Pro.
+  // Αν δεν υπάρχει χρήστης με αυτό το email, δημιουργείται (μπαίνει με 6ψήφιο κωδικό στο email του).
+  if (action === 'tester' || action === 'tester_off') {
+    const email = String(req.nextUrl.searchParams.get('email') ?? '').trim().toLowerCase();
+    if (!email.includes('@')) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
+    const ad = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
+    let userId = await findUserIdByEmail(email);
+    let created = false;
+    if (!userId) {
+      if (action === 'tester_off') return NextResponse.json({ error: 'user_not_found' }, { status: 404 });
+      const { data, error } = await ad.auth.admin.createUser({ email, email_confirm: true, app_metadata: { hyperadar_tester: true } });
+      if (error || !data?.user) return NextResponse.json({ error: 'create_failed', message: String(error?.message ?? '') }, { status: 500 });
+      userId = data.user.id; created = true;
+    } else {
+      const { data } = await ad.auth.admin.getUserById(userId);
+      const meta: any = data?.user?.app_metadata ?? {};
+      const { error } = await ad.auth.admin.updateUserById(userId, { app_metadata: { ...meta, hyperadar_tester: action === 'tester' } });
+      if (error) return NextResponse.json({ error: 'update_failed', message: String(error.message) }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true, email, tester: action === 'tester', created });
+  }
+
   if (action === 'migrate') {
     if (!pgUrl) return NextResponse.json({ error: 'no_postgres_url' }, { status: 400 });
     if (!supaRef || supaRef !== pgRef) return NextResponse.json({ error: 'database_mismatch', supabase_ref: supaRef, postgres_ref: pgRef }, { status: 409 });

@@ -11,6 +11,7 @@
 // Τα δημοσιευμένα στοιχεία (web) είναι ΜΟΝΟ είσοδος του μοντέλου — δεν
 // εμφανίζονται ποτέ ως «η απάντηση» και δεν εμφανίζεται ποτέ πηγή στον πελάτη.
 
+import { oaFetch } from './meter';
 import { ask, VARS, VALUE_LABELS, drawRespondent } from './engine';
 import { findCategory, prettyCat } from './concept';
 import { stats } from './market';
@@ -756,7 +757,7 @@ export async function personaPhoto(f: { sex: number; age: number; origin?: strin
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), 55000);
-      const r = await fetch('https://api.openai.com/v1/images/generations', {
+      const r = await oaFetch('https://api.openai.com/v1/images/generations', {
         method: 'POST', signal: ctl.signal,
         headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
         body: JSON.stringify({ model, prompt, size: '1024x1024', quality: process.env.HYPERADAR_IMAGE_QUALITY || 'medium', output_format: 'webp', output_compression: 72, n: 1 })

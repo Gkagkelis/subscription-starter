@@ -6,6 +6,7 @@
 // επιτρέπει τη χρήση και σημαδεύει credits_unavailable για να το δει ο ιδιοκτήτης.
 
 import { createClient } from '@/utils/supabase/server';
+import { cookies } from 'next/headers';
 
 export type Plan = 'free' | 'starter' | 'pro' | 'custom' | 'admin';
 export type Features = {
@@ -42,7 +43,10 @@ export type Caller = {
   credits_unavailable?: boolean; // οι πίνακες δεν υπάρχουν — επιτρέπουμε, αλλά το λέμε
   plan_until?: string | null;     // προπληρωμένο πακέτο (Polar/τιμολόγιο): ισχύει έως
   prepaid_orders?: string[];      // παραγγελίες που έχουν ήδη ενεργοποιηθεί (για συμφωνία με Polar)
+  tester?: boolean;               // λογαριασμός δοκιμών: απεριόριστες έρευνες, διακόπτης Starter/Pro
 };
+
+export const TESTER_VIEW_COOKIE = 'hr_view';
 
 // Προπληρωμένο πακέτο (εφάπαξ, χωρίς αυτόματη ανανέωση) — αποθηκεύεται στο app_metadata του χρήστη
 function prepaidOf(user: any): { plan: Plan; until: string } | null {
@@ -93,6 +97,12 @@ export async function getCaller(): Promise<Caller> {
 
   if (!user) return { user_id: null, email: null, plan: 'free', credits: 0, features: PLANS.free };
   if (isAdmin(user.email)) return { user_id: user.id, email: user.email, plan: 'admin', credits: 999999, features: PLANS.admin };
+  // Λογαριασμός δοκιμών (συνεργάτης): βλέπει ακριβώς ό,τι ο πελάτης του Starter ή του Pro, χωρίς όριο ερευνών
+  if (user?.app_metadata?.hyperadar_tester) {
+    let view: Plan = 'pro';
+    try { const v = cookies().get(TESTER_VIEW_COOKIE)?.value; if (v === 'starter' || v === 'pro') view = v; } catch { /* */ }
+    return { user_id: user.id, email: user.email, plan: view, credits: 999999, features: PLANS[view], tester: true };
+  }
 
   if (!SR_URL() || !SR_KEY()) return { user_id: user.id, email: user.email, plan: 'free', credits: PLANS.free.credits_month, features: PLANS.free, credits_unavailable: true };
 
@@ -140,6 +150,13 @@ export async function getCaller(): Promise<Caller> {
 // Ξόδεμα 1 πίστωσης — ατομικά (μόνο αν credits >= 1). Επιστρέφει το νέο υπόλοιπο ή null.
 export async function spendCredit(caller: Caller, meta: { brief: string; n: number }): Promise<number | null> {
   if (caller.plan === 'admin') return caller.credits;
+  if (caller.tester) {
+    fetch(`${SR_URL()}/rest/v1/hyperadar_usage`, {
+      method: 'POST', headers: srHeaders({ Prefer: 'return=minimal' }),
+      body: JSON.stringify({ user_id: caller.user_id, question: meta.brief.slice(0, 300), var: 'survey', match: String(meta.n), result_type: 'run', model: 'tester:' + caller.plan })
+    }).catch(() => {});
+    return caller.credits;
+  }
   if (!caller.user_id || caller.credits_unavailable) return caller.credits; // χωρίς πίνακες: επιτρέπουμε
   try {
     const r = await fetch(
@@ -164,7 +181,8 @@ export function publicCaller(c: Caller) {
     logged_in: Boolean(c.user_id),
     plan: c.plan,
     plan_label: PLANS[c.plan].label,
-    credits: c.plan === 'admin' ? null : c.credits,
+    credits: c.plan === 'admin' || c.tester ? null : c.credits,
+    tester: Boolean(c.tester),
     features: c.features,
     credits_unavailable: Boolean(c.credits_unavailable),
     plan_until: c.plan_until ?? null
