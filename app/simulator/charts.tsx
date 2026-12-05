@@ -181,8 +181,8 @@ export function Radar({ attributes, scores }: { attributes: string[]; scores: Re
   const ang = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / N;
   const pt = (i: number, v: number) => [cx + Math.cos(ang(i)) * R * (v / 5), cy + Math.sin(ang(i)) * R * (v / 5)];
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-4">
-      <svg viewBox="0 0 300 290" className="h-72 w-72 shrink-0">
+    <div className="mt-3 flex items-center gap-4">
+      <svg viewBox="0 0 300 290" className="h-60 w-60 shrink-0">
         {[1, 2, 3, 4, 5].map((lvl) => (
           <polygon key={lvl} points={attributes.map((_, i) => pt(i, lvl).join(',')).join(' ')} fill="none" stroke={LINE} />
         ))}

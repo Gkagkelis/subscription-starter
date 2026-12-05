@@ -123,7 +123,7 @@ const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγ�
     "options": [...],
     "link_var": "από allowed_vars ΜΟΝΟ αν η ερώτηση είναι ΚΥΡΙΟΛΕΚΤΙΚΑ αυτό που μετράει η μεταβλητή (π.χ. δυσκολία πληρωμής λογαριασμών → bills), αλλιώς null — ΜΗΝ δένεις με το ζόρι",
     "web": true/false — true αν ΠΙΘΑΝΟΝ υπάρχει δημοσιευμένο στατιστικό που βοηθά την εκτίμηση (διείσδυση, χρήση, μέγεθος αγοράς),
-    "funnel_stage": "awareness" | "interest" | "intent" | "purchase" | null — στάδιο αγοραστικής χοάνης που μετράει η ερώτηση (γνώση/χρήση κατηγορίας=awareness, ενδιαφέρον/ελκυστικότητα=interest, πρόθεση δοκιμής/εγγραφής=intent, πρόθεση αγοράς στη συγκεκριμένη τιμή ή σύσταση=purchase)· τουλάχιστον 3 ερωτήσεις με στάδιο}
+    "funnel_stage": "awareness" | "interest" | "intent" | "purchase" | null — στάδιο αγοραστικής χοάνης που μετράει η ερώτηση (γνώση/χρήση κατηγορίας=awareness, ενδιαφέρον/ελκυστικότητα=interest, πρόθεση δοκιμής/εγγραφής=intent, πρόθεση αγοράς στη συγκεκριμένη τιμή ή σύσταση=purchase)· οι ερωτήσεις με στάδιο ΠΡΕΠΕΙ να είναι likert ή binary (όχι single) για να συγκρίνονται· τουλάχιστον 3 ερωτήσεις με στάδιο, ιδανικά και τα 4}
  ],
  "competitors": ["3-5 ονόματα ανταγωνιστών/εναλλακτικών που αφορούν το brief (πραγματικές μάρκες της ελληνικής αγοράς)"],
  "attributes": ["4-5 χαρακτηριστικά με τα οποία συγκρίνονται οι ανταγωνιστές στην κατηγορία (π.χ. Τιμή, Ποικιλία, Ποιότητα, Ευκολία, Αναγνωρισιμότητα)"]
@@ -243,7 +243,7 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 
 Απάντησε ΜΟΝΟ με έγκυρο JSON:
 {"estimates": [για ΚΑΘΕ ερώτηση με τη σειρά που δόθηκε:
-  {"id": "...", "distribution": [ποσοστό ανά επιλογή, ΙΔΙΑ σειρά με τις options, άθροισμα 100],
+  {"id": "...", "distribution": [ποσοστό ανά επιλογή — ΑΚΡΙΒΩΣ όσα στοιχεία όσες οι options, ΙΔΙΑ σειρά, άθροισμα 100],
    "by_age": {"<ετικέτα ομάδας>": [κατανομή για την ομάδα, ίδια σειρά], ...} — ΜΟΝΟ για τις ομάδες που δίνονται στο age_groups (αν δίνονται)· οι ομάδες πρέπει να ΔΙΑΦΕΡΟΥΝ λογικά μεταξύ τους,
    "confidence": "μέτρια" | "χαμηλή",
    "rationale": "μία σύντομη πρόταση σε απλά ελληνικά: σε τι στηρίχθηκε η εκτίμηση (χωρίς τη λέξη anchor)"}],
@@ -374,8 +374,11 @@ export async function runSurvey(input: {
       const q = input.questions[i];
       const e = byId.get(q.id);
       let dist: { label: string; pct: number }[] | null = null;
-      if (e && Array.isArray(e.distribution) && e.distribution.length === q.options.length) {
-        let vals = e.distribution.map((x: any) => Math.max(0, Number(x) || 0));
+      if (e && Array.isArray(e.distribution) && Math.abs(e.distribution.length - q.options.length) <= 1 && e.distribution.length >= 2) {
+        // Αν το μοντέλο έστειλε ±1 τιμή, ευθυγράμμισε στο πλήθος επιλογών (κόψε ή συμπλήρωσε 0)
+        const raw = e.distribution.slice(0, q.options.length);
+        while (raw.length < q.options.length) raw.push(0);
+        let vals = raw.map((x: any) => Math.max(0, Number(x) || 0));
         const sum = vals.reduce((a: number, b: number) => a + b, 0);
         if (sum > 0) {
           vals = vals.map((v: number) => Math.round((v / sum) * 1000) / 10);
@@ -387,8 +390,9 @@ export async function runSurvey(input: {
       if (dist && e?.by_age && typeof e.by_age === 'object') {
         by_age = {};
         for (const gl of groupLabels) {
-          const arr = e.by_age[gl];
-          if (Array.isArray(arr) && arr.length === q.options.length) {
+          const arr0 = e.by_age[gl];
+          if (Array.isArray(arr0) && Math.abs(arr0.length - q.options.length) <= 1 && arr0.length >= 2) {
+            const arr = arr0.slice(0, q.options.length); while (arr.length < q.options.length) arr.push(0);
             let v = arr.map((x: any) => Math.max(0, Number(x) || 0));
             const sm = v.reduce((a: number, b: number) => a + b, 0);
             if (sm > 0) { v = v.map((x: number) => Math.round((x / sm) * 1000) / 10); by_age[gl] = q.options.map((label, k) => ({ label, pct: v[k] })); }
@@ -421,7 +425,7 @@ export async function runSurvey(input: {
   // ΧΟΑΝΗ: γνώση → ενδιαφέρον → πρόθεση → αγορά (από τις ερωτήσεις με στάδιο)
   const STAGES: [string, string][] = [['awareness', 'Γνώση / χρήση'], ['interest', 'Ενδιαφέρον'], ['intent', 'Πρόθεση'], ['purchase', 'Αγορά / σύσταση']];
   const funnel = STAGES.map(([st, label]) => {
-    const qf = final.find((r) => r.funnel_stage === st && r.distribution);
+    const qf = final.find((r) => r.funnel_stage === st && r.distribution && (r.type === 'likert' || r.type === 'binary'));
     return qf ? { stage: label, pct: metricOf(qf.type, qf.distribution), question: qf.text, kind: qf.kind } : null;
   }).filter(Boolean);
 
@@ -435,9 +439,14 @@ export async function runSurvey(input: {
 
   // ΧΑΡΤΗΣ ΑΝΤΑΓΩΝΙΣΜΟΥ από τα δεδομένα αγοράς (τιμή × βαθμολογία × πλήθος)
   const mk: any = input.category ? stats(input.category) : null;
-  const bubbles = mk && mk.status === 'ok' && Array.isArray(mk.brands_detail)
+  let bubbles = mk && mk.status === 'ok' && Array.isArray(mk.brands_detail)
     ? mk.brands_detail.filter((b: any) => b.price_median != null).map((b: any) => ({ brand: b.brand, x: b.price_median, y: b.rating_mean, r: b.n }))
     : [];
+  if (bubbles.length >= 4) {
+    // Ακραίες τιμές (π.χ. πολυσυσκευασίες) χαλάνε την κλίμακα — κόβονται πάνω από 2.5× τη διάμεση
+    const med = [...bubbles].sort((a: any, b: any) => a.x - b.x)[Math.floor(bubbles.length / 2)].x;
+    bubbles = bubbles.filter((b: any) => b.x <= med * 2.5);
+  }
 
   return {
     seed,
