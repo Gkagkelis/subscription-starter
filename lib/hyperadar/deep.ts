@@ -315,8 +315,8 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     if (r.status === 'ok') measured.push({ what: r.label, value_pct: r.value });
   }
   // Έως 3 δημοσιευμένα στοιχεία για όλη την έρευνα (τα κείμενα μένουν στον server)
-  // φρέσκα στοιχεία από το ίντερνετ για ΚΑΘΕ ερώτηση επιλογής (έως 12, παράλληλα) — το AI δεν ξέρει τι άλλαξε το 2025–26
-  const webQs = input.questions.filter((q) => !q.screener && ['single', 'multi', 'likert', 'binary'].includes(q.type)).slice(0, 12);
+  // ζωντανό ψάξιμο για έως 3 ερωτήσεις (δοκιμάστηκε 12: ~1 στις 6 αναζητήσεις χρήσιμη, θόρυβος, αστάθεια → πίσω στις 3, με μνήμη 90 ημερών στο web.ts)
+  const webQs = input.questions.filter((q) => !q.screener && (q.type === 'single' || q.type === 'multi' || q.type === 'likert')).slice(0, 3);
   const [web, prof, off, ctx] = await Promise.all([
     Promise.all(webQs.map((q) => webStat(q.text, input.brief, { exclude: input.web_exclude ?? [], until: sample.as_of ?? null }).catch(() => null))),
     llmJson(PROFILE_SYSTEM, JSON.stringify({

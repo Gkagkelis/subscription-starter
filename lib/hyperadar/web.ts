@@ -54,9 +54,46 @@ async function withTimeout(p: Promise<Response>, ms: number): Promise<Response> 
 }
 
 // opt (ΜΟΝΟ δοκιμές admin): exclude = λέξεις/domains που ΔΕΝ επιτρέπονται (π.χ. η ίδια η έρευνα που ελέγχουμε) · until = «σκέψου σαν τότε»
+// Μνήμη ευρημάτων (90 μέρες): ίδια ερώτηση + ίδιο θέμα → ίδιο εύρημα, ώστε η ίδια έρευνα να μη βγάζει άλλα νούμερα κάθε φορά.
+// Δεν χρησιμοποιείται στη λειτουργία δοκιμής (exclude/until), για να μη «μολύνει» την κανονική μνήμη.
+const WEB_CACHE_DAYS = 90;
+const SBW = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY });
+const webKey = (question: string, topic: string) => {
+  const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
+  let h = 2166136261; const str = norm(question) + '|' + norm(topic).slice(0, 120);
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'ws_' + (h >>> 0).toString(36);
+};
+async function webCacheGet(k: string): Promise<{ hit: true; value: WebStat | null } | null> {
+  const { url, key } = SBW(); if (!url || !key) return null;
+  try {
+    const since = new Date(Date.now() - WEB_CACHE_DAYS * 864e5).toISOString();
+    const r = await fetch(`${url}/rest/v1/hyperadar_usage?select=question&result_type=eq.web_stat&var=eq.${encodeURIComponent(k)}&created_at=gte.${since}&order=created_at.desc&limit=1`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
+    const rows = await r.json();
+    if (!rows?.[0]?.question) return null;
+    const v = JSON.parse(rows[0].question);
+    return { hit: true, value: v && v.found ? v : null };
+  } catch { return null; }
+}
+async function webCachePut(k: string, data: WebStat | null) {
+  const { url, key } = SBW(); if (!url || !key) return;
+  await fetch(`${url}/rest/v1/hyperadar_usage`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ var: k, result_type: 'web_stat', model: 'web', question: JSON.stringify(data ?? { found: false }) }) }).catch(() => {});
+}
+
 export async function webStat(question: string, topic: string, opt?: { exclude?: string[]; until?: string | null }): Promise<WebStat | null> {
   const key = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (!key) return null;
+  const testMode = Boolean(opt?.exclude?.length || opt?.until);
+  const ck = testMode ? null : webKey(question, topic);
+  if (ck) { const c = await webCacheGet(ck); if (c) return c.value; }
+  const out = await webStatLive(question, topic, key, opt);
+  if (ck) await webCachePut(ck, out);
+  return out;
+}
+
+async function webStatLive(question: string, topic: string, key: string, opt?: { exclude?: string[]; until?: string | null }): Promise<WebStat | null> {
   const prompt = `Είσαι βοηθός ερευνητή αγοράς. Ψάξε στο διαδίκτυο για ΠΡΑΓΜΑΤΙΚΟ, πρόσφατο, δημοσιευμένο στατιστικό ή έρευνα (προτίμηση: Ελλάδα· αλλιώς ΕΕ ή διεθνές) που απαντά στην ερώτηση: «${question}» (θέμα: ${topic}).
 Απάντησε ΜΟΝΟ με JSON:
 {"found": true/false, "stat_text": "μία πρόταση στα ελληνικά με το εύρημα και το νούμερο, και πού αφορά (Ελλάδα/ΕΕ/διεθνές)", "pct": κεντρικό ποσοστό ως αριθμός ή null, "source_title": "όνομα πηγής/έρευνας", "source_url": "πλήρες https link", "year": "έτος"}
