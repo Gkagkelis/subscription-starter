@@ -124,11 +124,11 @@ function normDemo(code: string, j: JStat): OfficialSeries[] {
   for (const d of demo) tots[d] = TOT[DEMO_DIMS[d]].find((t) => have(d).includes(t)) ?? null;
   for (const d of grp) tots[d] = ['TOTAL', 'T'].find((t) => have(d).includes(t)) ?? null;
   const catTot = (d: string) => ['TOTAL', 'T'].find((t) => have(d).includes(t)) ?? null;
-  const groups = new Map<string, Record<string, any>[]>();
-  for (const c of cs) { const key = catDims.map((d) => c[d]).join('|'); if (!groups.has(key)) groups.set(key, []); groups.get(key)!.push(c); }
+  const groups: Record<string, Record<string, any>[]> = {};
+  for (const c of cs) { const key = catDims.map((d) => c[d]).join('|'); (groups[key] ??= []).push(c); }
   const atTot = (r: Record<string, any>, except?: string) => [...demo, ...grp].every((d) => d === except || !tots[d] || r[d] === tots[d]);
   const out: OfficialSeries[] = [];
-  for (const [key, rows] of groups) {
+  for (const [key, rows] of Object.entries(groups)) {
     const parts = key.split('|');
     const t = rows.find((r) => atTot(r));
     if (!t) continue;
