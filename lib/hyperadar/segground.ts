@@ -84,7 +84,12 @@ function toProf(x: any, fallbackLevel: Level, needUrl = true): OptProf | null {
   const skew = ['younger', 'older', 'average'].includes(x.age_skew) ? x.age_skew : null;
   const m = Number(x.male_share); const male = Number.isFinite(m) && m > 0 && m < 100 ? m : null;
   if (!age && !skew && male == null) return null;
-  const level: Level = (['gr', 'similar', 'eu', 'intl', 'proxy'] as Level[]).includes(x.level) ? x.level : fallbackLevel;
+  let level: Level = (['gr', 'similar', 'eu', 'intl', 'proxy'] as Level[]).includes(x.level) ? x.level : fallbackLevel;
+  // έλεγχος: το σκαλί να ταιριάζει με τη χώρα που δηλώνει
+  const w = String(x.where ?? '').toLowerCase();
+  if (level === 'gr' && !/ελλ|greece|greek/.test(w)) level = 'eu';
+  if (level === 'similar' && !/κύπρ|κυπρ|ιταλ|ισπαν|πορτογ|κροατ|σλοβεν|cyprus|ital|spain|portug|croat|sloven/.test(w)) level = 'eu';
+  if (level === 'eu' && /ηπα|αμερικ|usa|united states|ιαπων|japan|κίνα|china|αυστραλ|καναδ|canada/.test(w)) level = 'intl';
   return { age, skew, male, level, where: String(x.where ?? '').slice(0, 40) + (x.proxy_of ? ` · κοντινό: ${String(x.proxy_of).slice(0, 60)}` : ''),
     src: url ? { title: String(x.source_title ?? '').slice(0, 200), url: url.slice(0, 500), year: x.year ? String(x.year).slice(0, 12) : null } : null };
 }
@@ -155,7 +160,7 @@ ${LADDER}
     webJson(allPrompt, M1, 40000),
     ...per.map((o) => webJson(onePrompt(o), M2, 36000))
   ]);
-  for (const o of eligible) { const x = findOpt(all?.options, o); const p = toProf(x, 'eu'); trace.push(`all:${o}:${p ? p.level : why(x)}`); out[o] = better(out[o], p); }
+  for (const o of eligible) { const x = findOpt(all?.options ?? all, o); const p = toProf(x, 'eu'); trace.push(`all:${o}:${p ? p.level : why(x)}`); out[o] = better(out[o], p); }
   if (!all) trace.push('all:FAILED');
   per.forEach((o, i) => { const p = toProf(ones[i], 'eu'); trace.push(`one:${o}:${p ? p.level : why(ones[i])}`); out[o] = better(out[o], p); });
 
