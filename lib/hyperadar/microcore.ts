@@ -103,6 +103,19 @@ const clampLoad = (l?: number[]) => {
 
 export type Micro = { cols: string[]; rows: number[][]; missing: number };
 
+// ---------- «πίστη» σε ίδια ετικέτα ----------
+const LOYAL = 1.1;
+const SWITCH_RE = /αλλάξ|αλλαξ|αλλάζ|αλλαζ|αλλαγ|διαφορετικ|αντί\s|εναλλακτικ|άλλη μάρκα|αλλη μαρκα/i;
+const GENERIC_RE = /^(άλλ|αλλ|καν|δεν|δε|ούτε|ουτε|όλ|ολ|κάτι|κατι|ναι|όχι|οχι|πολύ|πολυ|λίγο|λιγο|μέτρι|μετρι|καθόλου|καθολου)/;
+export function labelKey(o: string): string {
+  const t = String(o || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const w = t.split(/[^a-z0-9α-ωσς]+/).filter(Boolean);
+  if (!w.length || w[0].length < 3 || GENERIC_RE.test(w[0])) return '';
+  return w.join(' ');
+}
+// ίδια ετικέτα, ή μία λέξη-όνομα που ξεκινά την άλλη («toyota» ↔ «toyota yaris»)
+const sameKey = (a: string, b: string) => a === b || (a.indexOf(' ') < 0 && b.indexOf(a + ' ') === 0) || (b.indexOf(' ') < 0 && a.indexOf(b + ' ') === 0);
+
 // ---------- κύρια συνάρτηση ----------
 // Επιστρέφει για κάθε άτομο: [ερώτηση → κωδικός 1..m (0 = δεν απαντά/δεν αφορά)]· multi → bitmask· grid → μία στήλη ανά γραμμή.
 export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruct>, seed: number) {
@@ -134,6 +147,8 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
   cells.forEach((_, c) => { for (let k = 0; k < nuMax[c]; k++) nonUser[useRank[c][k]] = 1; });
 
   const cols: string[] = []; const ans: number[][] = []; let missing = 0;
+  // «πίστη»: ίδια ετικέτα σε διαφορετικές ονομαστικές ερωτήσεις (π.χ. μάρκα τώρα ↔ μάρκα πριν)
+  const picked: string[][] = Array.from({ length: n }, () => []);
   for (const { q, P, nu, C } of prepared) {
     const st = struct[q.id] ?? {};
     const load = clampLoad(st.load);
@@ -194,8 +209,13 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
       }
       if (dir === 'none') {
         const lj = P.map((_, j) => clampLoad(st.opt?.[j]));
+        const keys = q.options.map((o, j) => (nu.includes(j) ? '' : labelKey(o)));
+        const sign = SWITCH_RE.test(q.text) ? -LOYAL : LOYAL;
         const pairs: { i: number; j: number; u: number }[] = [];
-        for (const i of pool) for (let j = 0; j < P.length; j++) if (counts[j] > 0) pairs.push({ i, j, u: dot(lj[j], Z[i]) + 0.9 * gauss(r) });
+        for (const i of pool) for (let j = 0; j < P.length; j++) if (counts[j] > 0) {
+          const bonus = keys[j] && picked[i].some((k) => sameKey(k, keys[j])) ? sign : 0;
+          pairs.push({ i, j, u: dot(lj[j], Z[i]) + 0.9 * gauss(r) + bonus });
+        }
         pairs.sort((a, b) => b.u - a.u);
         const done = new Set<number>();
         for (const pr of pairs) { if (done.has(pr.i) || counts[pr.j] <= 0) continue; out[pr.i] = pr.j + 1; counts[pr.j]--; done.add(pr.i); }
@@ -207,6 +227,7 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
         let p = 0; for (const j of order) for (let k = 0; k < counts[j] && p < u.length; k++) out[u[p++].i] = j + 1;
       }
     });
+    if (dir === 'none') for (let i = 0; i < n; i++) if (out[i] > 0) { const k = labelKey(q.options[out[i] - 1]); if (k && !nu.includes(out[i] - 1)) picked[i].push(k); }
     cols.push(q.id); ans.push(out);
   }
   const rows: number[][] = [];
