@@ -198,14 +198,14 @@ C) retail: κλάδοι λιανικού εμπορίου
 Διάλεξε:
 - "market": τον ΕΝΑΝ κωδικό του A που περιέχει το προϊόν/υπηρεσία της έρευνας (το πιο στενό που ταιριάζει), ή null αν δεν ταιριάζει κανένα
 - "prices": έως 2 κωδικούς του B, τους πιο ΣΤΕΝΟΥΣ που περιέχουν το προϊόν (π.χ. για κρύο τσάι: αναψυκτικά/μη αλκοολούχα ποτά), ή []
-- "retail": τον ΕΝΑΝ κλάδο του C από τον οποίο αγοράζεται συνήθως (π.χ. τρόφιμα → σούπερ μάρκετ· online υπηρεσία → ηλεκτρονικό εμπόριο), ή null
+- "retail": τον ΕΝΑΝ κλάδο του C από τον οποίο αγοράζεται ΣΥΝΗΘΩΣ (τυποποιημένα τρόφιμα/ποτά/είδη σπιτιού → μη εξειδικευμένα καταστήματα με κυρίως τρόφιμα = σούπερ μάρκετ· καλλυντικά/φάρμακα → φαρμακεία & καλλυντικά· ρούχα → ρουχισμός· online υπηρεσία/e-shop → ηλεκτρονικό εμπόριο), ή null. Υπηρεσίες (ξενοδοχεία, εστίαση, μεταφορές, εκπαίδευση) → null
 - "tourism": true ΜΟΝΟ αν το θέμα αφορά τουρισμό, ξενοδοχεία, εστίαση για επισκέπτες, ενοικιάσεις
-- "labels": ελληνικές σύντομες ονομασίες (2-5 λέξεις, απλά ελληνικά) για ΚΑΘΕ κωδικό που διάλεξες, π.χ. {"CP012":"Μη αλκοολούχα ποτά"}
+- "labels": ελληνικές ΣΥΝΤΟΜΕΣ ονομασίες (2-4 λέξεις, απλά ελληνικά, έως 35 χαρακτήρες) για ΚΑΘΕ κωδικό που διάλεξες, π.χ. {"CP012":"Μη αλκοολούχα ποτά","G4711":"Σούπερ μάρκετ"}
 Αν το θέμα είναι γενικό (δεν αφορά συγκεκριμένο προϊόν), δώσε market null και prices [].
 JSON: {"market": "...", "prices": ["..."], "retail": "...", "tourism": false, "labels": {"...": "..."}}`;
 
 export type MarketCard = {
-  category?: { label: string; meur: number; year: string; per_hh?: number; share: number; eu_share?: number; ratio_rich_poor?: number; kids?: number; hbs_year?: string };
+  category?: { label: string; meur: number; year: string; per_hh?: number; with_tourists?: boolean; share: number; eu_share?: number; ratio_rich_poor?: number; kids?: number; hbs_year?: string };
   prices?: { month: string; items: { label: string; el: number; eu?: number }[]; total?: { el: number; eu?: number } };
   region?: { name: string; income_index?: number; gdp_index?: number; year?: string; tourism?: { nights: number; change?: number; year: string } };
   retail?: { label: string; el: number; eu?: number; month: string; online?: number };
@@ -244,11 +244,14 @@ export async function marketContext(brief: string, region?: string | null): Prom
   const mk = j?.market && d.market.items[j.market] ? j.market as string : null;
   if (mk) {
     const it = d.market.items[mk];
-    const per = d.market.households_k ? Math.round((it.meur * 1e6) / (d.market.households_k * 1e3)) : undefined;
+    // Εστίαση/διαμονή: η δαπάνη στην Ελλάδα περιλαμβάνει και τους τουρίστες → όχι «ανά νοικοκυριό»
+    const tour = /^CP11/.test(mk);
+    const per = !tour && d.market.households_k ? Math.round((it.meur * 1e6) / (d.market.households_k * 1e3)) : undefined;
     const inc = d.income[mk];
     card.category = { label: L(mk, it.l), meur: it.meur, year: d.market.year, per_hh: per, share: it.share, eu_share: it.eu_share,
       ratio_rich_poor: inc?.ratio, kids: inc?.kids, hbs_year: d.hbs_year };
-    lines.push(`[ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ ${d.market.year}] Δαπάνη νοικοκυριών στην κατηγορία «${card.category.label}»: ${it.meur.toLocaleString('el-GR')} εκατ. € τον χρόνο στην Ελλάδα` +
+    if (tour) (card.category as any).with_tourists = true;
+    lines.push(`[ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ ${d.market.year}] Καταναλωτική δαπάνη στην κατηγορία «${card.category.label}»: ${it.meur.toLocaleString('el-GR')} εκατ. € τον χρόνο στην Ελλάδα${tour ? ' (μαζί με τους τουρίστες)' : ''}` +
       (per ? ` (≈ ${per} € ανά νοικοκυριό)` : '') + ` · ${String(it.share).replace('.', ',')}% της συνολικής κατανάλωσης` + (it.eu_share != null ? ` (ΕΕ ${String(it.eu_share).replace('.', ',')}%)` : '') +
       (inc ? ` · το πλουσιότερο 20% ξοδεύει ${String(inc.ratio).replace('.', ',')} φορές όσο το φτωχότερο 20%` : '') +
       (inc?.kids ? ` · ζευγάρι με παιδιά ≈ ${String(inc.kids).replace('.', ',')}× ζευγάρι χωρίς παιδιά` : ''));
@@ -292,7 +295,7 @@ export async function marketContext(brief: string, region?: string | null): Prom
     if (t) card.tourism = { nights: t.n, change: t.prev ? Math.round(((t.n - t.prev) / t.prev) * 1000) / 10 : undefined, year: d.tourism.year, where: 'Ελλάδα' };
   }
   const tt = card.region?.tourism ?? card.tourism;
-  if (tt) lines.push(`[ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ ${tt.year}] Διανυκτερεύσεις σε καταλύματα ${card.region?.tourism ? 'στην ' + card.region.name : 'στην Ελλάδα'}: ${Math.round(tt.nights / 1e5) / 10} εκατ.` + (tt.change != null ? ` (${sign(tt.change)}% σε έναν χρόνο)` : ''));
+  if (tt) lines.push(`[ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ ${tt.year}] Διανυκτερεύσεις σε καταλύματα ${card.region?.tourism ? 'στην ' + card.region.name : 'στην Ελλάδα'}: ${String(Math.round(tt.nights / 1e5) / 10).replace('.', ',')} εκατ.` + (tt.change != null ? ` (${sign(tt.change)}% σε έναν χρόνο)` : ''));
 
   const empty = !card.category && !card.prices?.items.length && !card.region && !card.retail && !card.tourism;
   return { card: empty ? null : card, lines };

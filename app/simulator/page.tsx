@@ -334,7 +334,7 @@ const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + gr(Math.abs(v));
 function MarketCtx({ c }: { c: any }) {
   const tiles: { k: string; big: string; sub: string; tone?: 'up' | 'down' }[] = [];
   if (c.category) tiles.push({ k: 'ΜΕΓΕΘΟΣ ΚΑΤΗΓΟΡΙΑΣ', big: `${Number(c.category.meur).toLocaleString('el-GR')} εκατ. €`,
-    sub: `«${c.category.label}» τον χρόνο (${c.category.year})${c.category.per_hh ? ` · ≈ ${Number(c.category.per_hh).toLocaleString('el-GR')} € ανά νοικοκυριό` : ''} · ${gr(c.category.share)}% της κατανάλωσης${c.category.eu_share != null ? ` (ΕΕ ${gr(c.category.eu_share)}%)` : ''}` });
+    sub: `«${c.category.label}» τον χρόνο (${c.category.year})${c.category.with_tourists ? ' · μαζί με τους τουρίστες' : ''}${c.category.per_hh ? ` · ≈ ${Number(c.category.per_hh).toLocaleString('el-GR')} € ανά νοικοκυριό` : ''} · ${gr(c.category.share)}% της κατανάλωσης${c.category.eu_share != null ? ` (ΕΕ ${gr(c.category.eu_share)}%)` : ''}` });
   if (c.prices?.items?.length) {
     const p = c.prices.items[0];
     tiles.push({ k: 'ΤΙΜΕΣ ΣΕ 12 ΜΗΝΕΣ', big: `${sg(p.el)}%`, tone: p.el > 0 ? 'up' : 'down',
@@ -365,7 +365,7 @@ function MarketCtx({ c }: { c: any }) {
           </div>
         ))}
       </div>
-      {c.category && <p className="mt-2 text-[11px]" style={{ color: MUT }}>Η δαπάνη αφορά την ευρύτερη κατηγορία στην οποία ανήκει το θέμα σου, όχι μόνο το συγκεκριμένο προϊόν.</p>}
+      {c.category && <p className="mt-2 text-[11px]" style={{ color: MUT }}>Η δαπάνη αφορά την ευρύτερη κατηγορία στην οποία ανήκει το θέμα σου, όχι μόνο το συγκεκριμένο προϊόν. Οι τιμές και η λιανική δείχνουν μεταβολή σε σχέση με τον ίδιο μήνα πέρσι.</p>}
     </div>
   );
 }
