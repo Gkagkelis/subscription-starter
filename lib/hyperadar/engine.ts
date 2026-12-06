@@ -333,3 +333,16 @@ export function drawRespondent(f: { age?: number[]; sex?: number[]; urban?: numb
     answers: Object.fromEntries(Object.keys(VARS).map((v) => [v, g(v)]))
   };
 }
+
+// Δημογραφικά του πάνελ (για τη σύντηξη με επίσημα στατιστικά): ηλικιακή ομάδα 1–4, φύλο 1/2,
+// μόρφωση 1–3, περιοχή 1–3 (μεγάλη πόλη / μικρή-μεσαία / αγροτική). NaN = άγνωστο.
+export function panelDemo(years: [number, number] = [2015, 2025]) {
+  const d = load();
+  const { col } = d;
+  const idx: number[] = [];
+  for (let i = 0; i < d.n; i++) {
+    const yr = col.year[i];
+    if (yr >= years[0] && yr <= years[1] && !Number.isNaN(col.age[i]) && !Number.isNaN(col.sex[i])) idx.push(i);
+  }
+  return { idx, age: col.age, sex: col.sex, edu: col.education, urban: col.urban };
+}

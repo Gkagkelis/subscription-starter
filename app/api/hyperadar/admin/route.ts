@@ -4,6 +4,7 @@ import { upsertProductRecord, upsertPriceRecord } from '@/utils/supabase/admin';
 import { getCaller, type Plan } from '@/lib/hyperadar/credits';
 import { createClient as createAdmin } from '@supabase/supabase-js';
 import { polarConfigured, polarMode, ensurePackages, activatePrepaid } from '@/lib/hyperadar/polar';
+import { refreshOfficial, saveOfficial, loadOfficial, fuseSeries, officialAnchors } from '@/lib/hyperadar/official';
 
 async function findUserIdByEmail(email: string): Promise<string | null> {
   const ad = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
@@ -107,6 +108,27 @@ export async function GET(req: NextRequest) {
       polar_webhook: Boolean(process.env.POLAR_WEBHOOK_SECRET),
       openai: process.env.HYPERADAR_OPENAI_KEY ? 'own' : process.env.OPENAI_API_KEY ? 'shared' : 'none'
     });
+  }
+
+  // Σύντηξη: ανανέωση επίσημων στατιστικών (Eurostat → βάση) και έλεγχος
+  if (action === 'official_refresh') {
+    const d = await refreshOfficial();
+    const saved = d.series.length ? await saveOfficial(d) : false;
+    return NextResponse.json({ ok: saved, series: d.series.length, report: d.report, fetched_at: d.fetched_at });
+  }
+  if (action === 'official_status') {
+    const d = await loadOfficial();
+    const q = req.nextUrl.searchParams.get('q');
+    const byDs: Record<string, number> = {};
+    for (const s of d?.series ?? []) byDs[s.ds] = (byDs[s.ds] ?? 0) + 1;
+    const sample = (d?.series ?? []).filter((s) => !q || (s.label + ' ' + s.topic).toLowerCase().includes(q.toLowerCase())).slice(0, 6)
+      .map((s) => ({ id: s.id, label: s.label, total: s.total, year: s.year, m: s.m, fused_all: fuseSeries(s, {}), fused_women_25_39_city: fuseSeries(s, { sex: [2], age: [2], urban: [1] }) }));
+    return NextResponse.json({ fetched_at: d?.fetched_at ?? null, series: d?.series.length ?? 0, by_dataset: byDs, sample });
+  }
+  if (action === 'official_pick') {
+    const brief = req.nextUrl.searchParams.get('brief') ?? '';
+    const r = await officialAnchors(brief, [{ text: brief }], {});
+    return NextResponse.json(r);
   }
 
   // Λίστα εγγραφών (leads) με πακέτο, πιστώσεις και πλήθος ερευνών

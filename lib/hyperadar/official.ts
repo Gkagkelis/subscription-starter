@@ -1,0 +1,277 @@
+// Hyperadar — Σύντηξη με επίσημα στατιστικά (Eurostat, Ελλάδα).
+// 1) refreshOfficial(): ο server κατεβάζει πίνακες της Eurostat για την Ελλάδα, τους «κανονικοποιεί»
+//    σε σειρές (ποσοστό + περιθώρια ανά ηλικία/φύλο/μόρφωση/περιοχή) και τους αποθηκεύει μόνιμα
+//    στη βάση (hyperadar_usage, result_type='official_series').
+// 2) fuseSeries(): «ταίριασμα περιθωρίων» (raking) πάνω στους πραγματικούς ερωτώμενους του πάνελ —
+//    κάθε ερωτώμενος παίρνει πιθανότητα που συμφωνεί με ΟΛΑ τα επίσημα περιθώρια, άρα βγαίνει
+//    εκτίμηση για οποιοδήποτε δείγμα (π.χ. γυναίκες 25–39 σε μεγάλες πόλεις).
+// 3) officialAnchors(): διαλέγει τις σχετικές σειρές για μια έρευνα και τις δίνει ως anchors.
+// Η Eurostat επιτρέπει επαναχρησιμοποίηση των δεδομένων της (και εμπορικά) με αναφορά της πηγής.
+
+import { llmJson } from './brain';
+import { panelDemo } from './engine';
+
+const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
+type Dim = 'age' | 'sex' | 'edu' | 'urban';
+type Margins = Partial<Record<Dim, Record<string, number>>>;
+export type OfficialSeries = {
+  id: string; ds: string; topic: string; label: string;
+  unit: 'pct' | 'budget'; year: string; total: number; m: Margins; extra?: Record<string, number>;
+};
+
+// ---------- Πίνακες ----------
+const ISOC = ['isoc_ec_ib20', 'isoc_ec_ibgs', 'isoc_ci_ac_i', 'isoc_ci_ifp_iu', 'isoc_ci_ifp_fu', 'isoc_iiot_use', 'isoc_cisci_prv20', 'isoc_sk_dskl_i21', 'isoc_ec_ibos'];
+const ISOC_IND = ['IND_TOTAL', 'Y16_24', 'Y25_34', 'Y35_44', 'Y45_54', 'Y55_64', 'Y65_74', 'M_Y16_74', 'F_Y16_74', 'I0_2', 'I3_4', 'I5_8',
+  'IND_DEG1', 'IND_DEG2', 'IND_DEG3', 'HHI_Q1', 'HHI_Q2', 'HHI_Q3', 'HHI_Q4', 'STUD', 'UNE', 'RETIR', 'SAL_SELF_FAM'];
+const DEMO_TABLES = ['hlth_ehis_sk1e', 'hlth_ehis_bm1e', 'hlth_ehis_pe9e', 'hlth_ehis_al1e', 'hlth_ehis_fv3e', 'ilc_scp03', 'ilc_scp06',
+  'tour_dem_toage', 'ilc_mdes02', 'ilc_mdes03', 'ilc_mdes04', 'ilc_mdes05', 'ilc_lvho02'];
+const HBS = { total: 'hbs_str_t211', age: 'hbs_str_t225', urban: 'hbs_str_t226', income: 'hbs_str_t223' };
+
+type JStat = { id: string[]; size: number[]; value: Record<string, number>; label: string; dimension: Record<string, { category: { index: Record<string, number>; label: Record<string, string> } }> };
+
+async function fetchTable(code: string, extra = ''): Promise<JStat | null> {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 40000);
+  try {
+    const r = await fetch(`${EUROSTAT}${code}?geo=EL&lang=EN&lastTimePeriod=1${extra}`, { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j?.value && j?.id ? j : null;
+  } catch { return null; } finally { clearTimeout(t); }
+}
+
+// Πίνακας JSON-stat → λίστα εγγραφών {dim: code, ..., v}
+function cells(j: JStat) {
+  const ids = j.id, sz = j.size;
+  const codes = ids.map((d) => { const ix = j.dimension[d].category.index; return Object.keys(ix).sort((a, b) => ix[a] - ix[b]); });
+  const out: Record<string, any>[] = [];
+  for (const [flat, v] of Object.entries(j.value)) {
+    if (v == null || Number.isNaN(Number(v))) continue;
+    let f = Number(flat); const rec: Record<string, any> = { v: Number(v) };
+    for (let i = ids.length - 1; i >= 0; i--) { rec[ids[i]] = codes[i][f % sz[i]]; f = Math.floor(f / sz[i]); }
+    out.push(rec);
+  }
+  return out;
+}
+const lab = (j: JStat, dim: string, code: string) => j.dimension[dim]?.category.label[code] ?? code;
+
+// ---------- Ηλικίες: ζώνες της πηγής → οι 4 ομάδες του πάνελ ----------
+const GROUPS: Record<string, [number, number]> = { '1': [15, 24], '2': [25, 39], '3': [40, 54], '4': [55, 85] };
+function band(code: string): [number, number] | null {
+  let m = code.match(/^Y(\d+)[-_](\d+)(LO|ME|HI)?$/); if (m && !m[3]) return [+m[1], +m[2]];
+  m = code.match(/^Y_GE(\d+)$/); if (m) return [+m[1], 85];
+  m = code.match(/^Y_LT(\d+)$/); if (m) return [15, +m[1] - 1];
+  return null;
+}
+function ageMargins(rows: { code: string; v: number }[]): Record<string, number> | undefined {
+  const bands = rows.map((r) => ({ b: band(r.code), v: r.v })).filter((x) => x.b) as { b: [number, number]; v: number }[];
+  // Ελάχιστες ζώνες (όσες δεν περιέχουν άλλη διαθέσιμη ζώνη) — όχι συγκεντρωτικές τύπου 25–64
+  const min = bands.filter((x) => !bands.some((y) => y !== x && y.b[0] >= x.b[0] && y.b[1] <= x.b[1] && (y.b[0] !== x.b[0] || y.b[1] !== x.b[1])));
+  if (min.length < 2) return undefined;
+  const out: Record<string, number> = {};
+  for (const [g, [lo, hi]] of Object.entries(GROUPS)) {
+    let w = 0, s = 0;
+    for (const x of min) { const ov = Math.min(hi, x.b[1]) - Math.max(lo, x.b[0]) + 1; if (ov > 0) { w += ov; s += ov * x.v; } }
+    if (w > 0) out[g] = Math.round((s / w) * 100) / 100;
+  }
+  return Object.keys(out).length >= 2 ? out : undefined;
+}
+const pick = (o: Record<string, number>, map: Record<string, string>) => {
+  const r: Record<string, number> = {};
+  for (const [src, dst] of Object.entries(map)) if (o[src] != null) r[dst] = o[src];
+  return Object.keys(r).length >= 2 ? r : undefined;
+};
+const TOTAL_AGE = ['TOTAL', 'Y_GE16', 'Y_GE15', 'Y16-74', 'Y_GE18'];
+
+// ---------- Κανονικοποίηση ----------
+function normIsoc(code: string, j: JStat): OfficialSeries[] {
+  const cs = cells(j); const unitPick = cs.some((c) => c.unit === 'PC_IND') ? 'PC_IND' : null;
+  const year = Object.keys(j.dimension.time.category.index)[0];
+  const by: Record<string, Record<string, number>> = {};
+  for (const c of cs) { if (unitPick && c.unit !== unitPick) continue; (by[c.indic_is] ??= {})[c.ind_type] = c.v; }
+  const out: OfficialSeries[] = [];
+  for (const [ind, o] of Object.entries(by)) {
+    if (o.IND_TOTAL == null) continue;
+    const m: Margins = {
+      age: ageMargins(Object.entries(o).map(([k, v]) => ({ code: k, v }))),
+      sex: pick(o, { M_Y16_74: '1', F_Y16_74: '2' }),
+      edu: pick(o, { I0_2: '1', I3_4: '2', I5_8: '3' }),
+      urban: pick(o, { IND_DEG1: '1', IND_DEG2: '2', IND_DEG3: '3' })
+    };
+    const extra = pick(o, { HHI_Q1: 'εισόδημα: χαμηλότερο 25%', HHI_Q2: 'εισόδημα: 2ο τέταρτο', HHI_Q3: 'εισόδημα: 3ο τέταρτο', HHI_Q4: 'εισόδημα: υψηλότερο 25%', STUD: 'φοιτητές', UNE: 'άνεργοι', RETIR: 'συνταξιούχοι', SAL_SELF_FAM: 'εργαζόμενοι' });
+    out.push({ id: `${code}:${ind}`, ds: code, topic: j.label, label: lab(j, 'indic_is', ind), unit: 'pct', year, total: o.IND_TOTAL, m, extra });
+  }
+  return out;
+}
+
+const DEMO_DIMS: Record<string, Dim> = { age: 'age', sex: 'sex', isced11: 'edu', deg_urb: 'urban' };
+const SKIP = new Set(['freq', 'geo', 'time', 'unit']);
+const TOT: Record<Dim, string[]> = { age: TOTAL_AGE, sex: ['T'], edu: ['TOTAL'], urban: ['TOTAL'] };
+const CAT_MAP: Record<Dim, Record<string, string>> = {
+  age: {}, sex: { M: '1', F: '2' }, edu: { 'ED0-2': '1', 'ED3_4': '2', 'ED5-8': '3' }, urban: { DEG1: '1', DEG2: '2', DEG3: '3' }
+};
+const GROUPING = new Set(['hhcomp', 'rskpovth', 'quant_inc', 'incgrp', 'hhtyp']);
+function normDemo(code: string, j: JStat): OfficialSeries[] {
+  const cs0 = cells(j);
+  const units = Object.keys(j.dimension.unit?.category.index ?? {});
+  const unit = ['PC', 'PC_POP', 'PC_IND', 'PC_HH'].find((u) => units.includes(u)) ?? units[0];
+  const cs = unit ? cs0.filter((c) => c.unit === unit) : cs0;
+  const year = Object.keys(j.dimension.time.category.index)[0];
+  const have = (d: string) => Object.keys(j.dimension[d].category.index);
+  const demo = j.id.filter((d) => DEMO_DIMS[d]);
+  const grp = j.id.filter((d) => GROUPING.has(d));
+  const catDims = j.id.filter((d) => !SKIP.has(d) && !DEMO_DIMS[d] && !GROUPING.has(d));
+  const tots: Record<string, string | null> = {};
+  for (const d of demo) tots[d] = TOT[DEMO_DIMS[d]].find((t) => have(d).includes(t)) ?? null;
+  for (const d of grp) tots[d] = ['TOTAL', 'T'].find((t) => have(d).includes(t)) ?? null;
+  const catTot = (d: string) => ['TOTAL', 'T'].find((t) => have(d).includes(t)) ?? null;
+  const groups = new Map<string, Record<string, any>[]>();
+  for (const c of cs) { const key = catDims.map((d) => c[d]).join('|'); if (!groups.has(key)) groups.set(key, []); groups.get(key)!.push(c); }
+  const atTot = (r: Record<string, any>, except?: string) => [...demo, ...grp].every((d) => d === except || !tots[d] || r[d] === tots[d]);
+  const out: OfficialSeries[] = [];
+  for (const [key, rows] of groups) {
+    const parts = key.split('|');
+    const t = rows.find((r) => atTot(r));
+    if (!t) continue;
+    const m: Margins = {};
+    for (const d of demo) {
+      const dim = DEMO_DIMS[d]; const rs = rows.filter((r) => atTot(r, d) && r[d] !== tots[d]);
+      if (dim === 'age') m.age = ageMargins(rs.map((r) => ({ code: r.age, v: r.v })));
+      else m[dim] = pick(Object.fromEntries(rs.map((r) => [r[d], r.v])), CAT_MAP[dim]);
+    }
+    const extra: Record<string, number> = {};
+    for (const d of grp) for (const r of rows.filter((x) => atTot(x, d) && x[d] !== tots[d]).slice(0, 8)) extra[lab(j, d, r[d]).slice(0, 60)] = r.v;
+    const labelParts = catDims.map((d, i) => (parts[i] === catTot(d) ? null : lab(j, d, parts[i]))).filter(Boolean) as string[];
+    out.push({ id: `${code}:${parts.join('.') || 'all'}`, ds: code, topic: j.label, label: labelParts.join(' · ') || j.label, unit: 'pct', year, total: t.v, m,
+      extra: Object.keys(extra).length ? extra : undefined });
+  }
+  return out.slice(0, 160);
+}
+
+async function hbsSeries(): Promise<OfficialSeries[]> {
+  const [t, a, u, inc] = await Promise.all([fetchTable(HBS.total), fetchTable(HBS.age), fetchTable(HBS.urban), fetchTable(HBS.income)]);
+  if (!t) return [];
+  const year = Object.keys(t.dimension.time.category.index)[0];
+  const ok = (c: string) => /^CP\d{2,3}$/.test(c);
+  const tot: Record<string, number> = {}; for (const c of cells(t)) if (ok(c.coicop)) tot[c.coicop] = c.v / 10;
+  const ages: Record<string, { code: string; v: number }[]> = {};
+  if (a) for (const c of cells(a)) if (ok(c.coicop) && c.age !== 'TOTAL') (ages[c.coicop] ??= []).push({ code: c.age, v: c.v / 10 });
+  const urb: Record<string, Record<string, number>> = {};
+  if (u) for (const c of cells(u)) if (ok(c.coicop)) (urb[c.coicop] ??= {})[c.deg_urb] = c.v / 10;
+  const q: Record<string, Record<string, number>> = {};
+  if (inc) for (const c of cells(inc)) if (ok(c.coicop)) (q[c.coicop] ??= {})[c.quant_inc] = c.v / 10;
+  return Object.entries(tot).map(([cp, v]) => ({
+    id: `hbs:${cp}`, ds: 'hbs', topic: 'Structure of household consumption expenditure (share of household budget)', label: lab(t, 'coicop', cp),
+    unit: 'budget' as const, year, total: Math.round(v * 100) / 100,
+    m: { age: ageMargins(ages[cp] ?? []), urban: pick(urb[cp] ?? {}, { DEG1: '1', DEG2: '2', DEG3: '3' }) },
+    extra: pick(q[cp] ?? {}, { QU1: 'εισόδημα: χαμηλότερο 20%', QU3: 'εισόδημα: μεσαίο 20%', QU5: 'εισόδημα: υψηλότερο 20%' })
+  }));
+}
+
+export async function refreshOfficial() {
+  const indq = '&unit=PC_IND&' + ISOC_IND.map((k) => 'ind_type=' + k).join('&');
+  const isoc = await Promise.all(ISOC.map(async (c) => { const j = await fetchTable(c, indq); return [c, j ? normIsoc(c, j) : null] as const; }));
+  const demo = await Promise.all(DEMO_TABLES.map(async (c) => { const j = await fetchTable(c); return [c, j ? normDemo(c, j) : null] as const; }));
+  const hbs = await hbsSeries();
+  const all: OfficialSeries[] = [];
+  const report: [string, number | string][] = [];
+  for (const [c, s] of [...isoc, ...demo]) { report.push([c, s ? s.length : 'σφάλμα']); if (s) all.push(...s); }
+  report.push(['hbs (δαπάνες νοικοκυριών)', hbs.length]); all.push(...hbs);
+  // Μόνο σειρές με λογικές τιμές
+  const clean = all.filter((s) => Number.isFinite(s.total) && s.total >= 0 && s.total <= 100);
+  return { series: clean, report, fetched_at: new Date().toISOString() };
+}
+
+// ---------- Αποθήκευση / φόρτωση ----------
+const SB = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY });
+let _cache: { at: number; data: { series: OfficialSeries[]; fetched_at: string } | null } | null = null;
+
+export async function saveOfficial(data: { series: OfficialSeries[]; fetched_at: string; report?: any }) {
+  const { url, key } = SB(); if (!url || !key) return false;
+  const h = { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json' };
+  const r = await fetch(`${url}/rest/v1/hyperadar_usage`, { method: 'POST', headers: { ...h, Prefer: 'return=minimal' },
+    body: JSON.stringify({ var: 'eurostat', result_type: 'official_series', model: 'eurostat', question: JSON.stringify(data) }) });
+  if (!r.ok) return false;
+  // κράτα τις 3 πιο πρόσφατες εκδόσεις (ιστορικό), σβήσε τις παλαιότερες
+  const list = await fetch(`${url}/rest/v1/hyperadar_usage?select=id&result_type=eq.official_series&order=created_at.desc`, { headers: h, cache: 'no-store' }).then((x) => x.json()).catch(() => []);
+  const old = (Array.isArray(list) ? list : []).slice(3).map((x: any) => x.id);
+  if (old.length) await fetch(`${url}/rest/v1/hyperadar_usage?id=in.(${old.join(',')})`, { method: 'DELETE', headers: h }).catch(() => {});
+  _cache = { at: Date.now(), data };
+  return true;
+}
+
+export async function loadOfficial(): Promise<{ series: OfficialSeries[]; fetched_at: string } | null> {
+  if (_cache && Date.now() - _cache.at < 6 * 3600e3) return _cache.data;
+  const { url, key } = SB(); if (!url || !key) return null;
+  try {
+    const r = await fetch(`${url}/rest/v1/hyperadar_usage?select=question&result_type=eq.official_series&order=created_at.desc&limit=1`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
+    const rows = await r.json();
+    const data = rows?.[0]?.question ? JSON.parse(rows[0].question) : null;
+    _cache = { at: Date.now(), data };
+    return data;
+  } catch { return _cache?.data ?? null; }
+}
+
+// ---------- Σύντηξη: raking πάνω στο πάνελ ----------
+const L = (p: number) => { const q = Math.min(0.998, Math.max(0.002, p)); return Math.log(q / (1 - q)); };
+const S = (z: number) => 1 / (1 + Math.exp(-z));
+export type FuseFilter = { age?: number[]; sex?: number[]; edu?: number[]; urban?: number[]; years?: [number, number] };
+
+export function fuseSeries(s: OfficialSeries, f: FuseFilter) {
+  const P = panelDemo(f.years ?? [2015, 2025]);
+  const col: Record<Dim, Float64Array> = { age: P.age, sex: P.sex, edu: P.edu, urban: P.urban };
+  const dims = (Object.keys(s.m) as Dim[]).filter((d) => s.m[d] && Object.keys(s.m[d]!).length >= 2);
+  const z0 = L(s.total / 100);
+  const off: Record<Dim, Record<string, number>> = { age: {}, sex: {}, edu: {}, urban: {} };
+  const zOf = (i: number) => { let z = z0; for (const d of dims) { const v = col[d][i]; if (!Number.isNaN(v)) z += off[d][String(v)] ?? 0; } return z; };
+  for (let it = 0; it < 12; it++) {
+    for (const d of dims) {
+      const tgt = s.m[d]!;
+      const sum: Record<string, number> = {}, cnt: Record<string, number> = {};
+      for (const i of P.idx) { const v = col[d][i]; if (Number.isNaN(v)) continue; const k = String(v); if (tgt[k] == null) continue; sum[k] = (sum[k] ?? 0) + S(zOf(i)); cnt[k] = (cnt[k] ?? 0) + 1; }
+      for (const k of Object.keys(tgt)) if (cnt[k]) off[d][k] = (off[d][k] ?? 0) + L(tgt[k] / 100) - L(sum[k] / cnt[k]);
+    }
+  }
+  const inSet = (a: number[] | undefined, v: number) => !a || !a.length || a.includes(v);
+  let n = 0, sum = 0; const byAge: Record<string, { n: number; s: number }> = {};
+  for (const i of P.idx) {
+    if (!inSet(f.age, P.age[i]) || !inSet(f.sex, P.sex[i]) || !inSet(f.edu, P.edu[i]) || !inSet(f.urban, P.urban[i])) continue;
+    const p = S(zOf(i)); n++; sum += p;
+    const g = String(P.age[i]); (byAge[g] ??= { n: 0, s: 0 }); byAge[g].n++; byAge[g].s += p;
+  }
+  const r1 = (x: number) => Math.round(x * 1000) / 10;
+  return {
+    sample: n ? r1(sum / n) : null, n,
+    by_age: Object.fromEntries(Object.entries(byAge).filter(([, v]) => v.n >= 30).map(([g, v]) => [g, r1(v.s / v.n)]))
+  };
+}
+
+// ---------- Επιλογή σχετικών σειρών για μια έρευνα ----------
+const PICK_SYSTEM = `Είσαι ερευνητής αγοράς. Σου δίνεται το θέμα μιας έρευνας για την Ελλάδα, οι ερωτήσεις της και ένας κατάλογος ΕΠΙΣΗΜΩΝ στατιστικών για την Ελλάδα (ids με περιγραφή στα αγγλικά).
+Διάλεξε έως 8 ids που μετρούν ΤΗΝ ΙΔΙΑ ή πολύ κοντινή συμπεριφορά/κατάσταση με κάποια ερώτηση (π.χ. online αγορές και τι αγοράζουν, χρήση διαδικτύου/κοινωνικών δικτύων/τράπεζας, έξυπνες συσκευές, δαπάνες νοικοκυριού ανά κατηγορία, κάπνισμα, αλκοόλ, άσκηση, βάρος, διακοπές/τουρισμός, πολιτισμός/θέαμα, οικονομική δυσκολία, στέγαση).
+ΜΗΝ διαλέγεις κάτι απλώς «σχετικό με το θέμα». Αν δεν ταιριάζει τίποτα, δώσε κενή λίστα.
+JSON: {"ids": ["..."]}`;
+
+const AGE_L: Record<string, string> = { '1': '<25', '2': '25–39', '3': '40–54', '4': '55+' };
+
+export async function officialAnchors(brief: string, questions: { text: string }[], f: FuseFilter): Promise<{ lines: string[]; used: string[] }> {
+  const data = await loadOfficial();
+  if (!data?.series?.length) return { lines: [], used: [] };
+  const catalog = data.series.map((s) => `${s.id} | ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()}: ${s.label}`).join('\n');
+  const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}\n\nΕΡΩΤΗΣΕΙΣ:\n${questions.slice(0, 50).map((q, i) => `${i + 1}. ${q.text}`).join('\n')}\n\nΚΑΤΑΛΟΓΟΣ:\n${catalog}`, 300, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini');
+  const ids: string[] = Array.isArray(j?.ids) ? j.ids.map(String).slice(0, 8) : [];
+  const byId = new Map(data.series.map((s) => [s.id, s]));
+  const lines: string[] = []; const used: string[] = [];
+  for (const id of ids) {
+    const s = byId.get(id); if (!s) continue;
+    const fu = fuseSeries(s, f);
+    const unit = s.unit === 'budget' ? '% του οικογενειακού προϋπολογισμού' : '% των ατόμων';
+    const ages = Object.entries(fu.by_age).map(([g, v]) => `${AGE_L[g]} ${v}%`).join(', ');
+    const extra = s.extra ? Object.entries(s.extra).map(([k, v]) => `${k} ${v}%`).join(', ') : '';
+    lines.push(`[ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ ${s.year}] ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()} — ${s.label}: σύνολο χώρας ${s.total}${s.unit === 'budget' ? '' : '%'} (${unit})`
+      + (fu.sample != null ? ` · προσαρμοσμένο στο δείγμα αυτής της έρευνας: ${fu.sample}%` : '')
+      + (ages ? ` · ανά ηλικία στο δείγμα: ${ages}` : '') + (extra ? ` · ${extra}` : ''));
+    used.push(id);
+  }
+  return { lines, used };
+}

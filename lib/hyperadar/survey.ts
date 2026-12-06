@@ -17,6 +17,7 @@ import { findCategory, prettyCat } from './concept';
 import { stats } from './market';
 import { llmJson, llmText, brainErrors } from './brain';
 import { webStat, webErrors } from './web';
+import { officialAnchors } from './official';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -294,7 +295,7 @@ export function dominantIndex(dist: { label: string; pct: number }[]): number {
 const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ κατανομών απάντησης για ερωτήσεις έρευνας στην Ελλάδα, ΔΕΜΕΝΕΣ στα anchors που σου δίνονται:
 - measured: ΜΕΤΡΗΜΕΝΑ ποσοστά του ίδιου δείγματος (74.503 πραγματικοί ερωτώμενοι)
 - market: στοιχεία αγοράς (τιμές, πλήθος προϊόντων)
-- published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται
+- published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται. Όσα ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ΗΔΗ προσαρμοσμένα στο δείγμα αυτής της έρευνας (και ανά ηλικία): όταν μια ερώτηση μετράει την ΙΔΙΑ συμπεριφορά, η εκτίμηση ΠΡΕΠΕΙ να συμφωνεί μαζί τους (π.χ. όσοι αγόρασαν online τον τελευταίο χρόνο ≈ το προσαρμοσμένο ποσοστό· τα by_age ≈ τα ποσοστά ανά ηλικία)· όταν η ερώτηση είναι συγγενική, να είναι λογικά συνεπής. Στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», ΧΩΡΙΣ όνομα πηγής
 - sample_profile: ηλικίες, φύλο, περιοχή — πρέπει να επηρεάζουν λογικά (νέοι σε μεγάλες πόλεις ≠ 55+ σε χωριά)
 - population_profile (αν δίνεται): ΕΚΤΙΜΩΜΕΝΑ χαρακτηριστικά του κοινού-στόχου — ΤΗΡΗΣΕ τα με συνέπεια σε ΚΑΘΕ ερώτηση, αλλά ΠΟΤΕ μην τα αποκαλείς «μετρημένα» στο rationale (μετρημένα είναι μόνο τα measured)
 - whole_questionnaire (αν δίνεται): όλο το ερωτηματολόγιο — οι απαντήσεις σου πρέπει να «δένουν» με τις υπόλοιπες ερωτήσεις
@@ -384,10 +385,17 @@ export async function runSurvey(input: {
     estIdx.push(i);
   });
 
-  const webRes = input.published_override ? [] : await Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief)));
+  const [webRes, off] = await Promise.all([
+    input.published_override ? Promise.resolve([] as any[]) : Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief))),
+    // Σύντηξη: επίσημα ελληνικά στατιστικά (Eurostat), προσαρμοσμένα στο δείγμα μέσω του πάνελ
+    input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
+      : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] }))
+  ]);
   const published: string[] = [];
   const publishedInternal: any[] = [];
   if (input.published_override) published.push(...input.published_override);
+  published.push(...off.lines);
+  for (const id of off.used) publishedInternal.push({ stat: id, title: 'Eurostat (επίσημα στατιστικά, σύντηξη με το πάνελ)', url: 'https://ec.europa.eu/eurostat/databrowser/view/' + id.split(':')[0].replace('hbs', 'hbs_str_t211') + '/default/table', year: null });
   webRes.forEach((w) => {
     if (w && w.found && w.source_url) {
       published.push(w.stat_text);
