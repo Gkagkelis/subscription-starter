@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { StackedBars, Heatmap, Funnel, TrendLine, BubbleMap, Radar, Face } from './charts';
+import HeroVideo from '../hyperadar/HeroVideo';
 
 // Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
 // Brief → Ερωτηματολόγιο (επεξεργάσιμο) → Δείγμα → Αποτελέσματα
@@ -482,6 +483,7 @@ export default function Simulator() {
   const [shareTo, setShareTo] = useState('');
   const [shareNote, setShareNote] = useState('');
   const [shareMsg, setShareMsg] = useState('');
+  const [videoOpen, setVideoOpen] = useState(false);
   // Σύγκριση εκδοχών (A/B) — Pro
   const [variants, setVariants] = useState<{ name: string; text: string }[]>([]);
   // Η Persona απαντά το ερωτηματολόγιο (ανά Persona)
@@ -930,8 +932,10 @@ export default function Simulator() {
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full px-3 py-1 text-[11px] font-bold tracking-wide" style={{ background: NEON, color: '#141413' }}>{shared ? 'ΚΟΙΝΟΠΟΙΗΣΗ' : 'ΠΑΡΑΔΕΙΓΜΑ'}</span>
               <p className="basis-full text-sm sm:basis-0 sm:flex-1" style={{ color: MUT }}>{shared ? 'Έρευνα που μοιράστηκαν μαζί σου μέσω Hyperadar. Το ερώτημα:' : 'Μια πραγματική έρευνα του Hyperadar, έτσι ακριβώς όπως θα τη δεις κι εσύ. Το αρχικό ερώτημα:'} <b style={{ color: INK }}>«{brief}»</b></p>
+              {!shared && <button onClick={() => setVideoOpen((v) => !v)} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>{videoOpen ? 'Κλείσε το βίντεο' : '▶ Πώς δουλεύει (90″)'}</button>}
               <a href={'/simulator/signin?mode=up&next=/simulator'} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Κάνε τη δική σου →</a>
             </div>
+            {videoOpen && <div className="mt-4"><HeroVideo compact /></div>}
           </div>
         )}
         {busy === 'example' && <p className="mt-10 text-center text-sm" style={{ color: MUT }}>Φορτώνω το παράδειγμα…</p>}

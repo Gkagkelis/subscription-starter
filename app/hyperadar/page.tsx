@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import HeroVideo from './HeroVideo';
 
 // Hyperadar — Αρχική (από τη μακέτα «Landing»): hero, πώς δουλεύει, χρήσεις, δεδομένα, FAQ, CTA
 const OG_TITLE = 'Hyperadar — Ρώτησε το κοινό σου. Πάρε απαντήσεις σε δευτερόλεπτα.';
@@ -65,6 +66,11 @@ export default function HyperadarLanding() {
           </a>
         </div>
         <p className="mt-3 text-xs" style={{ color: MUT }}>Έως 100 ερωτώμενοι η καθεμία · η πρώτη με όλα τα Pro · Χωρίς κάρτα.</p>
+      </section>
+
+      {/* Βίντεο: πώς δουλεύει σε 90″ */}
+      <section className="mx-auto -mt-4 max-w-5xl px-4 pb-14 sm:px-6 sm:pb-16">
+        <HeroVideo />
       </section>
 
       {/* Ένας νέος τρόπος */}
