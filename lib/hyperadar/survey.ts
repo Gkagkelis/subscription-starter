@@ -1041,10 +1041,37 @@ function fitDist(dist: { label: string; pct: number }[], w?: number[]) {
   return out.reduce((a, b) => a + b.pct, 0) > 0 ? out : dist;
 }
 
+// Μη-χρήστης: «Ποτέ», «Δεν αγοράζω/καταναλώνω/χρησιμοποιώ/πίνω». Αποφασίζεται ΜΙΑ φορά ανά Persona
+// (με πιθανότητα = το μεγαλύτερο ποσοστό μη-χρηστών στις ερωτήσεις της ομάδας της), ώστε να μην αντιφάσκει.
+const NONUSER_RE = /(^|[\s(«])(ποτέ|ποτε)($|[\s.,)»])|δεν\s+(το\s+|τα\s+)?(αγοράζ|αγοραζ|καταναλών|καταναλων|χρησιμοποι|πίνω|πινω|ψωνίζ|ψωνιζ|τρώω|τρωω|έχω\s+αγοράσει|εχω\s+αγορασει)/i;
+const USAGE_Q_RE = /αγοράζ|αγοραζ|καταναλών|καταναλων|χρησιμοποι|πίνετε|πινετε|κανάλι|καναλι|μάρκα|μαρκα|συχνότ|συχνοτ|ψωνίζ|ψωνιζ/i;
+const isNonUser = (label: string) => NONUSER_RE.test(label);
+
 export function personaPickAnswers(qs: PQ[], ageGroup: string, stance: Stance, seed: number, fit: Record<string, number[]> = {}) {
+  const distOf = (q: PQ) => (q.by_age && q.by_age[ageGroup]) || q.distribution || null;
+  let maxShare = 0;
+  for (const q of qs.slice(0, 50)) {
+    const d = distOf(q);
+    if (d && q.type !== 'multi') maxShare = Math.max(maxShare, d.filter((x) => isNonUser(x.label)).reduce((a, b) => a + b.pct, 0));
+  }
+  let v = rand(seed, 999);
+  if (stance === 'positive') v = 0.3 + 0.7 * v;
+  const nonUser = v * 100 < maxShare;
   return qs.slice(0, 50).map((q, i) => {
-    const base = (q.by_age && q.by_age[ageGroup]) || q.distribution || null;
-    const dist = base && (q.type === 'single' || q.type === 'multi') ? fitDist(base, fit[q.id]) : base;
+    const base = distOf(q);
+    let dist = base && (q.type === 'single' || q.type === 'multi') ? fitDist(base, fit[q.id]) : base;
+    if (dist && dist.some((d) => isNonUser(d.label)) && q.type !== 'multi') {
+      if (nonUser) {
+        const nu = dist.filter((d) => isNonUser(d.label)).sort((a, b) => b.pct - a.pct)[0];
+        return { id: q.id, q: q.text, a: nu.label, type: q.type };
+      }
+      const users = dist.filter((d) => !isNonUser(d.label));
+      if (users.length >= 1 && users.reduce((a, b) => a + b.pct, 0) > 0) dist = users;
+    } else if (dist && q.type === 'multi' && !nonUser && dist.some((d) => isNonUser(d.label)) && dist.some((d) => !isNonUser(d.label))) {
+      dist = dist.filter((d) => !isNonUser(d.label));
+    } else if (nonUser && (q.type === 'single' || q.type === 'multi') && USAGE_Q_RE.test(q.text) && !/(πιθαν|θα\s)/i.test(q.text)) {
+      return { id: q.id, q: q.text, a: 'Δεν με αφορά — δεν το αγοράζω', type: 'na' };
+    }
     const u = quantileFor(stance, seed, 200 + i);
     if (q.type === 'grid' && Array.isArray(q.grid) && q.grid.length) {
       const rows = q.grid.slice(0, 20).map((g, k) => `${g.row}: ${pickOrdered(g.dist, quantileFor(stance, seed, 400 + i * 20 + k))}`);
