@@ -338,7 +338,7 @@ export async function abCompare(o: {
 }) {
   const vs = o.variants;
   const j = await llmJson(AB_SYSTEM, JSON.stringify({ brief: o.brief, anchors: o.anchors, age_groups: o.groupLabels, variants: vs.map((v, i) => ({ id: String.fromCharCode(65 + i), name: v.name, description: v.text })) }),
-    2600, 40000, 0.3, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini');
+    2600, 40000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'); // θερμοκρασία 0: ίδιες εκδοχές → ίδια ετυμηγορία
   if (!j || !Array.isArray(j.variants) || j.variants.length !== vs.length) return null;
   const used = new Set<string>();
   const dist5 = (a: any, salt: string) => {
@@ -346,7 +346,13 @@ export async function abCompare(o: {
     const v = a.map((x: any) => Math.max(0, Number(x) || 0)); const s = v.reduce((x: number, y: number) => x + y, 0);
     return s > 0 ? realism(v.map((x: number) => (x / s) * 100), salt, used) : null;
   };
-  const pct = (x: any) => { const v = Number(x); return Number.isFinite(v) ? Math.round(Math.min(97, Math.max(2, v)) * 10) / 10 : null; };
+  // Μεμονωμένα ποσοστά: όχι «στρογγυλά» (45, 70) — μικρή ντετερμινιστική μετατόπιση έως ±1,8
+  const pct = (x: any, salt: string) => {
+    let v = Number(x);
+    if (!Number.isFinite(v)) return null;
+    if (Math.abs(v - Math.round(v / 5) * 5) < 0.05) v += ((hash32(o.salt + salt) % 37) / 10 - 1.8) || 0.7;
+    return Math.round(Math.min(97, Math.max(2, v)) * 10) / 10;
+  };
   const t2 = (d: number[]) => Math.round((d[3] + d[4]) * 10) / 10;
   const items = vs.map((v, i) => {
     const e = j.variants[i] ?? {};
@@ -357,7 +363,7 @@ export async function abCompare(o: {
       appeal: AB_SCALE_APPEAL.map((label, k) => ({ label, pct: appeal[k] })),
       intent: AB_SCALE_INTENT.map((label, k) => ({ label, pct: intent[k] })),
       appeal_t2b: t2(appeal), intent_t2b: t2(intent),
-      unique: pct(e.unique), believable: pct(e.believable), value: pct(e.value),
+      unique: pct(e.unique, 'u' + i), believable: pct(e.believable, 'b' + i), value: pct(e.value, 'v' + i),
       strength: greekify(String(e.strength ?? '')).slice(0, 140), weakness: greekify(String(e.weakness ?? '')).slice(0, 140)
     };
   });

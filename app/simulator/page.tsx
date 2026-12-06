@@ -439,7 +439,7 @@ export default function Simulator() {
   const csvGo = () => {
     if (example && !shared) { exGate(); return; }
     if (!csvAllowed) { proGate('Η λήψη των αποτελεσμάτων σε CSV (ανοίγει στο Excel) περιλαμβάνεται στο Pro — τη δοκιμάζεις δωρεάν στην πρώτη σου έρευνα.'); return; }
-    const slug = (brief || 'erevna').toLowerCase().replace(/[^0-9a-zα-ωάέήίόύώϊϋΐΰ]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'erevna';
+    const slug = (brief || 'erevna').toLowerCase().replace(/[^0-9a-zα-ωάέήίόύώϊϋΐΰ]+/g, '-').slice(0, 40).replace(/^-+|-+$/g, '') || 'erevna';
     downloadCsvFile(buildCsv(run, brief), `hyperadar-${slug}.csv`);
   };
   const exGate = () => {
