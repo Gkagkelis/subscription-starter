@@ -18,6 +18,7 @@ export type OfficialSeries = {
   id: string; ds: string; topic: string; label: string;
   unit: 'pct' | 'budget'; year: string; total: number; m: Margins; extra?: Record<string, number>;
   eu?: number;                    // μέσος όρος ΕΕ (για σύγκριση)
+  nb?: Record<string, number>;    // σύνολο στις όμοιες χώρες (για «γέφυρα» όταν ένα εύρημα έρχεται από άλλη χώρα)
   src?: 'el' | 'mix' | 'est';     // el: ελληνικό · mix: ελληνικό σύνολο + «σχήμα» από όμοιες χώρες · est: εκτίμηση από όμοιες χώρες (λείπει η Ελλάδα)
 };
 
@@ -174,7 +175,8 @@ function normIsoc(code: string, j: JStat, w: Record<string, number>): OfficialSe
     };
     const extra = pick(o, { HHI_Q1: 'εισόδημα: χαμηλότερο 25%', HHI_Q2: 'εισόδημα: 2ο τέταρτο', HHI_Q3: 'εισόδημα: 3ο τέταρτο', HHI_Q4: 'εισόδημα: υψηλότερο 25%', STUD: 'φοιτητές', UNE: 'άνεργοι', RETIR: 'συνταξιούχοι', SAL_SELF_FAM: 'εργαζόμενοι' });
     out.push({ id: `${code}:${ind}`, ds: code, topic: j.label, label: lab(j, 'indic_is', ind), unit: 'pct', year, total: o.IND_TOTAL, m, extra,
-      eu: eu ? eu.o.IND_TOTAL : undefined, src });
+      eu: eu ? eu.o.IND_TOTAL : undefined, src,
+      nb: nbs.reduce((acc, n) => { if (n.x.o.IND_TOTAL != null) acc[n.g] = n.x.o.IND_TOTAL; return acc; }, {} as Record<string, number>) });
   });
   return out;
 }

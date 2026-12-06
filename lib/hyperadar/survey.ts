@@ -20,6 +20,7 @@ import { webStat, webErrors } from './web';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
 import { libraryContext, snapLibrary, logSnaps, type SnapLog } from './library';
+import { ladderFor } from './ladder';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -162,7 +163,8 @@ export const CALIBRATION = `ΒΑΘΜΟΝΟΜΗΣΗ (από σύγκριση με
 5) Τεχνολογία & ψηφιακά: η υιοθέτηση στην Ελλάδα ανεβαίνει γρήγορα — λάβε υπόψη την περίοδο της έρευνας, όχι παλιές εικόνες.
 6) Τα επίσημα στατιστικά αφορούν ΟΛΟΥΣ τους ενήλικες και συνήθως «τους τελευταίους 3 ή 12 μήνες». Για ΥΠΟΟΜΑΔΑ: αν η συμπεριφορά προϋποθέτει την ομάδα (π.χ. online κράτηση διαμονής → είναι online αγοραστής), ποσοστό μέσα στην ομάδα ≈ ποσοστό στον πληθυσμό ÷ μερίδιο της ομάδας στον πληθυσμό. Ερωτήσεις ΧΩΡΙΣ χρονικό πλαίσιο («αγοράζετε…», «χρησιμοποιείτε…», «έχετε ποτέ…») μετρούν «έστω και περιστασιακά» → συνήθως αρκετά ΥΨΗΛΟΤΕΡΑ από τα «τελευταίων 3 μηνών».
 7) Λίστα μαρκών/εφαρμογών/υπηρεσιών: η κυρίαρχη 60–90%, η δεύτερη συνήθως το πολύ η μισή της, οι υπόλοιπες πέφτουν γρήγορα (5–20%) και οι περιθωριακές ή παλιές ονομασίες κάτω από 5%.
-8) Όσα published ξεκινούν με [ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ ΕΛΛΑΔΑΣ …] ή [ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ …] είναι ΠΡΑΓΜΑΤΙΚΕΣ πρόσφατες μετρήσεις ελληνικών ερευνών, με ημερομηνία και βάση. Είναι η ΠΙΟ αξιόπιστη πηγή για ό,τι μετρούν: όταν μια ερώτηση ρωτά το ίδιο στο ίδιο κοινό, η εκτίμηση πρέπει να συμφωνεί μαζί τους· όταν είναι συγγενική, κράτα τη λογική και το επίπεδό τους (π.χ. πόσο διαδεδομένο είναι κάτι το 2026) και προσάρμοσε για διαφορετική βάση, περίοδο ή «online δείγμα». Στο rationale γράψε «δημοσιευμένα στοιχεία της αγοράς», ΧΩΡΙΣ όνομα πηγής.`;
+8) Όσα published ξεκινούν με [ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ ΕΛΛΑΔΑΣ …] ή [ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ …] είναι ΠΡΑΓΜΑΤΙΚΕΣ πρόσφατες μετρήσεις ελληνικών ερευνών, με ημερομηνία και βάση. Είναι η ΠΙΟ αξιόπιστη πηγή για ό,τι μετρούν: όταν μια ερώτηση ρωτά το ίδιο στο ίδιο κοινό, η εκτίμηση πρέπει να συμφωνεί μαζί τους· όταν είναι συγγενική, κράτα τη λογική και το επίπεδό τους (π.χ. πόσο διαδεδομένο είναι κάτι το 2026) και προσάρμοσε για διαφορετική βάση, περίοδο ή «online δείγμα». Στο rationale γράψε «δημοσιευμένα στοιχεία της αγοράς», ΧΩΡΙΣ όνομα πηγής.
+9) [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ από στοιχεία <χώρας> …]: νούμερο άλλης χώρας ήδη προσαρμοσμένο στην Ελλάδα με επίσημη σύγκριση — χρησιμοποίησέ το ως ΚΕΝΤΡΙΚΗ τιμή για ό,τι μετρά, με λίγη ελευθερία. [ΕΝΔΕΙΞΗ ΑΠΟ … ΜΟΝΟ ΕΥΡΟΣ]: μείνε ΜΕΣΑ στο εύρος. [ΕΝΔΕΙΞΗ ΑΠΟ ΤΟ ΕΞΩΤΕΡΙΚΟ … ΜΟΝΟ ΚΑΤΕΥΘΥΝΣΗ]: κράτα μόνο την κατεύθυνση (π.χ. μειοψηφία/πλειοψηφία, ποιοι περισσότερο) — ΠΟΤΕ το νούμερο του εξωτερικού. Στο rationale: «στοιχεία της αγοράς», χωρίς χώρα ή πηγή.`;
 
 // Μέσος όρος από k παράλληλες εκτιμήσεις (μειώνει τον «θόρυβο» μιας μόνο κλήσης: ίδια έρευνα → σταθερά νούμερα)
 function avgArrays(list: any[]): any {
@@ -589,10 +591,17 @@ export async function runSurvey(input: {
   });
 
   // Βιβλιοθήκη ευρημάτων: δημοσιευμένες ελληνικές μετρήσεις σχετικές με τις ερωτήσεις (πλαίσιο πριν την εκτίμηση)
-  const libP = input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
-    : libraryContext({ brief: input.brief, questions: estIdx.map((i) => input.questions[i]), exclude: webOpt.exclude, as_of: input.sample.as_of ?? null });
+  // → για όσες δεν καλύπτει: σκάλα αναζήτησης (Ελλάδα → όμοιες χώρες → ΕΕ → κόσμος) + προσαρμογή στην Ελλάδα + μνήμη
+  const libP = (async () => {
+    const none = { lines: [] as string[], used: [] as string[], covered: [] as string[] };
+    if (input.published_override || !estIdx.length) return { lib: none, lad: { lines: [] as string[], internal: [] as any[], trace: [] as string[] } };
+    const lib = await libraryContext({ brief: input.brief, questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, options: input.questions[i].options })), exclude: webOpt.exclude, as_of: input.sample.as_of ?? null });
+    const lad = await ladderFor({ brief: input.brief, questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, options: input.questions[i].options, type: input.questions[i].type })),
+      covered: lib.covered, exclude: webOpt.exclude, as_of: input.sample.as_of ?? null, max: 6, budgetMs: 18000 }).catch(() => ({ lines: [] as string[], internal: [] as any[], trace: [] as string[] }));
+    return { lib, lad };
+  })();
   const [webRes, off, ctx] = await Promise.all([
-    input.published_override ? Promise.resolve([] as any[]) : Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief, webOpt))),
+    Promise.resolve([] as any[]), // (η παλιά «3 ερωτήσεις όποιες τύχει» αντικαταστάθηκε από τη σκάλα αναζήτησης)
     // Σύντηξη: επίσημα ελληνικά στατιστικά (Eurostat), προσαρμοσμένα στο δείγμα μέσω του πάνελ
     input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
       : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
@@ -603,9 +612,10 @@ export async function runSurvey(input: {
   const published: string[] = [];
   const publishedInternal: any[] = [];
   if (input.published_override) published.push(...input.published_override);
-  const lib = await libP;
-  published.push(...lib.lines, ...off.lines, ...ctx.lines);
+  const { lib, lad } = await libP;
+  published.push(...lib.lines, ...lad.lines, ...off.lines, ...ctx.lines);
   for (const id of lib.used) publishedInternal.push({ stat: id, title: 'Βιβλιοθήκη ευρημάτων', url: '' });
+  for (const x of lad.internal) publishedInternal.push({ stat: `${x.level} · ${x.country} · ${x.how}: ${x.q}`, title: 'Σκάλα αναζήτησης', url: x.url });
   for (const id of off.used) publishedInternal.push({ stat: id, title: 'Eurostat (επίσημα στατιστικά, σύντηξη με το πάνελ)', url: 'https://ec.europa.eu/eurostat/databrowser/view/' + id.split(':')[0].replace('hbs', 'hbs_str_t211') + '/default/table', year: null });
   webRes.forEach((w) => {
     if (w && w.found && w.source_url) {

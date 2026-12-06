@@ -11,6 +11,7 @@ import { ask } from './engine';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
 import { libraryContext, snapLibrary, logSnaps } from './library';
+import { ladderFor } from './ladder';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
   AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble
@@ -315,11 +316,17 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     const r: any = ask({ var: v, ...base, sample: { n, seed } });
     if (r.status === 'ok') measured.push({ what: r.label, value_pct: r.value });
   }
-  // Έως 3 δημοσιευμένα στοιχεία για όλη την έρευνα (τα κείμενα μένουν στον server)
-  // ζωντανό ψάξιμο για έως 3 ερωτήσεις (δοκιμάστηκε 12: ~1 στις 6 αναζητήσεις χρήσιμη, θόρυβος, αστάθεια → πίσω στις 3, με μνήμη 90 ημερών στο web.ts)
-  const webQs = input.questions.filter((q) => !q.screener && (q.type === 'single' || q.type === 'multi' || q.type === 'likert')).slice(0, 3);
-  const [web, prof, off, ctx, lib] = await Promise.all([
-    Promise.all(webQs.map((q) => webStat(q.text, input.brief, { exclude: input.web_exclude ?? [], until: sample.as_of ?? null }).catch(() => null))),
+  // Βιβλιοθήκη → για ΟΣΕΣ ερωτήσεις δεν καλύπτει: σκάλα αναζήτησης (Ελλάδα → όμοιες χώρες → ΕΕ → κόσμος) + προσαρμογή + μνήμη
+  const qsAll = input.questions.filter((q) => !q.screener);
+  const libLad = (async () => {
+    const lib = input.no_library ? { lines: [] as string[], used: [] as string[], covered: [] as string[] }
+      : await libraryContext({ brief: input.brief, questions: qsAll.map((q) => ({ id: q.id, text: q.text, options: q.options })), exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null });
+    const lad = await ladderFor({ brief: input.brief, questions: qsAll.map((q) => ({ id: q.id, text: q.text, options: q.options, type: q.type })), covered: lib.covered,
+      exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null, max: 10, budgetMs: 36000 }).catch(() => ({ lines: [] as string[], internal: [], trace: ['σφάλμα'] }));
+    return { lib, lad };
+  })();
+  const [libLadR, prof, off, ctx] = await Promise.all([
+    libLad,
     llmJson(PROFILE_SYSTEM, JSON.stringify({
       brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
       sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
@@ -327,12 +334,11 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
     officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
-    sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] })),
-    // Βιβλιοθήκη ευρημάτων: δημοσιευμένες ελληνικές μετρήσεις (πλαίσιο)
-    input.no_library ? Promise.resolve({ lines: [] as string[], used: [] as string[] }) : libraryContext({ brief: input.brief, questions: input.questions.filter((q) => !q.screener), exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null })
+    sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] }))
   ]);
-  const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
-  published.push(...lib.lines, ...off.lines, ...ctx.lines);
+  const lib = libLadR.lib, lad = libLadR.lad;
+  const published: string[] = [];
+  published.push(...lib.lines, ...lad.lines, ...off.lines, ...ctx.lines);
   const facts: string[] = Array.isArray(prof?.facts) ? prof.facts.slice(0, 12).map((x: any) => String(x).slice(0, 200)) : [];
   for (let i = 0; i < facts.length; i++) facts[i] = `(εκτίμηση μοντέλου) ${facts[i]}`;
   if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}${sample.audience_share ? ` (≈${sample.audience_share}% των ενηλίκων)` : ''} — ΟΛΑ τα ποσοστά αφορούν ΜΟΝΟ αυτή την ομάδα`);
@@ -346,7 +352,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     band_note: (sample.bands ?? []).length ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.' : null,
     qualifier: input.qualifier ?? null, audience: sample.audience ?? input.qualifier ?? null, audience_share: sample.audience_share ?? null, as_of: sample.as_of ?? null
   };
-  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used };
+  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used, ladder: { internal: lad.internal, trace: lad.trace } };
 }
 
 // ---------- 3) Ένα κομμάτι ερωτήσεων ----------

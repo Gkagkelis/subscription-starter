@@ -18,6 +18,8 @@ export type Finding = {
   opts: string[]; vals: (number | null)[];
   fast: boolean; origin: 'seed' | 'web'; status: 'ok' | 'review' | 'rejected';
   url?: string;
+  level?: 'gr' | 'similar' | 'eu' | 'intl' | 'none'; // ευρήματα της σκάλας αναζήτησης
+  country?: string; ln?: string; at?: string;
 };
 export type SnapLog = { qid: string; question: string; study: string; src: string; date: string; changes: { option: string; from: number; to: number }[] };
 
@@ -106,7 +108,7 @@ async function usable(opt: LibOpt): Promise<{ f: Finding; fresh: boolean }[]> {
   const ex = (opt.exclude ?? []).map((x) => norm(String(x))).filter((x) => x.length >= 3);
   const all = seedFindings().concat(db.notes).map((f) => ({ ...f, status: db.status[f.id] ?? f.status }));
   const ok = all.filter((f) => {
-    if (f.status !== 'ok') return false;
+    if (f.status !== 'ok' || f.level === 'none') return false;
     if (f.date > ref) return false; // δημοσιεύτηκε μετά την περίοδο της έρευνας
     const blob = norm(f.study + ' ' + f.src + ' ' + (f.url ?? ''));
     if (ex.some((x) => blob.indexOf(x) >= 0)) return false; // «τυφλή» δοκιμή
@@ -127,6 +129,7 @@ function score(qStems: string[], f: Finding): number {
 }
 const baseText = (f: Finding) => (f.base ? `βάση: ${f.base}` : 'βάση: όλοι οι ενήλικες');
 function line(f: Finding): string {
+  if (f.ln) return f.ln;
   if (f.type === 'note') return `[ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ ${f.date}] ${f.q}`;
   const vals = f.opts.map((o, i) => (f.vals[i] == null ? null : `${o} ${f.vals[i]}%`)).filter(Boolean).join(' · ');
   return `[ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ ΕΛΛΑΔΑΣ ${f.date} · ${baseText(f)}${f.sample === 'online' ? ' · online δείγμα (πιο εξοικειωμένο με το ίντερνετ από τον μέσο πληθυσμό)' : ''}${f.type === 'multi' ? ' · πολλές απαντήσεις' : ''}] «${f.q}» → ${vals}`;
@@ -137,11 +140,12 @@ function line(f: Finding): string {
 // Αν η κλήση πέσει, μένει η επιλογή του κώδικα.
 const PICK_SYSTEM = `Σου δίνονται οι ερωτήσεις μιας νέας έρευνας αγοράς και ένας κατάλογος ΠΡΑΓΜΑΤΙΚΩΝ ευρημάτων από ελληνικές έρευνες (με ημερομηνία και κοινό).
 Διάλεξε έως 12 ευρήματα που θα βοηθούσαν έναν ερευνητή να εκτιμήσει ΡΕΑΛΙΣΤΙΚΑ τις απαντήσεις: ίδιο ή συγγενικό θέμα/συμπεριφορά, ή ίδια περίσταση (π.χ. γιορτές, εκπτώσεις, ακρίβεια, ψηφιακή χρήση). ΜΗΝ διαλέξεις άσχετα μόνο και μόνο επειδή μοιάζουν οι λέξεις. Αν κανένα δεν βοηθά, άδεια λίστα.
-ΜΟΝΟ JSON: {"ids": ["...", ...]}`;
-export async function libraryContext(input: { brief: string; questions: { text: string; options?: string[] }[] } & LibOpt): Promise<{ lines: string[]; used: string[] }> {
+Επίσης, για ΚΑΘΕ ερώτηση, πες αν «καλύπτεται»: υπάρχει στον κατάλογο εύρημα που μετρά την ΙΔΙΑ ή σχεδόν την ίδια συμπεριφορά/άποψη (όχι απλώς το ίδιο γενικό θέμα), ώστε να ΜΗΝ χρειάζεται νέα αναζήτηση στο ίντερνετ.
+ΜΟΝΟ JSON: {"ids": ["...", ...], "covered": ["id ερώτησης", ...]}`;
+export async function libraryContext(input: { brief: string; questions: { id?: string; text: string; options?: string[] }[] } & LibOpt): Promise<{ lines: string[]; used: string[]; covered: string[] }> {
   try {
     const pool = await usable(input);
-    if (!pool.length) return { lines: [], used: [] };
+    if (!pool.length) return { lines: [], used: [], covered: [] };
     const sc: Record<string, number> = {};
     input.questions.forEach((q) => {
       const qs = stems(q.text + ' ' + (q.options ?? []).join(' '));
@@ -154,17 +158,21 @@ export async function libraryContext(input: { brief: string; questions: { text: 
     const shortlist = pool.length <= 80 ? pool.map((p) => p.f.id)
       : Object.keys(sc).filter((id) => sc[id] > 0.2).sort((a, b) => sc[b] - sc[a]).slice(0, 60);
     let ids: string[] = [];
+    let covered: string[] = [];
     if (shortlist.length) {
       const j = await llmJson(PICK_SYSTEM, JSON.stringify({
         brief: input.brief.slice(0, 400),
-        questions: input.questions.slice(0, 50).map((q) => q.text.slice(0, 200)),
-        findings: shortlist.map((id) => ({ id, date: byId[id].date, base: byId[id].base || 'όλοι', text: byId[id].q.slice(0, 160) }))
+        questions: input.questions.slice(0, 50).map((q, i) => ({ id: q.id ?? String(i), text: q.text.slice(0, 200) })),
+        findings: shortlist.map((id) => ({ id, date: byId[id].date, base: byId[id].base || 'όλοι', from: byId[id].level && byId[id].level !== 'gr' ? `εξωτερικό (${byId[id].country ?? ''})` : 'Ελλάδα', text: byId[id].q.slice(0, 160) }))
       }), 400, 15000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
-      if (Array.isArray(j?.ids)) ids = j.ids.map(String).filter((id: string) => byId[id]).slice(0, 12);
-      else ids = Object.keys(sc).filter((id) => sc[id] >= 0.75).sort((a, b) => sc[b] - sc[a]).slice(0, 10);
+      if (Array.isArray(j?.ids)) {
+        ids = j.ids.map(String).filter((id: string) => byId[id]).slice(0, 12);
+        if (Array.isArray(j?.covered)) covered = j.covered.map(String);
+      } else ids = Object.keys(sc).filter((id) => sc[id] >= 0.75).sort((a, b) => sc[b] - sc[a]).slice(0, 10);
     }
-    return { lines: ids.map((id) => line(byId[id])), used: ids };
-  } catch { return { lines: [], used: [] }; }
+    const qids = input.questions.map((q, i) => q.id ?? String(i));
+    return { lines: ids.map((id) => line(byId[id])), used: ids, covered: covered.filter((c) => qids.indexOf(c) >= 0) };
+  } catch { return { lines: [], used: [], covered: [] }; }
 }
 
 // ---------- 2) ΚΟΥΜΠΩΜΑ ----------
@@ -263,7 +271,7 @@ export async function logSnaps(brief: string, logs: SnapLog[]) {
 // ---------- 3) ευρήματα από το ίντερνετ → βιβλιοθήκη ----------
 // Αυτόματη έγκριση ΜΟΝΟ αν: έμπιστη πηγή (επίσημη/ακαδημαϊκή/ερευνητικός φορέας) + το νούμερο υπάρχει στο κείμενο
 // + πρόσφατο (≤2 χρόνια) + αφορά την Ελλάδα. Όλα τα άλλα → «περιμένει έλεγχο» (δεν χρησιμοποιούνται).
-const TRUST = /(elstat|statistics\.gr|europa\.eu|eurostat|eurobarometer|dianeosis|ielka|\.edu\.gr|aueb|uoa\.gr|auth\.gr|upatras|uom\.gr|panteion|kepe\.gr|iobe|bankofgreece|eody|oecd|worldbank|who\.int|greca|eltrun|ekpizo|inegsee|imegsevee)/i;
+export const TRUST_SRC = /(elstat|statistics\.gr|europa\.eu|eurostat|eurobarometer|dianeosis|ielka|\.edu\.gr|aueb|uoa\.gr|auth\.gr|upatras|uom\.gr|panteion|kepe\.gr|iobe|bankofgreece|eody|oecd|worldbank|who\.int|greca|eltrun|ekpizo|inegsee|imegsevee)/i;
 export async function libraryAddWeb(question: string, w: { stat_text: string; pct?: number | null; source_title?: string; source_url?: string; year?: string | null } | null) {
   try {
     if (!w || !w.stat_text) return;
@@ -274,7 +282,7 @@ export async function libraryAddWeb(question: string, w: { stat_text: string; pc
     const numInText = Number.isFinite(pct) && pct > 0 && (text.indexOf(String(pct)) >= 0 || text.indexOf(String(pct).replace('.', ',')) >= 0);
     const greek = /ελλαδ|ελλην|ελληνικ|greece|greek/.test(norm(text + ' ' + url + ' ' + (w.source_title ?? '')));
     const recent = yr >= new Date().getFullYear() - 2;
-    const auto = TRUST.test(url) && numInText && greek && recent;
+    const auto = TRUST_SRC.test(url) && numInText && greek && recent;
     const id = 'web:' + stems(text).slice(0, 12).join('');
     const f: Finding = { id, study: 'web', src: String(w.source_title ?? '').slice(0, 160), date: yr ? `${yr}-06` : nowMonth(), sample: 'rep', base: null,
       q: text, type: 'note', opts: [], vals: [Number.isFinite(pct) ? pct : null], fast: isFast(text + ' ' + question), origin: 'web', status: auto ? 'ok' : 'review', url: url.slice(0, 400) };
@@ -283,6 +291,18 @@ export async function libraryAddWeb(question: string, w: { stat_text: string; pc
     await put('lib_note', id, f);
     db.notes.push(f);
   } catch { /* */ }
+}
+
+// ---------- μνήμη της σκάλας αναζήτησης ----------
+export async function libraryGetNote(id: string): Promise<Finding | null> {
+  const db = await loadDb();
+  const n = db.notes.find((x) => x.id === id);
+  return n ? { ...n, status: db.status[n.id] ?? n.status } : null;
+}
+export async function libraryPutNote(f: Finding) {
+  const db = await loadDb();
+  await put('lib_note', f.id, f);
+  db.notes = db.notes.filter((x) => x.id !== f.id).concat(f);
 }
 
 // ---------- διαχείριση (admin) ----------
