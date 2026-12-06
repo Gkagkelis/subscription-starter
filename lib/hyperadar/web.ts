@@ -123,10 +123,10 @@ export async function segmentProfile(question: string, options: string[], topic:
     if (!r.ok) { const t = await r.text(); if (r.status === 400 && t.includes('web_search')) r = await call('web_search_preview'); else { webErrors.push('seg_' + r.status); return null; } }
     if (!r.ok) return null;
     const text = extractText(await r.json());
-    const m = text.match(/\{[\s\S]*\}/); if (!m) { webErrors.push('seg_nojson_' + text.slice(0, 200)); return null; }
+    const m = text.match(/\{[\s\S]*\}/); if (!m) { webErrors.push('seg_nojson'); return null; }
     const j = JSON.parse(m[0]);
     const url = String(j.source_url ?? '');
-    if (!j.found || !/^https?:\/\//.test(url)) webErrors.push('seg_notfound_' + text.slice(0, 300));
+    if (!j.found || !/^https?:\/\//.test(url)) webErrors.push('seg_notfound');
     return { found: Boolean(j.found) && /^https?:\/\//.test(url), where: String(j.where ?? '').slice(0, 40), source_title: String(j.source_title ?? '').slice(0, 200),
       source_url: url.slice(0, 500), year: j.year ? String(j.year).slice(0, 12) : null, options: j.options && typeof j.options === 'object' ? j.options : {} };
   } catch (e: any) { webErrors.push('seg_err_' + String(e?.message ?? e)); return null; }
