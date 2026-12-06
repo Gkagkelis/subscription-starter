@@ -228,7 +228,9 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
       const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 8).map(cleanQ).filter(Boolean) as SurveyQ[];
       if (!qs.length || qs.some((q) => !job.context.includes(q.text))) return NextResponse.json({ error: 'bad_chunk' }, { status: 400 });
-      const out = await deepChunk(job, qs);
+      // admin δοκιμές: άλλο μοντέλο εκτίμησης (μόνο λίστα επιτρεπτών)
+      const estModel = caller.plan === 'admin' && ['gpt-4.1', 'gpt-4.1-mini'].includes(String(body.est_model)) ? String(body.est_model) : undefined;
+      const out = await deepChunk(job, qs, { est_model: estModel });
       // αναλυτικά (ανά ηλικία/φύλο): μόνο όπου το πακέτο τα περιλαμβάνει
       if (!caller.features.analytics && !trialProActive(caller, 'after')) for (const r of out.results as any[]) { r.by_age = null; r.by_sex = null; }
       return NextResponse.json(dbg({ ok: true, results: out.results }));

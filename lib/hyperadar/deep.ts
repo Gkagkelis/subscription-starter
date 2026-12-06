@@ -12,7 +12,7 @@ import { officialAnchors } from './official';
 import { marketContext } from './context';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
-  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG
+  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
 import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
@@ -374,7 +374,7 @@ function rowsOf(e: any, q: SurveyQ): (number[] | null)[] {
 const deJargon = (t: string) => t.replace(/\bmeasured\b/gi, 'μετρημένα δεδομένα').replace(/\banchors?\b/gi, 'στοιχεία αναφοράς').replace(/\bpublished\b/gi, 'δημοσιευμένα στοιχεία').replace(/population[_ ]profile/gi, 'χαρακτηριστικά του κοινού').replace(/sample[_ ]profile/gi, 'προφίλ δείγματος');
 const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
-export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[] }, questions: SurveyQ[]) {
+export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[] }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
   const basic = questions.filter((q) => BASIC.includes(q.type));
   const ext = questions.filter((q) => !BASIC.includes(q.type));
   const salt = (Date.now() % 100000).toString();
@@ -387,7 +387,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
     questions: list.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
   });
   const callExt = async (list: SurveyQ[]) => {
-    const j = await llmJson(EXT_SYSTEM, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, MINI); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
+    const j = await llmJson(EXT_SYSTEM + '\n' + CALIBRATION, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, opt.est_model || MINI); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
     return Array.isArray(j?.estimates) ? j.estimates : [];
   };
   // Μεγάλοι πίνακες: σπάνε σε κομμάτια έως 8 γραμμών που απαντιούνται παράλληλα και ενώνονται
@@ -404,7 +404,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
 
   const [basicRun, extLists] = await Promise.all([
     basic.length
-      ? runSurvey({ brief: job.brief, goal: job.goal, questions: basic, sample: job.sample, published_override: job.published, population_profile: job.facts, context_questions: job.context })
+      ? runSurvey({ brief: job.brief, goal: job.goal, questions: basic, sample: job.sample, published_override: job.published, population_profile: job.facts, context_questions: job.context, est_model: opt.est_model })
       : Promise.resolve(null),
     Promise.all(extGroups.map(callExt))
   ]);
@@ -456,6 +456,10 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
         const h = hashStr(q.id + ':' + k + ':' + salt);
         return r1(Math.max(0.3, v + ((h % 41) - 20) / 10 * Math.min(1, 0.3 + v / 30)));
       });
+      // όριο επιλογών («έως Ν»): ο μέσος αριθμός επιλογών δεν ξεπερνά το 80% του ορίου
+      const mc = Number(q.max_choices) || (/έως\s*(\d)\s*(απαντ|επιλογ)/i.exec(q.text)?.[1] ? Number(/έως\s*(\d)\s*(απαντ|επιλογ)/i.exec(q.text)![1]) : 0);
+      const tot0 = final.reduce((a, b) => a + b, 0);
+      if (mc > 0 && tot0 > mc * 80) { const f = (mc * 80) / tot0; for (let k = 0; k < final.length; k++) final[k] = r1(Math.max(0.3, final[k] * f)); }
       const dist = q.options.map((label, k) => ({ label, pct: final[k] }));
       const top = [...dist].sort((a, b) => b.pct - a.pct)[0];
       const avg = r1(final.reduce((a, b) => a + b, 0) / 100);
