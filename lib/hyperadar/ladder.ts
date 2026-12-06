@@ -184,3 +184,35 @@ function noteOf(key: string, q: LadderQ, raw: Raw | null, ln: string, val: numbe
   return { id: key, study: 'ladder', src: raw.title, date: `${raw.year}-06`, sample: 'rep', base: null, q: raw.text || q.text, type: 'note', opts: [], vals: [val],
     fast: true, origin: 'web', status: trusted ? 'ok' : 'review', url: raw.url, level: raw.level, country: raw.country, ln, at: now.toISOString() };
 }
+
+// ---------- Στοιχεία αγοράς για τον ΣΧΕΔΙΑΣΜΟ ερωτηματολογίου ----------
+// Πριν το AI γράψει επιλογές μαρκών/καναλιών: ποιες εταιρίες υπάρχουν ΣΗΜΕΡΑ (συγχωνεύσεις/μετονομασίες) και ποια είναι
+// τα βασικά κανάλια που χρησιμοποιεί ο κόσμος (π.χ. τηλεφωνικό κέντρο). Μνήμη 90 ημερών ανά θέμα → σταθερό, χωρίς νέο κόστος.
+export type MarketFacts = { market: string; players: string[]; merged: string[]; channels: string[]; year: string | null };
+const SBM = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY });
+export async function marketFacts(brief: string, region?: string | null): Promise<MarketFacts | null> {
+  const k = 'mf:' + hash(norm(brief).replace(/\s+/g, ' ').trim().slice(0, 300) + '|' + norm(region ?? ''));
+  const { url, key } = SBM();
+  if (url && key) {
+    try {
+      const since = new Date(Date.now() - 90 * 864e5).toISOString();
+      const r = await fetch(`${url}/rest/v1/hyperadar_usage?select=question&result_type=eq.market_facts&var=eq.${encodeURIComponent(k)}&created_at=gte.${since}&order=created_at.desc&limit=1`,
+        { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
+      const rows = r.ok ? await r.json() : [];
+      if (rows?.[0]?.question) { const v = JSON.parse(rows[0].question); return v && v.players ? v : null; }
+    } catch { /* */ }
+  }
+  const p = `Είσαι ερευνητής αγοράς. Για το θέμα: «${brief.slice(0, 400)}»${region ? ` (περιοχή: ${region})` : ''}, ψάξε στο διαδίκτυο την ΤΡΕΧΟΥΣΑ εικόνα της ελληνικής αγοράς:
+- ποιες εταιρίες/μάρκες δραστηριοποιούνται ΣΗΜΕΡΑ στην Ελλάδα σε αυτή την αγορά, με τα ΤΩΡΙΝΑ τους ονόματα (λάβε υπόψη συγχωνεύσεις, εξαγορές, μετονομασίες — π.χ. αν δύο εταιρίες ενώθηκαν, γράψε το νέο όνομα),
+- ποιες παλιές ονομασίες ΔΕΝ υπάρχουν πια (και σε τι μετατράπηκαν),
+- ποια είναι τα βασικά κανάλια που χρησιμοποιεί ο κόσμος σε αυτή την αγορά (αγορά, εξυπηρέτηση, ενημέρωση — π.χ. κατάστημα, τηλεφωνικό κέντρο, ιστοσελίδα, εφαρμογή).
+Αν το θέμα δεν αφορά συγκεκριμένη αγορά με εταιρίες, γύρνα κενές λίστες.
+Απάντησε ΜΟΝΟ με JSON: {"market": "η αγορά σε 2-5 λέξεις", "players": ["έως 10 τρέχοντα ονόματα"], "merged": ["παλιό όνομα → νέο όνομα", ...], "channels": ["έως 8 βασικά κανάλια"], "year": "έτος των στοιχείων"}`;
+  const j = await webJson(p, process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini', 14000);
+  if (!j) return null;
+  const clean = (a: any, n: number) => (Array.isArray(a) ? a.map((x: any) => String(x).slice(0, 80)).filter(Boolean).slice(0, n) : []);
+  const out: MarketFacts = { market: String(j.market ?? '').slice(0, 80), players: clean(j.players, 10), merged: clean(j.merged, 8), channels: clean(j.channels, 8), year: j.year ? String(j.year).slice(0, 10) : null };
+  if (url && key) await fetch(`${url}/rest/v1/hyperadar_usage`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ var: k, result_type: 'market_facts', model: 'web', question: JSON.stringify(out) }) }).catch(() => {});
+  return out;
+}

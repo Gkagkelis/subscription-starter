@@ -20,7 +20,7 @@ import { webStat, webErrors } from './web';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
 import { libraryContext, snapLibrary, logSnaps, type SnapLog } from './library';
-import { ladderFor } from './ladder';
+import { ladderFor, marketFacts, type MarketFacts } from './ladder';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -139,7 +139,7 @@ const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγ�
     "options": [...],
     "link_var": "από allowed_vars ΜΟΝΟ αν η ερώτηση είναι ΚΥΡΙΟΛΕΚΤΙΚΑ αυτό που μετράει η μεταβλητή (π.χ. δυσκολία πληρωμής λογαριασμών → bills), αλλιώς null — ΜΗΝ δένεις με το ζόρι",
     "web": true/false — true αν ΠΙΘΑΝΟΝ υπάρχει δημοσιευμένο στατιστικό που βοηθά την εκτίμηση (διείσδυση, χρήση, μέγεθος αγοράς),
-    "funnel_stage": "awareness" | "interest" | "intent" | "purchase" | null — στάδιο αγοραστικής χοάνης που μετράει η ερώτηση (γνώση/χρήση κατηγορίας=awareness, ενδιαφέρον/ελκυστικότητα=interest, πρόθεση δοκιμής/εγγραφής=intent, πρόθεση αγοράς στη συγκεκριμένη τιμή ή σύσταση=purchase)· οι ερωτήσεις με στάδιο ΠΡΕΠΕΙ να είναι likert ή binary (όχι single) για να συγκρίνονται· τουλάχιστον 3 ερωτήσεις με στάδιο, ιδανικά και τα 4}
+    "funnel_stage": "awareness" | "interest" | "intent" | "purchase" | null — στάδιο αγοραστικής χοάνης που μετράει η ερώτηση (γνώση/χρήση κατηγορίας=awareness, ενδιαφέρον/ελκυστικότητα=interest, πρόθεση δοκιμής/εγγραφής=intent, πρόθεση αγοράς στη συγκεκριμένη τιμή ή σύσταση=purchase)· οι ερωτήσεις με στάδιο ΠΡΕΠΕΙ να είναι likert ή binary (όχι single) για να συγκρίνονται· στάδιο ΜΟΝΟ σε ερωτήσεις για το ΙΔΙΟ προϊόν/ιδέα/μάρκα του brief (ΟΧΙ γενική γνώση της κατηγορίας ή των ανταγωνιστών) — αλλιώς null· τουλάχιστον 3 ερωτήσεις με στάδιο, ιδανικά και τα 4}
  ],
  "competitors": ["3-5 ονόματα ανταγωνιστών/εναλλακτικών που αφορούν το brief (πραγματικές μάρκες της ελληνικής αγοράς)"],
  "attributes": ["4-5 χαρακτηριστικά με τα οποία συγκρίνονται οι ανταγωνιστές στην κατηγορία (π.χ. Τιμή, Ποικιλία, Ποιότητα, Ευκολία, Αναγνωρισιμότητα)"]
@@ -147,6 +147,8 @@ const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγ�
 
 ΔΟΜΗ ΤΩΝ 10 (σειρά αναλυτή): 1 γνώση/χρήση κατηγορίας · 2 τρέχουσα συμπεριφορά/συχνότητα · 3 ανταγωνισμός/τι χρησιμοποιεί σήμερα · 4 πρόθεση για το ΣΥΓΚΕΚΡΙΜΕΝΟ προϊόν/ιδέα · 5 ευαισθησία τιμής ΜΕ ΣΥΓΚΕΚΡΙΜΕΝΑ ΠΟΣΑ (σκάλα τιμών γύρω από τη διάμεση της αγοράς αν δίνεται, αλλιώς λογικά ποσά) · 6 βασικό κίνητρο αγοράς · 7 βασικό εμπόδιο · 8 κανάλι/πλατφόρμα · 9 χαρακτηριστικό που θα έκρινε την απόφαση (π.χ. ποικιλία, ποιότητα, τοπικότητα) · 10 σύσταση σε άλλους (πρόθεση σύστασης).
 ΚΛΙΜΑΚΕΣ: likert = 5 συμμετρικές διαβαθμίσεις από αρνητικό σε θετικό (π.χ. «Καθόλου πιθανό, Μάλλον απίθανο, Ούτε/ούτε, Μάλλον πιθανό, Πολύ πιθανό»). single = 4-6 αμοιβαία αποκλειόμενες κατηγορίες, συγκεκριμένες (ονόματα ανταγωνιστών/καναλιών, ποσά σε €). binary = ["Ναι","Όχι"].
+ΑΓΟΡΑ ΣΗΜΕΡΑ: αν δίνεται market_facts, χρησιμοποίησε ΜΟΝΟ τα ΤΡΕΧΟΝΤΑ ονόματα εταιριών (players)· ΠΟΤΕ ονόματα που συγχωνεύθηκαν/μετονομάστηκαν (merged) ως χωριστές επιλογές. Στις ερωτήσεις καναλιών (πού αγοράζουν / πώς ενημερώνονται / πώς εξυπηρετούνται) ΠΕΡΙΛΑΒΕ τα βασικά κανάλια του market_facts.channels (π.χ. τηλεφωνικό κέντρο, κατάστημα).
+ΠΛΗΡΟΤΗΤΑ ΕΠΙΛΟΓΩΝ: σε ερωτήσεις επιλογής βάλε ΟΛΕΣ τις βασικές απαντήσεις της ελληνικής πραγματικότητας (έως 8), ώστε να μη λείπει καμία που θα διάλεγε μεγάλο μέρος του κόσμου, + «Άλλο» όπου χρειάζεται.
 ΠΟΙΟΤΗΤΑ: κάθε ερώτηση να μπορεί να οδηγήσει σε απόφαση. Χωρίς διπλές ερωτήσεις («και… και…»), χωρίς καθοδηγητικές διατυπώσεις.
 ΕΥΡΟΣ (ΑΥΣΤΗΡΟ): μένεις ΑΚΡΙΒΩΣ στο θέμα και στο εύρος του brief. Αν το brief είναι ΓΕΝΙΚΟ (γενική συμπεριφορά, πολλές κατηγορίες, π.χ. «προϊόντα που αγοράζουν συχνά»), ΜΗΝ το στενεύεις σε συγκεκριμένη κατηγορία, προϊόν, συσκευασία ή μάρκα που ο πελάτης δεν ανέφερε. Τότε η δομή των 10 προσαρμόζεται: όσα σημεία δεν ταιριάζουν (ανταγωνίστριες μάρκες, σκάλα τιμών συγκεκριμένου προϊόντος, κανάλι συγκεκριμένης κατηγορίας) αντικαθίστανται με ερωτήσεις πάνω στο ίδιο το θέμα, και τα competitors/attributes είναι [] (κενά).`;
 
@@ -164,6 +166,7 @@ export const CALIBRATION = `ΒΑΘΜΟΝΟΜΗΣΗ (από σύγκριση με
 6) Τα επίσημα στατιστικά αφορούν ΟΛΟΥΣ τους ενήλικες και συνήθως «τους τελευταίους 3 ή 12 μήνες». Για ΥΠΟΟΜΑΔΑ: αν η συμπεριφορά προϋποθέτει την ομάδα (π.χ. online κράτηση διαμονής → είναι online αγοραστής), ποσοστό μέσα στην ομάδα ≈ ποσοστό στον πληθυσμό ÷ μερίδιο της ομάδας στον πληθυσμό. Ερωτήσεις ΧΩΡΙΣ χρονικό πλαίσιο («αγοράζετε…», «χρησιμοποιείτε…», «έχετε ποτέ…») μετρούν «έστω και περιστασιακά» → συνήθως αρκετά ΥΨΗΛΟΤΕΡΑ από τα «τελευταίων 3 μηνών».
 7) Λίστα μαρκών/εφαρμογών/υπηρεσιών: η κυρίαρχη 60–90%, η δεύτερη συνήθως το πολύ η μισή της, οι υπόλοιπες πέφτουν γρήγορα (5–20%) και οι περιθωριακές ή παλιές ονομασίες κάτω από 5%.
 8) Όσα published ξεκινούν με [ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ ΕΛΛΑΔΑΣ …] ή [ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ …] είναι ΠΡΑΓΜΑΤΙΚΕΣ πρόσφατες μετρήσεις ελληνικών ερευνών, με ημερομηνία και βάση. Είναι η ΠΙΟ αξιόπιστη πηγή για ό,τι μετρούν: όταν μια ερώτηση ρωτά το ίδιο στο ίδιο κοινό, η εκτίμηση πρέπει να συμφωνεί μαζί τους· όταν είναι συγγενική, κράτα τη λογική και το επίπεδό τους (π.χ. πόσο διαδεδομένο είναι κάτι το 2026) και προσάρμοσε για διαφορετική βάση, περίοδο ή «online δείγμα». Στο rationale γράψε «δημοσιευμένα στοιχεία της αγοράς», ΧΩΡΙΣ όνομα πηγής.
+10) Όπου μια γραμμή επίσημου στατιστικού έχει «ΜΕΤΑΤΡΟΠΗ (υπολογισμός κώδικα)»: χρησιμοποίησε ΑΥΤΟ το νούμερο/εύρος όταν η ερώτηση αφορά άλλο χρονικό πλαίσιο (12 μήνες / γενικά) ή το κοινό της έρευνας — ΟΧΙ το αρχικό «3 μήνες / όλοι οι ενήλικες». Για «γενικά / συνήθως / ποτέ» πήγαινε στο πάνω άκρο του εύρους ή και λίγο πάνω.
 9) [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ από στοιχεία <χώρας> …]: νούμερο άλλης χώρας ήδη προσαρμοσμένο στην Ελλάδα με επίσημη σύγκριση — χρησιμοποίησέ το ως ΚΕΝΤΡΙΚΗ τιμή για ό,τι μετρά, με λίγη ελευθερία. [ΕΝΔΕΙΞΗ ΑΠΟ … ΜΟΝΟ ΕΥΡΟΣ]: μείνε ΜΕΣΑ στο εύρος. [ΕΝΔΕΙΞΗ ΑΠΟ ΤΟ ΕΞΩΤΕΡΙΚΟ … ΜΟΝΟ ΚΑΤΕΥΘΥΝΣΗ]: κράτα μόνο την κατεύθυνση (π.χ. μειοψηφία/πλειοψηφία, ποιοι περισσότερο) — ΠΟΤΕ το νούμερο του εξωτερικού. Στο rationale: «στοιχεία της αγοράς», χωρίς χώρα ή πηγή.`;
 
 // Μέσος όρος από k παράλληλες εκτιμήσεις (μειώνει τον «θόρυβο» μιας μόνο κλήσης: ίδια έρευνα → σταθερά νούμερα)
@@ -248,6 +251,14 @@ export async function snapOfficial(items: any[], published: string[], model?: st
   return n;
 }
 
+// Χοάνη ΜΟΝΟ αν είναι πραγματική: ≥3 στάδια και κάθε στάδιο ΟΧΙ πάνω από το προηγούμενο (ανοχή 5 μον.).
+// Αλλιώς οι ερωτήσεις μετρούν διαφορετικά πράγματα (π.χ. «γνωρίζω εταιρίες» → «θα άλλαζα» → «θα σύστηνα») και η «χοάνη» παραπλανά.
+export function realFunnel<T extends { pct: number }>(steps: T[]): T[] | null {
+  if (steps.length < 3) return null;
+  for (let i = 1; i < steps.length; i++) if (steps[i].pct > steps[i - 1].pct + 5) return null;
+  return steps;
+}
+
 export function realism(vals: number[], salt: string, used?: Set<string>): number[] {
   const round1 = (a: number[]) => {
     const r = a.map((v) => Math.round(v * 10) / 10);
@@ -287,8 +298,38 @@ async function verifiedCategory(brief: string, query: string): Promise<{ slug: s
   return { slug: cands[k], label: nice ? nice.charAt(0).toUpperCase() + nice.slice(1) : (prettyCat(cands[k]) ?? '') };
 }
 
+// Έλεγχος πληρότητας μετά τον σχεδιασμό: λείπει βασική επιλογή που θα διάλεγε μεγάλο μέρος του κόσμου; (π.χ. «τηλεφωνικό κέντρο»)
+// Προσθέτει έως 2 ανά ερώτηση, πριν από «Άλλο/Δεν ξέρω/Κανένα». Μόνο σε ερωτήσεις επιλογής (όχι κλίμακες/Ναι-Όχι).
+const COMPLETE_SYSTEM = `Ελέγχεις ερωτήσεις επιλογής ερωτηματολογίου για την ΕΛΛΗΝΙΚΗ αγορά. Για κάθε ερώτηση: λείπει κάποια ΒΑΣΙΚΗ απάντηση που θα διάλεγε σημαντικό μέρος του κόσμου (π.χ. «τηλεφωνικό κέντρο» στα κανάλια εξυπηρέτησης/ενημέρωσης, «φυσικό κατάστημα», μεγάλη μάρκα της αγοράς);
+Δώσε το πολύ 2 προσθήκες ανά ερώτηση και ΜΟΝΟ αν λείπουν πραγματικά (όχι συνώνυμα υπαρχουσών). Αν δίνεται market_facts, οι μάρκες να είναι ΜΟΝΟ τρέχουσες· αν υπάρχει επιλογή με όνομα που δεν υπάρχει πια (merged), δώσε την αντικατάστασή της στο "replace".
+ΜΟΝΟ JSON: {"fix": [{"i": δείκτης ερώτησης από 0, "add": ["..."], "replace": [["παλιό", "νέο"]]}]}`;
+async function completeOptions(brief: string, j: any, facts: MarketFacts | null) {
+  const qs = Array.isArray(j?.questions) ? j.questions : [];
+  const idx = qs.map((x: any, i: number) => (x && (x.type === 'single' || x.type === 'multi') && Array.isArray(x.options) && x.options.length >= 2 ? i : -1)).filter((i: number) => i >= 0);
+  if (!idx.length) return;
+  const r = await llmJson(COMPLETE_SYSTEM, JSON.stringify({ brief: brief.slice(0, 400), market_facts: facts,
+    questions: idx.map((i: number) => ({ i, text: String(qs[i].text ?? ''), options: qs[i].options })) }), 900, 15000, 0, 'gpt-4.1-mini').catch(() => null);
+  const TAIL = /^(άλλ|αλλ|δεν\s|δε\s|κανέν|κανεν|τίποτα|τιποτα|δ\/γ)/i;
+  for (const f of (Array.isArray(r?.fix) ? r.fix : [])) {
+    const q = qs[Number(f?.i)]; if (!q || idx.indexOf(Number(f?.i)) < 0) continue;
+    let opts: string[] = q.options.map(String);
+    for (const pr of (Array.isArray(f?.replace) ? f.replace : [])) {
+      if (!Array.isArray(pr) || pr.length !== 2) continue;
+      const k = opts.findIndex((o) => o.toLowerCase().trim() === String(pr[0]).toLowerCase().trim());
+      if (k >= 0) { const nv = String(pr[1]).slice(0, 80); if (opts.some((o) => o.toLowerCase() === nv.toLowerCase())) opts.splice(k, 1); else opts[k] = nv; }
+    }
+    const add = (Array.isArray(f?.add) ? f.add : []).map((a: any) => String(a).slice(0, 80)).filter((a: string) => a && !opts.some((o) => o.toLowerCase().trim() === a.toLowerCase().trim())).slice(0, 2);
+    if (add.length) {
+      const tail = opts.filter((o) => TAIL.test(o.trim())); const head = opts.filter((o) => !TAIL.test(o.trim()));
+      opts = head.concat(add).slice(0, 8 - tail.length).concat(tail);
+    }
+    q.options = opts;
+  }
+}
+
 export async function designSurvey(brief: string, region?: string) {
-  // Πρώτα η αγορά (για σκάλες τιμών), μετά ο σχεδιασμός
+  // Πρώτα η αγορά (για σκάλες τιμών) + η ΤΡΕΧΟΥΣΑ εικόνα της αγοράς (εταιρίες με σημερινά ονόματα, βασικά κανάλια), μετά ο σχεδιασμός
+  const factsP: Promise<MarketFacts | null> = marketFacts(brief, region).catch(() => null);
   const pre = await llmJson(
     'Από το brief, δώσε ΜΟΝΟ JSON {"market_query": "2-4 ελληνικές λέξεις ως τίτλος κατηγορίας e-shop ή null"}. Αν το brief αφορά ΥΠΗΡΕΣΙΑ (ξενοδοχείο, τράπεζα/κάρτα, συνδρομή, leasing, εστίαση, εκπαίδευση, δημόσια καμπάνια) ή κάτι που δεν πουλιέται ως προϊόν σε e-shop, βάλε null. Αν το brief είναι ΓΕΝΙΚΟ και δεν αφορά ΕΝΑ συγκεκριμένο είδος προϊόντος (π.χ. «προϊόντα που αγοράζουν συχνά», «αλλαγή μάρκας γενικά», «καταναλωτικές συνήθειες»), βάλε null.',
     brief, 120, 8000
@@ -304,20 +345,22 @@ export async function designSurvey(brief: string, region?: string) {
     ? { price_median: market.price_median, price_p25: market.price_p25, price_p75: market.price_p75, n_products: market.n_products }
     : null;
 
+  const facts = await factsP;
   const j = await llmJson(
     DESIGN_SYSTEM,
     JSON.stringify({
-      brief, region: region ?? null, market: marketHint,
+      brief, region: region ?? null, market: marketHint, market_facts: facts && (facts.players.length || facts.channels.length) ? facts : null,
       allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
     }),
     3200, 40000, 0, STRONG
   );
   if (!j) return null;
+  await completeOptions(brief, j, facts).catch(() => {});
   const qs: SurveyQ[] = (Array.isArray(j.questions) ? j.questions : [])
     .slice(0, 10)
     .map((x: any, i: number) => {
       let type: QType = x?.type === 'binary' ? 'binary' : x?.type === 'single' ? 'single' : 'likert';
-      let options = (Array.isArray(x?.options) ? x.options : []).slice(0, 6).map((o: any) => String(o).slice(0, 80));
+      let options = (Array.isArray(x?.options) ? x.options : []).slice(0, 8).map((o: any) => String(o).slice(0, 80));
       ({ type, options } = normalizeYesNo({ type, options }) as { type: QType; options: string[] });
       if (type === 'binary') options = ['Ναι', 'Όχι'];
       return {
@@ -604,7 +647,7 @@ export async function runSurvey(input: {
     Promise.resolve([] as any[]), // (η παλιά «3 ερωτήσεις όποιες τύχει» αντικαταστάθηκε από τη σκάλα αναζήτησης)
     // Σύντηξη: επίσημα ελληνικά στατιστικά (Eurostat), προσαρμοσμένα στο δείγμα μέσω του πάνελ
     input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
-      : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
+      : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }, { audience: input.sample.audience ?? null }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική, τουρισμός (επίσημα νούμερα) — κάρτα + γείωση
     input.published_override || input.sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) // δοκιμή «σαν τότε»: χωρίς σημερινά στοιχεία αγοράς
       : marketContext(input.brief, input.sample.region).catch(() => ({ card: null, lines: [] as string[] }))
@@ -802,7 +845,7 @@ export async function runSurvey(input: {
     },
     results: final,
     age_groups: groupLabels,
-    funnel: funnel.length >= 2 ? funnel : null,
+    funnel: realFunnel(funnel as any[]),
     heatmap: heat.length >= 2 ? { groups: groupLabels, rows: heat } : null,
     bubbles: bubbles.length >= 3 ? { category_label: input.category_label || prettyCat(input.category ?? null), points: bubbles } : null,
     radar,
@@ -844,12 +887,13 @@ const ADVISE_SYSTEM = `Είσαι ο ανώτερος ερευνητικός σ�
 
 Αν δίνεται variants_comparison (σύγκριση εκδοχών): ένα εύρημα και μία σύσταση ΠΡΕΠΕΙ να αφορούν ποια εκδοχή να προχωρήσει — αν το verdict είναι «Ουσιαστικά ισοπαλία», πες το καθαρά και πρότεινε πώς να ξεχωρίσουν.
 ΚΑΝΟΝΕΣ: ΜΟΝΟ τα νούμερα που σου δόθηκαν, ΑΥΤΟΥΣΙΑ. Ξεχώρισε τα μετρημένα από τις εκτιμήσεις όπου είναι κρίσιμο. Γράψε καθαρά, χωρίς φλυαρία, με θέση — όχι «ίσως/ενδεχομένως» παντού.
+ΜΗΝ γράψεις ΠΟΤΕ «NPS», «Net Promoter» ή «δείκτης καθαρής σύστασης»: οι ερωτήσεις σύστασης εδώ ΔΕΝ είναι στην κλίμακα 0–10 του NPS — γράψε «διάθεση σύστασης» και το ποσοστό όπως είναι.
 ΓΛΩΣΣΑ: ΜΟΝΟ απλά ελληνικά, για επιχειρηματία που δεν είναι ερευνητής. ΚΑΜΙΑ αγγλική λέξη ή ορολογία (όχι switching, advocacy, conversion rate, A/B test, focus groups, loyalty, price-sensitive, entry-level, tactical, value-for-money, insight, KPI, awareness, engagement, retention, churn, pricing, positioning, benchmark, trade-off, trial, sampling). Γράψε π.χ. «αλλαγή μάρκας», «διάθεση σύστασης», «ποσοστό αγορών», «δοκιμή δύο εκδοχών», «ομαδικές συζητήσεις με καταναλωτές», «πιστότητα», «ευαίσθητοι στην τιμή». Μόνο ονόματα μαρκών επιτρέπονται στα λατινικά.`;
 
 // Δίχτυ ασφαλείας: αγγλική ορολογία που ξεφεύγει → απλά ελληνικά
 const GLOSS: [RegExp, string][] = [
   [/\bA\/B\s*tests?\b/gi, 'δοκιμή δύο εκδοχών'], [/\bfocus\s*groups?\b/gi, 'ομαδικές συζητήσεις με καταναλωτές'],
-  [/\bconversion\s*rates?\b/gi, 'ποσοστό αγορών'], [/\bswitching\b/gi, 'αλλαγή μάρκας'], [/\badvocacy\b/gi, 'διάθεση σύστασης'],
+  [/\bconversion\s*rates?\b/gi, 'ποσοστό αγορών'], [/\bswitching\b/gi, 'αλλαγή μάρκας'], [/\bNet\s*Promoter(\s*Score)?\b/gi, 'διάθεση σύστασης'], [/\bNPS\b/g, 'διάθεση σύστασης'], [/\badvocacy\b/gi, 'διάθεση σύστασης'],
   [/\badvocates?\b/gi, 'υποστηρικτές της μάρκας'], [/\bbrand\s*loyalty\b/gi, 'πιστότητα στη μάρκα'], [/\bloyalty\b/gi, 'πιστότητα'],
   [/\bprice[- ]sensitive\b/gi, 'ευαίσθητοι στην τιμή'], [/\bentry[- ]level\b/gi, 'οικονομικές'], [/\btactical\s+offers?\b/gi, 'στοχευμένες προσφορές'],
   [/\bvalue[- ]for[- ]money\b/gi, 'καλή σχέση τιμής-ποιότητας'], [/\binsights?\b/gi, 'ευρήματα'], [/\bKPIs?\b/g, 'δείκτες'],

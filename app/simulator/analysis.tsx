@@ -49,7 +49,7 @@ function table(N: number, B: Var, groups: { label: string; test: (i: number) => 
     for (let i = 0; i < N; i++) {
       if (!g.test(i)) continue;
       const v = B.get(i);
-      if (B.multi) { base++; B.options.forEach((_, j) => { if (v & (1 << j)) cnt[j]++; }); }
+      if (B.multi) { if (!v) continue; base++; B.options.forEach((_, j) => { if (v & (1 << j)) cnt[j]++; }); } // 0 = δεν ρωτήθηκε (δεν αφορά)
       else if (v > 0) { base++; cnt[v - 1]++; }
     }
     return { label: g.label, base, pct: cnt.map((c) => (base ? (100 * c) / base : 0)) };
@@ -110,7 +110,8 @@ function zip(files: { name: string; data: string }[]) {
 function exportZip(m: MicroData, brief: string) {
   const P = m.export; const N = P.rows.length;
   const q = (s: string) => `'${String(s).replace(/'/g, "''").slice(0, 250)}'`;
-  type Col = { name: string; label: string; values: Record<number, string> | null; get: (i: number) => number | null; fmt: string };
+  type Col = { name: string; label: string; values: Record<number, string> | null; get: (i: number) => number | null; fmt: string; miss?: boolean };
+  const NA = 99, NA_L = 'Δεν αφορά (δεν ρωτήθηκε)';
   const cols: Col[] = [
     { name: 'agegrp', label: 'Ηλικιακή ομάδα', values: DEMO[0].codes, get: (i) => P.prof[i][0] || null, fmt: 'F1.0' },
     { name: 'age', label: 'Ηλικία (συνθετική, μέσα στην ομάδα)', values: null, get: (i) => P.prof[i][5] || null, fmt: 'F2.0' },
@@ -124,10 +125,10 @@ function exportZip(m: MicroData, brief: string) {
     const base = `q${qi + 1}`;
     const vals = Object.fromEntries(mq.options.map((o, j) => [j + 1, o]));
     if (mq.type === 'sum' && mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row} (% · σύνολο 100)`, values: null, get: (i) => (c >= 0 ? P.rows[i][c] : null), fmt: 'F3.0' }); });
-    else if (mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' }); });
-    else if (mq.multi) { const c = P.cols.indexOf(mq.id); mq.options.forEach((o, j) => cols.push({ name: `${base}_${j + 1}`, label: `Q${qi + 1}. ${mq.text} — ${o}`, values: { 0: 'Όχι', 1: 'Ναι' }, get: (i) => ((P.rows[i][c] >> j) & 1), fmt: 'F1.0' })); }
+    else if (mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row}`, values: { ...vals, [NA]: NA_L }, get: (i) => P.rows[i][c] || NA, fmt: 'F2.0', miss: true }); });
+    else if (mq.multi) { const c = P.cols.indexOf(mq.id); mq.options.forEach((o, j) => cols.push({ name: `${base}_${j + 1}`, label: `Q${qi + 1}. ${mq.text} — ${o}`, values: { 0: 'Όχι', 1: 'Ναι', [NA]: NA_L }, get: (i) => (P.rows[i][c] ? ((P.rows[i][c] >> j) & 1) : NA), miss: true, fmt: 'F1.0' })); }
     else {
-      const c = P.cols.indexOf(mq.id); cols.push({ name: base, label: `Q${qi + 1}. ${mq.text}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' });
+      const c = P.cols.indexOf(mq.id); cols.push({ name: base, label: `Q${qi + 1}. ${mq.text}`, values: { ...vals, [NA]: NA_L }, get: (i) => P.rows[i][c] || NA, fmt: 'F2.0', miss: true });
       const nv = P.nums?.[mq.id];
       if (nv) cols.push({ name: `${base}_val`, label: `Q${qi + 1}. ${mq.text} — τιμή${mq.unit ? ` (${mq.unit})` : ''} (συνθετική, μέσα στο διάστημα)`, values: null, get: (i) => (nv[i] == null ? null : nv[i]), fmt: 'F10.1' });
     }
@@ -143,6 +144,7 @@ function exportZip(m: MicroData, brief: string) {
     `  id A6`, ...cols.map((c) => `  ${c.name} ${c.fmt}`), `.`,
     `VARIABLE LABELS`, `  id 'Συνθετικός ερωτώμενος'`, ...cols.map((c) => `  /${c.name} ${q(c.label)}`), `.`,
     `VALUE LABELS`, ...cols.filter((c) => c.values).map((c, k) => `  ${k ? '/' : ''}${c.name} ${Object.entries(c.values!).map(([v, l]) => `${v} ${q(l)}`).join(' ')}`), `.`,
+    ...(cols.some((c) => c.miss) ? [`MISSING VALUES ${cols.filter((c) => c.miss).map((c) => c.name).join(' ')} (99).`] : []),
     `EXECUTE.`
   ].join('\r\n');
   const book = '﻿' + ['Μεταβλητή;Ερώτηση;Κωδικός;Τιμή', ...cols.flatMap((c) => (c.values ? Object.entries(c.values).map(([v, l]) => [c.name, c.label, v, l]) : [[c.name, c.label, '', '']]).map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';')))].join('\r\n');
@@ -165,7 +167,7 @@ export default function Analysis({ micro, brief, evidence, onGround, grounded }:
   const [colKey, setColKey] = useState('_sex');
   const seg = all.find((v) => v.key === segKey);
   const totalOf = (B: Var) => table(N, B, [{ label: 'Σύνολο', test: () => true }])[0];
-  const shareOf = (V: Var, j: number) => { let c = 0, b = 0; for (let i = 0; i < N; i++) { const v = V.get(i); if (V.multi) { b++; if (v & (1 << j)) c++; } else if (v > 0) { b++; if (v === j + 1) c++; } } return b ? (100 * c) / b : 0; };
+  const shareOf = (V: Var, j: number) => { let c = 0, b = 0; for (let i = 0; i < N; i++) { const v = V.get(i); if (V.multi) { if (!v) continue; b++; if (v & (1 << j)) c++; } else if (v > 0) { b++; if (v === j + 1) c++; } } return b ? (100 * c) / b : 0; };
   const testOf = (V: Var, j: number) => (i: number) => { const v = V.get(i); return V.multi ? Boolean(v & (1 << j)) : v === j + 1; };
   const B = all.find((v) => v.key === rowKey); const A = all.find((v) => v.key === colKey);
   const sel = (key: string) => (
@@ -250,7 +252,7 @@ export default function Analysis({ micro, brief, evidence, onGround, grounded }:
         {B && A && B.key !== A.key && (
           <div className="mt-4">
             <Table B={B} cols={table(N, B, A.options.map((o, j) => ({ label: o, test: testOf(A, j) }))).map((c, j) => ({ ...c, share: shareOf(A, j) }))} total={totalOf(B)} />
-            <p className="mt-2 text-[11px]" style={{ color: MUT }}>Ποσοστά ανά στήλη (κάθε στήλη = 100%{B.multi ? ', πολλαπλές απαντήσεις' : ''}). {A.key.startsWith('_') ? '' : 'Η σχέση ανάμεσα στις δύο ερωτήσεις είναι εκτίμηση του Μοντέλου Hyperadar.'}</p>
+            <p className="mt-2 text-[11px]" style={{ color: MUT }}>Ποσοστά ανά στήλη (κάθε στήλη = 100%{B.multi ? ', πολλαπλές απαντήσεις' : ''}). Όσοι δεν ρωτήθηκαν την ερώτηση («Δεν αφορά») δεν μετράνε στα ποσοστά. {A.key.startsWith('_') ? '' : 'Η σχέση ανάμεσα στις δύο ερωτήσεις είναι εκτίμηση του Μοντέλου Hyperadar.'}</p>
           </div>
         )}
       </div>

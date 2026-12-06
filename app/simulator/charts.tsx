@@ -23,6 +23,30 @@ export function StackedBars({ byAge, type }: { byAge: Record<string, D[]>; type:
   const groups = Object.keys(byAge);
   const first = byAge[groups[0]] ?? [];
   const pal = paletteFor(type, first.length);
+  const sexes = groups.some((g) => /Άνδρ|Γυναίκ/.test(g));
+  const note = sexes
+    ? (type === 'multi' ? 'Κάθε μπάρα: το % των ανδρών / των γυναικών που επέλεξε αυτή την απάντηση (πολλές απαντήσεις). Δεν δείχνει πόσοι άνδρες και γυναίκες είναι στο δείγμα.'
+      : 'Κάθε μπάρα = 100% των ανδρών / 100% των γυναικών: τι απάντησαν οι άνδρες και τι οι γυναίκες. Δεν δείχνει πόσοι άνδρες και γυναίκες είναι στο δείγμα.')
+    : (type === 'multi' ? 'Κάθε μπάρα: το % της ηλικιακής ομάδας που επέλεξε αυτή την απάντηση (πολλές απαντήσεις).' : 'Κάθε μπάρα = 100% της ηλικιακής ομάδας.');
+  // πολλές απαντήσεις: τα ποσοστά δεν αθροίζουν 100 → μία γραμμή ανά απάντηση, μία μπάρα ανά ομάδα (όχι στοίβα)
+  if (type === 'multi') return (
+    <div className="mt-3">
+      <div className="flex flex-col gap-2.5">
+        {first.map((d0, i) => (
+          <div key={i}>
+            <div className="text-[11px] font-semibold" style={{ color: INK }}>{d0.label}</div>
+            {groups.map((g) => { const v = byAge[g][i]?.pct ?? 0; return (
+              <div key={g} className="mt-1 flex items-center gap-2">
+                <span className="w-14 text-[10px]" style={{ color: MUT }}>{g}</span>
+                <div className="h-3.5 flex-1 overflow-hidden rounded" style={{ background: '#F0EDE6' }}><div style={{ width: `${Math.min(100, v)}%`, background: pal[i % pal.length], height: '100%' }} /></div>
+                <span className="w-10 text-right text-[10px] font-bold" style={{ color: INK }}>{Math.round(v)}%</span>
+              </div>); })}
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[10px]" style={{ color: MUT }}>{note}</p>
+    </div>
+  );
   return (
     <div className="mt-3">
       <div className="flex flex-col gap-2">
@@ -47,6 +71,7 @@ export function StackedBars({ byAge, type }: { byAge: Record<string, D[]>; type:
           </span>
         ))}
       </div>
+      <p className="mt-1 text-[10px]" style={{ color: MUT }}>{note}</p>
     </div>
   );
 }

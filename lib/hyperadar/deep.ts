@@ -14,7 +14,7 @@ import { libraryContext, snapLibrary, logSnaps } from './library';
 import { ladderFor } from './ladder';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
-  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble
+  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble, realFunnel
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
 import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
@@ -147,6 +147,7 @@ const REVIEW_SYSTEM = `Είσαι έμπειρος ερευνητής αγορά
 - διπλή ερώτηση (ρωτά δύο πράγματα μαζί) → "split"
 - καθοδηγητική / φορτισμένη / ασαφής διατύπωση, ασαφής χρονική περίοδος → "reword"
 - επιλογές που λείπουν (π.χ. «Ποτέ», «Κανένα», «Άλλο», «Δεν γνωρίζω») ή επικαλύπτονται / ασύμμετρη κλίμακα → "options"
+- επιλογές που λείπουν ενώ είναι ΒΑΣΙΚΕΣ στην ελληνική πραγματικότητα (π.χ. «τηλεφωνικό κέντρο» στα κανάλια) ή ονόματα εταιριών που ΔΕΝ υπάρχουν πια (συγχωνεύσεις/μετονομασίες — π.χ. WIND και Forthnet είναι πλέον Nova) → "options"
 - λάθος είδος ερώτησης (π.χ. «όσα ισχύουν» ως μία επιλογή) → "type"
 - κενό σε κάτι ΣΗΜΑΝΤΙΚΟ για τον στόχο της έρευνας (π.χ. τιμή, πρόθεση αγοράς) → "add" (το πολύ 2 τέτοιες)
 ΜΗΝ προτείνεις αισθητικές/υφολογικές αλλαγές. Αν το ερωτηματολόγιο είναι καλό, δώσε λίγες ή καμία πρόταση.
@@ -332,7 +333,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
       sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
     }), 1200, 20000, 0, MINI), // θερμοκρασία 0: ίδιο brief → ίδιο προφίλ κοινού (λιγότερος θόρυβος)
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
-    officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
+    officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }, { audience: sample.audience ?? input.qualifier ?? null }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
     sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] }))
   ]);
@@ -569,7 +570,7 @@ export function deepFinalize(results: any[], groupLabels: string[], publishedCou
   return {
     confidence,
     confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
-    funnel: funnel.length >= 2 ? funnel : null,
+    funnel: realFunnel(funnel as any[]),
     heatmap: heat.length >= 2 ? { groups: groupLabels, rows: heat } : null,
     disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'
   };

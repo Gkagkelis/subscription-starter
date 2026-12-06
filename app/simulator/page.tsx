@@ -331,7 +331,7 @@ function buildCsv(run: any, brief: string): string {
     const c = run.market_ctx;
     lines.push('');
     row('ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ (επίσημα στατιστικά)');
-    if (c.category) row('Δαπάνη νοικοκυριών', c.category.label, `${c.category.meur} εκατ. € (${c.category.year})`, c.category.per_hh ? `${c.category.per_hh} € ανά νοικοκυριό` : '', `${num(c.category.share)}% της κατανάλωσης`);
+    if (c.category) row('Δαπάνη νοικοκυριών', c.category.label, `${c.category.meur} εκατ. € (${c.category.year})`, c.category.per_hh ? `${c.category.per_hh} € ανά νοικοκυριό τον χρόνο (όλη η δαπάνη του νοικοκυριού στην κατηγορία)` : '', `${num(c.category.share)}% της κατανάλωσης`);
     for (const p of c.prices?.items ?? []) row('Τιμές σε 12 μήνες', p.label, `${num(p.el)}%`, p.eu != null ? `ΕΕ ${num(p.eu)}%` : '', c.prices.month);
     if (c.category?.ratio_rich_poor) row('Πλουσιότερο 20% / φτωχότερο 20%', c.category.label, num(c.category.ratio_rich_poor), c.category.hbs_year);
     if (c.region?.income_index) row('Εισόδημα ανά κάτοικο (Ελλάδα=100)', c.region.name, c.region.income_index, c.region.year);
@@ -361,11 +361,11 @@ const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + gr(Math.abs(v));
 function MarketCtx({ c }: { c: any }) {
   const tiles: { k: string; big: string; sub: string; tone?: 'up' | 'down' }[] = [];
   if (c.category) tiles.push({ k: 'ΜΕΓΕΘΟΣ ΚΑΤΗΓΟΡΙΑΣ', big: `${Number(c.category.meur).toLocaleString('el-GR')} εκατ. €`,
-    sub: `«${c.category.label}» τον χρόνο (${c.category.year})${c.category.with_tourists ? ' · μαζί με τους τουρίστες' : ''}${c.category.per_hh ? ` · ≈ ${Number(c.category.per_hh).toLocaleString('el-GR')} € ανά νοικοκυριό` : ''} · ${gr(c.category.share)}% της κατανάλωσης${c.category.eu_share != null ? ` (ΕΕ ${gr(c.category.eu_share)}%)` : ''}` });
+    sub: `«${c.category.label}» τον χρόνο (${c.category.year})${c.category.with_tourists ? ' · μαζί με τους τουρίστες' : ''}${c.category.per_hh ? ` · ≈ ${Number(c.category.per_hh).toLocaleString('el-GR')} € ανά νοικοκυριό (όλη η δαπάνη του νοικοκυριού στην κατηγορία, όχι ένα πακέτο)` : ''} · ${gr(c.category.share)}% της κατανάλωσης${c.category.eu_share != null ? ` (ΕΕ ${gr(c.category.eu_share)}%)` : ''}` });
   if (c.prices?.items?.length) {
     const p = c.prices.items[0];
     tiles.push({ k: 'ΤΙΜΕΣ ΣΕ 12 ΜΗΝΕΣ', big: `${sg(p.el)}%`, tone: p.el > 0 ? 'up' : 'down',
-      sub: `«${p.label}» · ${monthEl(c.prices.month)}${p.eu != null ? ` · ΕΕ ${sg(p.eu)}%` : ''}${c.prices.total ? ` · γενικός πληθωρισμός ${sg(c.prices.total.el)}%` : ''}` });
+      sub: `«${p.label}» · ${monthEl(c.prices.month)}${p.eu != null ? ` · ΕΕ ${sg(p.eu)}%` : ''}${c.prices.total ? ` · γενικός πληθωρισμός ${sg(c.prices.total.el)}% (εναρμονισμένος δείκτης, Eurostat)` : ''}` });
   }
   if (c.category?.ratio_rich_poor) tiles.push({ k: 'ΕΙΣΟΔΗΜΑ & ΔΑΠΑΝΗ', big: `${gr(c.category.ratio_rich_poor)}×`,
     sub: `το πλουσιότερο 20% ξοδεύει ${gr(c.category.ratio_rich_poor)} φορές όσο το φτωχότερο 20% σε αυτή την κατηγορία${c.category.kids ? ` · ζευγάρι με παιδιά ${gr(c.category.kids)}× ζευγάρι χωρίς` : ''} (${c.category.hbs_year})` });

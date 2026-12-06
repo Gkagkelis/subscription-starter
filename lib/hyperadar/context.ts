@@ -252,7 +252,7 @@ export async function marketContext(brief: string, region?: string | null): Prom
       ratio_rich_poor: inc?.ratio, kids: inc?.kids, hbs_year: d.hbs_year };
     if (tour) (card.category as any).with_tourists = true;
     lines.push(`[ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ ${d.market.year}] Καταναλωτική δαπάνη στην κατηγορία «${card.category.label}»: ${it.meur.toLocaleString('el-GR')} εκατ. € τον χρόνο στην Ελλάδα${tour ? ' (μαζί με τους τουρίστες)' : ''}` +
-      (per ? ` (≈ ${per} € ανά νοικοκυριό)` : '') + ` · ${String(it.share).replace('.', ',')}% της συνολικής κατανάλωσης` + (it.eu_share != null ? ` (ΕΕ ${String(it.eu_share).replace('.', ',')}%)` : '') +
+      (per ? ` (≈ ${per} € ανά νοικοκυριό τον χρόνο — ΟΛΗ η δαπάνη του νοικοκυριού στην κατηγορία, για όλα τα μέλη/συνδέσεις, όχι ένα προϊόν/πακέτο)` : '') + ` · ${String(it.share).replace('.', ',')}% της συνολικής κατανάλωσης` + (it.eu_share != null ? ` (ΕΕ ${String(it.eu_share).replace('.', ',')}%)` : '') +
       (inc ? ` · το πλουσιότερο 20% ξοδεύει ${String(inc.ratio).replace('.', ',')} φορές όσο το φτωχότερο 20%` : '') +
       (inc?.kids ? ` · ζευγάρι με παιδιά ≈ ${String(inc.kids).replace('.', ',')}× ζευγάρι χωρίς παιδιά` : ''));
   }
@@ -265,7 +265,7 @@ export async function marketContext(brief: string, region?: string | null): Prom
       total: tot ? { el: tot.el, eu: tot.eu } : undefined };
     if (pcs.length) lines.push(`[ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ ${fmtMonth(card.prices.month)}] Τιμές σε έναν χρόνο: ` +
       card.prices.items.map((x) => `${x.label} ${sign(x.el)}%${x.eu != null ? ` (ΕΕ ${sign(x.eu)}%)` : ''}`).join(' · ') +
-      (tot ? ` · γενικός πληθωρισμός Ελλάδας ${sign(tot.el)}%` : ''));
+      (tot ? ` · γενικός πληθωρισμός Ελλάδας ${sign(tot.el)}% (εναρμονισμένος δείκτης τιμών της Eurostat — διαφέρει από τον εθνικό ΔΤΚ της ΕΛΣΤΑΤ)` : ''));
   }
 
   // Περιοχή

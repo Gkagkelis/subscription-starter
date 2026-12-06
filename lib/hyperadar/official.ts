@@ -339,18 +339,41 @@ export function fuseSeries(s: OfficialSeries, f: FuseFilter) {
 const PICK_SYSTEM = `Είσαι ερευνητής αγοράς. Σου δίνεται το θέμα μιας έρευνας για την Ελλάδα, οι ερωτήσεις της και ένας κατάλογος ΕΠΙΣΗΜΩΝ στατιστικών για την Ελλάδα (ids με περιγραφή στα αγγλικά).
 Διάλεξε έως 8 ids που μετρούν ΤΗΝ ΙΔΙΑ ή πολύ κοντινή συμπεριφορά/κατάσταση με κάποια ερώτηση (π.χ. online αγορές και τι αγοράζουν, χρήση διαδικτύου/κοινωνικών δικτύων/τράπεζας, έξυπνες συσκευές, δαπάνες νοικοκυριού ανά κατηγορία, κάπνισμα, αλκοόλ, άσκηση, βάρος, διακοπές/τουρισμός, πολιτισμός/θέαμα, οικονομική δυσκολία, στέγαση).
 ΜΗΝ διαλέγεις κάτι απλώς «σχετικό με το θέμα». Αν δεν ταιριάζει τίποτα, δώσε κενή λίστα.
-JSON: {"ids": ["..."]}`;
+Αν δίνεται ΚΟΙΝΟ ΕΡΕΥΝΑΣ (υποομάδα, π.χ. «όσοι κάνουν online αγορές», «χρήστες ίντερνετ»): δώσε ΚΑΙ "audience_id" = το id της σειράς που δείχνει τι ποσοστό του πληθυσμού ΑΝΗΚΕΙ σε αυτό το κοινό (π.χ. online αγορά τους τελευταίους 12 μήνες), αλλιώς null.
+JSON: {"ids": ["..."], "audience_id": "..." | null}`;
 
 const AGE_L: Record<string, string> = { '1': '<25', '2': '25–39', '3': '40–54', '4': '55+' };
 
-export async function officialAnchors(brief: string, questions: { text: string }[], f: FuseFilter): Promise<{ lines: string[]; used: string[] }> {
+export async function officialAnchors(brief: string, questions: { text: string }[], f: FuseFilter, opt: { audience?: string | null } = {}): Promise<{ lines: string[]; used: string[] }> {
   const data = await loadOfficial();
   if (!data?.series?.length) return { lines: [], used: [] };
   const catalog = data.series.map((s) => `${s.id} | ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()}: ${s.label}`).join('\n');
-  const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}\n\nΕΡΩΤΗΣΕΙΣ:\n${questions.slice(0, 50).map((q, i) => `${i + 1}. ${q.text}`).join('\n')}\n\nΚΑΤΑΛΟΓΟΣ:\n${catalog}`, 300, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini');
+  const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}${opt.audience ? `\nΚΟΙΝΟ ΕΡΕΥΝΑΣ: ${opt.audience}` : ''}\n\nΕΡΩΤΗΣΕΙΣ:\n${questions.slice(0, 50).map((q, i) => `${i + 1}. ${q.text}`).join('\n')}\n\nΚΑΤΑΛΟΓΟΣ:\n${catalog}`, 300, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini');
   const ids: string[] = Array.isArray(j?.ids) ? j.ids.map(String).slice(0, 8) : [];
   const byId = new Map(data.series.map((s) => [s.id, s]));
   const lines: string[] = []; const used: string[] = [];
+  // ΜΕΤΑΤΡΟΠΗ ΜΕ ΚΩΔΙΚΑ (όχι από το AI):
+  //  · χρόνος: σειρές «τελευταίους 3 μήνες» → εύρος για 12 μήνες. Κάτω όριο = η σχέση 3μ→12μ των online αγορών γενικά (συχνή συμπεριφορά),
+  //    άνω όριο = σπάνια/εποχική συμπεριφορά (1−(1−p)^2,5). Το «γενικά / ποτέ» είναι στο πάνω άκρο ή και πάνω από αυτό.
+  //  · κοινό: αν η έρευνα αφορά υποομάδα (π.χ. online αγοραστές) και βρέθηκε η σειρά «πόσοι ανήκουν στο κοινό» → διαίρεση με το μερίδιο.
+  const L3 = byId.get('isoc_ec_ib20:I_BUY3'), L12 = byId.get('isoc_ec_ib20:I_BLT12');
+  const tShift = L3 && L12 && L3.total > 0 && L12.total > L3.total ? LGT(L12.total / 100) - LGT(L3.total / 100) : 0.2;
+  const audS = opt.audience && j?.audience_id ? byId.get(String(j.audience_id)) : undefined;
+  const audShare = audS && audS.unit === 'pct' && audS.total > 5 && audS.total < 100 ? audS.total / 100 : null;
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  const convert = (s: OfficialSeries): string => {
+    if (s.unit !== 'pct' || !(s.total > 0 && s.total < 100) || (audS && s.id === audS.id)) return '';
+    const p = s.total / 100;
+    const three = /\(3 months\)|last 3 months|3 months/i.test(s.topic + ' ' + s.label);
+    const lo12 = three ? SIG(LGT(p) + tShift) : p, hi12 = three ? 1 - Math.pow(1 - p, 2.5) : p;
+    const parts: string[] = [];
+    if (three) parts.push(`σε 12 μήνες ≈ ${r1(lo12 * 100)}–${r1(Math.max(lo12, hi12) * 100)}% (μετατροπή από 3 μήνες· «γενικά/ποτέ» = στο πάνω άκρο ή πάνω)`);
+    if (audShare) {
+      const a = (x: number) => r1(Math.min(98, (x / audShare) * 100));
+      parts.push(`ΜΕΣΑ ΣΤΟ ΚΟΙΝΟ «${opt.audience}» (≈${r1(audShare * 100)}% του πληθυσμού), αν η συμπεριφορά προϋποθέτει να ανήκει κανείς σε αυτό: ${three ? `${a(lo12)}–${a(Math.max(lo12, hi12))}% σε 12 μήνες` : `≈ ${a(p)}%`}`);
+    }
+    return parts.length ? ` · ΜΕΤΑΤΡΟΠΗ (υπολογισμός κώδικα): ${parts.join(' · ')}` : '';
+  };
   for (const id of ids) {
     const s = byId.get(id); if (!s) continue;
     const fu = fuseSeries(s, f);
@@ -360,7 +383,7 @@ export async function officialAnchors(brief: string, questions: { text: string }
     const tag = s.src === 'est' ? `[ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ από ευρωπαϊκά στατιστικά χωρών με παρόμοιο προφίλ ${s.year}]` : `[ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ ${s.year}]`;
     lines.push(`${tag} ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()} — ${s.label}: σύνολο χώρας ${s.total}${s.unit === 'budget' ? '' : '%'} (${unit})`
       + (fu.sample != null ? ` · προσαρμοσμένο στο δείγμα αυτής της έρευνας: ${fu.sample}%` : '')
-      + (ages ? ` · ανά ηλικία στο δείγμα: ${ages}` : '') + (extra ? ` · ${extra}` : '') + (s.eu != null ? ` · μέσος όρος ΕΕ ${s.eu}%` : ''));
+      + (ages ? ` · ανά ηλικία στο δείγμα: ${ages}` : '') + (extra ? ` · ${extra}` : '') + (s.eu != null ? ` · μέσος όρος ΕΕ ${s.eu}%` : '') + convert(s));
     used.push(id);
   }
   return { lines, used };
