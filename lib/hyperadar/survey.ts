@@ -1081,15 +1081,20 @@ const FIT_SYSTEM = `Σου δίνεται το προφίλ ενός ανθρώ�
 0 = πρακτικά απίθανο για τη ζωή του (π.χ. κανάλι που δεν υπάρχει εκεί που ζει, ακριβή επιλογή με πολύ σφιχτά οικονομικά, συνήθεια ασύμβατη με την ηλικία/δουλειά)
 1 = πιθανό / ουδέτερο (ΑΥΤΟ είναι το συνηθισμένο — όταν δεν είσαι σίγουρος, βάλε 1)
 2 = ταιριάζει ιδιαίτερα με τη ζωή του
-Μην αποκλείεις επιλογές από στερεότυπα· 0 μόνο όταν το προφίλ το κάνει πραγματικά απίθανο. Τουλάχιστον μία επιλογή ανά ερώτηση πρέπει να είναι ≥1.
+ΣΥΝΕΠΕΙΑ: σου δίνονται και οι απαντήσεις που έχει ΗΔΗ δώσει (answers_so_far). Επιλογή που ΑΝΤΙΦΑΣΚΕΙ με αυτές παίρνει 0 (π.χ. αν είπε ότι αγοράζει κάθε εβδομάδα, το «Δεν αγοράζω» = 0· αν είπε ότι δεν αγοράζει ποτέ, μάρκες/κανάλια αγοράς = 0 και το «Δεν αγοράζω» = 2).
+Μην αποκλείεις επιλογές από στερεότυπα· 0 μόνο όταν το προφίλ ή οι προηγούμενες απαντήσεις το κάνουν πραγματικά απίθανο. Τουλάχιστον μία επιλογή ανά ερώτηση πρέπει να είναι ≥1.
 Απάντησε ΜΟΝΟ με JSON: {"fit": {"<id ερώτησης>": [βαθμός ανά επιλογή, ίδια σειρά]}}`;
 
 export async function personaSurvey(opts: { brief: string; identity: any; facts: string[]; stance: Stance; ageGroup: string; seed: number; questions: PQ[] }) {
   const cat = opts.questions.slice(0, 50).filter((q) => (q.type === 'single' || q.type === 'multi') && ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution));
   const fit: Record<string, number[]> = {};
   if (cat.length) {
+    // Οι απαντήσεις κλίμακας/αριθμών βγαίνουν από τη στάση (ίδιες και στο τελικό πέρασμα) — δίνονται για συνέπεια
+    const first = personaPickAnswers(opts.questions, opts.ageGroup, opts.stance, opts.seed);
+    const soFar = first.filter((x: any) => x.type !== 'single' && x.type !== 'multi' && x.type !== 'open' && x.a && x.a !== '—').map((x: any) => ({ q: x.q, a: x.a }));
     const fj = await llmJson(FIT_SYSTEM, JSON.stringify({
       person: { age: opts.identity?.age, occupation: opts.identity?.occupation, bio: opts.identity?.bio, facts: opts.facts },
+      answers_so_far: soFar,
       questions: cat.map((q) => ({ id: q.id, text: q.text, options: ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution || []).map((d) => d.label) }))
     }), 1500, 20000, 0).catch(() => null);
     for (const q of cat) {
