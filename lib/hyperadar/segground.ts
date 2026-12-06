@@ -161,7 +161,7 @@ ${LADDER}
     ...per.map((o) => webJson(onePrompt(o), M2, 36000))
   ]);
   for (const o of eligible) { const x = findOpt(all?.options ?? all, o); const p = toProf(x, 'eu'); trace.push(`all:${o}:${p ? p.level : why(x)}`); out[o] = better(out[o], p); }
-  if (!all) trace.push('all:FAILED');
+  if (!all) trace.push('all:FAILED'); else trace.push('allkeys:' + Object.keys(all).slice(0, 6).join(',') + '|' + Object.keys(all?.options ?? {}).slice(0, 6).join(','));
   per.forEach((o, i) => { const p = toProf(ones[i], 'eu'); trace.push(`one:${o}:${p ? p.level : why(ones[i])}`); out[o] = better(out[o], p); });
 
   // Γύρος 2: όσες λείπουν — δεύτερη προσπάθεια με το καλό μοντέλο (μόνο αν προλαβαίνουμε το όριο χρόνου)
