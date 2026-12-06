@@ -302,7 +302,7 @@ function mergeGrids(qs: any[], blocks: { i: number; text: string }[]) {
 
 const PROFILE_SYSTEM = `Είσαι αναλυτής αγοράς για την Ελλάδα. Για το κοινό-στόχο και το θέμα της έρευνας, γράψε 8-12 σύντομα ΠΟΣΟΤΙΚΑ χαρακτηριστικά του κοινού (ρεαλιστικές εκτιμήσεις με δεκαδικά), που θα κρατήσουν ΣΥΝΕΠΕΙΑ ανάμεσα σε πολλές ερωτήσεις. Π.χ. «Περίπου 41.3% έχει βαμμένα μαλλιά», «Το 62.8% αγοράζει κυρίως από σούπερ μάρκετ». Λάβε υπόψη τα measured (πραγματικά δεδομένα του δείγματος) και το δημογραφικό προφίλ. ΜΟΝΟ JSON: {"facts": ["...", "..."]}`;
 
-export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null; web_exclude?: string[] }) {
+export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null; web_exclude?: string[]; no_library?: boolean }) {
   const sample = input.sample;
   const years: [number, number] = sample.years ?? [2015, 2025];
   const ageGroups = bandsToGroups(sample.bands);
@@ -329,7 +329,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
     sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] })),
     // Βιβλιοθήκη ευρημάτων: δημοσιευμένες ελληνικές μετρήσεις (πλαίσιο)
-    libraryContext({ brief: input.brief, questions: input.questions.filter((q) => !q.screener), exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null })
+    input.no_library ? Promise.resolve({ lines: [] as string[], used: [] as string[] }) : libraryContext({ brief: input.brief, questions: input.questions.filter((q) => !q.screener), exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null })
   ]);
   const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
   published.push(...lib.lines, ...off.lines, ...ctx.lines);
@@ -378,7 +378,7 @@ function rowsOf(e: any, q: SurveyQ): (number[] | null)[] {
 const deJargon = (t: string) => t.replace(/\bmeasured\b/gi, 'μετρημένα δεδομένα').replace(/\banchors?\b/gi, 'στοιχεία αναφοράς').replace(/\bpublished\b/gi, 'δημοσιευμένα στοιχεία').replace(/population[_ ]profile/gi, 'χαρακτηριστικά του κοινού').replace(/sample[_ ]profile/gi, 'προφίλ δείγματος');
 const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
-export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[]; exclude?: string[]; lib_used?: string[] }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
+export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[]; exclude?: string[]; lib_used?: string[]; no_library?: boolean }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
   const basic = questions.filter((q) => BASIC.includes(q.type));
   const ext = questions.filter((q) => !BASIC.includes(q.type));
   const salt = (Date.now() % 100000).toString();
@@ -527,7 +527,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
   // κούμπωμα σε επίσημα στατιστικά — μόνο για γενικό πληθυσμό (τα επίσημα δεν αφορούν υποομάδες)
   if (!job.sample.audience) await snapOfficial(Array.from(byId.values()), job.published ?? [], opt.est_model).catch(() => 0);
   // κούμπωμα σε δημοσιευμένη μέτρηση ΜΟΝΟ στο ακριβώς ίδιο (ερώτηση + κοινό) — καταγράφεται
-  const libSnaps = await snapLibrary(Array.from(byId.values()), { audience: job.sample.audience ?? null, exclude: job.exclude ?? [], as_of: job.sample.as_of ?? null, prefer: job.lib_used ?? [] }, opt.est_model);
+  const libSnaps = job.no_library ? [] : await snapLibrary(Array.from(byId.values()), { audience: job.sample.audience ?? null, exclude: job.exclude ?? [], as_of: job.sample.as_of ?? null, prefer: job.lib_used ?? [] }, opt.est_model);
   logSnaps(job.brief, libSnaps).catch(() => {});
 
   return {

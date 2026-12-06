@@ -215,8 +215,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const left = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, cost);
       if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
       const brief = String(body.brief ?? '').slice(0, 800);
-      const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller) });
-      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed };
+      const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller), no_library: caller.plan === 'admin' && Boolean(body.no_library) });
+      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed, no_library: caller.plan === 'admin' && Boolean(body.no_library) };
       const id = await saveJob(caller.user_id!, job);
       if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
       return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, market_ctx: st.marketCard ?? null, ...(caller.plan === 'admin' && body.debug ? { anchors_internal: { published: st.published, facts: st.facts } } : {}), me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
