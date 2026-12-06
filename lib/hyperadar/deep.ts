@@ -138,6 +138,50 @@ export async function completeQuestionnaire(brief: string, existing: { text: str
   });
 }
 
+// Βήμα 1δ (Pro, προαιρετικό): «Βελτίωσε με AI» — ΠΡΟΤΑΣΕΙΣ ειδικού· τίποτα δεν αλλάζει χωρίς «Εφάρμοσε» από τον χρήστη
+const REVIEW_SYSTEM = `Είσαι έμπειρος ερευνητής αγοράς και ελέγχεις ερωτηματολόγιο ΠΡΙΝ βγει στο πεδίο.
+Πρότεινε έως 8 ΣΥΓΚΕΚΡΙΜΕΝΕΣ βελτιώσεις, ΜΟΝΟ όπου υπάρχει πραγματικό μεθοδολογικό πρόβλημα:
+- διπλή ερώτηση (ρωτά δύο πράγματα μαζί) → "split"
+- καθοδηγητική / φορτισμένη / ασαφής διατύπωση, ασαφής χρονική περίοδος → "reword"
+- επιλογές που λείπουν (π.χ. «Ποτέ», «Κανένα», «Άλλο», «Δεν γνωρίζω») ή επικαλύπτονται / ασύμμετρη κλίμακα → "options"
+- λάθος είδος ερώτησης (π.χ. «όσα ισχύουν» ως μία επιλογή) → "type"
+- κενό σε κάτι ΣΗΜΑΝΤΙΚΟ για τον στόχο της έρευνας (π.χ. τιμή, πρόθεση αγοράς) → "add" (το πολύ 2 τέτοιες)
+ΜΗΝ προτείνεις αισθητικές/υφολογικές αλλαγές. Αν το ερωτηματολόγιο είναι καλό, δώσε λίγες ή καμία πρόταση.
+Γλώσσα: ίδια με του ερωτηματολογίου· τα "title"/"why" στα ελληνικά, απλά, για μη ειδικό.
+ΜΟΝΟ JSON: {"suggestions": [{"q": αριθμός ερώτησης (για "add": μετά από ποια, ή null = στο τέλος), "kind": "reword" | "options" | "type" | "split" | "add",
+ "title": "τι αλλάζει σε λίγες λέξεις", "why": "μία πρόταση: γιατί βελτιώνει την έρευνα",
+ "text": "νέα διατύπωση (reword· για split η 1η ερώτηση· για add η νέα)", "type": "single" | "multi" | "likert" | "binary" | "open" | "numeric" (αν αλλάζει / για add/split),
+ "options": [ΟΛΕΣ οι επιλογές όπως θα είναι μετά την αλλαγή] , "second": {"text": "...", "type": "...", "options": [...]} (ΜΟΝΟ για split)}]}`;
+export async function reviewQuestionnaire(brief: string, questions: { text: string; type: string; options?: string[]; rows?: string[] }[]) {
+  const j = await llmJson(REVIEW_SYSTEM, JSON.stringify({ goal: brief.slice(0, 800), questions: questions.slice(0, 50).map((q, k) => ({ n: k + 1, text: q.text, type: q.type, options: (q.options ?? []).slice(0, 20), rows: q.rows?.slice(0, 20) })) }),
+    3500, 50000, 0.2, STRONG).catch(() => null);
+  const TYPES = ['single', 'multi', 'likert', 'binary', 'open', 'numeric'];
+  const KINDS = ['reword', 'options', 'type', 'split', 'add'];
+  const opts = (x: any, type?: string) => (type === 'binary' ? ['Ναι', 'Όχι'] : type === 'open' || type === 'numeric' ? [] : (Array.isArray(x) ? x : []).map((o: any) => String(o).slice(0, 160)).filter(Boolean).slice(0, 20));
+  const N = questions.length;
+  const out: any[] = [];
+  for (const s of Array.isArray(j?.suggestions) ? j.suggestions : []) {
+    if (!KINDS.includes(s?.kind) || !s?.title) continue;
+    const q = Number(s.q) >= 1 && Number(s.q) <= N ? Math.round(Number(s.q)) : null;
+    if (s.kind !== 'add' && !q) continue;
+    const type = TYPES.includes(s.type) ? s.type : undefined;
+    const item: any = { q, kind: s.kind, title: String(s.title).slice(0, 120), why: String(s.why ?? '').slice(0, 300), text: s.text ? String(s.text).slice(0, 400) : undefined, type, options: s.options || type ? opts(s.options, type) : undefined };
+    if (s.kind === 'reword' && !item.text) continue;
+    if (s.kind === 'options' && !(item.options?.length >= 2)) continue;
+    if (s.kind === 'type' && !type) continue;
+    if (s.kind === 'add' && (!item.text || !type)) continue;
+    if (s.kind === 'add' && ['single', 'multi', 'likert'].includes(type!) && !(item.options?.length >= 2)) continue;
+    if (s.kind === 'split') {
+      const t2 = TYPES.includes(s.second?.type) ? s.second.type : type;
+      if (!item.text || !s.second?.text) continue;
+      item.second = { text: String(s.second.text).slice(0, 400), type: t2, options: opts(s.second.options, t2) };
+    }
+    out.push(item);
+    if (out.length >= 8) break;
+  }
+  return out;
+}
+
 // Βήμα 1β: ανάλυση λίγων blocks (καλείται παράλληλα από τη σελίδα)
 export async function parseBlocks(blocks: { i: number; num?: number | null; section: string | null; text: string }[], rules: Rule[] = []) {
   const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ rules: rules.map((r) => r.raw), blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, MINI);

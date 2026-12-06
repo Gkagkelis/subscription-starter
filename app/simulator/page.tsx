@@ -482,6 +482,46 @@ export default function Simulator() {
   // πιστή εισαγωγή: πρόταση όταν στο «Σχεδίασε με AI» επικολληθεί έτοιμο ερωτηματολόγιο + αποτέλεσμα ελέγχου
   const [importOffer, setImportOffer] = useState<{ kind: string; count: number; adds: string[] } | null>(null);
   const [importCheck, setImportCheck] = useState<{ expected: number; got: number; missing: number[]; issues: Issue[]; added: number } | null>(null);
+  // «Βελτίωσε με AI» (μόνο πληρωμένο Pro): προτάσεις — εφαρμόζονται ΜΟΝΟ με «Εφάρμοσε»
+  const [review, setReview] = useState<{ busy: boolean; list: any[] } | null>(null);
+  const paidPro = (m: any) => ['pro', 'custom', 'admin'].includes(m?.plan);
+  const reviewGo = async () => {
+    if (!paidPro(me)) { proGate('Η «Βελτίωση με AI» — προτάσεις ειδικού για το ερωτηματολόγιό σου, που τις εφαρμόζεις μόνο αν θέλεις — περιλαμβάνεται στο Pro.'); return; }
+    const list = qs.filter((q) => !q.screener);
+    setReview({ busy: true, list: [] });
+    try {
+      const d = await api({ action: 'import_review', brief: design?.goal || brief, questions: list });
+      if (!d.ok) { setReview(null); if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η βελτίωση δεν ολοκληρώθηκε — δοκίμασε ξανά.'); return; }
+      setReview({ busy: false, list: (d.suggestions ?? []).map((x: any, k: number) => ({ ...x, key: k, status: 'open', target: x.q ? list[x.q - 1]?.id : null })) });
+    } catch { setReview(null); setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
+  };
+  const applySug = (sg: any) => {
+    const YN = ['Ναι', 'Όχι'];
+    const optsFor = (type: string, given?: string[], prev?: string[]) => (type === 'binary' ? YN : type === 'open' || type === 'numeric' ? [] : given?.length ? given : prev ?? []);
+    const uid = () => 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
+    setQs((prev) => {
+      const at = sg.target ? prev.findIndex((q) => q.id === sg.target) : -1;
+      const cur = at >= 0 ? prev[at] : null;
+      const next = prev.slice();
+      if (sg.kind === 'add') {
+        const nq = { id: uid(), text: sg.text, type: sg.type, options: optsFor(sg.type, sg.options), purpose: '', added_by_ai: true, block: 1e6, screener: false };
+        if (at >= 0) next.splice(at + 1, 0, nq); else next.push(nq);
+        return next;
+      }
+      if (!cur) return prev;
+      if (sg.kind === 'reword') next[at] = { ...cur, text: sg.text, edited_by_ai: true };
+      if (sg.kind === 'options') next[at] = { ...cur, type: sg.type ?? cur.type, options: optsFor(sg.type ?? cur.type, sg.options, cur.options), edited_by_ai: true };
+      if (sg.kind === 'type') next[at] = { ...cur, type: sg.type, options: optsFor(sg.type, sg.options, cur.options), edited_by_ai: true };
+      if (sg.kind === 'split') {
+        const t1 = sg.type ?? cur.type;
+        next.splice(at, 1,
+          { ...cur, text: sg.text, type: t1, options: optsFor(t1, sg.options, cur.options), edited_by_ai: true },
+          { id: uid(), text: sg.second.text, type: sg.second.type ?? t1, options: optsFor(sg.second.type ?? t1, sg.second.options, cur.options), purpose: '', edited_by_ai: true, block: cur.block, section: cur.section, screener: false });
+      }
+      return next;
+    });
+    setReview((r) => (r ? { ...r, list: r.list.map((x) => (x.key === sg.key ? { ...x, status: 'applied' } : x)) } : r));
+  };
   const proLike = (m: any) => m?.plan === 'pro' || m?.plan === 'custom' || m?.plan === 'admin' || Boolean(m?.trial_next);
   const [importInfo, setImportInfo] = useState<any>(null);
   const [qualifier, setQualifier] = useState<string | null>(null);
@@ -633,7 +673,7 @@ export default function Simulator() {
   const importGo = async (textArg?: string) => {
     if (me && !me.logged_in) { exGate(); return; }
     const text = typeof textArg === 'string' ? textArg : importText;
-    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null);
+    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null); setReview(null);
     try {
       let d = await api({ action: 'import', text }).catch(() => ({ ok: false }));
       if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
@@ -1161,6 +1201,42 @@ export default function Simulator() {
                     </ul>
                   </details>
                 )}
+                {review?.list.some((x) => x.status === 'applied') && (
+                  <p className="mt-1 text-[12px]" style={{ color: INK }}>+ {review.list.filter((x) => x.status === 'applied').length} αλλαγές από τη «Βελτίωση με AI» που αποδέχτηκες (σημειώνονται στις ερωτήσεις).</p>
+                )}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button onClick={reviewGo} disabled={review?.busy} className="rounded-xl border px-4 py-2 text-sm font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>
+                    {review?.busy ? 'Ο ειδικός διαβάζει το ερωτηματολόγιο…' : `✦ Βελτίωσε με AI — προτάσεις ειδικού${paidPro(me) ? '' : ' · Pro'}`}
+                  </button>
+                  <span className="text-[12px]" style={{ color: MUT }}>Προαιρετικό · τίποτα δεν αλλάζει αν δεν πατήσεις «Εφάρμοσε».</span>
+                </div>
+                {review && !review.busy && (
+                  <div className="mt-3 flex flex-col gap-2">
+                    {review.list.length === 0 && <p className="text-[13px]" style={{ color: '#2E7D32' }}>✓ Ο ειδικός δεν βρήκε κάτι σημαντικό να αλλάξει — το ερωτηματολόγιό σου είναι καλό.</p>}
+                    {review.list.map((sg) => {
+                      const tq = sg.target ? qs.filter((q) => !q.screener).findIndex((q) => q.id === sg.target) : -1;
+                      return (
+                        <div key={sg.key} className="rounded-xl border bg-white p-3" style={{ borderColor: sg.status === 'applied' ? '#2E7D32' : LINE, opacity: sg.status === 'ignored' ? 0.5 : 1 }}>
+                          <p className="text-[13px] font-bold">{sg.kind === 'add' ? '＋ Νέα ερώτηση' : tq >= 0 ? `Q${tq + 1}` : 'Ερώτηση'} · {sg.title}</p>
+                          {sg.why && <p className="mt-0.5 text-[12px]" style={{ color: MUT }}>{sg.why}</p>}
+                          {(sg.text || sg.options?.length) && (
+                            <div className="mt-1.5 rounded-lg px-2.5 py-1.5 text-[12px]" style={{ background: '#F7FBE0' }}>
+                              {sg.text && <p><b>{sg.kind === 'split' ? '1η: ' : ''}</b>{sg.text}</p>}
+                              {sg.options?.length > 0 && <p style={{ color: MUT }}>Επιλογές: {sg.options.join(' · ')}</p>}
+                              {sg.kind === 'split' && sg.second && <p className="mt-1"><b>2η: </b>{sg.second.text}{sg.second.options?.length ? <span style={{ color: MUT }}> — {sg.second.options.join(' · ')}</span> : null}</p>}
+                            </div>
+                          )}
+                          <div className="mt-2 flex gap-2">
+                            {sg.status === 'open' ? (<>
+                              <button onClick={() => applySug(sg)} className="rounded-lg px-3 py-1.5 text-[12px] font-bold" style={{ background: '#141413', color: NEON }}>Εφάρμοσε</button>
+                              <button onClick={() => setReview((r) => (r ? { ...r, list: r.list.map((x) => (x.key === sg.key ? { ...x, status: 'ignored' } : x)) } : r))} className="rounded-lg border px-3 py-1.5 text-[12px] font-bold" style={{ borderColor: LINE, color: MUT }}>Αγνόησε</button>
+                            </>) : <span className="text-[12px] font-bold" style={{ color: sg.status === 'applied' ? '#2E7D32' : MUT }}>{sg.status === 'applied' ? '✓ Εφαρμόστηκε' : 'Αγνοήθηκε'}</span>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
                 {nq > 50 && (
                   <p className="mt-2 rounded-xl px-3 py-2 text-[13px] font-semibold" style={{ background: '#FDECEA', color: '#B3261E' }}>
                     Το ερωτηματολόγιο έχει {nq} ερωτήσεις — τρέχουν έως 50. Σβήσε με ✕ όσες δεν χρειάζεσαι.
@@ -1206,8 +1282,8 @@ export default function Simulator() {
                     })()}
                     <button onClick={() => setQs(qs.filter((_, k) => k !== i))} className="text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
                   </div>
-                  {(q.added_by_ai || q.ai_options) && (
-                    <p className="mt-1 pl-8"><span className="rounded-full px-2 py-0.5 text-[10px] font-extrabold" style={{ background: NEON, color: '#141413' }}>{q.added_by_ai ? 'Νέα · AI (τη ζήτησες)' : 'Επιλογές από AI — έλεγξέ τες'}</span></p>
+                  {(q.added_by_ai || q.ai_options || q.edited_by_ai) && (
+                    <p className="mt-1 pl-8"><span className="rounded-full px-2 py-0.5 text-[10px] font-extrabold" style={{ background: NEON, color: '#141413' }}>{q.added_by_ai ? 'Νέα · AI (τη ζήτησες)' : q.edited_by_ai ? 'Αλλαγή AI (την αποδέχτηκες)' : 'Επιλογές από AI — έλεγξέ τες'}</span></p>
                   )}
                   {q.purpose && <p className="mt-1 pl-8 text-[12px]" style={{ color: MUT }}>Γιατί: {q.purpose}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5 pl-8">

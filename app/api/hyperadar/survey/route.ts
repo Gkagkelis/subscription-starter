@@ -10,7 +10,7 @@ import { buildMicrodata } from '@/lib/hyperadar/microdata';
 import { groundSegments, type OptProf } from '@/lib/hyperadar/segground';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
-import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q } from '@/lib/hyperadar/deep';
+import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q } from '@/lib/hyperadar/deep';
 import type { Rule } from '@/lib/hyperadar/importer';
 
 // ---- Βαθιά έρευνα: αποθήκευση «job» (κοινά anchors) στο hyperadar_usage ----
@@ -156,6 +156,16 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (!blocks.length) return NextResponse.json({ error: 'empty' }, { status: 400 });
       const r = await parseBlocks(blocks, cleanRules(body.rules));
       return NextResponse.json(dbg({ ok: true, questions: r.questions, issues: r.issues }));
+    }
+
+    // «Βελτίωσε με AI»: ΜΟΝΟ πληρωμένο Pro (όχι δωρεάν, όχι Starter, όχι η δωρεάν δοκιμαστική) — μόνο προτάσεις
+    if (action === 'import_review') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      if (!['pro', 'custom', 'admin'].includes(caller.plan)) return PAYWALL('Η «Βελτίωση με AI» (προτάσεις ειδικού για το ερωτηματολόγιό σου) περιλαμβάνεται στο Pro.');
+      const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 50).map((q: any) => ({ text: String(q?.text ?? '').slice(0, 400), type: String(q?.type ?? ''), options: Array.isArray(q?.options) ? q.options.slice(0, 20).map(String) : [], rows: Array.isArray(q?.rows) ? q.rows.slice(0, 20).map(String) : undefined }));
+      if (qs.length < 2) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
+      const sug = await reviewQuestionnaire(String(body.brief ?? ''), qs);
+      return NextResponse.json(dbg({ ok: true, suggestions: sug }));
     }
 
     // «μισό» ερωτηματολόγιο: οι δικές σου ερωτήσεις μένουν ίδιες, προστίθενται ΜΟΝΟ όσες ζήτησες
