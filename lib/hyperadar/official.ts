@@ -29,10 +29,10 @@ const HBS = { total: 'hbs_str_t211', age: 'hbs_str_t225', urban: 'hbs_str_t226',
 
 type JStat = { id: string[]; size: number[]; value: Record<string, number>; label: string; dimension: Record<string, { category: { index: Record<string, number>; label: Record<string, string> } }> };
 
-async function fetchTable(code: string, extra = ''): Promise<JStat | null> {
+async function fetchTable(code: string, extra = '', periods = 1): Promise<JStat | null> {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 40000);
   try {
-    const r = await fetch(`${EUROSTAT}${code}?geo=EL&lang=EN&lastTimePeriod=1${extra}`, { signal: ctl.signal, cache: 'no-store' });
+    const r = await fetch(`${EUROSTAT}${code}?geo=EL&lang=EN&lastTimePeriod=${periods}${extra}`, { signal: ctl.signal, cache: 'no-store' });
     if (!r.ok) return null;
     const j = await r.json();
     return j?.value && j?.id ? j : null;
@@ -85,12 +85,14 @@ const TOTAL_AGE = ['TOTAL', 'Y_GE16', 'Y_GE15', 'Y16-74', 'Y_GE18'];
 // ---------- Κανονικοποίηση ----------
 function normIsoc(code: string, j: JStat): OfficialSeries[] {
   const cs = cells(j); const unitPick = cs.some((c) => c.unit === 'PC_IND') ? 'PC_IND' : null;
-  const year = Object.keys(j.dimension.time.category.index)[0];
-  const by: Record<string, Record<string, number>> = {};
-  for (const c of cs) { if (unitPick && c.unit !== unitPick) continue; (by[c.indic_is] ??= {})[c.ind_type] = c.v; }
+  // ανά δείκτη: η πιο πρόσφατη χρονιά που έχει τιμή για το σύνολο (οι θεματικές ενότητες εναλλάσσονται ανά έτος)
+  const byT: Record<string, Record<string, Record<string, number>>> = {};
+  for (const c of cs) { if (unitPick && c.unit !== unitPick) continue; ((byT[c.indic_is] ??= {})[c.time] ??= {})[c.ind_type] = c.v; }
   const out: OfficialSeries[] = [];
-  for (const [ind, o] of Object.entries(by)) {
-    if (o.IND_TOTAL == null) continue;
+  for (const [ind, perYear] of Object.entries(byT)) {
+    const years = Object.keys(perYear).filter((y) => perYear[y].IND_TOTAL != null).sort();
+    if (!years.length) continue;
+    const year = years[years.length - 1]; const o = perYear[year];
     const m: Margins = {
       age: ageMargins(Object.entries(o).map(([k, v]) => ({ code: k, v }))),
       sex: pick(o, { M_Y16_74: '1', F_Y16_74: '2' }),
@@ -169,7 +171,7 @@ async function hbsSeries(): Promise<OfficialSeries[]> {
 
 export async function refreshOfficial() {
   const indq = '&unit=PC_IND&' + ISOC_IND.map((k) => 'ind_type=' + k).join('&');
-  const isoc = await Promise.all(ISOC.map(async (c) => { const j = await fetchTable(c, indq); return [c, j ? normIsoc(c, j) : null] as const; }));
+  const isoc = await Promise.all(ISOC.map(async (c) => { const j = await fetchTable(c, indq, 3); return [c, j ? normIsoc(c, j) : null] as const; }));
   const demo = await Promise.all(DEMO_TABLES.map(async (c) => { const j = await fetchTable(c); return [c, j ? normDemo(c, j) : null] as const; }));
   const hbs = await hbsSeries();
   const all: OfficialSeries[] = [];
