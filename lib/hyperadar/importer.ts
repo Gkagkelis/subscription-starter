@@ -227,10 +227,11 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
 
   qs = qs.map((q0) => {
     const q = { ...q0, options: Array.isArray(q0.options) ? q0.options.slice() : [] };
-    // 2α) το AI κράτησε μέσα στο κείμενο την οδηγία/τις επιλογές της παρένθεσης → αφαιρούνται (δεν είναι μέρος της ερώτησης)
+    // 2α) το AI κράτησε τον αριθμό («5.», «Q5») ή την οδηγία/τις επιλογές της παρένθεσης → αφαιρούνται (δεν είναι μέρος της ερώτησης)
+    q.text = String(q.text ?? '').replace(/^\s*(?:#{1,6}\s*)?[*_]{0,3}\s*(?:(?:Q|Ε|E|Ερώτηση|Question)\s*\.?\s*)?\d{1,3}\s*[.):：]\s*/i, '').replace(/^[*_]+|[*_]+$/g, '').trim();
     if (src.question && src.hint) {
       const qw = new Set(words(src.question)), hw = new Set(words(src.hint));
-      const extra = words(q.text).filter((w) => !qw.has(w));
+      const extra = words(q.text).filter((w) => !qw.has(w) && !/^\d+$/.test(w));
       if (extra.length && extra.every((w) => hw.has(w))) q.text = src.question;
     }
     // 2) διατύπωση: λέξεις που δεν υπάρχουν στο πρωτότυπο ή κομμάτια που χάθηκαν → αυτούσια από το κείμενο

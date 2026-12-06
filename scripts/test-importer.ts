@@ -14,7 +14,8 @@ function corrupt(e: any, k: number): any[] {
   if (k % 6 === 3 && q.options.length > 2) q.options = q.options.slice(0, -1).map((o: string) => o.slice(0, 6)); // κομμένες επιλογές
   if (e.type === 'multi') q.type = 'single';                                        // χάνει το «πολλές απαντήσεις»
   if (e.type === 'likert' && k % 2 === 0) q.type = 'single';                       // κλίμακα → «μία επιλογή» (το είδαμε live)
-  if (k % 4 === 1 && k % 5 !== 2) { const t = b0(e); if (t) q.text = e.text + ' ' + t; }  // κρατά την οδηγία/επιλογές μέσα στο κείμενο (live)
+  if (k % 4 === 1 && k % 5 !== 2) { const t = b0(e); if (t) q.text = e.text + ' ' + t; }
+  if (k % 3 === 2 && k % 5 !== 2) q.text = `${k + 1}. ` + q.text;                 // κρατά τον αριθμό («5. …») — το είδαμε live  // κρατά την οδηγία/επιλογές μέσα στο κείμενο (live)
   if (e.type === 'open' && k % 3 === 0) { q.type = 'single'; q.options = ['Τιμή', 'Γεύση', 'Ποιότητα']; } // εφευρίσκει επιλογές
   if (k % 9 === 5) return [q, { text: 'Πόσο σημαντικό είναι αυτό για εσάς;', type: 'likert', options: SC5 }]; // προσθέτει ερώτηση
   return [q];
