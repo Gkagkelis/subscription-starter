@@ -160,7 +160,7 @@ export default function HyperadarLanding() {
 
       {/* by Viewscope — διακριτική υπογραφή */}
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-2">
-        <a href="https://viewscope.gr/omada" target="_blank" rel="noreferrer" className="group mx-auto flex w-fit flex-col items-center text-center">
+        <a href="https://viewscope.gr/" target="_blank" rel="noreferrer" className="group mx-auto flex w-fit flex-col items-center text-center">
           <span className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.35em]" style={{ color: MUT }}>
             <span className="h-px w-8" style={{ background: LINE }} />by<span className="h-px w-8" style={{ background: LINE }} />
           </span>
