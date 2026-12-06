@@ -2,7 +2,7 @@
 // Χρησιμοποιείται από: CSV ανά ερωτώμενο + SPSS, ομάδες (segments), διασταυρώσεις, Personas.
 import { llmJson } from './brain';
 import { panelDemo } from './engine';
-import { allocate, bucketRanges, hashStr, isPricePerception, rng, type MQ, type QStruct } from './microcore';
+import { allocate, bucketRanges, hashStr, isPricePerception, rng, type MQ, type QStruct, type QLink } from './microcore';
 import { bandsToGroups, resolveRegionFull, AGE_GROUP_LABELS, type Sample } from './survey';
 
 const STRUCT_SYSTEM = `Είσαι στατιστικός ερευνών αγοράς. Σου δίνεται το θέμα και οι ερωτήσεις μιας έρευνας με τις επιλογές τους. Θέλουμε να φτιάξουμε ΣΥΝΕΠΗ συνθετικά δεδομένα ανά ερωτώμενο: κάθε άτομο έχει 4 κρυφά χαρακτηριστικά (τιμές από -∞ έως +∞):
@@ -15,8 +15,16 @@ F3 = νεωτερισμός / διάθεση να δοκιμάσει καινο�
 - για διατεταγμένες: "load": [F0,F1,F2,F3] — πόσο κάθε χαρακτηριστικό σπρώχνει προς το ψηλό άκρο (−0.8 … 0.8· 0 αν δεν σχετίζεται)
 - για μη διατεταγμένες: "opt": [[F0,F1,F2,F3] για ΚΑΘΕ επιλογή, ίδια σειρά] — ποιοι διαλέγουν την κάθε επιλογή (π.χ. ακριβότερη μάρκα: F1 θετικό· φθηνότερη: F1 αρνητικό· «καινούργιο» κανάλι: F3 θετικό)
 - "usage": true αν η ερώτηση αφορά ΜΟΝΟ όσους ήδη αγοράζουν/χρησιμοποιούν — π.χ. «από πού αγοράζετε συνήθως», «πόσο ικανοποιημένοι είστε από τη μάρκα σας», «θα προτείνατε τη μάρκα που αγοράζετε», «πόσα ξοδεύετε τον μήνα σε…»· false για ερωτήσεις που αφορούν όλους — π.χ. «θα δοκιμάζατε ένα νέο προϊόν», «πόσο σημαντικά είναι…», τιμές που θα πλήρωναν
+- "tilt": {"age": [...], "sex": [...]} — για ΚΑΘΕ επιλογή (για πίνακα: για ΚΑΘΕ γραμμή, προς το θετικό/ψηλό άκρο) ένας αριθμός −2…+2: age + = πιο συχνό στους ΜΕΓΑΛΥΤΕΡΟΥΣ, − = στους ΝΕΟΤΕΡΟΥΣ· sex + = πιο συχνό στους ΑΝΔΡΕΣ, − = στις ΓΥΝΑΙΚΕΣ· 0 = καμία διαφορά. Βάλε ρεαλιστικές διαφορές όπου υπάρχουν στην Ελλάδα (π.χ. fast fashion/online/εφαρμογές: νεότεροι· λαϊκές/τοπικά καταστήματα/τηλεόραση: μεγαλύτεροι· καλλυντικά: γυναίκες· αυτοκίνητα/αθλητικά στοιχήματα: άνδρες).
 Ρεαλισμός: μέτριες τιμές (0.2–0.6) για καθαρές σχέσεις, 0 όπου δεν υπάρχει σχέση. Οι πιθανότητες αγοράς/σύστασης δένουν με F0 και F2· οι ερωτήσεις τιμής με F1.
-Απάντησε ΜΟΝΟ με JSON: {"q": {"<id>": {"dir": "...", "load": [...], "opt": [[...]], "usage": false}}}`;
+ΠΡΟΣΟΧΗ στην οικονομική άνεση (F1): εκπτώσεις, προσφορές, φθηνότερα προϊόντα, ιδιωτική ετικέτα, λαϊκές, outlet, μεταχειρισμένα για οικονομία, «η τιμή είναι σημαντική» → F1 ΑΡΝΗΤΙΚΟ (τα κάνουν περισσότερο οι λιγότερο εύποροι)· premium, ακριβά, επώνυμα, ταξίδια εξωτερικού → F1 θετικό.
+Απάντησε ΜΟΝΟ με JSON: {"q": {"<id>": {"dir": "...", "load": [...], "opt": [[...]], "usage": false, "tilt": {"age": [...], "sex": [...]}}}}`;
+
+// λογικές συνδέσεις ανάμεσα σε ερωτήσεις (μία κλήση για ΟΛΟ το ερωτηματολόγιο)
+const LINKS_SYSTEM = `Σου δίνονται οι ερωτήσεις μιας έρευνας (με αριθμημένες επιλογές). Βρες τις ΙΣΧΥΡΕΣ λογικές συνδέσεις ανάμεσα σε απαντήσεις ΔΙΑΦΟΡΕΤΙΚΩΝ ερωτήσεων: όποιος δίνει την απάντηση Α στη μία, σχεδόν σίγουρα δίνει την απάντηση Β στην άλλη.
+Παραδείγματα: «Πού ψωνίζετε: καταστήματα μεταχειρισμένων» → «Αγοράσατε μεταχειρισμένα το 2025: Ναι»· «Μάρκα που οδηγείτε: Toyota» → «Ικανοποίηση από τη μάρκα σας»: όχι σύνδεση (δεν είναι λογική συνεπαγωγή)· «Έχετε παιδιά: Όχι» → «Αγοράζετε παιδικά ρούχα: Ποτέ».
+ΜΟΝΟ πραγματικές συνεπαγωγές (όχι απλές τάσεις), έως 12. Οι αριθμοί επιλογών ξεκινούν από 1.
+ΜΟΝΟ JSON: {"links": [{"from": "<id>", "opt": αριθμός, "to": "<id>", "to_opt": αριθμός}]}`;
 
 type InQ = { id: string; text: string; type: string; options?: string[]; distribution?: { label: string; pct: number }[] | null;
   by_age?: Record<string, { label: string; pct: number }[]> | null; by_sex?: Record<string, { label: string; pct: number }[]> | null;
@@ -54,12 +62,19 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
     2600, 32000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null)));
   const j: any = { q: {} };
   for (const p of parts) if (p?.q && typeof p.q === 'object') Object.assign(j.q, p.q);
+  // συνδέσεις ανάμεσα σε ερωτήσεις (παράλληλα θα μπορούσε, αλλά είναι μικρή κλήση)
+  const lj: any = qs.length >= 2 ? await llmJson(LINKS_SYSTEM, JSON.stringify({ questions: qs.filter((q) => !q.rows).map((q) => ({ id: q.id, text: q.text.slice(0, 160), options: q.options.slice(0, 15).map((o, k) => `${k + 1}. ${o}`) })) }),
+    900, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null) : null;
+  const byId = new Map(qs.map((q) => [q.id, q]));
+  const links: QLink[] = (Array.isArray(lj?.links) ? lj.links : []).slice(0, 12).map((l: any) => ({ from: String(l?.from ?? ''), fo: Math.round(Number(l?.opt)), to: String(l?.to ?? ''), to_opt: Math.round(Number(l?.to_opt)) }))
+    .filter((l: QLink) => byId.has(l.from) && byId.has(l.to) && l.from !== l.to && l.fo >= 1 && l.fo <= byId.get(l.from)!.options.length && l.to_opt >= 1 && l.to_opt <= byId.get(l.to)!.options.length);
   const struct: Record<string, QStruct> = {};
   for (const q of qs) {
     const x = j?.q?.[q.id];
     if (!x) continue;
     struct[q.id] = { dir: ['first', 'last', 'none'].includes(x.dir) ? x.dir : undefined, load: Array.isArray(x.load) ? x.load.map(Number) : undefined,
-      opt: Array.isArray(x.opt) && x.opt.length === q.options.length ? x.opt.map((o: any) => (Array.isArray(o) ? o.map(Number) : [0, 0, 0, 0])) : undefined, usage: typeof x.usage === 'boolean' ? x.usage : undefined };
+      opt: Array.isArray(x.opt) && x.opt.length === q.options.length ? x.opt.map((o: any) => (Array.isArray(o) ? o.map(Number) : [0, 0, 0, 0])) : undefined, usage: typeof x.usage === 'boolean' ? x.usage : undefined,
+      tilt: x.tilt && typeof x.tilt === 'object' ? { age: Array.isArray(x.tilt.age) ? x.tilt.age.map(Number) : undefined, sex: Array.isArray(x.tilt.sex) ? x.tilt.sex.map(Number) : undefined } : undefined };
   }
   // 2) προφίλ από το πάνελ (ίδια φίλτρα με το δείγμα)
   const ageGroups = bandsToGroups(input.sample.bands as any);
@@ -96,7 +111,7 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
       let u = r() * tot; for (let a = lo; a <= hi; a++) { u -= w(a); if (u <= 0) return a; }
       return hi;
     });
-    const a = allocate(qs, prof, struct, s);
+    const a = allocate(qs, prof, struct, s, links);
     return { prof, ages, hh: ids.map((i) => impute(P.hh, i)), ...a };
   };
   const n = Math.max(50, Math.min(input.n || 1000, 5000));
@@ -140,5 +155,5 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
   const ana = draw(Math.max(n, input.analysisN ?? 4000), seed ^ 0x51ed27);
   const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), unit: units[q.id] ?? null, has_val: Boolean(numvals[q.id]), dir: q.type === 'numeric' && numvals[q.id] ? 'last' : struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
   const pack = (x: typeof exp) => ({ cols: x.cols, rows: x.rows, prof: x.prof.age.map((_, i) => [x.prof.age[i], x.prof.sex[i], x.prof.urban[i], x.prof.edu[i], x.prof.cls[i], x.ages[i], x.hh[i]].map((v) => (Number.isNaN(v) ? 0 : v))) });
-  return { meta, structured: Object.keys(struct).length, export: { ...pack(exp), nums: numvals }, analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
+  return { meta, links: links.length, structured: Object.keys(struct).length, export: { ...pack(exp), nums: numvals }, analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
 }

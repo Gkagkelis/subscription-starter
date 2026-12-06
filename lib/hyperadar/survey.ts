@@ -563,7 +563,7 @@ export async function runSurvey(input: {
         attributes: radarComp && input.attributes?.length ? input.attributes : null,
         questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options, base: input.questions[i].base ?? undefined, concept: input.questions[i].stimulus ?? undefined }))
       }),
-      (wantAge ? 5000 : 3000) + (wantSex ? 2200 : 0), 45000, 0.35, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'
+      (wantAge ? 5000 : 3000) + (wantSex ? 2200 : 0), 45000, 0.1, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini' // χαμηλή «τυχαιότητα» → σταθερά αποτελέσματα
     );
     const byId = new Map<string, any>();
     for (const e of j?.estimates ?? []) if (e?.id) byId.set(String(e.id), e);

@@ -385,7 +385,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
     questions: list.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
   });
   const callExt = async (list: SurveyQ[]) => {
-    const j = await llmJson(EXT_SYSTEM, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.35, MINI);
+    const j = await llmJson(EXT_SYSTEM, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, MINI); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
     return Array.isArray(j?.estimates) ? j.estimates : [];
   };
   // Μεγάλοι πίνακες: σπάνε σε κομμάτια έως 8 γραμμών που απαντιούνται παράλληλα και ενώνονται

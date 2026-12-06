@@ -13,7 +13,11 @@ export type MQ = {
   rows?: { row: string; dist: number[] }[];         // πίνακας (grid): κάθε γραμμή = κλίμακα
   multi?: boolean;                                  // πολλαπλές απαντήσεις (ποσοστά που δεν αθροίζουν 100)
 };
-export type QStruct = { dir?: 'first' | 'last' | 'none'; load?: number[]; opt?: number[][]; usage?: boolean };
+export type QStruct = { dir?: 'first' | 'last' | 'none'; load?: number[]; opt?: number[][]; usage?: boolean;
+  // κλίση ανά επιλογή (ή ανά γραμμή πίνακα) όταν η εκτίμηση δεν έδωσε ανά ηλικία/φύλο: −2…+2 (age: + μεγαλύτεροι · sex: + άνδρες)
+  tilt?: { age?: number[]; sex?: number[] } };
+// λογική σύνδεση ανάμεσα σε ερωτήσεις: όποιος διάλεξε from.opt (1=πρώτη) τείνει στο to.opt — π.χ. «ψωνίζω σε μεταχειρισμένα» → «αγόρασα μεταχειρισμένα: Ναι»
+export type QLink = { from: string; fo: number; to: string; to_opt: number };
 export type Profiles = { age: number[]; sex: number[]; urban: number[]; edu: number[]; cls: number[] };
 
 const K = 4; // παράγοντες: 0 στάση/ενδιαφέρον · 1 οικονομική άνεση · 2 χρήση κατηγορίας · 3 νεωτερισμός
@@ -78,6 +82,26 @@ function cellTargets(cells: { key: string; a: number; s: number; n: number }[], 
   return C;
 }
 
+// ---------- κλίσεις (όταν λείπουν στοιχεία ανά ηλικία/φύλο) ----------
+const AGE_C: Record<number, number> = { 1: -1.5, 2: -0.5, 3: 0.5, 4: 1.5 };
+const SEX_C: Record<number, number> = { 1: 1, 2: -1 };
+const tclip = (t?: number) => Math.max(-2, Math.min(2, Number(t) || 0));
+// μία κατανομή (άθροισμα 1) → ανά ομάδα, με πολλαπλασιαστές ανά επιλογή· η IPF κρατά ΑΚΡΙΒΕΣ το σύνολο
+function tiltDist(P: number[], tilt: number[] | undefined, centers: Record<number, number>, k: number): Record<number, number[]> | undefined {
+  if (!tilt || !tilt.some((t) => tclip(t) !== 0)) return undefined;
+  const out: Record<number, number[]> = {};
+  for (const g of Object.keys(centers)) out[+g] = norm(P.map((p, j) => p * Math.exp(k * tclip(tilt[j]) * centers[+g])));
+  return out;
+}
+// διατεταγμένη κλίμακα (γραμμή πίνακα): κλίση προς το «ψηλό» άκρο
+function tiltScale(P: number[], t: number | undefined, centers: Record<number, number>, k: number): Record<number, number[]> | undefined {
+  const tt = tclip(t); if (!tt) return undefined;
+  const m = P.length, mid = (m - 1) / 2 || 1;
+  const out: Record<number, number[]> = {};
+  for (const g of Object.keys(centers)) out[+g] = norm(P.map((p, j) => p * Math.exp(k * tt * centers[+g] * ((j - mid) / mid))));
+  return out;
+}
+
 // ---------- παράγοντες ανά άτομο ----------
 export function latents(p: Profiles, seed: number): number[][] {
   const r = rng(seed); const n = p.age.length;
@@ -126,7 +150,7 @@ const sameKey = (a: string, b: string) => a === b || (a.indexOf(' ') < 0 && b.in
 
 // ---------- κύρια συνάρτηση ----------
 // Επιστρέφει για κάθε άτομο: [ερώτηση → κωδικός 1..m (0 = δεν απαντά/δεν αφορά)]· multi → bitmask· grid → μία στήλη ανά γραμμή.
-export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruct>, seed: number) {
+export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruct>, seed: number, links: QLink[] = []) {
   const n = prof.age.length;
   const Z = latents(prof, seed);
   const r = rng(seed ^ 0x9e3779b9);
@@ -146,7 +170,10 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
     const nu = q.multi ? [] : nuIdx(q);
     let C: number[][] | null = null;
     if (!q.rows && !q.multi) {
-      C = cellTargets(cells, P, q.byAge && Object.keys(q.byAge).length ? q.byAge : undefined, q.bySex && Object.keys(q.bySex).length ? q.bySex : undefined);
+      const tl = struct[q.id]?.tilt;
+      const bA = q.byAge && Object.keys(q.byAge).length ? q.byAge : tiltDist(P, tl?.age, AGE_C, 0.22);
+      const bS = q.bySex && Object.keys(q.bySex).length ? q.bySex : tiltDist(P, tl?.sex, SEX_C, 0.3);
+      C = cellTargets(cells, P, bA, bS);
       if (nu.length) cells.forEach((_, c) => { nuMax[c] = Math.max(nuMax[c], nu.reduce((a, j) => a + C![c][j], 0)); });
     }
     return { q, P, nu, C };
@@ -160,6 +187,22 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
   // ερωτήσεις αντίληψης τιμής (Van Westendorp κ.λπ.): ΙΔΙΑ σειρά ατόμων σε όλες → κάθε ερωτώμενος δίνει συνεπή όρια
   const rp = rng(seed ^ 0x7f4a7c15);
   const priceScore = Array.from({ length: n }, (_, i) => 0.5 * Z[i][1] + 0.25 * Z[i][0] + 0.8 * gauss(rp));
+  // λογικές συνδέσεις ανάμεσα σε ερωτήσεις (πάντα από την προηγούμενη προς την επόμενη)
+  const pos: Record<string, number> = {}; qs.forEach((q, k) => { pos[q.id] = k; });
+  const L = links.filter((l) => pos[l.from] != null && pos[l.to] != null && l.from !== l.to && l.fo >= 1 && l.to_opt >= 1)
+    .map((l) => (pos[l.from] < pos[l.to] ? l : { from: l.to, fo: l.to_opt, to: l.from, to_opt: l.fo }));
+  const chosen: Record<string, { out: number[]; multi: boolean }> = {};
+  const LINKB = 1.6;
+  const linkBonus = (qid: string, i: number, j: number) => {
+    let b = 0;
+    for (const l of L) if (l.to === qid && l.to_opt - 1 === j) {
+      const ch = chosen[l.from]; if (!ch) continue;
+      const v = ch.out[i];
+      if (ch.multi ? (v & (1 << (l.fo - 1))) !== 0 : v === l.fo) b += LINKB;
+    }
+    return b;
+  };
+  const hasLinks = (qid: string) => L.some((l) => l.to === qid && chosen[l.from]);
   for (const { q, P, nu, C } of prepared) {
     const st = struct[q.id] ?? {};
     let load = clampLoad(st.load);
@@ -176,7 +219,9 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
       // πίνακας: κάθε γραμμή είναι διατεταγμένη κλίμακα με την ίδια «κατεύθυνση»
       q.rows.forEach((row, ri) => {
         const Pr = norm(row.dist); const out = new Array(n).fill(0);
-        const Cr = cellTargets(cells, Pr);
+        const sg = st.dir === 'first' ? -1 : 1;
+        const ta = st.tilt?.age?.[ri], ts = st.tilt?.sex?.[ri];
+        const Cr = cellTargets(cells, Pr, tiltScale(Pr, ta != null ? sg * ta : undefined, AGE_C, 0.25), tiltScale(Pr, ts != null ? sg * ts : undefined, SEX_C, 0.3));
         const order = st.dir === 'first' ? Pr.map((_, j) => Pr.length - 1 - j) : Pr.map((_, j) => j);
         cells.forEach((cell, c) => {
           const u = cell.idx.map((i) => ({ i, u: dot(load, Z[i]) + noiseSd * gauss(r) })).sort((a, b) => a.u - b.u);
@@ -191,16 +236,43 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
       const raw = q.dist.map((x) => Math.max(0, Math.min(1, (Number(x) || 0) > 1 ? (Number(x) || 0) / 100 : Number(x) || 0)));
       const nuJ = nuIdx(q);
       const out = new Array(n).fill(0);
+      const ljs = q.options.map((_, j) => clampLoad(st.opt?.[j] ?? load));
+      const isElig = (i: number, j: number) => (nuJ.includes(j) ? true : !(nonUser[i] && (nuJ.length || usageOnly)));
+      // κλίση ανά ηλικία/φύλο (πολλαπλασιαστής ανά κελί, με μέσο όρο 1 → το σύνολο μένει ίδιο)
+      const mult = q.options.map((_, j) => {
+        const ta = tclip(st.tilt?.age?.[j]), ts = tclip(st.tilt?.sex?.[j]);
+        const m = cells.map((cell) => Math.exp(0.22 * ta * (AGE_C[cell.a] ?? 0) + 0.3 * ts * (SEX_C[cell.s] ?? 0)));
+        const avg = cells.reduce((a, cell, c) => a + m[c] * cell.n, 0) / Math.max(1, n);
+        return m.map((x) => x / (avg || 1));
+      });
       q.options.forEach((_, j) => {
         const isNu = nuJ.includes(j);
-        const lj = clampLoad(st.opt?.[j] ?? load);
-        cells.forEach((cell) => {
-          const elig = cell.idx.filter((i) => (isNu ? true : !(nonUser[i] && (nuJ.length || usageOnly))));
-          const cnt = Math.round(raw[j] * cell.n);
-          const pool = isNu ? cell.idx.slice().sort((x, y) => Z[x][2] - Z[y][2]) : elig.map((i) => ({ i, u: dot(lj, Z[i]) + 0.9 * gauss(r) })).sort((a, b) => b.u - a.u).map((x) => x.i);
+        cells.forEach((cell, c) => {
+          const elig = cell.idx.filter((i) => isElig(i, j));
+          const cnt = Math.min(cell.n, Math.round(Math.min(1, raw[j] * mult[j][c]) * cell.n));
+          const pool = isNu ? cell.idx.slice().sort((x, y) => Z[x][2] - Z[y][2]) : elig.map((i) => ({ i, u: dot(ljs[j], Z[i]) + 0.9 * gauss(r) + linkBonus(q.id, i, j) })).sort((a, b) => b.u - a.u).map((x) => x.i);
           for (let k = 0; k < Math.min(cnt, pool.length); k++) out[pool[k]] |= 1 << j;
         });
       });
+      // όποιος αφορά η ερώτηση διαλέγει ΤΟΥΛΑΧΙΣΤΟΝ μία επιλογή (αν δεν υπάρχει «κανένα»)· τα σύνολα μένουν ίδια (μεταφορά από όποιον έχει 2+)
+      const rawSum = raw.reduce((a, b) => a + b, 0);
+      if (!nuJ.length && rawSum >= 1.05) {
+        const pc = (v: number) => { let c = 0; while (v) { c += v & 1; v >>>= 1; } return c; };
+        cells.forEach((cell) => {
+          for (const i of cell.idx) {
+            if (out[i] !== 0 || (nonUser[i] && usageOnly)) continue;
+            const ranked = q.options.map((_, j) => ({ j, u: dot(ljs[j], Z[i]) + linkBonus(q.id, i, j) })).sort((a, b) => b.u - a.u);
+            let placed = false;
+            for (const { j } of ranked) {
+              let donor = -1, du = Infinity;
+              for (const d of cell.idx) if (d !== i && (out[d] & (1 << j)) && pc(out[d]) >= 2) { const u = dot(ljs[j], Z[d]); if (u < du) { du = u; donor = d; } }
+              if (donor >= 0) { out[donor] &= ~(1 << j); out[i] |= 1 << j; placed = true; break; }
+            }
+            if (!placed) out[i] |= 1 << ranked[0].j;
+          }
+        });
+      }
+      chosen[q.id] = { out, multi: true };
       cols.push(q.id); ans.push(out);
       continue;
     }
@@ -233,7 +305,7 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
         const pairs: { i: number; j: number; u: number }[] = [];
         for (const i of pool) for (let j = 0; j < P.length; j++) if (counts[j] > 0) {
           const bonus = keys[j] && picked[i].some((k) => sameKey(k, keys[j])) ? sign : 0;
-          pairs.push({ i, j, u: dot(lj[j], Z[i]) + 0.9 * gauss(r) + bonus });
+          pairs.push({ i, j, u: dot(lj[j], Z[i]) + 0.9 * gauss(r) + bonus + linkBonus(q.id, i, j) });
         }
         pairs.sort((a, b) => b.u - a.u);
         const done = new Set<number>();
@@ -243,11 +315,15 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
       } else {
         const order = (dir === 'first' ? P.map((_, j) => P.length - 1 - j) : P.map((_, j) => j)).filter((j) => !nu.includes(j));
         const pp = isPricePerception(q);
-        const u = pool.map((i) => ({ i, u: pp ? priceScore[i] : dot(load, Z[i]) + noiseSd * gauss(r) })).sort((a, b) => a.u - b.u);
+        // σύνδεση προς επιλογή στο «πάνω» μισό της κλίμακας → ώθηση προς τα πάνω· στο «κάτω» → προς τα κάτω
+        const half = (j: number) => { const p = order.indexOf(j); return p < 0 ? 0 : p >= (order.length - 1) / 2 ? 1 : -1; };
+        const lb = (i: number) => (hasLinks(q.id) ? P.reduce((a, _, j) => a + (linkBonus(q.id, i, j) ? half(j) * LINKB : 0), 0) : 0);
+        const u = pool.map((i) => ({ i, u: pp ? priceScore[i] : dot(load, Z[i]) + noiseSd * gauss(r) + lb(i) })).sort((a, b) => a.u - b.u);
         let p = 0; for (const j of order) for (let k = 0; k < counts[j] && p < u.length; k++) out[u[p++].i] = j + 1;
       }
     });
     if (dir === 'none') for (let i = 0; i < n; i++) if (out[i] > 0) { const k = labelKey(q.options[out[i] - 1]); if (k && !nu.includes(out[i] - 1)) picked[i].push(k); }
+    chosen[q.id] = { out, multi: false };
     cols.push(q.id); ans.push(out);
   }
   const rows: number[][] = [];
