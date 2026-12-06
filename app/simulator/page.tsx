@@ -1307,14 +1307,22 @@ export default function Simulator() {
             </div>
             {run.market_ctx && <MarketCtx c={run.market_ctx} />}
 
-            {(
-              <div className="no-print mt-5 flex gap-1 rounded-full border p-1 text-sm font-bold" style={{ borderColor: LINE, background: '#fff', width: 'fit-content' }}>
-                <button onClick={() => setView('results')} className="rounded-full px-4 py-1.5" style={view === 'results' ? { background: '#141413', color: NEON } : { color: INK }}>Αποτελέσματα</button>
-                <button onClick={analysisGo} className="rounded-full px-4 py-1.5" style={view === 'analysis' ? { background: '#141413', color: NEON } : { color: INK }}>
-                  Ανάλυση{me?.features?.csv || run.trial_pro ? '' : ' · Pro'}
+            <div className="no-print mt-6 flex flex-col gap-3">
+              <div className="flex gap-1 rounded-2xl border p-1.5 text-[15px] font-bold" style={{ borderColor: '#141413', background: '#fff', width: 'fit-content' }}>
+                <button onClick={() => setView('results')} className="rounded-xl px-5 py-2.5" style={view === 'results' ? { background: '#141413', color: NEON } : { color: INK }}>📊 Αποτελέσματα</button>
+                <button onClick={analysisGo} className="flex items-center gap-2 rounded-xl px-5 py-2.5" style={view === 'analysis' ? { background: '#141413', color: NEON } : { color: INK }}>
+                  🔍 Ανάλυση{me?.features?.csv || run.trial_pro ? '' : ' · Pro'}
+                  {view !== 'analysis' && <span className="rounded-full px-2 py-0.5 text-[10px] font-extrabold" style={{ background: NEON, color: '#141413' }}>ΝΕΟ</span>}
                 </button>
               </div>
-            )}
+              {view === 'results' && (
+                <button onClick={analysisGo} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-left text-sm"
+                  style={{ borderColor: '#141413', background: '#F7FBE0' }}>
+                  <span><b>Ανάλυση:</b> ομάδες πελατών (π.χ. οδηγοί Toyota / Nissan / Mazda) · διασταυρώσεις «Δείξε __ ανά __» · CSV ανά ερωτώμενο για SPSS</span>
+                  <span className="font-bold underline">Άνοιξε την Ανάλυση →</span>
+                </button>
+              )}
+            </div>
             {view === 'analysis' && (busy === 'micro'
               ? <p className="mt-6 text-center text-sm" style={{ color: MUT }}>Ετοιμάζω τους συνθετικούς ερωτώμενους…</p>
               : micro ? <Analysis micro={micro} brief={brief} onGround={groundGo} grounded={grounded} evidence={Object.fromEntries((run.results ?? []).map((r: any) => [r.id, evidenceOf(r).label]))} /> : null)}
@@ -1663,6 +1671,11 @@ export default function Simulator() {
               );
             })()}
 
+            <div className="no-print mt-6 text-center">
+              <button onClick={() => { analysisGo(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="rounded-xl px-5 py-3 text-sm font-bold" style={{ background: '#141413', color: NEON }}>
+                🔍 Συνέχισε στην Ανάλυση: ομάδες πελατών, διασταυρώσεις, CSV για SPSS →
+              </button>
+            </div>
             </>)}
             <p className="mt-8 text-center text-xs" style={{ color: MUT }}>{run.disclaimer}</p>
           </div>
