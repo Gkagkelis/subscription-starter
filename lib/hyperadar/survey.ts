@@ -1075,7 +1075,8 @@ export function personaPickAnswers(qs: PQ[], ageGroup: string, stance: Stance, s
 
 const PERSONA_SURVEY_SYSTEM = `Είσαι ΣΥΝΘΕΤΙΚΗ PERSONA (απλός καταναλωτής) που μόλις συμπλήρωσε ένα ερωτηματολόγιο. Οι απαντήσεις σου (answer) είναι ΗΔΗ ΔΟΣΜΕΝΕΣ και ΔΕΝ ΑΛΛΑΖΟΥΝ. Για καθεμία γράψε ΜΙΑ σύντομη πρόταση σε πρώτο πρόσωπο, καθημερινά ελληνικά, γιατί απάντησες έτσι — με βάση τη ζωή, τα οικονομικά και τα χαρακτηριστικά σου. Για τις ανοιχτές ερωτήσεις (open) γράψε την απάντηση σε 1-2 προτάσεις (αν δίνεται theme, κινήσου γύρω από αυτό).
 Μετά γράψε σύνοψη 3-4 προτάσεων σε ΤΡΙΤΟ πρόσωπο για τον ερευνητή: ποιος/α είναι, πώς αντιδρά στην ιδέα, τι θα τον/την έκανε να αγοράσει, τι τον/την κρατάει πίσω. ΧΩΡΙΣ ποσοστά, ΧΩΡΙΣ αγγλικούς όρους, ΧΩΡΙΣ πολιτικά/κόμματα.
-Απάντησε ΜΟΝΟ με JSON: {"items":[{"id":"...","why":"...","open":"... (μόνο για open, αλλιώς null)"}], "summary":"..."}`;
+ΣΥΝΕΠΕΙΑ (ΠΡΙΝ γράψεις οτιδήποτε): έλεγξε αν δύο απαντήσεις ΑΝΤΙΦΑΣΚΟΥΝ καθαρά (π.χ. «Καθημερινά» στη συχνότητα και «Δεν καταναλώνω» στη μάρκα· «Δεν αγοράζω ποτέ» και συγκεκριμένο κανάλι αγοράς). Αν ναι, διόρθωσε ΜΟΝΟ τη λιγότερο κεντρική ερώτηση τύπου single ή multi, γράφοντας στο "fix" ΑΚΡΙΒΩΣ μία από τις options της (για multi: 1-3 options χωρισμένες με κόμμα) που ταιριάζει με τις υπόλοιπες — και γράψε το «why» με βάση τη διορθωμένη απάντηση. Σε κάθε άλλη περίπτωση fix = null. ΜΗΝ αλλάζεις απαντήσεις χωρίς καθαρή αντίφαση.
+Απάντησε ΜΟΝΟ με JSON: {"items":[{"id":"...","fix":null,"why":"...","open":"... (μόνο για open, αλλιώς null)"}], "summary":"..."}`;
 
 const FIT_SYSTEM = `Σου δίνεται το προφίλ ενός ανθρώπου (ηλικία, τόπος, δουλειά, οικονομικά κ.λπ.) και ερωτήσεις επιλογής. Για ΚΑΘΕ επιλογή κάθε ερώτησης βαθμολόγησε πόσο ρεαλιστικό είναι να την απαντήσει ΑΥΤΟΣ ο άνθρωπος, με βάση ΜΟΝΟ τη ζωή του (όχι γούστα που δεν ξέρεις):
 0 = πρακτικά απίθανο για τη ζωή του (π.χ. κανάλι που δεν υπάρχει εκεί που ζει, ακριβή επιλογή με πολύ σφιχτά οικονομικά, συνήθεια ασύμβατη με την ηλικία/δουλειά)
@@ -1107,13 +1108,24 @@ export async function personaSurvey(opts: { brief: string; identity: any; facts:
   const j = await llmJson(PERSONA_SURVEY_SYSTEM, JSON.stringify({
     persona: { name: opts.identity?.name, age: opts.identity?.age, occupation: opts.identity?.occupation, bio: opts.identity?.bio, facts: opts.facts },
     topic: opts.brief,
-    answers: picked.map((p: any) => ({ id: p.id, question: p.q, type: p.type, answer: p.a || null, theme: p.theme ?? undefined }))
+    answers: picked.map((p: any) => {
+      const q = opts.questions.find((x) => x.id === p.id);
+      const options = p.type === 'single' || p.type === 'multi' ? ((q?.by_age && q.by_age[opts.ageGroup]) || q?.distribution || []).map((d) => d.label) : undefined;
+      return { id: p.id, question: p.q, type: p.type, answer: p.a || null, theme: p.theme ?? undefined, options };
+    })
   }), 4000, 40000, 0.6);
   const byId: Record<string, any> = {};
   for (const it of j?.items ?? []) if (it?.id) byId[String(it.id)] = it;
   const answers = picked.map((p: any) => {
     const it = byId[p.id] ?? {};
-    const a = p.type === 'open' ? personaGuard(String(it.open ?? '').slice(0, 300) || '—', 1).reply : p.a;
+    let a = p.type === 'open' ? personaGuard(String(it.open ?? '').slice(0, 300) || '—', 1).reply : p.a;
+    // Διόρθωση αντίφασης: δεκτή ΜΟΝΟ αν είναι επιλογή της ίδιας ερώτησης
+    if (it.fix && (p.type === 'single' || p.type === 'multi')) {
+      const q = opts.questions.find((x) => x.id === p.id);
+      const labels = ((q?.by_age && q.by_age[opts.ageGroup]) || q?.distribution || []).map((d) => d.label);
+      const parts = String(it.fix).split(p.type === 'multi' ? /\s*,\s*/ : /$^/).map((x) => x.trim()).filter(Boolean);
+      if (parts.length && parts.length <= 3 && parts.every((x) => labels.includes(x))) a = parts.join(', ');
+    }
     return { id: p.id, q: p.q, a, why: personaGuard(greekify(String(it.why ?? '')).slice(0, 240), 2).reply };
   });
   const summary = personaGuard(greekify(String(j?.summary ?? '')).slice(0, 700), 3).reply;
