@@ -103,6 +103,10 @@ const clampLoad = (l?: number[]) => {
 
 export type Micro = { cols: string[]; rows: number[][]; missing: number };
 
+// ---------- ερωτήσεις στάσης ----------
+const ATTITUDE_RE = /ικανοποι|συστ[ήη]|προτε[ίι]ν|πιθαν|εμπιστ|αγοράσ|αγορασ|αλλάξ|αλλαξ|διαφορετικ|αξιολογ|γνώμη|γνωμη/i;
+const ATT_SS = 0.74;
+
 // ---------- «πίστη» σε ίδια ετικέτα ----------
 const LOYAL = 1.1;
 const SWITCH_RE = /αλλάξ|αλλαξ|αλλάζ|αλλαζ|αλλαγ|διαφορετικ|αντί\s|εναλλακτικ|άλλη μάρκα|αλλη μαρκα/i;
@@ -151,7 +155,13 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
   const picked: string[][] = Array.from({ length: n }, () => []);
   for (const { q, P, nu, C } of prepared) {
     const st = struct[q.id] ?? {};
-    const load = clampLoad(st.load);
+    let load = clampLoad(st.load);
+    // ερωτήσεις στάσης (ικανοποίηση, σύσταση, πρόθεση, εμπιστοσύνη): πιο σφιχτή σχέση με τον κοινό παράγοντα —
+    // στην πράξη συσχετίζονται έντονα (π.χ. δυσαρεστημένος → σπάνια «πολύ πιθανό να τη συστήσω»)
+    if (ATTITUDE_RE.test(q.text)) {
+      const ss = load.reduce((a, b) => a + b * b, 0);
+      if (ss > 0.01 && ss < ATT_SS) load = load.map((x) => x * Math.sqrt(ATT_SS / ss));
+    }
     const noiseSd = Math.sqrt(Math.max(0.2, 1 - load.reduce((a, b) => a + b * b, 0)));
     const usageOnly = !nu.length && !q.multi && (st.usage ?? USAGE_Q_RE.test(q.text)) && !/πιθαν|θα\s/i.test(q.text);
     if (q.rows) {
