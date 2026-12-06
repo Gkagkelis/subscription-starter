@@ -554,7 +554,7 @@ export default function Simulator() {
     if (example) { exGate(); setView('results'); return; }
     setBusy('micro'); setErr('');
     try {
-      const results = (run.results ?? []).map((r: any) => ({ id: r.id, text: r.text, type: r.type, kind: r.kind, distribution: r.distribution ?? null, by_age: r.by_age ?? null, by_sex: r.by_sex ?? null, grid: r.grid ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null }));
+      const results = (run.results ?? []).map((r: any) => ({ id: r.id, text: r.text, type: r.type, kind: r.kind, distribution: r.distribution ?? null, by_age: r.by_age ?? null, by_sex: r.by_sex ?? null, grid: r.grid ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null, numeric: r.numeric ?? null }));
       const d = await api({ action: 'microdata', brief, results, sample: { ...sampleBody(), n: run.sample?.n ?? n } });
       if (d.ok) { setMicro(d as MicroData); setMicroResults(results); }
       else { setView('results'); if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η ανάλυση δεν ετοιμάστηκε — δοκίμασε ξανά.'); }
@@ -1307,7 +1307,7 @@ export default function Simulator() {
             </div>
             {run.market_ctx && <MarketCtx c={run.market_ctx} />}
 
-            {!run.deep && (
+            {(
               <div className="no-print mt-5 flex gap-1 rounded-full border p-1 text-sm font-bold" style={{ borderColor: LINE, background: '#fff', width: 'fit-content' }}>
                 <button onClick={() => setView('results')} className="rounded-full px-4 py-1.5" style={view === 'results' ? { background: '#141413', color: NEON } : { color: INK }}>Αποτελέσματα</button>
                 <button onClick={analysisGo} className="rounded-full px-4 py-1.5" style={view === 'analysis' ? { background: '#141413', color: NEON } : { color: INK }}>

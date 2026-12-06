@@ -10,8 +10,8 @@ const MUT = '#6B675F';
 const LINE = '#E8E3D9';
 const SERIF = 'Literata, Georgia, serif';
 
-type Meta = { id: string; text: string; type: string; options: string[]; rows: string[] | null; multi: boolean; dir?: string };
-type Pack = { cols: string[]; rows: number[][]; prof: number[][] };
+type Meta = { id: string; text: string; type: string; options: string[]; rows: string[] | null; multi: boolean; dir?: string; unit?: string | null; has_val?: boolean };
+type Pack = { cols: string[]; rows: number[][]; prof: number[][]; nums?: Record<string, (number | null)[]> };
 export type MicroData = { meta: Meta[]; export: Pack; analysis: Pack; non_user_share?: number };
 
 // Δημογραφικά (στήλες του prof): ηλικιακή ομάδα, φύλο, περιοχή, μόρφωση, τάξη, ηλικία, μέγεθος νοικοκυριού
@@ -124,7 +124,11 @@ function exportZip(m: MicroData, brief: string) {
     const vals = Object.fromEntries(mq.options.map((o, j) => [j + 1, o]));
     if (mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' }); });
     else if (mq.multi) { const c = P.cols.indexOf(mq.id); mq.options.forEach((o, j) => cols.push({ name: `${base}_${j + 1}`, label: `Q${qi + 1}. ${mq.text} — ${o}`, values: { 0: 'Όχι', 1: 'Ναι' }, get: (i) => ((P.rows[i][c] >> j) & 1), fmt: 'F1.0' })); }
-    else { const c = P.cols.indexOf(mq.id); cols.push({ name: base, label: `Q${qi + 1}. ${mq.text}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' }); }
+    else {
+      const c = P.cols.indexOf(mq.id); cols.push({ name: base, label: `Q${qi + 1}. ${mq.text}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' });
+      const nv = P.nums?.[mq.id];
+      if (nv) cols.push({ name: `${base}_val`, label: `Q${qi + 1}. ${mq.text} — τιμή${mq.unit ? ` (${mq.unit})` : ''} (συνθετική, μέσα στο διάστημα)`, values: null, get: (i) => (nv[i] == null ? null : nv[i]), fmt: 'F10.1' });
+    }
   });
   const csv = '﻿' + ['id;' + cols.map((c) => c.name).join(';'), ...Array.from({ length: N }, (_, i) => `P${String(i + 1).padStart(4, '0')};` + cols.map((c) => { const v = c.get(i); return v == null ? '' : String(v); }).join(';'))].join('\r\n');
   const sps = [

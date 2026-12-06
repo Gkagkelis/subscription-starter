@@ -103,6 +103,10 @@ const clampLoad = (l?: number[]) => {
 
 export type Micro = { cols: string[]; rows: number[][]; missing: number };
 
+// ---------- αντίληψη τιμής ----------
+export const PRICE_PERC_RE = /φθην|ακριβ|οικονομικ|τόσο\s+χαμηλ|τοσο\s+χαμηλ|too\s+cheap|expensive|bargain/i;
+export const isPricePerception = (q: { type: string; text: string; rows?: unknown; multi?: boolean }) => q.type === 'numeric' && !q.rows && !q.multi && PRICE_PERC_RE.test(q.text);
+
 // ---------- ερωτήσεις στάσης ----------
 const ATTITUDE_RE = /ικανοποι|συστ[ήη]|προτε[ίι]ν|πιθαν|εμπιστ|αγοράσ|αγορασ|αλλάξ|αλλαξ|διαφορετικ|αξιολογ|γνώμη|γνωμη/i;
 const ATT_SS = 0.74;
@@ -153,6 +157,9 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
   const cols: string[] = []; const ans: number[][] = []; let missing = 0;
   // «πίστη»: ίδια ετικέτα σε διαφορετικές ονομαστικές ερωτήσεις (π.χ. μάρκα τώρα ↔ μάρκα πριν)
   const picked: string[][] = Array.from({ length: n }, () => []);
+  // ερωτήσεις αντίληψης τιμής (Van Westendorp κ.λπ.): ΙΔΙΑ σειρά ατόμων σε όλες → κάθε ερωτώμενος δίνει συνεπή όρια
+  const rp = rng(seed ^ 0x7f4a7c15);
+  const priceScore = Array.from({ length: n }, (_, i) => 0.5 * Z[i][1] + 0.25 * Z[i][0] + 0.8 * gauss(rp));
   for (const { q, P, nu, C } of prepared) {
     const st = struct[q.id] ?? {};
     let load = clampLoad(st.load);
@@ -233,7 +240,8 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
         for (const i of pool) if (!done.has(i)) { const j = counts.findIndex((x) => x > 0); if (j >= 0) { out[i] = j + 1; counts[j]--; } }
       } else {
         const order = (dir === 'first' ? P.map((_, j) => P.length - 1 - j) : P.map((_, j) => j)).filter((j) => !nu.includes(j));
-        const u = pool.map((i) => ({ i, u: dot(load, Z[i]) + noiseSd * gauss(r) })).sort((a, b) => a.u - b.u);
+        const pp = isPricePerception(q);
+        const u = pool.map((i) => ({ i, u: pp ? priceScore[i] : dot(load, Z[i]) + noiseSd * gauss(r) })).sort((a, b) => a.u - b.u);
         let p = 0; for (const j of order) for (let k = 0; k < counts[j] && p < u.length; k++) out[u[p++].i] = j + 1;
       }
     });
@@ -244,3 +252,35 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
   for (let i = 0; i < n; i++) rows.push(ans.map((a) => a[i]));
   return { cols, rows, missing, nonUserShare: nonUser.reduce((a: number, b) => a + b, 0) / n };
 }
+
+// ---------- αριθμητικές: από το διάστημα (π.χ. «3–5 €», «έως 3 €», «πάνω από 10 €») σε συνθετικό αριθμό ----------
+function nums(label: string): { v: number[]; dec: boolean } {
+  const raw = String(label).match(/\d+(?:[.,]\d+)*/g) ?? [];
+  let dec = false;
+  const v = raw.map((t) => {
+    if (/^\d{1,3}(\.\d{3})+$/.test(t)) return Number(t.replace(/\./g, ''));       // 1.000 → 1000
+    if (/^\d+,\d+$/.test(t)) { dec = true; return Number(t.replace(',', '.')); }   // 2,5 → 2.5
+    if (/^\d+\.\d{1,2}$/.test(t)) { dec = true; return Number(t); }
+    return Number(t.replace(/[.,]/g, ''));
+  }).filter((x) => Number.isFinite(x));
+  return { v, dec };
+}
+export function bucketRanges(labels: string[]): { ranges: ([number, number] | null)[]; dec: boolean } {
+  let dec = false;
+  const ranges = labels.map((l) => {
+    const { v, dec: d } = nums(l); if (d) dec = true;
+    if (v.length >= 2) return [Math.min(v[0], v[1]), Math.max(v[0], v[1])] as [number, number];
+    if (v.length === 1) {
+      const x = v[0];
+      if (/έως|εως|κάτω|κατω|λιγότερ|λιγοτερ|μέχρι|μεχρι|<|up to|under|less/i.test(l)) return [x * 0.4, x] as [number, number];
+      if (/πάνω|πανω|περισσότερ|περισσοτερ|άνω|ανω|>|\+|over|more|above/i.test(l)) return [x, x * 1.5] as [number, number];
+      return [x, x] as [number, number];
+    }
+    return null;
+  });
+  // μικρά ποσά σε € (π.χ. τιμή προϊόντος) → με δεκαδικό, όχι στρογγυλά ευρώ
+  const top = Math.max(0, ...ranges.map((r) => (r ? r[1] : 0)));
+  if (labels.some((l) => /€|ευρώ|ευρω|eur/i.test(l)) && top > 0 && top < 50) dec = true;
+  return { ranges, dec };
+}
+

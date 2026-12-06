@@ -2,7 +2,7 @@
 // Χρησιμοποιείται από: CSV ανά ερωτώμενο + SPSS, ομάδες (segments), διασταυρώσεις, Personas.
 import { llmJson } from './brain';
 import { panelDemo } from './engine';
-import { allocate, hashStr, rng, type MQ, type QStruct } from './microcore';
+import { allocate, bucketRanges, hashStr, isPricePerception, rng, type MQ, type QStruct } from './microcore';
 import { bandsToGroups, resolveRegionFull, AGE_GROUP_LABELS, type Sample } from './survey';
 
 const STRUCT_SYSTEM = `Είσαι στατιστικός ερευνών αγοράς. Σου δίνεται το θέμα και οι ερωτήσεις μιας έρευνας με τις επιλογές τους. Θέλουμε να φτιάξουμε ΣΥΝΕΠΗ συνθετικά δεδομένα ανά ερωτώμενο: κάθε άτομο έχει 4 κρυφά χαρακτηριστικά (τιμές από -∞ έως +∞):
@@ -20,7 +20,8 @@ F3 = νεωτερισμός / διάθεση να δοκιμάσει καινο�
 
 type InQ = { id: string; text: string; type: string; options?: string[]; distribution?: { label: string; pct: number }[] | null;
   by_age?: Record<string, { label: string; pct: number }[]> | null; by_sex?: Record<string, { label: string; pct: number }[]> | null;
-  grid?: { row: string; dist: { label: string; pct: number }[] }[] | null; themes?: { theme: string; pct: number }[] | null; kind?: string; max_choices?: number | null };
+  grid?: { row: string; dist: { label: string; pct: number }[] }[] | null; themes?: { theme: string; pct: number }[] | null; kind?: string; max_choices?: number | null;
+  numeric?: { median?: number; p25?: number; p75?: number; unit?: string } | null };
 
 const AGE_CODE: Record<string, number> = Object.fromEntries(Object.entries(AGE_GROUP_LABELS).map(([k, v]) => [v, Number(k)]));
 const AGE_RANGE: Record<number, [number, number]> = { 1: [18, 24], 2: [25, 39], 3: [40, 54], 4: [55, 79] };
@@ -45,8 +46,14 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
   if (!qs.length) return null;
   const seed = hashStr(input.brief + '|' + qs.map((q) => q.id + q.dist.join(',')).join(';'));
   // 1) πώς δένουν οι ερωτήσεις (μία κλήση)
-  const j = await llmJson(STRUCT_SYSTEM, JSON.stringify({ topic: input.brief, questions: qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options })) }),
-    2500, 30000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+  // μεγάλα ερωτηματολόγια (Βαθιά έρευνα, έως 50): κομμάτια των ~10 ερωτήσεων παράλληλα, ώστε να χωράει στον χρόνο
+  const groups: MQ[][] = [];
+  for (let i = 0; i < qs.length; i += 10) groups.push(qs.slice(i, i + 10));
+  const parts = await Promise.all(groups.map((g) => llmJson(STRUCT_SYSTEM,
+    JSON.stringify({ topic: input.brief, questions: g.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.rows ? q.options.concat(['(γραμμές: ' + q.rows.map((r) => r.row).slice(0, 12).join(' | ') + ')']) : q.options.slice(0, 15) })) }),
+    2600, 32000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null)));
+  const j: any = { q: {} };
+  for (const p of parts) if (p?.q && typeof p.q === 'object') Object.assign(j.q, p.q);
   const struct: Record<string, QStruct> = {};
   for (const q of qs) {
     const x = j?.q?.[q.id];
@@ -79,8 +86,47 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
   };
   const n = Math.max(50, Math.min(input.n || 1000, 5000));
   const exp = draw(n, seed);
+  // συνθετική αριθμητική τιμή μέσα στο διάστημα που απάντησε ο καθένας (μόνο για το αρχείο)
+  const numvals: Record<string, (number | null)[]> = {};
+  const units: Record<string, string> = {};
+  const rv = rng(seed ^ 0x2545f491);
+  const frac = exp.rows.map(() => rv()); // κοινό «σημείο μέσα στο διάστημα» ανά άτομο για τις ερωτήσεις τιμής
+  const rangesOf: Record<string, ([number, number] | null)[]> = {};
+  for (const q of qs) {
+    if (q.type !== 'numeric' || q.multi || q.rows) continue;
+    const { ranges, dec } = bucketRanges(q.options);
+    if (ranges.filter(Boolean).length < 2) continue;
+    const c = exp.cols.indexOf(q.id); if (c < 0) continue;
+    rangesOf[q.id] = ranges;
+    const pp = isPricePerception(q);
+    numvals[q.id] = exp.rows.map((row, i) => {
+      const k = row[c]; const R = k > 0 ? ranges[k - 1] : null; if (!R) return null;
+      const x = R[0] + (pp ? frac[i] : rv()) * (R[1] - R[0]);
+      return dec ? Math.round(x * 10) / 10 : Math.round(x);
+    });
+    const u = input.results.find((r) => r.id === q.id)?.numeric?.unit; if (u) units[q.id] = String(u).slice(0, 12);
+  }
+  // Van Westendorp: σε κάθε άτομο, πολύ φθηνό ≤ φθηνό ≤ ακριβό ≤ πολύ ακριβό (σειρά = μέσος όρος κάθε ερώτησης)
+  const pq = qs.filter((q) => isPricePerception(q) && numvals[q.id]);
+  if (pq.length >= 2) {
+    const mean = (id: string) => { const v = numvals[id].filter((x): x is number => x != null); return v.reduce((a, b) => a + b, 0) / Math.max(1, v.length); };
+    const ord = pq.map((q) => q.id).sort((a, b) => mean(a) - mean(b));
+    for (let i = 0; i < exp.rows.length; i++) {
+      const vals = ord.map((id) => numvals[id][i]);
+      if (vals.some((x) => x == null)) continue;
+      const sorted = (vals as number[]).slice().sort((a, b) => a - b);
+      ord.forEach((id, k) => {
+        if (numvals[id][i] === sorted[k]) return;
+        numvals[id][i] = sorted[k];
+        // ο κωδικός διαστήματος ακολουθεί την τιμή
+        const R = rangesOf[id]; const c = exp.cols.indexOf(id);
+        const j = R.findIndex((r) => r != null && sorted[k] >= r[0] && sorted[k] <= r[1]);
+        if (j >= 0 && c >= 0) exp.rows[i][c] = j + 1;
+      });
+    }
+  }
   const ana = draw(Math.max(n, input.analysisN ?? 4000), seed ^ 0x51ed27);
-  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), dir: struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
+  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), unit: units[q.id] ?? null, has_val: Boolean(numvals[q.id]), dir: struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
   const pack = (x: typeof exp) => ({ cols: x.cols, rows: x.rows, prof: x.prof.age.map((_, i) => [x.prof.age[i], x.prof.sex[i], x.prof.urban[i], x.prof.edu[i], x.prof.cls[i], x.ages[i], x.hh[i]].map((v) => (Number.isNaN(v) ? 0 : v))) });
-  return { meta, structured: Object.keys(struct).length, export: pack(exp), analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
+  return { meta, structured: Object.keys(struct).length, export: { ...pack(exp), nums: numvals }, analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
 }
