@@ -170,7 +170,8 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
       if (ss > 0.01 && ss < ATT_SS) load = load.map((x) => x * Math.sqrt(ATT_SS / ss));
     }
     const noiseSd = Math.sqrt(Math.max(0.2, 1 - load.reduce((a, b) => a + b * b, 0)));
-    const usageOnly = !nu.length && !q.multi && (st.usage ?? USAGE_Q_RE.test(q.text)) && !/πιθαν|θα\s/i.test(q.text);
+    // ερώτηση μόνο για όσους αγοράζουν/χρησιμοποιούν: εμπιστευόμαστε τη «δομή»· αλλιώς κανόνας κειμένου (όχι για προθέσεις «θα…/πιθανό»)
+    const usageOnly = !nu.length && !q.rows && (st.usage != null ? st.usage : USAGE_Q_RE.test(q.text) && !/πιθαν|θα\s/i.test(q.text));
     if (q.rows) {
       // πίνακας: κάθε γραμμή είναι διατεταγμένη κλίμακα με την ίδια «κατεύθυνση»
       q.rows.forEach((row, ri) => {
@@ -194,7 +195,7 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
         const isNu = nuJ.includes(j);
         const lj = clampLoad(st.opt?.[j] ?? load);
         cells.forEach((cell) => {
-          const elig = cell.idx.filter((i) => (isNu ? true : !(nonUser[i] && nuJ.length)));
+          const elig = cell.idx.filter((i) => (isNu ? true : !(nonUser[i] && (nuJ.length || usageOnly))));
           const cnt = Math.round(raw[j] * cell.n);
           const pool = isNu ? cell.idx.slice().sort((x, y) => Z[x][2] - Z[y][2]) : elig.map((i) => ({ i, u: dot(lj, Z[i]) + 0.9 * gauss(r) })).sort((a, b) => b.u - a.u).map((x) => x.i);
           for (let k = 0; k < Math.min(cnt, pool.length); k++) out[pool[k]] |= 1 << j;
