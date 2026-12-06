@@ -69,20 +69,35 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
   const pool = P.idx.filter((i) => inSet(ageGroups, P.age[i]) && inSet(input.sample.sex, P.sex[i]) && inSet(rr.urban, P.urban[i]));
   if (pool.length < 50) return null;
   const lim = (input.sample.bands ?? []).map((b: string) => BAND_LIMITS[b]).filter(Boolean);
+  const donorCache = new Map<string, number[]>();
+  const donorsBy = (arr: Float64Array | number[], g: number) => {
+    const key = (arr === P.hh ? 'hh' : 'ur') + g; const c = donorCache.get(key); if (c) return c;
+    const out: number[] = []; for (const i of pool) { const x = Number((arr as any)[i]); if (!Number.isNaN(x) && Number((P.age as any)[i]) === g) out.push(x); }
+    donorCache.set(key, out); return out;
+  };
   const draw = (m: number, s: number) => {
     const r = rng(s); const ids: number[] = [];
     const sh = pool.slice(); for (let i = sh.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [sh[i], sh[k]] = [sh[k], sh[i]]; }
     for (let i = 0; i < m; i++) ids.push(sh[i % sh.length]);
     const v = (a: Float64Array | number[], i: number) => { const x = (a as any)[i]; return Number.isNaN(x) ? NaN : Number(x); };
-    const prof = { age: ids.map((i) => v(P.age, i)), sex: ids.map((i) => v(P.sex, i)), urban: ids.map((i) => v(P.urban, i)), edu: ids.map((i) => v(P.edu, i)), cls: ids.map((i) => v(P.cls, i)) };
-    // ακριβής ηλικία (συνθετική) μέσα στην ομάδα και στις ζώνες του δείγματος
+    // κενά του πάνελ (περιοχή, μέλη νοικοκυριού): συμπλήρωση από ανθρώπους της ΙΔΙΑΣ ηλικιακής ομάδας (όχι «0»/κενό στο αρχείο)
+    const impute = (arr: Float64Array | number[], i: number) => {
+      const x = v(arr, i); if (!Number.isNaN(x)) return x;
+      const g = v(P.age, i); const donors = donorsBy(arr, g); return donors.length ? donors[Math.floor(r() * donors.length)] : NaN;
+    };
+    const prof = { age: ids.map((i) => v(P.age, i)), sex: ids.map((i) => v(P.sex, i)), urban: ids.map((i) => impute(P.urban, i)), edu: ids.map((i) => v(P.edu, i)), cls: ids.map((i) => v(P.cls, i)) };
+    // ακριβής ηλικία (συνθετική) μέσα στην ομάδα και στις ζώνες του δείγματος· στους 55+ με τη ρεαλιστική κατανομή του πληθυσμού (και 80+)
     const ages = prof.age.map((g) => {
-      let [lo, hi] = AGE_RANGE[g] ?? [18, 79];
-      if (lim.length) { const L = Math.min(...lim.map((x) => x[0])), H = Math.max(...lim.map((x) => x[1])); lo = Math.max(lo, L); hi = Math.min(hi, H); if (lo > hi) [lo, hi] = AGE_RANGE[g]; }
-      return lo + Math.floor(r() * (hi - lo + 1));
+      let [lo, hi] = g === 4 ? [55, 95] : AGE_RANGE[g] ?? [18, 79];
+      if (lim.length) { const L = Math.min(...lim.map((x) => x[0])), H = Math.max(...lim.map((x) => (x[1] >= 79 ? 95 : x[1]))); lo = Math.max(lo, L); hi = Math.min(hi, H); if (lo > hi) [lo, hi] = g === 4 ? [55, 95] : AGE_RANGE[g]; }
+      if (g !== 4) return lo + Math.floor(r() * (hi - lo + 1));
+      const w = (a: number) => (a < 65 ? 1 : a < 75 ? 0.88 : a < 80 ? 0.66 : a < 85 ? 0.46 : a < 90 ? 0.24 : 0.07);
+      let tot = 0; for (let a = lo; a <= hi; a++) tot += w(a);
+      let u = r() * tot; for (let a = lo; a <= hi; a++) { u -= w(a); if (u <= 0) return a; }
+      return hi;
     });
     const a = allocate(qs, prof, struct, s);
-    return { prof, ages, hh: ids.map((i) => v(P.hh, i)), ...a };
+    return { prof, ages, hh: ids.map((i) => impute(P.hh, i)), ...a };
   };
   const n = Math.max(50, Math.min(input.n || 1000, 5000));
   const exp = draw(n, seed);

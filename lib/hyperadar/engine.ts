@@ -70,6 +70,9 @@ function load(): Data {
   }
   // Φύλο: στο αρχείο 1=άνδρας, 0=γυναίκα· στην εφαρμογή 1=άνδρας, 2=γυναίκα
   if (col.sex) for (let i = 0; i < m; i++) if (col.sex[i] === 0) col.sex[i] = 2;
+  // Περιοχή: στο αρχείο 1=αγροτική/χωριό, 2=μικρή/μεσαία πόλη, 3=μεγάλη πόλη (κωδικοποίηση Ευρωβαρόμετρου —
+  // επιβεβαιώνεται: το 3 έχει τη μεγαλύτερη μόρφωση). Στην εφαρμογή 1=μεγάλη πόλη, 3=αγροτική (όπως Eurostat DEG1/2/3).
+  if (col.urban) for (let i = 0; i < m; i++) if (!Number.isNaN(col.urban[i])) col.urban[i] = 4 - col.urban[i];
   _data = { n: m, col };
   return _data;
 }
@@ -235,6 +238,7 @@ function modeled(q: Query, base: any, y0: number, y1: number) {
     for (const c of MODEL_DEMO) {
       let v = col[c][i];
       if (c === 'sex' && v === 2) v = 0; // πίσω στην κωδικοποίηση του μοντέλου (0=γυναίκα)
+      if (c === 'urban' && !Number.isNaN(v)) v = 4 - v; // πίσω στην κωδικοποίηση του αρχείου (1=αγροτική)
       let w = params.weights[`${c}_${pyStr(v)}`];
       if (w === undefined && !Number.isNaN(v)) w = params.weights[`${c}_${String(Math.round(v))}`];
       if (w !== undefined) z += w;
