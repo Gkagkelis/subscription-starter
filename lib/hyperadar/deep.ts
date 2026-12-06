@@ -10,6 +10,7 @@ import { webStat } from './web';
 import { ask } from './engine';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
+import { libraryContext, snapLibrary, logSnaps } from './library';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
   AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble
@@ -317,7 +318,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
   // Έως 3 δημοσιευμένα στοιχεία για όλη την έρευνα (τα κείμενα μένουν στον server)
   // ζωντανό ψάξιμο για έως 3 ερωτήσεις (δοκιμάστηκε 12: ~1 στις 6 αναζητήσεις χρήσιμη, θόρυβος, αστάθεια → πίσω στις 3, με μνήμη 90 ημερών στο web.ts)
   const webQs = input.questions.filter((q) => !q.screener && (q.type === 'single' || q.type === 'multi' || q.type === 'likert')).slice(0, 3);
-  const [web, prof, off, ctx] = await Promise.all([
+  const [web, prof, off, ctx, lib] = await Promise.all([
     Promise.all(webQs.map((q) => webStat(q.text, input.brief, { exclude: input.web_exclude ?? [], until: sample.as_of ?? null }).catch(() => null))),
     llmJson(PROFILE_SYSTEM, JSON.stringify({
       brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
@@ -326,10 +327,12 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
     officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
-    sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] }))
+    sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] })),
+    // Βιβλιοθήκη ευρημάτων: δημοσιευμένες ελληνικές μετρήσεις (πλαίσιο)
+    libraryContext({ brief: input.brief, questions: input.questions.filter((q) => !q.screener), exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null })
   ]);
   const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
-  published.push(...off.lines, ...ctx.lines);
+  published.push(...lib.lines, ...off.lines, ...ctx.lines);
   const facts: string[] = Array.isArray(prof?.facts) ? prof.facts.slice(0, 12).map((x: any) => String(x).slice(0, 200)) : [];
   for (let i = 0; i < facts.length; i++) facts[i] = `(εκτίμηση μοντέλου) ${facts[i]}`;
   if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}${sample.audience_share ? ` (≈${sample.audience_share}% των ενηλίκων)` : ''} — ΟΛΑ τα ποσοστά αφορούν ΜΟΝΟ αυτή την ομάδα`);
@@ -343,7 +346,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     band_note: (sample.bands ?? []).length ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.' : null,
     qualifier: input.qualifier ?? null, audience: sample.audience ?? input.qualifier ?? null, audience_share: sample.audience_share ?? null, as_of: sample.as_of ?? null
   };
-  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card };
+  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used };
 }
 
 // ---------- 3) Ένα κομμάτι ερωτήσεων ----------
@@ -375,7 +378,7 @@ function rowsOf(e: any, q: SurveyQ): (number[] | null)[] {
 const deJargon = (t: string) => t.replace(/\bmeasured\b/gi, 'μετρημένα δεδομένα').replace(/\banchors?\b/gi, 'στοιχεία αναφοράς').replace(/\bpublished\b/gi, 'δημοσιευμένα στοιχεία').replace(/population[_ ]profile/gi, 'χαρακτηριστικά του κοινού').replace(/sample[_ ]profile/gi, 'προφίλ δείγματος');
 const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
-export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[] }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
+export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[]; exclude?: string[]; lib_used?: string[] }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
   const basic = questions.filter((q) => BASIC.includes(q.type));
   const ext = questions.filter((q) => !BASIC.includes(q.type));
   const salt = (Date.now() % 100000).toString();
@@ -523,8 +526,12 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
   }
   // κούμπωμα σε επίσημα στατιστικά — μόνο για γενικό πληθυσμό (τα επίσημα δεν αφορούν υποομάδες)
   if (!job.sample.audience) await snapOfficial(Array.from(byId.values()), job.published ?? [], opt.est_model).catch(() => 0);
+  // κούμπωμα σε δημοσιευμένη μέτρηση ΜΟΝΟ στο ακριβώς ίδιο (ερώτηση + κοινό) — καταγράφεται
+  const libSnaps = await snapLibrary(Array.from(byId.values()), { audience: job.sample.audience ?? null, exclude: job.exclude ?? [], as_of: job.sample.as_of ?? null, prefer: job.lib_used ?? [] }, opt.est_model);
+  logSnaps(job.brief, libSnaps).catch(() => {});
 
   return {
+    lib_snaps: libSnaps,
     results: questions.map((q) => {
       const r = byId.get(q.id);
       if (!r) return { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Δεν στάθηκε δυνατή αξιόπιστη εκτίμηση εδώ.' };

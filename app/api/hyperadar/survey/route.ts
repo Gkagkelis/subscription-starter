@@ -216,7 +216,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
       const brief = String(body.brief ?? '').slice(0, 800);
       const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller) });
-      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups };
+      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed };
       const id = await saveJob(caller.user_id!, job);
       if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
       return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, market_ctx: st.marketCard ?? null, ...(caller.plan === 'admin' && body.debug ? { anchors_internal: { published: st.published, facts: st.facts } } : {}), me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
@@ -233,7 +233,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const out = await deepChunk(job, qs, { est_model: estModel });
       // αναλυτικά (ανά ηλικία/φύλο): μόνο όπου το πακέτο τα περιλαμβάνει
       if (!caller.features.analytics && !trialProActive(caller, 'after')) for (const r of out.results as any[]) { r.by_age = null; r.by_sex = null; }
-      return NextResponse.json(dbg({ ok: true, results: out.results }));
+      return NextResponse.json(dbg({ ok: true, results: out.results, ...(caller.plan === 'admin' && out.lib_snaps.length ? { lib_snaps: out.lib_snaps } : {}) }));
     }
 
     if (action === 'deep_finalize') {
@@ -390,11 +390,19 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const profs = opts.map((o: string) => gr.options[o] ?? null);
       const withAge = profs.filter((x: OptProf | null) => x?.age) as OptProf[];
       const baseA = withAge.length >= 2 ? G.map((_, g) => withAge.reduce((a, x) => a + x.age![g], 0) / withAge.length) : POP;
-      const ageMul = profs.map((x: OptProf | null) => (x?.age ? x.age.map((a, g) => damp(a / Math.max(1, baseA[g]))) : x?.skew ? SKEW[x.skew] : null));
+      // Μεταφορά «σχήματος» ανάλογα με την προέλευση: Ελλάδα → ολόκληρο · όμοιες χώρες/ΕΕ → μαλακωμένο ·
+      // μεγάλες αγορές / κοντινή κατηγορία / γενική γνώση → ΜΟΝΟ κατεύθυνση (μικρό σταθερό μέγεθος)
+      const STRENGTH: Record<string, number> = { gr: 1, similar: 0.7, eu: 0.55 };
+      const shape = (m: number, lv: string) => {
+        const st = STRENGTH[lv];
+        if (st == null) return Math.abs(m - 1) < 0.05 ? 1 : m > 1 ? 1.1 : 0.9;
+        return damp(Math.pow(Math.max(0.01, m), st));
+      };
+      const ageMul = profs.map((x: OptProf | null) => (x?.age ? x.age.map((a, g) => shape(a / Math.max(1, baseA[g]), x.level)) : x?.skew ? (x.level === 'gr' ? SKEW[x.skew] : SKEW[x.skew].map((v) => 1 + (v - 1) * 0.6)) : null));
       const withM = profs.filter((x: OptProf | null) => x?.male != null) as OptProf[];
       const baseM = withM.length >= 2 ? withM.reduce((a, x) => a + x.male!, 0) / withM.length : 50;
-      const menMul = profs.map((x: OptProf | null) => (x?.male != null ? damp(x.male / baseM) : null));
-      const womenMul = profs.map((x: OptProf | null) => (x?.male != null ? damp((100 - x.male) / Math.max(1, 100 - baseM)) : null));
+      const menMul = profs.map((x: OptProf | null) => (x?.male != null ? shape(x.male / baseM, x.level) : null));
+      const womenMul = profs.map((x: OptProf | null) => (x?.male != null ? shape((100 - x.male) / Math.max(1, 100 - baseM), x.level) : null));
       const male = menMul;
       if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json(dbg({ ok: true, found: false, ...(caller.plan === 'admin' ? { trace: gr.trace } : {}) }));
       const by_age: Record<string, number[]> = {};

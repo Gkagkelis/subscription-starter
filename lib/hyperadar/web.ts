@@ -1,4 +1,5 @@
 import { oaFetch } from './meter';
+import { libraryAddWeb } from './library';
 // Hyperadar ζωντανό ψάξιμο: πραγματικές δημοσιευμένες έρευνες/στατιστικά
 // την ώρα της ερώτησης, μέσω του web search της OpenAI.
 // ΚΑΝΟΝΑΣ: νούμερο από εδώ εμφανίζεται ΜΟΝΟ με πηγή (τίτλος + link).
@@ -90,6 +91,8 @@ export async function webStat(question: string, topic: string, opt?: { exclude?:
   if (ck) { const c = await webCacheGet(ck); if (c) return c.value; }
   const out = await webStatLive(question, topic, key, opt);
   if (ck) await webCachePut(ck, out);
+  // ό,τι βρίσκει μπαίνει στη βιβλιοθήκη (αυτόματα μόνο αν περάσει τους ελέγχους· αλλιώς «περιμένει έλεγχο»)
+  if (!testMode && out && (out as any).found) await libraryAddWeb(question, out as any).catch(() => {});
   return out;
 }
 

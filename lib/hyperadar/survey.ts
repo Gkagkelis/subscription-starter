@@ -19,6 +19,7 @@ import { llmJson, llmText, brainErrors } from './brain';
 import { webStat, webErrors } from './web';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
+import { libraryContext, snapLibrary, logSnaps, type SnapLog } from './library';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -160,7 +161,8 @@ export const CALIBRATION = `ΒΑΘΜΟΝΟΜΗΣΗ (από σύγκριση με
 4) Πολλές απαντήσεις: όταν οι επιλογές αφορούν σχεδόν όλους στο κοινό (π.χ. τι αγοράζουν online οι online αγοραστές, μέτρα εξοικονόμησης σε περίοδο ακρίβειας, πού χρειάζεται στήριξη, τι αναβάλλουν), οι ερωτώμενοι τσεκάρουν ΠΟΛΛΕΣ (μέσος όρος 3–5) → 50–85% στις δημοφιλείς. Όταν οι επιλογές είναι εξειδικευμένες ή ανταγωνιστικές μάρκες, οι λιγότερο γνωστές μένουν χαμηλά. Αν υπάρχει όριο επιλογών (π.χ. «έως 2»), ο μέσος αριθμός επιλογών είναι ΚΑΤΩ από το όριο.
 5) Τεχνολογία & ψηφιακά: η υιοθέτηση στην Ελλάδα ανεβαίνει γρήγορα — λάβε υπόψη την περίοδο της έρευνας, όχι παλιές εικόνες.
 6) Τα επίσημα στατιστικά αφορούν ΟΛΟΥΣ τους ενήλικες και συνήθως «τους τελευταίους 3 ή 12 μήνες». Για ΥΠΟΟΜΑΔΑ: αν η συμπεριφορά προϋποθέτει την ομάδα (π.χ. online κράτηση διαμονής → είναι online αγοραστής), ποσοστό μέσα στην ομάδα ≈ ποσοστό στον πληθυσμό ÷ μερίδιο της ομάδας στον πληθυσμό. Ερωτήσεις ΧΩΡΙΣ χρονικό πλαίσιο («αγοράζετε…», «χρησιμοποιείτε…», «έχετε ποτέ…») μετρούν «έστω και περιστασιακά» → συνήθως αρκετά ΥΨΗΛΟΤΕΡΑ από τα «τελευταίων 3 μηνών».
-7) Λίστα μαρκών/εφαρμογών/υπηρεσιών: η κυρίαρχη 60–90%, η δεύτερη συνήθως το πολύ η μισή της, οι υπόλοιπες πέφτουν γρήγορα (5–20%) και οι περιθωριακές ή παλιές ονομασίες κάτω από 5%.`;
+7) Λίστα μαρκών/εφαρμογών/υπηρεσιών: η κυρίαρχη 60–90%, η δεύτερη συνήθως το πολύ η μισή της, οι υπόλοιπες πέφτουν γρήγορα (5–20%) και οι περιθωριακές ή παλιές ονομασίες κάτω από 5%.
+8) Όσα published ξεκινούν με [ΔΗΜΟΣΙΕΥΜΕΝΗ ΕΡΕΥΝΑ ΕΛΛΑΔΑΣ …] ή [ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ …] είναι ΠΡΑΓΜΑΤΙΚΕΣ πρόσφατες μετρήσεις ελληνικών ερευνών, με ημερομηνία και βάση. Είναι η ΠΙΟ αξιόπιστη πηγή για ό,τι μετρούν: όταν μια ερώτηση ρωτά το ίδιο στο ίδιο κοινό, η εκτίμηση πρέπει να συμφωνεί μαζί τους· όταν είναι συγγενική, κράτα τη λογική και το επίπεδό τους (π.χ. πόσο διαδεδομένο είναι κάτι το 2026) και προσάρμοσε για διαφορετική βάση, περίοδο ή «online δείγμα». Στο rationale γράψε «δημοσιευμένα στοιχεία της αγοράς», ΧΩΡΙΣ όνομα πηγής.`;
 
 // Μέσος όρος από k παράλληλες εκτιμήσεις (μειώνει τον «θόρυβο» μιας μόνο κλήσης: ίδια έρευνα → σταθερά νούμερα)
 function avgArrays(list: any[]): any {
@@ -586,6 +588,9 @@ export async function runSurvey(input: {
     estIdx.push(i);
   });
 
+  // Βιβλιοθήκη ευρημάτων: δημοσιευμένες ελληνικές μετρήσεις σχετικές με τις ερωτήσεις (πλαίσιο πριν την εκτίμηση)
+  const libP = input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
+    : libraryContext({ brief: input.brief, questions: estIdx.map((i) => input.questions[i]), exclude: webOpt.exclude, as_of: input.sample.as_of ?? null });
   const [webRes, off, ctx] = await Promise.all([
     input.published_override ? Promise.resolve([] as any[]) : Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief, webOpt))),
     // Σύντηξη: επίσημα ελληνικά στατιστικά (Eurostat), προσαρμοσμένα στο δείγμα μέσω του πάνελ
@@ -598,7 +603,9 @@ export async function runSurvey(input: {
   const published: string[] = [];
   const publishedInternal: any[] = [];
   if (input.published_override) published.push(...input.published_override);
-  published.push(...off.lines, ...ctx.lines);
+  const lib = await libP;
+  published.push(...lib.lines, ...off.lines, ...ctx.lines);
+  for (const id of lib.used) publishedInternal.push({ stat: id, title: 'Βιβλιοθήκη ευρημάτων', url: '' });
   for (const id of off.used) publishedInternal.push({ stat: id, title: 'Eurostat (επίσημα στατιστικά, σύντηξη με το πάνελ)', url: 'https://ec.europa.eu/eurostat/databrowser/view/' + id.split(':')[0].replace('hbs', 'hbs_str_t211') + '/default/table', year: null });
   webRes.forEach((w) => {
     if (w && w.found && w.source_url) {
@@ -727,6 +734,12 @@ export async function runSurvey(input: {
 
   // κούμπωμα σε επίσημα στατιστικά (μόνο γενικός πληθυσμός· στη βαθιά έρευνα γίνεται στο deepChunk)
   if (!input.published_override && !subgroup) await snapOfficial(results, published).catch(() => 0);
+  // κούμπωμα σε δημοσιευμένη μέτρηση ΜΟΝΟ όταν η ερώτηση και το κοινό είναι ακριβώς ίδια (καταγράφεται)
+  let libSnaps: SnapLog[] = [];
+  if (!input.published_override) {
+    libSnaps = await snapLibrary(results, { audience: input.sample.audience ?? null, exclude: webOpt.exclude, as_of: input.sample.as_of ?? null, prefer: lib.used });
+    logSnaps(input.brief, libSnaps).catch(() => {});
+  }
 
   const ab = await abP;
 
@@ -785,7 +798,7 @@ export async function runSurvey(input: {
     radar,
     ab,
     market_ctx: ctx.card,
-    published_internal: publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
+    published_internal: libSnaps.length ? [...publishedInternal, { lib_snaps: libSnaps }] : publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,
     confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
     disclaimer: 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών'

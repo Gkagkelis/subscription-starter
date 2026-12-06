@@ -6,6 +6,7 @@ import { createClient as createAdmin } from '@supabase/supabase-js';
 import { polarConfigured, polarMode, ensurePackages, activatePrepaid } from '@/lib/hyperadar/polar';
 import { refreshOfficial, saveOfficial, loadOfficial, fuseSeries, officialAnchors } from '@/lib/hyperadar/official';
 import { refreshContext, saveContext, loadContext, marketContext } from '@/lib/hyperadar/context';
+import { libraryAdmin, librarySetStatus } from '@/lib/hyperadar/library';
 
 async function findUserIdByEmail(email: string): Promise<string | null> {
   const ad = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
@@ -99,6 +100,16 @@ export async function GET(req: NextRequest) {
   const pgUrl = process.env.NEW_POSTGRES_URL_NON_POOLING || process.env.POSTGRES_URL_NON_POOLING || process.env.NEW_POSTGRES_URL || process.env.POSTGRES_URL;
   const supaRef = refFromSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const pgRef = refFromPgUrl(pgUrl);
+
+  // Βιβλιοθήκη ευρημάτων: τι έχει, τι περιμένει έλεγχο, διαφωνίες, τελευταία κουμπώματα
+  if (action === 'library') return NextResponse.json({ ok: true, ...(await libraryAdmin()) });
+  if (action === 'library_set') {
+    const id = String(req.nextUrl.searchParams.get('id') ?? '').slice(0, 200);
+    const st = String(req.nextUrl.searchParams.get('status') ?? '');
+    if (!id || ['ok', 'rejected', 'review'].indexOf(st) < 0) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
+    await librarySetStatus(id, st as any);
+    return NextResponse.json({ ok: true, ...(await libraryAdmin()) });
+  }
 
   if (action === 'diag') {
     return NextResponse.json({

@@ -16,6 +16,10 @@ export default function HyperadarAdmin() {
   const [act, setAct] = useState({ email: '', plan: 'pro', months: '3' });
   const [testerEmail, setTesterEmail] = useState('');
   const [leads, setLeads] = useState<any[] | null>(null);
+  const [lib, setLib] = useState<any>(null);
+  const loadLib = async (extra = '') => {
+    try { const r = await fetch(`/api/hyperadar/admin?action=${extra ? 'library_set' + extra : 'library'}`, { cache: 'no-store' }); const d = await r.json(); if (d.ok) setLib(d); } catch { /* */ }
+  };
   const loadLeads = async () => {
     try { const r = await fetch('/api/hyperadar/admin?action=leads', { cache: 'no-store' }); const d = await r.json(); if (d.ok) setLeads(d.rows); } catch { /* */ }
   };
@@ -44,7 +48,7 @@ export default function HyperadarAdmin() {
     setBusy('');
   };
 
-  useEffect(() => { call('diag'); loadLeads(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { call('diag'); loadLeads(); loadLib(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const notAdmin = diag && diag.error === 'not_found';
@@ -174,6 +178,58 @@ export default function HyperadarAdmin() {
                 Αφαίρεση
               </button>
             </div>
+          </div>
+        )}
+
+        {!notAdmin && lib && (
+          <div className="mt-6 rounded-2xl border bg-white p-5 text-sm" style={{ borderColor: LINE }}>
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className="text-lg font-semibold" style={{ fontFamily: 'Literata, Georgia, serif' }}>Βιβλιοθήκη ευρημάτων</h2>
+              <span className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: NEON }}>{lib.counts.seed} νούμερα · {lib.counts.studies} έρευνες</span>
+              <span className="text-xs" style={{ color: MUT }}>σε ισχύ (όχι ληγμένα) {lib.counts.seed_fresh} · από το ίντερνετ: εγκεκριμένα {lib.counts.web_ok} · περιμένουν έλεγχο {lib.counts.web_review} · απορριφθέντα {lib.counts.rejected}</span>
+            </div>
+            <p className="mt-1 text-xs" style={{ color: MUT }}>Δημοσιευμένα νούμερα ελληνικών ερευνών. Το εργαλείο τα χρησιμοποιεί ως πλαίσιο και «κουμπώνει» σε αυτά μόνο όταν η ερώτηση και το κοινό είναι ακριβώς ίδια. Ο πελάτης δεν βλέπει ποτέ πηγή. Εδώ βλέπεις μόνο ό,τι χρειάζεται απόφαση.</p>
+            <details className="mt-3"><summary className="cursor-pointer text-xs font-bold">Έρευνες στη βιβλιοθήκη ({lib.studies.length})</summary>
+              <ul className="mt-2 space-y-1 text-xs" style={{ color: MUT }}>
+                {lib.studies.map((x: any) => <li key={x.study}>{x.date} · {x.src} · {x.base || 'όλοι οι ενήλικες'}{x.sample === 'online' ? ' · online δείγμα' : ''} · {x.n} ερωτήσεις ({x.fresh} σε ισχύ)</li>)}
+              </ul>
+            </details>
+            <h3 className="mt-4 text-sm font-semibold">Περιμένουν έλεγχο ({lib.review.length})</h3>
+            {lib.review.length === 0 && <p className="text-xs" style={{ color: MUT }}>Τίποτα — ό,τι βρέθηκε πέρασε τους αυτόματους ελέγχους ή δεν υπάρχει ακόμα.</p>}
+            <ul className="mt-2 space-y-2">
+              {lib.review.map((f: any) => (
+                <li key={f.id} className="rounded-xl border p-3 text-xs" style={{ borderColor: LINE }}>
+                  <div>{f.q}</div>
+                  <div className="mt-1" style={{ color: MUT }}>{f.date} · {f.src || '—'} {f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="underline">πηγή</a> : null}</div>
+                  <div className="mt-2 flex gap-2">
+                    <button onClick={() => loadLib(`&id=${encodeURIComponent(f.id)}&status=ok`)} className="rounded-lg px-3 py-1 font-bold" style={{ background: '#141413', color: NEON }}>Έγκρινε</button>
+                    <button onClick={() => loadLib(`&id=${encodeURIComponent(f.id)}&status=rejected`)} className="rounded-lg border px-3 py-1 font-bold" style={{ borderColor: LINE, color: MUT }}>Απόρριψε</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {lib.conflicts.length > 0 && (<>
+              <h3 className="mt-4 text-sm font-semibold">Διαφωνίες (διαφορά πάνω από 10 μονάδες)</h3>
+              <ul className="mt-2 space-y-2">
+                {lib.conflicts.map((c: any, i: number) => (
+                  <li key={i} className="rounded-xl border p-3 text-xs" style={{ borderColor: LINE }}>
+                    {[c.a, c.b].map((f: any) => (
+                      <div key={f.id} className="flex items-start justify-between gap-2 py-1">
+                        <span>{f.q} <span style={{ color: MUT }}>({f.date} · {f.src || '—'})</span></span>
+                        <button onClick={() => loadLib(`&id=${encodeURIComponent(f.id)}&status=rejected`)} className="shrink-0 rounded-lg border px-2 py-0.5" style={{ borderColor: LINE, color: MUT }}>Απόρριψε</button>
+                      </div>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </>)}
+            <h3 className="mt-4 text-sm font-semibold">Τελευταία κουμπώματα ({lib.snaps.reduce((a: number, s: any) => a + (s.logs?.length ?? 0), 0)})</h3>
+            {lib.snaps.length === 0 && <p className="text-xs" style={{ color: MUT }}>Κανένα ακόμα.</p>}
+            <ul className="mt-2 space-y-1 text-xs">
+              {lib.snaps.flatMap((s: any) => (s.logs ?? []).map((l: any, i: number) => (
+                <li key={s.at + i}><span style={{ color: MUT }}>{String(s.at).slice(0, 16).replace('T', ' ')}</span> · «{l.question}» ← {l.src} ({l.date}): {l.changes.map((c: any) => `${c.option} ${c.from}→${c.to}`).join(', ')}</li>
+              )))}
+            </ul>
           </div>
         )}
 

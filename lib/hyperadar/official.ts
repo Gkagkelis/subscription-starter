@@ -126,6 +126,25 @@ function normIsoc(code: string, j: JStat, w: Record<string, number>): OfficialSe
   const inds = new Set<string>();
   for (const g of ['EL', ...NEIGHBOURS]) for (const ind of Object.keys(T[g] ?? {})) inds.add(ind);
   const out: OfficialSeries[] = [];
+  // ΕΛΕΓΧΟΣ ΜΕΤΑΦΟΡΑΣ ΑΝΑΛΟΓΙΩΝ: για κάθε σπάσιμο (ηλικία/φύλο/μόρφωση/…) μετράμε, εκεί όπου η Ελλάδα ΕΧΕΙ δικό της νούμερο,
+  // πόσο καλά το «σχήμα» των όμοιων χωρών προβλέπει το ελληνικό. Συντελεστής k: 1 = μεταφέρεται ολόκληρο, 0,5 = μισό, ≤0,3 = μόνο κατεύθυνση.
+  const calib: Record<string, number> = {};
+  for (const key of ISOC_IND) {
+    if (key === 'IND_TOTAL') continue;
+    let gn = 0, nn = 0, pairs = 0, agree = 0;
+    Array.from(inds).forEach((ind) => {
+      const el = latestOf(T, 'EL', ind);
+      if (!el || el.o[key] == null || el.o.IND_TOTAL == null) return;
+      const nb = NEIGHBOURS.map((g) => latestOf(T, g, ind)).filter((x) => x && x.o[key] != null && x.o.IND_TOTAL != null) as { o: Record<string, number> }[];
+      if (nb.length < 2) return;
+      const g = LGT(el.o[key] / 100) - LGT(el.o.IND_TOTAL / 100);
+      const n = nb.reduce((a, x) => a + LGT(x.o[key] / 100) - LGT(x.o.IND_TOTAL / 100), 0) / nb.length;
+      gn += g * n; nn += n * n; pairs++; if (Math.sign(g) === Math.sign(n) || Math.abs(g) < 0.05) agree++;
+    });
+    calib[key] = pairs < 3 || nn <= 0 ? 0.5 // κανένα ελληνικό σημείο επαλήθευσης → μόνο κατεύθυνση με μισό μέγεθος
+      : agree / pairs < 0.6 ? 0.25          // η Ελλάδα συχνά διαφωνεί σε κατεύθυνση → σχεδόν τίποτα
+      : Math.min(1.1, Math.max(0.3, gn / nn));
+  }
   Array.from(inds).forEach((ind) => {
     const el = latestOf(T, 'EL', ind);
     const eu = latestOf(T, EU, ind);
@@ -145,7 +164,7 @@ function normIsoc(code: string, j: JStat, w: Record<string, number>): OfficialSe
     for (const key of ISOC_IND) {
       if (key === 'IND_TOTAL' || o[key] != null) continue;
       const offs = nbs.filter((n) => n.x.o[key] != null && n.x.o.IND_TOTAL != null).map((n) => ({ v: LGT(n.x.o[key] / 100) - LGT(n.x.o.IND_TOTAL / 100), w: w[n.g] ?? 1 }));
-      if (offs.length >= 2) { o[key] = Math.round(SIG(z0 + wmean(offs)) * 1000) / 10; if (src === 'el') src = 'mix'; }
+      if (offs.length >= 2) { o[key] = Math.round(SIG(z0 + (calib[key] ?? 0.5) * wmean(offs)) * 1000) / 10; if (src === 'el') src = 'mix'; }
     }
     const m: Margins = {
       age: ageMargins(Object.entries(o).map(([k2, v]) => ({ code: k2, v }))),
