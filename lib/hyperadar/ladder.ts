@@ -24,7 +24,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 const ACC: Record<string, string> = { 'ά': 'α', 'έ': 'ε', 'ή': 'η', 'ί': 'ι', 'ό': 'ο', 'ύ': 'υ', 'ώ': 'ω', 'ϊ': 'ι', 'ϋ': 'υ', 'ΐ': 'ι', 'ΰ': 'υ', 'ς': 'σ' };
 const norm = (t: string) => t.toLowerCase().replace(/[άέήίόύώϊϋΐΰς]/g, (c) => ACC[c] ?? c);
 function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
-const keyOf = (q: LadderQ) => 'ld:' + hash(norm(q.text).replace(/\s+/g, ' ').trim() + '|' + (q.options ?? []).map((o) => norm(o).trim()).join('|'));
+const keyOf = (q: LadderQ) => 'ld2:' + hash(norm(q.text).replace(/\s+/g, ' ').trim() + '|' + (q.options ?? []).map((o) => norm(o).trim()).join('|'));
 
 // χώρες: κωδικός → σκαλί
 const SIMILAR: Record<string, RegExp> = { CY: /κυπρ|cyprus/, IT: /ιταλ|ital/, ES: /ισπαν|spain|spanish/, PT: /πορτογ|portug/, HR: /κροατ|croat/, SI: /σλοβεν|sloven/ };
@@ -74,11 +74,13 @@ ${wide ? 'Αν για την ίδια ακριβώς συμπεριφορά δε
  "option": "ποια επιλογή της ερώτησης αφορά το νούμερο, αυτούσια, ή null", "value": ποσοστό (0-100) ή null,
  "stat_text": "μία πρόταση στα ελληνικά: το εύρημα, η χώρα, το νούμερο",
  "direction": "με απλά λόγια η κατεύθυνση (π.χ. 'μειοψηφία, κυρίως νέοι', 'πλειοψηφία')",
- "behaviour": "τι ακριβώς μετρά, 3-8 λέξεις", "source_title": "...", "source_url": "πλήρες https link"}
+ "behaviour": "τι ακριβώς μετρά, 3-8 λέξεις", "measure": "people" (ποσοστό ΑΤΟΜΩΝ/νοικοκυριών/πελατών που κάνουν/έχουν/λένε κάτι) | "market_share" (μερίδιο αγοράς σε πελάτες/μετρητές/πωλήσεις μιας εταιρίας) | "money" (μερίδιο σε χρήματα/ασφάλιστρα/τζίρο, όχι άτομα) | "other",
+ "source_title": "...", "source_url": "πλήρες https link"}
+ΣΗΜΑΝΤΙΚΟ: το "value" να μετρά ΤΟ ΙΔΙΟ με την ερώτηση. Αν η ερώτηση ρωτά «ποια εταιρία έχετε», ένα μερίδιο αγοράς σε πελάτες/μετρητές είναι κατάλληλο. Αν ρωτά «τι κάνετε/έχετε» (άτομα), ένα μερίδιο σε χρήματα/ασφάλιστρα/τζίρο ΔΕΝ είναι το ίδιο — βάλε measure "money".
 ΜΗΝ εφεύρεις νούμερα ή πηγές· αν δεν βρεις κάτι με συγκεκριμένη πηγή, found:false.${opt.until ? `\nΜΟΝΟ στοιχεία δημοσιευμένα ΠΡΙΝ από: ${opt.until}.` : ''}${opt.exclude.length ? `\nΜΗΝ χρησιμοποιήσεις: ${opt.exclude.join(', ')}.` : ''}`;
 }
 
-type Raw = { level: 'gr' | 'similar' | 'eu' | 'intl'; cc: string; country: string; year: number; option: string | null; value: number | null; text: string; direction: string; behaviour: string; title: string; url: string };
+type Raw = { level: 'gr' | 'similar' | 'eu' | 'intl'; cc: string; country: string; year: number; option: string | null; value: number | null; text: string; direction: string; behaviour: string; title: string; url: string; measure: string };
 function validate(x: any, opt: { exclude: string[]; until: string | null }): Raw | null {
   if (!x || !x.found) return null;
   const url = String(x.source_url ?? '');
@@ -96,7 +98,8 @@ function validate(x: any, opt: { exclude: string[]; until: string | null }): Raw
   if (value != null && text.indexOf(String(value)) < 0 && text.indexOf(String(value).replace('.', ',')) < 0) value = null;
   const lv = levelOf(String(x.level ?? ''), String(x.country ?? ''), String(x.country_code ?? '').toUpperCase());
   return { ...lv, country: String(x.country ?? lv.cc).slice(0, 40), year, option: x.option ? String(x.option).slice(0, 120) : null, value, text,
-    direction: String(x.direction ?? '').slice(0, 160), behaviour: String(x.behaviour ?? '').slice(0, 120), title: String(x.source_title ?? '').slice(0, 160), url: url.slice(0, 400) };
+    direction: String(x.direction ?? '').slice(0, 160), behaviour: String(x.behaviour ?? '').slice(0, 120), title: String(x.source_title ?? '').slice(0, 160), url: url.slice(0, 400),
+    measure: ['people', 'market_share', 'money', 'other'].indexOf(String(x.measure)) >= 0 ? String(x.measure) : 'other' };
 }
 
 // ---------- γέφυρα ----------
@@ -116,8 +119,10 @@ async function bridgeFor(behaviour: string, cc: string): Promise<{ s: OfficialSe
 
 async function adapt(raw: Raw, q: LadderQ): Promise<{ ln: string; how: string; val: number | null }> {
   const what = raw.option ? `«${raw.option}»` : raw.behaviour || 'το εύρημα';
-  if (raw.level === 'gr') return { ln: `[ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ ${raw.year}] ${raw.text}`, how: 'Ελλάδα', val: raw.value };
-  if (raw.level === 'intl' || raw.value == null)
+  const MEAS: Record<string, string> = { people: 'ποσοστό ΑΤΟΜΩΝ', market_share: 'ΜΕΡΙΔΙΟ ΑΓΟΡΑΣ εταιριών (πελάτες/μετρητές/πωλήσεις)', money: 'μερίδιο σε ΧΡΗΜΑΤΑ (τζίρος/ασφάλιστρα) — ΟΧΙ ποσοστό ατόμων', other: 'άλλο μέτρο — ΟΧΙ απαραίτητα ποσοστό ατόμων' };
+  const ms = ` · μετρά: ${MEAS[raw.measure] ?? MEAS.other}`;
+  if (raw.level === 'gr') return { ln: `[ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ ${raw.year}${ms}] ${raw.text}`, how: 'Ελλάδα', val: raw.measure === 'money' ? null : raw.value };
+  if (raw.level === 'intl' || raw.value == null || raw.measure === 'money')
     return { ln: `[ΕΝΔΕΙΞΗ ΑΠΟ ΤΟ ΕΞΩΤΕΡΙΚΟ (${raw.country} ${raw.year}) — ΜΟΝΟ ΚΑΤΕΥΘΥΝΣΗ, ΟΧΙ νούμερο για την Ελλάδα] για την ερώτηση «${q.text.slice(0, 140)}»: ${raw.direction || raw.behaviour}`, how: 'μόνο κατεύθυνση', val: null };
   const br = await bridgeFor(raw.behaviour || q.text, raw.cc);
   if (br) {

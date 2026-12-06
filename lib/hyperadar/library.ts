@@ -170,7 +170,11 @@ export async function libraryContext(input: { brief: string; questions: { id?: s
         // ο κώδικας ελέγχει ότι ερώτηση και εύρημα μοιράζονται πραγματικά λέξεις-κλειδιά (όχι μόνο «ίδιο θέμα»)
         if (Array.isArray(j?.covered)) covered = j.covered.filter((c: any) => {
           const f = byId[String(c?.f ?? '')]; const q = input.questions.find((x, i) => (x.id ?? String(i)) === String(c?.q ?? ''));
-          return f && q && score(stems(q.text + ' ' + (q.options ?? []).join(' ')), f) >= 0.9;
+          if (!f || !q) return false;
+          // ίδιες λέξεις-κλειδιά ΚΑΙ στην ερώτηση ΚΑΙ στις επιλογές (όχι μόνο «ίδιο θέμα»)
+          const qs2 = stems(q.text), os2 = stems((q.options ?? []).join(' ')), fq = stems(f.q), fo = stems(f.opts.join(' '));
+          const qHit = qs2.filter((x) => fq.indexOf(x) >= 0).length, oHit = os2.filter((x) => fo.indexOf(x) >= 0).length;
+          return qHit >= 2 && (f.type === 'note' || !os2.length || oHit >= Math.min(2, os2.length));
         }).map((c: any) => String(c.q));
       } else ids = Object.keys(sc).filter((id) => sc[id] >= 0.75).sort((a, b) => sc[b] - sc[a]).slice(0, 10);
     }
