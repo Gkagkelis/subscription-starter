@@ -162,6 +162,54 @@ export const CALIBRATION = `ΒΑΘΜΟΝΟΜΗΣΗ (από σύγκριση με
 6) Τα επίσημα στατιστικά αφορούν ΟΛΟΥΣ τους ενήλικες και συνήθως «τους τελευταίους 3 ή 12 μήνες». Για ΥΠΟΟΜΑΔΑ: αν η συμπεριφορά προϋποθέτει την ομάδα (π.χ. online κράτηση διαμονής → είναι online αγοραστής), ποσοστό μέσα στην ομάδα ≈ ποσοστό στον πληθυσμό ÷ μερίδιο της ομάδας στον πληθυσμό. Ερωτήσεις ΧΩΡΙΣ χρονικό πλαίσιο («αγοράζετε…», «χρησιμοποιείτε…», «έχετε ποτέ…») μετρούν «έστω και περιστασιακά» → συνήθως αρκετά ΥΨΗΛΟΤΕΡΑ από τα «τελευταίων 3 μηνών».
 7) Λίστα μαρκών/εφαρμογών/υπηρεσιών: η κυρίαρχη 60–90%, η δεύτερη συνήθως το πολύ η μισή της, οι υπόλοιπες πέφτουν γρήγορα (5–20%) και οι περιθωριακές ή παλιές ονομασίες κάτω από 5%.`;
 
+// «Κούμπωμα» σε επίσημο στατιστικό: όταν μια επιλογή μετράει ΤΗΝ ΙΔΙΑ συμπεριφορά με επίσημη σειρά, ο ΚΩΔΙΚΑΣ τη φέρνει
+// στο επίσημο νούμερο (το μοντέλο συχνά τα αγνοεί — π.χ. καθημερινή χρήση ίντερνετ 56% ενώ η επίσημη τιμή είναι 87%).
+const SNAP_SYSTEM = `Σου δίνονται ερωτήσεις έρευνας (με επιλογές) και αριθμημένες γραμμές ΕΠΙΣΗΜΩΝ στατιστικών για την Ελλάδα.
+Για ΚΑΘΕ ερώτηση: υπάρχει γραμμή που μετράει την ΙΔΙΑ συμπεριφορά/κατάσταση με ΜΙΑ συγκεκριμένη επιλογή της;
+- "same": ίδια συμπεριφορά ΚΑΙ ίδιο πλαίσιο/συχνότητα (π.χ. «Καθημερινά» στη συχνότητα χρήσης ίντερνετ ↔ daily internet use· «Ναι» στο «καπνίζετε;» ↔ ποσοστό καπνιστών).
+- "close": ίδια συμπεριφορά, λίγο διαφορετικό πλαίσιο (π.χ. «Καθημερινά» στα social media ↔ συμμετοχή σε social networks το τελευταίο τρίμηνο).
+Αν η γραμμή αφορά άλλη συμπεριφορά ή γενικότερη/στενότερη κατηγορία, ΜΗΝ τη βάλεις. value = το ποσοστό «προσαρμοσμένο στο δείγμα» της γραμμής (αλλιώς το σύνολο χώρας), ΑΥΤΟΥΣΙΟ από το κείμενο.
+ΜΟΝΟ JSON: {"matches": [{"id": "...", "option": δείκτης επιλογής από 0, "line": αριθμός γραμμής, "value": αριθμός, "match": "same"|"close"}]}`;
+
+export async function snapOfficial(items: any[], published: string[], model?: string): Promise<number> {
+  const lines = published.filter((l) => /^\[ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ/.test(l)).slice(0, 12);
+  const qs = items.filter((r) => r && r.kind === 'estimate' && Array.isArray(r.distribution) && ['single', 'binary', 'likert', 'multi'].includes(r.type));
+  if (!lines.length || !qs.length) return 0;
+  const j = await llmJson(SNAP_SYSTEM, JSON.stringify({
+    lines: lines.map((l, i) => `${i}: ${l.slice(0, 420)}`),
+    questions: qs.map((r) => ({ id: r.id, text: r.text, type: r.type, options: r.distribution.map((d: any) => d.label) }))
+  }), 1200, 20000, 0, model || 'gpt-4.1-mini').catch(() => null);
+  let n = 0;
+  for (const m of (Array.isArray(j?.matches) ? j.matches : [])) {
+    const r = qs.find((x) => String(x.id) === String(m?.id));
+    const k = Number(m?.option); const li = Number(m?.line); const val = Number(m?.value);
+    if (!r || !(k >= 0 && k < r.distribution.length) || !(li >= 0 && li < lines.length) || !(val > 0 && val < 100)) continue;
+    // ο αριθμός ΠΡΕΠΕΙ να υπάρχει στη γραμμή (όχι εφευρεμένος)
+    const txt = lines[li]; const vs = String(val);
+    if (!txt.includes(vs) && !txt.includes(vs.replace('.', ','))) continue;
+    const old = Number(r.distribution[k].pct) || 0;
+    const target = m.match === 'same' ? val : m.match === 'close' ? old + 0.6 * (val - old) : old;
+    if (Math.abs(target - old) < 3) continue;
+    const isMulti = r.type === 'multi';
+    const apply = (arr: { label: string; pct: number }[], t: number) => {
+      if (isMulti) { arr[k] = { ...arr[k], pct: Math.round(t * 10) / 10 }; return; }
+      const restOld = arr.reduce((a, d, i) => a + (i === k ? 0 : d.pct), 0) || 1;
+      const restNew = Math.max(0, 100 - t);
+      for (let i = 0; i < arr.length; i++) arr[i] = { ...arr[i], pct: Math.round((i === k ? t : (arr[i].pct / restOld) * restNew) * 10) / 10 };
+    };
+    const ratio = Math.min(3, Math.max(0.33, target / Math.max(0.5, old)));
+    apply(r.distribution, Math.min(99, Math.max(0.5, target)));
+    for (const key of ['by_age', 'by_sex']) {
+      const g = r[key]; if (!g || typeof g !== 'object') continue;
+      for (const gl of Object.keys(g)) { const arr = g[gl]; if (Array.isArray(arr) && arr[k]) apply(arr, Math.min(99, Math.max(0.5, arr[k].pct * ratio))); }
+    }
+    r.kpi = kpiFor(r.type, r.distribution);
+    if (r.confidence) r.confidence = 'μέτρια';
+    n++;
+  }
+  return n;
+}
+
 export function realism(vals: number[], salt: string, used?: Set<string>): number[] {
   const round1 = (a: number[]) => {
     const r = a.map((v) => Math.round(v * 10) / 10);
@@ -642,6 +690,9 @@ export async function runSurvey(input: {
         : { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Η ερώτηση αυτή πάει πέρα από όσα καλύπτουν τα δεδομένα μας — τη σημειώνουμε για μέτρηση με πραγματικούς ερωτώμενους, αντί να δώσουμε νούμερο χωρίς βάση.' };
     }
   }
+
+  // κούμπωμα σε επίσημα στατιστικά (μόνο γενικός πληθυσμός· στη βαθιά έρευνα γίνεται στο deepChunk)
+  if (!input.published_override && !subgroup) await snapOfficial(results, published).catch(() => 0);
 
   const ab = await abP;
 

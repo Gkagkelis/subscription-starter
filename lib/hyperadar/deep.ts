@@ -12,7 +12,7 @@ import { officialAnchors } from './official';
 import { marketContext } from './context';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
-  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION
+  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
 import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
@@ -520,6 +520,8 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
         summary: `αριθμητική: διάμεσος ${rd(med)} ${unit}, μεσαίο 50% ${rd(p25)}–${rd(p75)} ${unit}` });
     } else byId.set(q.id, hyp);
   }
+  // κούμπωμα σε επίσημα στατιστικά — μόνο για γενικό πληθυσμό (τα επίσημα δεν αφορούν υποομάδες)
+  if (!job.sample.audience) await snapOfficial(Array.from(byId.values()), job.published ?? [], opt.est_model).catch(() => 0);
 
   return {
     results: questions.map((q) => {
