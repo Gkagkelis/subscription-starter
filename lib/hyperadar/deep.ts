@@ -12,7 +12,7 @@ import { officialAnchors } from './official';
 import { marketContext } from './context';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
-  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial
+  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
 import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
@@ -387,7 +387,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
     questions: list.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
   });
   const callExt = async (list: SurveyQ[]) => {
-    const j = await llmJson(EXT_SYSTEM + '\n' + CALIBRATION, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, opt.est_model || MINI); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
+    const j = await llmJsonEnsemble(EXT_SYSTEM + '\n' + CALIBRATION, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, opt.est_model || MINI); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
     return Array.isArray(j?.estimates) ? j.estimates : [];
   };
   // Μεγάλοι πίνακες: σπάνε σε κομμάτια έως 8 γραμμών που απαντιούνται παράλληλα και ενώνονται

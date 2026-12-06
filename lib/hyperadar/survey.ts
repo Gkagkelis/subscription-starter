@@ -162,14 +162,47 @@ export const CALIBRATION = `ΒΑΘΜΟΝΟΜΗΣΗ (από σύγκριση με
 6) Τα επίσημα στατιστικά αφορούν ΟΛΟΥΣ τους ενήλικες και συνήθως «τους τελευταίους 3 ή 12 μήνες». Για ΥΠΟΟΜΑΔΑ: αν η συμπεριφορά προϋποθέτει την ομάδα (π.χ. online κράτηση διαμονής → είναι online αγοραστής), ποσοστό μέσα στην ομάδα ≈ ποσοστό στον πληθυσμό ÷ μερίδιο της ομάδας στον πληθυσμό. Ερωτήσεις ΧΩΡΙΣ χρονικό πλαίσιο («αγοράζετε…», «χρησιμοποιείτε…», «έχετε ποτέ…») μετρούν «έστω και περιστασιακά» → συνήθως αρκετά ΥΨΗΛΟΤΕΡΑ από τα «τελευταίων 3 μηνών».
 7) Λίστα μαρκών/εφαρμογών/υπηρεσιών: η κυρίαρχη 60–90%, η δεύτερη συνήθως το πολύ η μισή της, οι υπόλοιπες πέφτουν γρήγορα (5–20%) και οι περιθωριακές ή παλιές ονομασίες κάτω από 5%.`;
 
+// Μέσος όρος από k παράλληλες εκτιμήσεις (μειώνει τον «θόρυβο» μιας μόνο κλήσης: ίδια έρευνα → σταθερά νούμερα)
+function avgArrays(list: any[]): any {
+  const arrs = list.filter((a) => Array.isArray(a) && a.length);
+  if (!arrs.length) return list.find((a) => a != null);
+  const L = arrs[0].length; const same = arrs.filter((a) => a.length === L);
+  if (same.length < 2) return arrs[0];
+  if (same.every((a) => a.every((x: any) => typeof x === 'number' || (typeof x === 'string' && x.trim() !== '' && !isNaN(Number(x))))))
+    return arrs[0].map((_: any, i: number) => same.reduce((t, a) => t + Number(a[i]), 0) / same.length);
+  if (same.every((a) => a.every((x: any) => Array.isArray(x)))) return arrs[0].map((_: any, i: number) => avgArrays(same.map((a) => a[i])));
+  return arrs[0];
+}
+function avgObj(list: any[]): any {
+  const objs = list.filter((o) => o && typeof o === 'object' && !Array.isArray(o));
+  if (!objs.length) return list[0];
+  const out: any = { ...objs[0] };
+  for (const key of Object.keys(objs[0])) {
+    const vals = objs.map((o) => o[key]);
+    if (Array.isArray(vals[0])) out[key] = avgArrays(vals);
+    else if (vals[0] && typeof vals[0] === 'object' && ['by_age', 'by_sex'].includes(key)) out[key] = avgObj(vals);
+    else if (Array.isArray(objs[0][key]) === false && vals[0] && typeof vals[0] === 'object') out[key] = vals[0];
+  }
+  return out;
+}
+export async function llmJsonEnsemble(system: string, user: string, maxTokens: number, timeoutMs: number, temperature: number, model: string | undefined, k = 3): Promise<any | null> {
+  const runs = (await Promise.all(Array.from({ length: k }, () => llmJson(system, user, maxTokens, timeoutMs, temperature, model).catch(() => null))))
+    .filter((j) => j && Array.isArray(j.estimates));
+  if (!runs.length) return null;
+  if (runs.length === 1) return runs[0];
+  const ids: string[] = runs[0].estimates.map((e: any) => String(e?.id ?? ''));
+  const estimates = ids.map((id) => avgObj(runs.map((r) => r.estimates.find((e: any) => String(e?.id ?? '') === id)).filter(Boolean)));
+  return { ...runs[0], estimates };
+}
+
 // «Κούμπωμα» σε επίσημο στατιστικό: όταν μια επιλογή μετράει ΤΗΝ ΙΔΙΑ συμπεριφορά με επίσημη σειρά, ο ΚΩΔΙΚΑΣ τη φέρνει
 // στο επίσημο νούμερο (το μοντέλο συχνά τα αγνοεί — π.χ. καθημερινή χρήση ίντερνετ 56% ενώ η επίσημη τιμή είναι 87%).
 const SNAP_SYSTEM = `Σου δίνονται ερωτήσεις έρευνας (με επιλογές) και αριθμημένες γραμμές ΕΠΙΣΗΜΩΝ στατιστικών για την Ελλάδα.
 Για ΚΑΘΕ ερώτηση: υπάρχει γραμμή που μετράει την ΙΔΙΑ συμπεριφορά/κατάσταση με ΜΙΑ συγκεκριμένη επιλογή της;
 - "same": ίδια συμπεριφορά ΚΑΙ ίδιο πλαίσιο/συχνότητα (π.χ. «Καθημερινά» στη συχνότητα χρήσης ίντερνετ ↔ daily internet use· «Ναι» στο «καπνίζετε;» ↔ ποσοστό καπνιστών).
-- "close": ίδια συμπεριφορά, λίγο διαφορετικό πλαίσιο (π.χ. «Καθημερινά» στα social media ↔ συμμετοχή σε social networks το τελευταίο τρίμηνο).
+ΜΟΝΟ "same" — αν υπάρχει η παραμικρή διαφορά στο τι μετριέται, ΜΗΝ το βάλεις. ΔΕΝ είναι ίδια: οικονομική αδυναμία/στέρηση ≠ αναβολή αγορών· χρήση e-banking ≠ συχνότητα συναλλαγών· «τελευταίο τρίμηνο» ≠ «καθημερινά»· αγορά online ≠ αγορά γενικά· γενικός πληθυσμός ≠ υποομάδα· δαπάνη ≠ ποσοστό ατόμων.
 Αν η γραμμή αφορά άλλη συμπεριφορά ή γενικότερη/στενότερη κατηγορία, ΜΗΝ τη βάλεις. value = το ποσοστό «προσαρμοσμένο στο δείγμα» της γραμμής (αλλιώς το σύνολο χώρας), ΑΥΤΟΥΣΙΟ από το κείμενο.
-ΜΟΝΟ JSON: {"matches": [{"id": "...", "option": δείκτης επιλογής από 0, "line": αριθμός γραμμής, "value": αριθμός, "match": "same"|"close"}]}`;
+ΜΟΝΟ JSON: {"matches": [{"id": "...", "option": δείκτης επιλογής από 0, "line": αριθμός γραμμής, "value": αριθμός, "match": "same"}]}`;
 
 export async function snapOfficial(items: any[], published: string[], model?: string): Promise<number> {
   const lines = published.filter((l) => /^\[ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ/.test(l)).slice(0, 12);
@@ -188,7 +221,8 @@ export async function snapOfficial(items: any[], published: string[], model?: st
     const txt = lines[li]; const vs = String(val);
     if (!txt.includes(vs) && !txt.includes(vs.replace('.', ','))) continue;
     const old = Number(r.distribution[k].pct) || 0;
-    const target = m.match === 'same' ? val : m.match === 'close' ? old + 0.6 * (val - old) : old;
+    if (m.match !== 'same') continue;
+    const target = val;
     if (Math.abs(target - old) < 3) continue;
     const isMulti = r.type === 'multi';
     const apply = (arr: { label: string; pct: number }[], t: number) => {
@@ -611,7 +645,7 @@ export async function runSurvey(input: {
     };
     const wantAge = groups.length >= 2;
     const wantSex = !(input.sample.sex?.length === 1);
-    const j = await llmJson(
+    const j = await llmJsonEnsemble(
       ESTIMATE_SYSTEM + '\n' + CALIBRATION,
       JSON.stringify({
         brief: input.brief, goal: input.goal ?? null, anchors,
