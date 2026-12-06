@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  designSurvey, runSurvey, adviseSurvey, personaStart, personaChat, personaCandidates, personaCustom, personaPhoto,
+  designSurvey, runSurvey, adviseSurvey, personaStart, personaChat, personaCandidates, personaCustom, personaPhoto, personaSurvey,
   brainErrors, webErrors, marginOfError
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
@@ -303,6 +303,28 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       return NextResponse.json({ ok: true, image: img });
     }
 
+    // Η Persona απαντά ολόκληρο το ερωτηματολόγιο (σύμφωνα με τα αποτελέσματα της έρευνας) + σύνοψη
+    if (action === 'persona_survey') {
+      if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με συνθετική Persona.');
+      if (!caller.features.persona) return PAYWALL('Οι συνθετικές Personas περιλαμβάνονται από το Starter και πάνω.');
+      const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 50).map((q: any, i: number) => ({
+        id: String(q?.id ?? 'q' + (i + 1)).slice(0, 12), text: String(q?.text ?? '').slice(0, 400), type: String(q?.type ?? 'single'),
+        options: Array.isArray(q?.options) ? q.options.slice(0, 20).map(String) : [],
+        distribution: Array.isArray(q?.distribution) ? q.distribution.slice(0, 20).map((d: any) => ({ label: String(d?.label ?? '').slice(0, 90), pct: Number(d?.pct) || 0 })) : null,
+        by_age: q?.by_age && typeof q.by_age === 'object' ? q.by_age : null,
+        grid: Array.isArray(q?.grid) ? q.grid.slice(0, 20) : null, numeric: q?.numeric ?? null, themes: Array.isArray(q?.themes) ? q.themes.slice(0, 12) : null,
+        max_choices: Number(q?.max_choices) || null
+      })).filter((q: any) => q.text);
+      if (qs.length < 1) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
+      const st = ['positive', 'neutral', 'negative'].includes(body.stance) ? body.stance : 'neutral';
+      const out = await personaSurvey({
+        brief: String(body.brief ?? '').slice(0, 800), identity: body.identity ?? {},
+        facts: Array.isArray(body.facts) ? body.facts.slice(0, 14).map(String) : [],
+        stance: st, ageGroup: String(body.age_group ?? ''), seed: Number(body.seed) || 1, questions: qs
+      });
+      return NextResponse.json(dbg({ ok: true, ...out }));
+    }
+
     if (action === 'persona_chat') {
       if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με τον συνθετικό ερωτώμενο.');
       const userMsgs = (Array.isArray(body.history) ? body.history : []).filter((m: any) => m?.role === 'user').length;
@@ -312,7 +334,9 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         brief: String(body.brief ?? '').slice(0, 800),
         identity: body.identity ?? {},
         facts: Array.isArray(body.facts) ? body.facts.slice(0, 12).map(String) : [],
-        history: Array.isArray(body.history) ? body.history.slice(-12) : []
+        history: Array.isArray(body.history) ? body.history.slice(-12).map((m: any) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: String(m?.content ?? '').slice(0, 1500) })) : [],
+        answers: Array.isArray(body.answers) ? body.answers.slice(0, 50).map((x: any) => ({ q: String(x?.q ?? '').slice(0, 300), a: String(x?.a ?? '').slice(0, 300), why: x?.why ? String(x.why).slice(0, 240) : undefined })) : undefined,
+        summary: body.summary ? String(body.summary).slice(0, 700) : undefined
       });
       if (!reply) return NextResponse.json(dbg({ error: 'chat_failed', message: 'Ο ερωτώμενος δεν απάντησε — δοκίμασε ξανά.' }), { status: 502 });
       return NextResponse.json(dbg({ ok: true, reply }));

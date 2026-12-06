@@ -430,6 +430,8 @@ export default function Simulator() {
   const [shareMsg, setShareMsg] = useState('');
   // Σύγκριση εκδοχών (A/B) — Pro
   const [variants, setVariants] = useState<{ name: string; text: string }[]>([]);
+  // Η Persona απαντά το ερωτηματολόγιο (ανά Persona)
+  const [pSurveys, setPSurveys] = useState<Record<string, { answers: { id: string; q: string; a: string; why: string }[]; summary: string; shown: number }>>({});
   const SIGNUP = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
   const maxN: number = me?.features?.max_n ?? 1000;
   const abAllowed = Boolean(me?.features?.ab || me?.trial_next);
@@ -491,7 +493,7 @@ export default function Simulator() {
     if (!brief.trim()) return;
     if (me && !me.logged_in) { exGate(); return; }
     setDeep(false); setImportInfo(null); setQualifier(null);
-    setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
+    setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({});
     try {
       const d = await api({ action: 'design', brief });
       if (d.ok) { setDesign(d); setQs(d.questions); setVariants([]); setStep(1); }
@@ -542,7 +544,7 @@ export default function Simulator() {
   };
   const importGo = async () => {
     if (me && !me.logged_in) { exGate(); return; }
-    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
+    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({});
     try {
       let d = await api({ action: 'import', text: importText }).catch(() => ({ ok: false }));
       if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text: importText }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
@@ -689,6 +691,31 @@ export default function Simulator() {
     setBusy('');
   };
 
+  const personaSurveyGo = async () => {
+    if (!persona || !run) return;
+    if (example) { exGate(); return; }
+    const pid = persona.id;
+    setBusy('psurvey'); setErr('');
+    try {
+      const questions = (run.results ?? []).filter((r: any) => r.kind !== 'hypothesis').map((r: any) => ({
+        id: r.id, text: r.text, type: r.type, options: r.options, distribution: r.distribution ?? null, by_age: r.by_age ?? null,
+        grid: r.grid ?? null, numeric: r.numeric ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null
+      }));
+      const d = await api({ action: 'persona_survey', brief, identity: persona.identity, facts: persona.profile?.facts ?? [], stance: persona.stance, age_group: persona.profile?.age_group, seed: persona.seed, questions });
+      if (d.ok && d.answers?.length) {
+        setPSurveys((m) => ({ ...m, [pid]: { answers: d.answers, summary: d.summary, shown: 0 } }));
+        // «Ζωντανή» συμπλήρωση: οι απαντήσεις εμφανίζονται μία-μία
+        let k = 0;
+        const t = setInterval(() => {
+          k += 1;
+          setPSurveys((m) => (m[pid] ? { ...m, [pid]: { ...m[pid], shown: Math.min(k, m[pid].answers.length) } } : m));
+          if (k >= d.answers.length) clearInterval(t);
+        }, 260);
+      } else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η Persona δεν απάντησε — δοκίμασε ξανά.');
+    } catch { setErr('Πρόβλημα σύνδεσης.'); }
+    setBusy('');
+  };
+
   const chatSend = async () => {
     const text = msg.trim();
     if (!text || !persona) return;
@@ -696,7 +723,8 @@ export default function Simulator() {
     const hist = [...chat, { role: 'user' as const, content: text }];
     setChat(hist); setMsg(''); setBusy('chat');
     try {
-      const d = await api({ action: 'persona_chat', brief, identity: persona.identity, facts: persona.profile?.facts ?? [], history: hist });
+      const ps = pSurveys[persona.id];
+      const d = await api({ action: 'persona_chat', brief, identity: persona.identity, facts: persona.profile?.facts ?? [], history: hist, answers: ps?.answers, summary: ps?.summary });
       if (d.ok) setChat([...hist, { role: 'assistant', content: d.reply }]);
       else setChat([...hist, { role: 'assistant', content: '…συγγνώμη, μου κόπηκε η σκέψη. Ξαναρώτησέ με;' }]);
     } catch { /* σιωπηλά */ }
@@ -1417,8 +1445,43 @@ export default function Simulator() {
                           </div>
                         </div>
                         <p className="mt-3 text-[11px]" style={{ color: MUT }}>{persona.disclaimer}</p>
-                        <div className="mt-4 flex max-h-80 flex-col gap-2 overflow-y-auto rounded-2xl p-3" style={{ background: '#FAF7F2' }}>
-                          {chat.length === 0 && <p className="text-sm" style={{ color: MUT }}>Ρώτησέ τον/την ό,τι θα ρωτούσες σε ποιοτική συνέντευξη — π.χ. «Θα το αγόραζες; Τι θα σε κρατούσε πίσω;»</p>}
+                        {!pSurveys[persona.id] && (
+                          <button onClick={personaSurveyGo} disabled={busy === 'psurvey'}
+                            className="mt-3 rounded-xl px-4 py-2.5 text-sm font-bold disabled:opacity-60" style={{ background: NEON, color: '#141413' }}>
+                            {busy === 'psurvey' ? 'Συμπληρώνει το ερωτηματολόγιο…' : '📋 Να απαντήσει το ερωτηματολόγιο'}
+                          </button>
+                        )}
+                        <div className="mt-4 flex max-h-[32rem] flex-col gap-2 overflow-y-auto rounded-2xl p-3" style={{ background: '#FAF7F2' }}>
+                          {(() => {
+                            const ps = pSurveys[persona.id];
+                            if (!ps) return null;
+                            const done = ps.shown >= ps.answers.length;
+                            return (
+                              <>
+                                <div className="max-w-[92%] self-start rounded-2xl border bg-white px-4 py-3 text-sm" style={{ borderColor: LINE }}>
+                                  <p className="text-[11px] font-bold tracking-wide" style={{ color: MUT }}>ΟΙ ΑΠΑΝΤΗΣΕΙΣ ΜΟΥ ΣΤΟ ΕΡΩΤΗΜΑΤΟΛΟΓΙΟ · {Math.min(ps.shown, ps.answers.length)}/{ps.answers.length}</p>
+                                  <ol className="mt-2 flex flex-col gap-2">
+                                    {ps.answers.slice(0, ps.shown).map((x, k) => (
+                                      <li key={x.id + k}>
+                                        <p className="text-[12px]" style={{ color: MUT }}>Q{k + 1}. {x.q}</p>
+                                        <p className="font-semibold">→ {x.a}</p>
+                                        {x.why && <p className="text-[12px] italic" style={{ color: INK }}>«{x.why}»</p>}
+                                      </li>
+                                    ))}
+                                  </ol>
+                                  {!done && <p className="mt-2 text-xs" style={{ color: MUT }}>συμπληρώνει…</p>}
+                                </div>
+                                {done && ps.summary && (
+                                  <div className="max-w-[92%] self-start rounded-2xl px-4 py-3 text-sm" style={{ background: '#141413', color: '#fff' }}>
+                                    <p className="text-[11px] font-bold tracking-wide" style={{ color: NEON }}>ΠΕΡΙΛΗΨΗ</p>
+                                    <p className="mt-1">{ps.summary}</p>
+                                    <p className="mt-2 text-[11px]" style={{ color: '#CFCBC0' }}>Οι επιλογές της ακολουθούν τα αποτελέσματα της έρευνας για την ομάδα της. Τώρα ρώτα «γιατί» — θυμάται τι απάντησε.</p>
+                                  </div>
+                                )}
+                              </>
+                            );
+                          })()}
+                          {chat.length === 0 && !pSurveys[persona.id] && <p className="text-sm" style={{ color: MUT }}>Ρώτησέ τον/την ό,τι θα ρωτούσες σε ποιοτική συνέντευξη — π.χ. «Θα το αγόραζες; Τι θα σε κρατούσε πίσω;» — ή βάλε την να απαντήσει πρώτα όλο το ερωτηματολόγιο.</p>}
                           {chat.map((m, i) => (
                             <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${m.role === 'user' ? 'self-end' : 'self-start'}`}
                               style={m.role === 'user' ? { background: '#141413', color: '#fff' } : { background: '#fff', border: `1px solid ${LINE}` }}>
