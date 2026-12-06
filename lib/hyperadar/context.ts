@@ -218,8 +218,20 @@ const fmtMonth = (m: string) => {
 };
 const sign = (v: number) => (v > 0 ? '+' : '') + String(Math.round(v * 10) / 10).replace('.', ',');
 
-export async function marketContext(brief: string, region?: string | null): Promise<{ card: MarketCard | null; lines: string[] }> {
+// Αυτόματη ανανέωση: αν λείπουν ή είναι πάνω από ~35 μέρες παλιά (οι τιμές βγαίνουν κάθε μήνα).
+// Τρέχει παράλληλα με την υπόλοιπη έρευνα και έχει όριο χρόνου — αν αργήσει, συνεχίζουμε με ό,τι υπάρχει.
+let _refreshing: Promise<MarketContextData | null> | null = null;
+async function ensureContext(): Promise<MarketContextData | null> {
   const d = await loadContext();
+  const stale = !d || Date.now() - new Date(d.fetched_at).getTime() > 35 * 864e5;
+  if (!stale) return d;
+  _refreshing ??= refreshContext().then(async (r) => { if (Object.keys(r.data.prices.items).length) { await saveContext(r.data); return r.data; } return null; }).catch(() => null).finally(() => { _refreshing = null; });
+  const fresh = await Promise.race([_refreshing, new Promise<null>((res) => setTimeout(() => res(null), 25000))]);
+  return fresh ?? d;
+}
+
+export async function marketContext(brief: string, region?: string | null): Promise<{ card: MarketCard | null; lines: string[] }> {
+  const d = await ensureContext();
   if (!d) return { card: null, lines: [] };
   const cat = (o: Record<string, { l: string }>) => Object.entries(o).map(([k, v]) => `${k} | ${v.l}`).join('\n');
   const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}\n\nA) market:\n${cat(d.market.items)}\n\nB) prices:\n${cat(d.prices.items)}\n\nC) retail:\n${cat(d.retail.items)}`,
