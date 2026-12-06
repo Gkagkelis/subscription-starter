@@ -15,9 +15,11 @@ import {
   AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
+import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
 
 export const DEEP_MAX_Q = 50;
 export const DEEP_CREDITS = 3;
+export const SIMPLE_MAX_Q = 10;     // έτοιμο ερωτηματολόγιο έως 10 ερωτήσεις = κανονική έρευνα (1 πίστωση, όλα τα πακέτα)
 const BASIC: QType[] = ['likert', 'single', 'binary'];
 const MINI = process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini';
 
@@ -32,25 +34,30 @@ const OUTLINE_SYSTEM = `Διαβάζεις ερωτηματολόγιο ποσο
 Μην βάλεις στα items εισαγωγικά κείμενα, οδηγίες προγραμματισμού ή σχόλια — μόνο τις ερωτήσεις.`;
 
 const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματολογίου σε δομημένες ερωτήσεις για πλατφόρμα συνθετικών ερευνών. Για ΚΑΘΕ block δώσε μία ή περισσότερες ερωτήσεις. Επέστρεψε ΜΟΝΟ JSON:
-{"questions": [{"block": αριθμός block, "text": "η ερώτηση όπως απευθύνεται στον ερωτώμενο (χωρίς αριθμό, χωρίς οδηγίες)",
+{"questions": [{"block": αριθμός block, "text": "η ερώτηση ΑΥΤΟΥΣΙΑ, λέξη προς λέξη όπως γράφτηκε (χωρίς τον αριθμό της και χωρίς οδηγίες σε παρένθεση) — ΠΟΤΕ αναδιατύπωση",
   "type": "single" | "multi" | "likert" | "binary" | "grid" | "open" | "numeric",
   "options": [...], "rows": [...], "unit": "€"/"ml"/… ή null, "max_choices": αριθμός ή null,
   "screener": true/false, "base": "ποιοι απαντούν, αν όχι όλοι (π.χ. «Όσες ανέφεραν τουλάχιστον ένα πρόβλημα»)" ή null,
   "stimulus": "το κείμενο του concept/περιγραφής που διαβάζει ο ερωτώμενος πριν απαντήσει" ή null,
   "funnel_stage": "interest" | "intent" | "purchase" | null}]}
 ΚΑΝΟΝΕΣ ΕΙΔΟΥΣ:
+ΠΙΣΤΗ ΜΕΤΑΦΟΡΑ (ο χρήστης έφερε ΕΤΟΙΜΟ ερωτηματολόγιο — είσαι αναγνώστης, όχι σχεδιαστής):
+- Μία ερώτηση του κειμένου = μία ερώτηση στο JSON (εξαίρεση: πίνακας → ένα grid). ΜΗΝ προσθέτεις, ΜΗΝ παραλείπεις, ΜΗΝ συγχωνεύεις.
+- options = ΟΛΕΣ οι επιλογές ΑΥΤΟΥΣΙΕΣ, με την ΙΔΙΑ σειρά (και «Δεν γνωρίζω», «Άλλο»). ΜΗΝ τις κονταίνεις ή τις αναδιατυπώνεις.
+- Το είδος ακολουθεί το κείμενο: επιλογές Ναι/Όχι → binary· «πολλές απαντήσεις/όσα ισχύουν» → multi. Αν ΔΕΝ δίνονται επιλογές: open (ή numeric αν ζητά ποσό/αριθμό) — ΜΗΝ εφευρίσκεις επιλογές.
+- Τήρησε τις γενικές οδηγίες του χρήστη (πεδίο "rules"), π.χ. «Οι ερωτήσεις 3 έως 9 να είναι Ναι/Όχι».
 - single: μία απάντηση από λίστα. options = οι επιλογές όπως δίνονται.
 - multi: πολλαπλές απαντήσεις. options = επιλογές. Κατάταξη «έως 3» → multi με max_choices 3.
-- likert: μία κλίμακα 5 σημείων (options = οι 5 ετικέτες από αρνητικό σε θετικό· αν δίνεται 1–5 χωρίς ετικέτες, φτιάξε ετικέτες ταιριαστές στην ερώτηση).
+- likert: μία κλίμακα με ΤΙΣ ΕΤΙΚΕΤΕΣ ΟΠΩΣ ΔΙΝΟΝΤΑΙ και με τη σειρά τους (όσα σημεία κι αν έχει: 3, 4, 5, 7, 10). Αν δίνεται αριθμητική κλίμακα χωρίς ετικέτες (π.χ. 1–5), options = οι αριθμοί ("1","2",…), με τις ετικέτες των άκρων αν δίνονται (π.χ. "1 – Καθόλου", …, "5 – Πάρα πολύ").
 - binary: Ναι/Όχι.
-- grid: ΠΟΛΛΑ χαρακτηριστικά (rows) στην ΙΔΙΑ κλίμακα (options = οι ετικέτες της κλίμακας, 5 σημεία). Π.χ. ικανοποίηση/σημαντικότητα ανά χαρακτηριστικό, αξιολόγηση concept σε πολλούς δείκτες.
+- grid: ΠΟΛΛΑ χαρακτηριστικά (rows, αυτούσια) στην ΙΔΙΑ κλίμακα (options = οι ετικέτες της κλίμακας όπως δίνονται). Π.χ. ικανοποίηση/σημαντικότητα ανά χαρακτηριστικό, αξιολόγηση concept σε πολλούς δείκτες.
 - Πίνακας όπου ΚΑΘΕ γραμμή έχει ΔΙΚΕΣ της επιλογές (π.χ. «Τύπος τρίχας: Ίσια/Σπαστά/Σγουρά», «Μέγεθος: 200ml/300ml») → ΧΩΡΙΣΕ σε ξεχωριστές single ερωτήσεις, μία ανά γραμμή (text: «<ερώτηση> — <γραμμή>»).
 - open: ανοιχτή ερώτηση/αυθόρμητη αναφορά (options: [], rows: []).
 - numeric: αριθμητικό πεδίο. Αν ζητά δύο αριθμούς (π.χ. ml και €) → ΔΥΟ numeric ερωτήσεις. unit υποχρεωτικό.
 - MaxDiff / Best-Worst → grid με rows = τα χαρακτηριστικά και options = ["Καθόλου","Λίγο","Μέτρια","Πολύ","Πάρα πολύ"] (πόσο αυξάνει το ενδιαφέρον).
 - Van Westendorp (τόσο φθηνό/οικονομικό/ακριβό/τόσο ακριβό) → 4 numeric ερωτήσεις σε € (μία για κάθε σημείο).
 - screener: true για ερωτήσεις φύλου/ηλικίας/περιοχής/κριτηρίου συμμετοχής που χρησιμεύουν ως φίλτρο δείγματος.
-- Επιλογές «Δεν γνωρίζω/Δεν απαντώ» κράτα τες μόνο αν είναι ουσιαστικές. Κείμενα επιλογών σύντομα (έως ~60 χαρακτήρες).
+
 - Αν οι επιλογές μιας ερώτησης ΠΑΡΑΠΕΜΠΟΥΝ σε προηγούμενη ερώτηση (π.χ. «εμφανίζονται οι επιλογές της Ε7»), βάλε options: [] και "options_from_previous": true.
 - ΜΗΝ εφευρίσκεις ερωτήσεις· μόνο ό,τι υπάρχει στα blocks.
 - Για συντομία: ΠΑΡΑΛΕΙΨΕ τα πεδία που είναι null ή κενά.`;
@@ -73,6 +80,24 @@ export async function outlineQuestionnaire(raw: string) {
   const text = String(raw ?? '').replace(/\r/g, '').slice(0, 60000);
   if (text.trim().length < 80) return { error: 'too_short' as const };
   const outline = await llmJson(OUTLINE_SYSTEM, text, 4000, 45000, 0, MINI);
+  const det = detectInput(text);
+  const rules = extractRules(text);
+  // αριθμημένο ερωτηματολόγιο → ο ΚΩΔΙΚΑΣ χωρίζει τις ερωτήσεις (ακριβής αριθμός & σειρά)· αλλιώς το AI βρίσκει πού ξεκινά καθεμία
+  const cb = codeBlocks(text);
+  const meta = (blocks: { i: number; num: number | null; section: string | null; text: string }[], found: number) => {
+    const S = outline?.sample ?? {};
+    const okB = ['18-24', '25-34', '35-44', '45-54', '55-64', '65plus'];
+    const sx = Array.isArray(S.sex) ? S.sex.map(Number).filter((x: number) => x === 1 || x === 2) : [];
+    let bd = (Array.isArray(S.bands) ? S.bands : []).filter((b: string) => okB.includes(b));
+    if (bd.length >= okB.length) bd = [];
+    return {
+      title: String(outline?.title ?? '').slice(0, 140), brief: String(outline?.brief ?? '').slice(0, 800), goal: String(outline?.goal ?? '').slice(0, 300),
+      sample: { sex: sx.length === 1 ? sx : [], bands: bd, region: String(S.region ?? 'Πανελλαδικά').slice(0, 80) || 'Πανελλαδικά',
+        n: Number(S.n) > 0 ? Math.min(5000, Math.round(Number(S.n))) : null, qualifier: S.qualifier ? String(S.qualifier).slice(0, 200) : null },
+      blocks, found, kind: det.kind, numbered: Boolean(cb), rules, adds: (cb?.instructions ?? []).filter((l) => det.adds.indexOf(l) >= 0).concat(det.adds).filter((v, k, a) => a.indexOf(v) === k).slice(0, 5)
+    };
+  };
+  if (cb) return meta(cb.blocks, cb.blocks.length);
   const items: { start: string; section: string | null }[] = Array.isArray(outline?.items) ? outline.items.filter((x: any) => x?.start) : [];
   if (!items.length) return { error: 'no_questions' as const };
   const { norm, map } = normWithMap(text);
@@ -92,48 +117,48 @@ export async function outlineQuestionnaire(raw: string) {
   const blocks = pos.map((p, i) => {
     const a = map[p.at] ?? 0;
     const b = i + 1 < pos.length ? (map[pos[i + 1].at] ?? text.length) : text.length;
-    return { i, section: p.section, text: text.slice(a, Math.min(b, a + 6000)).trim() };
+    return { i, num: i + 1, section: p.section, text: text.slice(a, Math.min(b, a + 6000)).trim() };
   });
-  const S = outline?.sample ?? {};
-  const okBands = ['18-24', '25-34', '35-44', '45-54', '55-64', '65plus'];
-  const sex = Array.isArray(S.sex) ? S.sex.map(Number).filter((x: number) => x === 1 || x === 2) : [];
-  let bands = (Array.isArray(S.bands) ? S.bands : []).filter((b: string) => okBands.includes(b));
-  if (bands.length >= okBands.length) bands = []; // «18+» = όλες
-  return {
-    title: String(outline?.title ?? '').slice(0, 140),
-    brief: String(outline?.brief ?? '').slice(0, 800),
-    goal: String(outline?.goal ?? '').slice(0, 300),
-    sample: {
-      sex: sex.length === 1 ? sex : [], bands,
-      region: String(S.region ?? 'Πανελλαδικά').slice(0, 80) || 'Πανελλαδικά',
-      n: Number(S.n) > 0 ? Math.min(5000, Math.round(Number(S.n))) : null,
-      qualifier: S.qualifier ? String(S.qualifier).slice(0, 200) : null
-    },
-    blocks, found: items.length
-  };
+  return meta(blocks, items.length);
+}
+// Βήμα 1γ: «μισό» ερωτηματολόγιο — ο χρήστης ζήτησε να προστεθούν ερωτήσεις. Οι δικές του μένουν ΑΥΤΟΥΣΙΕΣ· το AI γράφει ΜΟΝΟ όσες ζητήθηκαν.
+const COMPLETE_SYSTEM = `Είσαι σχεδιαστής ερωτηματολογίων. Ο χρήστης έχει ήδη ερωτήσεις (ΔΕΝ τις αγγίζεις) και ζήτησε να προστεθούν κάποιες.
+Γράψε ΜΟΝΟ τις νέες ερωτήσεις που ζητά η οδηγία του (όσες λέει — αν δεν λέει αριθμό, 2-3), στο ύφος και τη γλώσσα των υπαρχουσών, χωρίς να επαναλαμβάνεις θέματα που ήδη καλύπτονται.
+ΜΟΝΟ JSON: {"questions": [{"text": "...", "type": "single" | "multi" | "likert" | "binary" | "open" | "numeric", "options": [...] (για open/numeric: []), "unit": "€" ή null, "after": αριθμός της υπάρχουσας ερώτησης μετά την οποία μπαίνει ή null (= στο τέλος)}]}
+likert = 5 διαβαθμίσεις από αρνητικό σε θετικό· binary = ["Ναι","Όχι"]· single/multi = 3-7 συγκεκριμένες επιλογές.`;
+export async function completeQuestionnaire(brief: string, existing: { text: string; type: string; options?: string[] }[], adds: string[]) {
+  const j = await llmJson(COMPLETE_SYSTEM, JSON.stringify({ topic: brief.slice(0, 800), instruction: adds.join(' · ').slice(0, 600), existing: existing.slice(0, 50).map((q, k) => ({ n: k + 1, text: q.text, type: q.type, options: (q.options ?? []).slice(0, 12) })) }),
+    2500, 40000, 0.3, MINI).catch(() => null);
+  const TYPES = ['single', 'multi', 'likert', 'binary', 'open', 'numeric'];
+  return (Array.isArray(j?.questions) ? j.questions : []).slice(0, 10).filter((q: any) => q?.text && TYPES.includes(q.type)).map((q: any) => {
+    const type = q.type as QType;
+    const options = type === 'binary' ? ['Ναι', 'Όχι'] : type === 'open' || type === 'numeric' ? [] : (Array.isArray(q.options) ? q.options : []).map((o: any) => String(o).slice(0, 120)).filter(Boolean).slice(0, 12);
+    return { text: String(q.text).slice(0, 400), type: (type === 'single' || type === 'multi' || type === 'likert') && options.length < 2 ? 'open' : type, options,
+      unit: type === 'numeric' ? String(q.unit ?? '').slice(0, 12) || null : null, after: Number(q.after) > 0 ? Math.round(Number(q.after)) : null, added_by_ai: true };
+  });
 }
 
 // Βήμα 1β: ανάλυση λίγων blocks (καλείται παράλληλα από τη σελίδα)
-export async function parseBlocks(blocks: { i: number; section: string | null; text: string }[]) {
-  const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, MINI);
+export async function parseBlocks(blocks: { i: number; num?: number | null; section: string | null; text: string }[], rules: Rule[] = []) {
+  const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ rules: rules.map((r) => r.raw), blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, MINI);
   const TYPES: QType[] = ['single', 'multi', 'likert', 'binary', 'grid', 'open', 'numeric'];
   const sec = new Map(blocks.map((b) => [b.i, b.section]));
   const out: any[] = [];
   for (const q of Array.isArray(j?.questions) ? j.questions : []) {
     if (!q?.text) continue;
     const type: QType = TYPES.includes(q.type) ? q.type : 'single';
-    let options = (Array.isArray(q.options) ? q.options : []).map((o: any) => String(o).slice(0, 80)).filter(Boolean).slice(0, 20);
-    const rows = (Array.isArray(q.rows) ? q.rows : []).map((o: any) => String(o).slice(0, 90)).filter(Boolean).slice(0, 20);
+    let options = (Array.isArray(q.options) ? q.options : []).map((o: any) => String(o).slice(0, 240)).filter(Boolean).slice(0, 40);
+    const rows = (Array.isArray(q.rows) ? q.rows : []).map((o: any) => String(o).slice(0, 240)).filter(Boolean).slice(0, 40);
     if (type === 'binary') options = ['Ναι', 'Όχι'];
-    if ((type === 'likert' || type === 'grid') && options.length < 3) options = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
-    if (type === 'likert' || type === 'grid') options = options.filter((o: string) => !DK.test(o));
+    // πίνακας χωρίς κλίμακα στο κείμενο: η μόνη περίπτωση που μπαίνει τυπική κλίμακα (καταγράφεται στον έλεγχο)
+    if (type === 'grid' && options.length < 3) options = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
     const fromPrev = Boolean(q.options_from_previous) && (type === 'single' || type === 'multi');
     if ((type === 'single' || type === 'multi') && options.length < 2 && !fromPrev) continue;
     if (type === 'grid' && rows.length < 2) continue;
     const bi = Number(q.block);
     out.push({
       block: Number.isFinite(bi) ? bi : blocks[0]?.i ?? 0,
-      text: String(q.text).slice(0, 400), type, purpose: '',
+      text: String(q.text).slice(0, 600), type, purpose: '',
       options: type === 'open' || type === 'numeric' ? [] : options,
       rows: type === 'grid' ? rows : undefined,
       unit: type === 'numeric' ? String(q.unit ?? '').slice(0, 12) || null : null,
@@ -147,7 +172,23 @@ export async function parseBlocks(blocks: { i: number; section: string | null; t
       options_from_previous: fromPrev || undefined
     });
   }
-  return { ok: Boolean(j), questions: mergeGrids(out, blocks) };
+  // ο ΚΩΔΙΚΑΣ ελέγχει κάθε ερώτηση με το πρωτότυπο και διορθώνει (με καταγραφή — τίποτα σιωπηλά)
+  const merged = mergeGrids(out, blocks);
+  const issues: Issue[] = [];
+  const final: any[] = [];
+  for (const b of blocks) {
+    const mine = merged.filter((q) => q.block === b.i);
+    const maxdiff = mine.some((q) => /πόσο θα αύξανε το ενδιαφέρον/.test(String(q.text)));
+    const r = checkBlock({ i: b.i, num: b.num ?? null, section: b.section, text: b.text }, mine, rules);
+    if (maxdiff) issues.push({ block: b.i, num: b.num ?? null, kind: 'converted', note: 'MaxDiff → πίνακας «πόσο αυξάνει το ενδιαφέρον» (το MaxDiff προσομοιώνεται έτσι)' });
+    issues.push(...r.issues);
+    for (const q of r.questions) final.push({
+      ...q, block: b.i, purpose: q.purpose ?? '', section: q.section ?? b.section, screener: Boolean(q.screener), link_var: null, web: false,
+      unit: q.type === 'numeric' ? (q.unit ?? (/€|ευρ/i.test(b.text) ? '€' : null)) : null,
+      rows: q.type === 'grid' ? q.rows : undefined, options: q.type === 'open' || q.type === 'numeric' ? [] : q.options
+    });
+  }
+  return { ok: Boolean(j), questions: final, issues };
 }
 
 const dashHead = (t: string) => { const d = t.split(/\s[—–-]\s/); return d.length > 1 ? d[0] : null; };

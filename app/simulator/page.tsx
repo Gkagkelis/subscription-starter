@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { StackedBars, Heatmap, Funnel, TrendLine, BubbleMap, Radar, Face } from './charts';
 import HeroVideo from '../hyperadar/HeroVideo';
 import Analysis, { type MicroData, personaRow } from './analysis';
+import { detectInput, checkBlock, type Issue } from '@/lib/hyperadar/importer';
 
 // Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
 // Brief → Ερωτηματολόγιο (επεξεργάσιμο) → Δείγμα → Αποτελέσματα
@@ -478,6 +479,10 @@ export default function Simulator() {
   const [mode, setMode] = useState<'ai' | 'own'>('ai');
   const [deep, setDeep] = useState(false);
   const [importText, setImportText] = useState('');
+  // πιστή εισαγωγή: πρόταση όταν στο «Σχεδίασε με AI» επικολληθεί έτοιμο ερωτηματολόγιο + αποτέλεσμα ελέγχου
+  const [importOffer, setImportOffer] = useState<{ kind: string; count: number; adds: string[] } | null>(null);
+  const [importCheck, setImportCheck] = useState<{ expected: number; got: number; missing: number[]; issues: Issue[]; added: number } | null>(null);
+  const proLike = (m: any) => m?.plan === 'pro' || m?.plan === 'custom' || m?.plan === 'admin' || Boolean(m?.trial_next);
   const [importInfo, setImportInfo] = useState<any>(null);
   const [qualifier, setQualifier] = useState<string | null>(null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
@@ -569,9 +574,12 @@ export default function Simulator() {
     if (me && n > maxN) setN(SIZES.filter((x) => x <= maxN).pop() ?? SIZES[0]);
   }, [me, n, maxN]);
 
-  const designGo = async () => {
+  const designGo = async (force = false) => {
     if (!brief.trim()) return;
     if (me && !me.logged_in) { exGate(); return; }
+    // έτοιμο ερωτηματολόγιο στο κουτί της περιγραφής → ΔΕΝ το ξαναγράφουμε· προτείνουμε αυτούσια εισαγωγή
+    if (!force) { const det = detectInput(brief); if (det.kind !== 'brief') { setImportOffer({ kind: det.kind, count: det.count, adds: det.adds }); return; } }
+    setImportOffer(null);
     setDeep(false); setImportInfo(null); setQualifier(null);
     setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({});
     try {
@@ -622,24 +630,29 @@ export default function Simulator() {
     try { setImportText((await fileToText(f)).slice(0, 60000)); }
     catch { setErr('Δεν μπόρεσα να διαβάσω το αρχείο — δοκίμασε Word (.docx), PDF ή κάνε επικόλληση το κείμενο.'); }
   };
-  const importGo = async () => {
+  const importGo = async (textArg?: string) => {
     if (me && !me.logged_in) { exGate(); return; }
-    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({});
+    const text = typeof textArg === 'string' ? textArg : importText;
+    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null);
     try {
-      let d = await api({ action: 'import', text: importText }).catch(() => ({ ok: false }));
-      if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text: importText }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
+      let d = await api({ action: 'import', text }).catch(() => ({ ok: false }));
+      if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
       if (d.ok) {
         // ανάλυση των ερωτήσεων σε μικρά κομμάτια, παράλληλα
         const blocks: any[] = d.blocks ?? [];
         const groups: any[][] = []; for (let i = 0; i < blocks.length; i += 2) groups.push(blocks.slice(i, i + 2));
         let doneB = 0; setProgress({ done: 0, total: blocks.length });
-        const parsed: any[] = []; let gi = 0;
+        const parsed: any[] = []; const issues: Issue[] = []; let gi = 0;
+        const rules = d.rules ?? [];
         await Promise.all(Array.from({ length: Math.min(6, groups.length) }, async () => {
           while (gi < groups.length) {
             const g = groups[gi++];
-            for (let attempt = 0; attempt < 2; attempt++) {
-              try { const r = await api({ action: 'import_parse', blocks: g }); if (r.ok && r.questions?.length) { parsed.push(...r.questions); break; } } catch { /* ξανά */ }
+            let done = false;
+            for (let attempt = 0; attempt < 2 && !done; attempt++) {
+              try { const r = await api({ action: 'import_parse', blocks: g, rules }); if (r.ok && r.questions?.length) { parsed.push(...r.questions); issues.push(...(r.issues ?? [])); done = true; } } catch { /* ξανά */ }
             }
+            // αν ο server δεν απάντησε: η ερώτηση μεταφέρεται ΑΥΤΟΥΣΙΑ από το κείμενο (κανένα σιωπηλό χάσιμο)
+            if (!done) for (const b of g) { const r = checkBlock(b, [], rules); r.questions.forEach((q) => parsed.push({ ...q, block: b.i, section: b.section })); issues.push(...r.issues); }
             doneB += g.length; setProgress({ done: doneB, total: blocks.length });
           }
         }));
@@ -650,7 +663,25 @@ export default function Simulator() {
             if (prev) q.options = prev.options.filter((o: string) => !/κανένα|κανενα|τίποτα/i.test(o));
           }
         });
-        const qsAll = sortedQ.filter((q) => q.type === 'open' || q.type === 'numeric' || q.type === 'grid' || q.options?.length >= 2).map((q, k) => ({ ...q, id: 'd' + (k + 1) }));
+        let qsAll = sortedQ.map((q) => (q.type === 'open' || q.type === 'numeric' || q.type === 'grid' || q.options?.length >= 2 ? q : { ...q, type: 'open', options: [] }));
+        // «μισό» ερωτηματολόγιο: οι δικές σου μένουν ίδιες· προστίθενται ΜΟΝΟ όσες ζήτησες (σημαδεμένες «Νέα · AI»)
+        let added = 0;
+        if (d.kind === 'partial' && d.adds?.length) {
+          try {
+            const c = await api({ action: 'import_complete', brief: d.brief || d.title || '', existing: qsAll, adds: d.adds });
+            for (const nq of (c.questions ?? []) as any[]) {
+              const at = nq.after ? qsAll.findIndex((q) => (blocks.find((b: any) => b.i === q.block)?.num ?? -1) === nq.after) : -1;
+              const item = { ...nq, block: at >= 0 ? qsAll[at].block : 1e6, section: null, screener: false, purpose: '' };
+              if (at >= 0) qsAll = [...qsAll.slice(0, at + 1), item, ...qsAll.slice(at + 1)]; else qsAll = [...qsAll, item];
+              added++;
+            }
+          } catch { /* χωρίς προσθήκες */ }
+        }
+        qsAll = qsAll.map((q, k) => ({ ...q, id: 'd' + (k + 1) }));
+        // τελικός έλεγχος: κάθε ερώτηση του κειμένου υπάρχει, με τη σειρά της
+        const seen = new Set(qsAll.filter((q: any) => !q.added_by_ai).map((q: any) => q.block));
+        const missing = blocks.filter((b: any) => !seen.has(b.i)).map((b: any) => b.num ?? b.i + 1);
+        setImportCheck({ expected: blocks.length, got: blocks.length - missing.length, missing, issues, added });
         setProgress(null);
         if (!qsAll.length) { setErr('Δεν μπόρεσα να διαβάσω τις ερωτήσεις — δοκίμασε ξανά.'); setBusy(''); return; }
         setDeep(true); setImportInfo(d); setBrief(d.brief || d.title || ''); setDesign({ goal: d.goal, title: d.title });
@@ -665,7 +696,7 @@ export default function Simulator() {
     setBusy('');
   };
   const runDeep = async () => {
-    const runnable = qs.filter((q) => !q.screener).slice(0, 50);
+    const runnable = qs.filter((q) => !q.screener);
     setBusy('run'); setErr(''); setGate(null); setAdvise(null); setProgress({ done: 0, total: runnable.length });
     try {
       const st = await api({ action: 'deep_start', brief, goal: design?.goal, questions: runnable, sample: sampleBody(), qualifier });
@@ -1024,16 +1055,16 @@ export default function Simulator() {
         {step === 0 && !example && (
           <div className="mx-auto mt-10 max-w-2xl rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: LINE }}>
             <div className="mb-6 grid grid-cols-2 gap-1 rounded-2xl p-1" style={{ background: '#F3F1EC' }}>
-              {([['ai', '✦ Σχεδίασε με AI'], ['own', '⤓ Δικό σου ερωτηματολόγιο · Pro']] as const).map(([v, l]) => (
+              {([['ai', '✦ Σχεδίασε με AI'], ['own', '⤓ Δικό σου ερωτηματολόγιο']] as const).map(([v, l]) => (
                 <button key={v} onClick={() => setMode(v)} className="rounded-xl py-2.5 text-sm font-bold"
                   style={mode === v ? { background: '#fff', color: INK, boxShadow: '0 1px 3px rgba(0,0,0,.08)' } : { color: MUT }}>{l}</button>
               ))}
             </div>
             {mode === 'own' ? (
               <>
-                <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Βαθιά έρευνα με το δικό σου ερωτηματολόγιο</h1>
+                <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Το δικό σου ερωτηματολόγιο</h1>
                 <p className="mt-2 text-sm" style={{ color: MUT }}>
-                  Κάνε επικόλληση ή ανέβασε το ερωτηματολόγιό σου (Word, PDF). Το διαβάζουμε, αναγνωρίζουμε ενότητες και είδη ερωτήσεων — πολλαπλές, πίνακες, ανοιχτές, αριθμητικές — και το ελέγχεις πριν τρέξει. Έως 50 ερωτήσεις.
+                  Κάνε επικόλληση ή ανέβασε το ερωτηματολόγιό σου (Word, PDF, ή ό,τι σου έφτιαξε ChatGPT/Claude/Gemini). Μπαίνει <b>αυτούσιο</b>: ίδιες ερωτήσεις, ίδια σειρά, ίδια διατύπωση, ίδιες επιλογές — και το ελέγχεις πριν τρέξει.
                 </p>
                 <textarea value={importText} onChange={(e) => setImportText(e.target.value)} rows={9}
                   placeholder={'Ε1. Πόσο συχνά…\n- Καθημερινά\n- 2-3 φορές την εβδομάδα\n…'}
@@ -1045,7 +1076,7 @@ export default function Simulator() {
                   </label>
                   {importText && <span className="text-xs" style={{ color: MUT }}>{importText.length.toLocaleString('el-GR')} χαρακτήρες</span>}
                 </div>
-                <button onClick={importGo} disabled={busy === 'import' || importText.trim().length < 80}
+                <button onClick={() => importGo()} disabled={busy === 'import' || importText.trim().length < 80}
                   className="mt-4 w-full rounded-xl py-3.5 text-base font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
                   {busy === 'import' ? 'Διαβάζω το ερωτηματολόγιο…' : 'Διάβασε το ερωτηματολόγιο →'}
                 </button>
@@ -1060,22 +1091,40 @@ export default function Simulator() {
                     </div>
                   </div>
                 )}
-                <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Η Βαθιά έρευνα χρεώνει 3 πιστώσεις · Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</p>
+                <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Έως 10 ερωτήσεις: 1 πίστωση (όλα τα πακέτα) · 11–50 ερωτήσεις: Βαθιά έρευνα, Pro, 3 πιστώσεις</p>
               </>
             ) : (<>
             <h1 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Σχεδίασε την έρευνά σου</h1>
             <p className="mt-2 text-sm" style={{ color: MUT }}>
               Γράψε με δικά σου λόγια τι θέλεις να μάθεις και ποιος είναι ο στόχος σου. Το ερωτηματολόγιο φτιάχνεται αυτόματα — και το πειράζεις πριν τρέξει.
             </p>
-            <textarea value={brief} onChange={(e) => setBrief(e.target.value)} rows={4}
+            <textarea value={brief} onChange={(e) => { setBrief(e.target.value); setImportOffer(null); }} rows={4}
               placeholder="π.χ. Θέλω να βγάλω νέα craft μπύρα στα 2,50€ για νέους σε μεγάλες πόλεις — αξίζει; Ή: Σκέφτομαι κανάλι με βίντεο εκπαίδευσης σκύλων, τι περιεχόμενο να κάνω;"
               className="mt-5 w-full rounded-2xl border p-4 text-base outline-none"
               style={{ borderColor: LINE, background: '#FDFCFA' }} />
-            <button onClick={designGo} disabled={busy === 'design' || !brief.trim()}
+            {importOffer ? (
+              <div className="mt-4 rounded-2xl border-2 p-4" style={{ borderColor: '#141413', background: '#F7FBE0' }}>
+                <p className="text-sm font-bold">📋 Εντοπίσαμε έτοιμο ερωτηματολόγιο με {importOffer.count} ερωτήσεις.</p>
+                <p className="mt-1 text-sm">Θα διατηρήσουμε τις ερωτήσεις και τις επιλογές απαντήσεών σου <b>χωρίς αλλαγές</b>.</p>
+                {importOffer.kind === 'partial' && importOffer.adds.length > 0 && (
+                  <p className="mt-1 text-sm">Είδαμε και την οδηγία σου «{importOffer.adds[0].slice(0, 90)}» — οι δικές σου ερωτήσεις μένουν αυτούσιες και προσθέτουμε <b>μόνο</b> όσες ζητάς.</p>
+                )}
+                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                  <button onClick={() => { setImportText(brief); setMode('own'); importGo(brief); }} className="flex-1 rounded-xl py-3 text-sm font-bold" style={{ background: '#141413', color: NEON }}>
+                    Εισαγωγή αυτούσιου ερωτηματολογίου →
+                  </button>
+                  <button onClick={() => designGo(true)} className="rounded-xl border px-4 py-3 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>
+                    Όχι, σχεδίασε νέο με AI
+                  </button>
+                </div>
+              </div>
+            ) : (
+            <button onClick={() => designGo()} disabled={busy === 'design' || !brief.trim()}
               className="mt-4 w-full rounded-xl py-3.5 text-base font-bold disabled:opacity-50"
               style={{ background: '#141413', color: NEON }}>
               {busy === 'design' ? 'Σχεδιάζω το ερωτηματολόγιο…' : 'Σχεδίασε το ερωτηματολόγιο →'}
             </button>
+            )}
             <p className="mt-3 text-center text-xs" style={{ color: MUT }}>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · 74.503 πραγματικοί ερωτώμενοι</p>
             {me && !me.logged_in && (
               <p className="mt-2 text-center text-sm"><a href="/simulator?example=1" className="font-semibold underline" style={{ color: INK }}>Θες να δεις πρώτα πώς μοιάζει; Δες ένα παράδειγμα →</a></p>
@@ -1089,16 +1138,47 @@ export default function Simulator() {
           <div className="mt-8">
             <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>{deep && design?.title ? design.title : 'Το ερωτηματολόγιό σου'}</h2>
             {design?.goal && <p className="mt-1 text-sm" style={{ color: MUT }}>Στόχος: {design.goal}</p>}
-            {deep && (
+            {deep && (() => {
+              const nq = qs.filter((q) => !q.screener).length;
+              const big = nq > 10;
+              const label = ({ text: 'διατύπωση', options: 'επιλογές', type: 'είδος', rebuilt: 'μεταφορά', split: 'χωρισμός', ai_options: 'επιλογές', rule: 'οδηγία σου', converted: 'είδος' } as Record<string, string>);
+              return (
               <div className="mt-4 rounded-2xl border px-4 py-3 text-sm" style={{ borderColor: LINE, background: '#FFFEF8' }}>
-                <b>Βαθιά έρευνα:</b> {qs.filter((q) => !q.screener).length} ερωτήσεις{qs.filter((q) => !q.screener).length > 50 ? ' (θα τρέξουν οι πρώτες 50)' : ''} · 3 πιστώσεις
+                <b>{big ? 'Βαθιά έρευνα' : 'Το ερωτηματολόγιό σου'}:</b> {nq} ερωτήσεις · {big ? '3 πιστώσεις' : '1 πίστωση'}
+                {importCheck && (
+                  <p className="mt-1.5 text-[13px]" style={{ color: importCheck.missing.length ? '#B3261E' : '#2E7D32' }}>
+                    {importCheck.missing.length
+                      ? `⚠ Βρέθηκαν ${importCheck.got} από τις ${importCheck.expected} ερωτήσεις του κειμένου σου — λείπουν: ${importCheck.missing.map((m) => 'Ε' + m).join(', ')}. Δοκίμασε ξανά «Άλλαξε το ερωτηματολόγιο → Διάβασε».`
+                      : `✓ Εισαγωγή αυτούσια: ${importCheck.got}/${importCheck.expected} ερωτήσεις, με την ίδια σειρά, διατύπωση και επιλογές.`}
+                    {importCheck.added > 0 && <span style={{ color: INK }}> + {importCheck.added} νέες που ζήτησες (σημειώνονται «Νέα · AI»).</span>}
+                  </p>
+                )}
+                {importCheck && importCheck.issues.length > 0 && (
+                  <details className="mt-1.5 text-[12px]" style={{ color: MUT }}>
+                    <summary className="cursor-pointer font-bold" style={{ color: INK }}>Τι προσαρμόστηκε ({importCheck.issues.length}) — δες</summary>
+                    <ul className="mt-1 list-disc pl-5">
+                      {importCheck.issues.map((x, k) => <li key={k}>{x.num ? `Ε${x.num}` : 'Ερώτηση'} · {label[x.kind] ?? ''}: {x.note}</li>)}
+                    </ul>
+                  </details>
+                )}
+                {nq > 50 && (
+                  <p className="mt-2 rounded-xl px-3 py-2 text-[13px] font-semibold" style={{ background: '#FDECEA', color: '#B3261E' }}>
+                    Το ερωτηματολόγιο έχει {nq} ερωτήσεις — τρέχουν έως 50. Σβήσε με ✕ όσες δεν χρειάζεσαι.
+                  </p>
+                )}
+                {big && nq <= 50 && !(me?.plan === 'pro' || me?.plan === 'custom' || me?.plan === 'admin' || me?.trial_next) && (
+                  <p className="mt-2 rounded-xl px-3 py-2 text-[13px] font-semibold" style={{ background: '#FDECEA', color: '#B3261E' }}>
+                    Το ερωτηματολόγιό σου έχει {nq} ερωτήσεις — στο πακέτο σου τρέχουν έως 10. Σβήσε με ✕ όσες δεν χρειάζεσαι, ή <a href="/simulator/pricing" className="underline">αναβάθμισε σε Pro</a> για έως 50 (Βαθιά έρευνα).
+                  </p>
+                )}
                 {qs.some((q) => q.screener) && (
                   <p className="mt-1 text-[12px]" style={{ color: MUT }}>
                     Οι ερωτήσεις-φίλτρα ({qs.filter((q) => q.screener).map((q) => q.text.slice(0, 40)).join(' · ')}) έγιναν <b>δείγμα</b> στο επόμενο βήμα{qualifier ? ` · κριτήριο: ${qualifier}` : ''}.
                   </p>
                 )}
               </div>
-            )}
+              );
+            })()}
             <div className="mt-5 flex flex-col gap-3">
               {qs.map((q, i) => q.screener ? null : (
                 <div key={q.id ?? i}>
@@ -1126,6 +1206,9 @@ export default function Simulator() {
                     })()}
                     <button onClick={() => setQs(qs.filter((_, k) => k !== i))} className="text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
                   </div>
+                  {(q.added_by_ai || q.ai_options) && (
+                    <p className="mt-1 pl-8"><span className="rounded-full px-2 py-0.5 text-[10px] font-extrabold" style={{ background: NEON, color: '#141413' }}>{q.added_by_ai ? 'Νέα · AI (τη ζήτησες)' : 'Επιλογές από AI — έλεγξέ τες'}</span></p>
+                  )}
                   {q.purpose && <p className="mt-1 pl-8 text-[12px]" style={{ color: MUT }}>Γιατί: {q.purpose}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5 pl-8">
                     <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: '#F3F1EC', color: MUT }}>
@@ -1183,7 +1266,7 @@ export default function Simulator() {
 
             <div className="mt-6 flex items-center justify-between">
               <button onClick={() => { setStep(0); if (deep) setMode('own'); }} className="text-sm font-semibold underline" style={{ color: MUT }}>← {deep ? 'Άλλαξε το ερωτηματολόγιο' : 'Άλλαξε το ερώτημα'}</button>
-              <button onClick={() => setStep(2)} disabled={qs.length < 3}
+              <button onClick={() => setStep(2)} disabled={qs.length < 3 || (deep && (qs.filter((q) => !q.screener).length > 50 || (qs.filter((q) => !q.screener).length > 10 && !proLike(me))))}
                 className="rounded-xl px-8 py-3 text-base font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
                 Συνέχεια: Διάλεξε δείγμα →
               </button>
@@ -1247,9 +1330,9 @@ export default function Simulator() {
 
             <div className="mt-6 flex items-center justify-between">
               <button onClick={() => setStep(1)} className="text-sm font-semibold underline" style={{ color: MUT }}>← Πίσω στις ερωτήσεις</button>
-              <button onClick={runGo} disabled={busy === 'run'}
+              <button onClick={runGo} disabled={busy === 'run' || (deep && (qs.filter((q) => !q.screener).length > 50 || (qs.filter((q) => !q.screener).length > 10 && !proLike(me))))}
                 className="rounded-xl px-8 py-3.5 text-base font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
-                {busy === 'run' ? (deep ? 'Τρέχει η Βαθιά έρευνα…' : 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…') : deep ? `▶ Τρέξε τη Βαθιά έρευνα (${Math.min(50, qs.filter((q) => !q.screener).length)} ερωτήσεις · 3 πιστώσεις)` : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')}${abList.length >= 2 ? ` · ${abList.length} εκδοχές` : ''})`}
+                {busy === 'run' ? (deep ? 'Τρέχει η έρευνα…' : 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…') : deep ? (qs.filter((q) => !q.screener).length > 10 ? `▶ Τρέξε τη Βαθιά έρευνα (${qs.filter((q) => !q.screener).length} ερωτήσεις · 3 πιστώσεις)` : `▶ Τρέξε την έρευνα (${qs.filter((q) => !q.screener).length} ερωτήσεις · 1 πίστωση)`) : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')}${abList.length >= 2 ? ` · ${abList.length} εκδοχές` : ''})`}
               </button>
             </div>
             {progress && (

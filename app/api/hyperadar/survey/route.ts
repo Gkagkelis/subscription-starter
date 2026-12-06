@@ -10,7 +10,8 @@ import { buildMicrodata } from '@/lib/hyperadar/microdata';
 import { groundSegments, type OptProf } from '@/lib/hyperadar/segground';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
-import { outlineQuestionnaire, parseBlocks, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS } from '@/lib/hyperadar/deep';
+import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q } from '@/lib/hyperadar/deep';
+import type { Rule } from '@/lib/hyperadar/importer';
 
 // ---- Βαθιά έρευνα: αποθήκευση «job» (κοινά anchors) στο hyperadar_usage ----
 const SB = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL || '', key: process.env.SUPABASE_SERVICE_ROLE_KEY || '' });
@@ -45,7 +46,8 @@ function cleanQ(x: any, i: number): SurveyQ | null {
   } as SurveyQ;
 }
 const deepAllowed = (c: any) => ['pro', 'custom', 'admin'].includes(c.plan);
-const DEEP_PAYWALL = 'Η Βαθιά έρευνα (δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις, πολλαπλές/ανοιχτές/πίνακες/αριθμητικές) περιλαμβάνεται στο Pro.';
+const DEEP_PAYWALL = 'Ερωτηματολόγια πάνω από 10 ερωτήσεις (έως 50 — Βαθιά έρευνα) περιλαμβάνονται στο Pro. Στο πακέτο σου τρέχουν έως 10: σβήσε όσες δεν χρειάζεσαι ή αναβάθμισε.';
+const cleanRules = (x: any): Rule[] => (Array.isArray(x) ? x : []).slice(0, 20).map((r: any) => ({ from: Number(r?.from) || 0, to: Number(r?.to) || 0, type: r?.type, options: Array.isArray(r?.options) ? r.options.slice(0, 12).map((o: any) => String(o).slice(0, 40)) : undefined, raw: String(r?.raw ?? '').slice(0, 160) })).filter((r: Rule) => r.from > 0 && r.to >= r.from && ['single', 'multi', 'likert', 'binary', 'open', 'numeric', 'grid'].includes(r.type));
 
 // Email στον διαχειριστή για κάθε νέα εγγραφή
 async function notifyNewLead(r: any) {
@@ -139,34 +141,48 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
     // ===== Βαθιά έρευνα (Pro) =====
     if (action === 'import') {
       if (anonymous) return LOGIN(SIGNUP_MSG);
-      if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
+      // η ΑΝΑΓΝΩΣΗ είναι για όλους· το όριο (έως 10 / Pro έως 50) ελέγχεται στο τρέξιμο, με καθαρό μήνυμα
       const r: any = await outlineQuestionnaire(String(body.text ?? ''));
       if (r.error === 'too_short') return NextResponse.json({ error: 'too_short', message: 'Το κείμενο είναι πολύ μικρό — κάνε επικόλληση ολόκληρο το ερωτηματολόγιο.' }, { status: 400 });
       if (r.error) return NextResponse.json(dbg({ error: 'no_questions', message: 'Δεν βρήκα ερωτήσεις στο κείμενο — δοκίμασε ξανά ή κάνε επικόλληση μόνο το ερωτηματολόγιο.' }), { status: 422 });
-      return NextResponse.json(dbg({ ok: true, ...r, max_q: DEEP_MAX_Q, credits_needed: DEEP_CREDITS, me }));
+      return NextResponse.json(dbg({ ok: true, ...r, max_q: deepAllowed(caller) || trialProActive(caller, 'run') ? DEEP_MAX_Q : SIMPLE_MAX_Q, simple_max_q: SIMPLE_MAX_Q, credits_needed: DEEP_CREDITS, me }));
     }
 
     if (action === 'import_parse') {
       if (anonymous) return LOGIN(SIGNUP_MSG);
-      if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
       const blocks = (Array.isArray(body.blocks) ? body.blocks : []).slice(0, 4)
-        .map((b: any) => ({ i: Number(b?.i) || 0, section: b?.section ? String(b.section).slice(0, 80) : null, text: String(b?.text ?? '').slice(0, 6000) }))
+        .map((b: any) => ({ i: Number(b?.i) || 0, num: Number(b?.num) > 0 ? Number(b.num) : null, section: b?.section ? String(b.section).slice(0, 80) : null, text: String(b?.text ?? '').slice(0, 6000) }))
         .filter((b: any) => b.text);
       if (!blocks.length) return NextResponse.json({ error: 'empty' }, { status: 400 });
-      const r = await parseBlocks(blocks);
-      return NextResponse.json(dbg({ ok: r.ok, questions: r.questions }));
+      const r = await parseBlocks(blocks, cleanRules(body.rules));
+      return NextResponse.json(dbg({ ok: true, questions: r.questions, issues: r.issues }));
+    }
+
+    // «μισό» ερωτηματολόγιο: οι δικές σου ερωτήσεις μένουν ίδιες, προστίθενται ΜΟΝΟ όσες ζήτησες
+    if (action === 'import_complete') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      const existing = (Array.isArray(body.existing) ? body.existing : []).slice(0, 50).map((q: any) => ({ text: String(q?.text ?? '').slice(0, 400), type: String(q?.type ?? ''), options: Array.isArray(q?.options) ? q.options.slice(0, 12).map(String) : [] }));
+      const adds = (Array.isArray(body.adds) ? body.adds : []).slice(0, 5).map((x: any) => String(x).slice(0, 200)).filter(Boolean);
+      if (!adds.length) return NextResponse.json({ ok: true, questions: [] });
+      const qs = await completeQuestionnaire(String(body.brief ?? ''), existing, adds);
+      return NextResponse.json(dbg({ ok: true, questions: qs }));
     }
 
     if (action === 'deep_start') {
       if (anonymous) return LOGIN(SIGNUP_MSG);
-      if (!deepAllowed(caller)) return PAYWALL(DEEP_PAYWALL);
-      const qs = (Array.isArray(body.questions) ? body.questions : []).map(cleanQ).filter(Boolean).filter((q: any) => !q.screener).slice(0, DEEP_MAX_Q) as SurveyQ[];
+      const all = (Array.isArray(body.questions) ? body.questions : []).map(cleanQ).filter(Boolean).filter((q: any) => !q.screener) as SurveyQ[];
+      // όχι σιωπηλό κόψιμο: πάνω από το όριο → καθαρό μήνυμα
+      if (all.length > DEEP_MAX_Q) return NextResponse.json({ error: 'too_many', message: `Το ερωτηματολόγιο έχει ${all.length} ερωτήσεις — τρέχουν έως ${DEEP_MAX_Q}. Σβήσε όσες δεν χρειάζεσαι.` }, { status: 400 });
+      const big = all.length > SIMPLE_MAX_Q;
+      if (big && !deepAllowed(caller) && !trialProActive(caller, 'run')) return PAYWALL(DEEP_PAYWALL);
+      const qs = all;
       if (qs.length < 3) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
       const sample = { ...(body.sample ?? { n: 1000 }) };
       sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n);
-      if (caller.plan !== 'admin' && !caller.tester && caller.credits < DEEP_CREDITS) return PAYWALL(`Η Βαθιά έρευνα χρειάζεται ${DEEP_CREDITS} πιστώσεις — σου έχουν μείνει ${caller.credits}.`);
-      const left = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, DEEP_CREDITS);
-      if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για Βαθιά έρευνα.');
+      const cost = big ? DEEP_CREDITS : 1;
+      if (caller.plan !== 'admin' && !caller.tester && caller.credits < cost) return PAYWALL(big ? `Η Βαθιά έρευνα χρειάζεται ${DEEP_CREDITS} πιστώσεις — σου έχουν μείνει ${caller.credits}.` : (caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.'));
+      const left = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, cost);
+      if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
       const brief = String(body.brief ?? '').slice(0, 800);
       const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: body.qualifier ? String(body.qualifier).slice(0, 200) : null });
       const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups };
@@ -182,6 +198,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 8).map(cleanQ).filter(Boolean) as SurveyQ[];
       if (!qs.length || qs.some((q) => !job.context.includes(q.text))) return NextResponse.json({ error: 'bad_chunk' }, { status: 400 });
       const out = await deepChunk(job, qs);
+      // αναλυτικά (ανά ηλικία/φύλο): μόνο όπου το πακέτο τα περιλαμβάνει
+      if (!caller.features.analytics && !trialProActive(caller, 'after')) for (const r of out.results as any[]) { r.by_age = null; r.by_sex = null; }
       return NextResponse.json(dbg({ ok: true, results: out.results }));
     }
 
@@ -190,7 +208,9 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const job = await loadJob(body.job, caller.user_id!);
       if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
       const results = Array.isArray(body.results) ? body.results.slice(0, DEEP_MAX_Q) : [];
-      return NextResponse.json({ ok: true, ...deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length) });
+      const fin: any = deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length);
+      if (!caller.features.analytics && !trialProActive(caller, 'after')) { fin.funnel = null; fin.heatmap = null; fin.analytics_locked = true; }
+      return NextResponse.json({ ok: true, ...fin });
     }
 
     if (action === 'design') {
