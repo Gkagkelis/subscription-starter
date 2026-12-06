@@ -484,6 +484,7 @@ export default function Simulator() {
   const [shareNote, setShareNote] = useState('');
   const [shareMsg, setShareMsg] = useState('');
   const [videoOpen, setVideoOpen] = useState(false);
+  const [newOpen, setNewOpen] = useState(false); // «Νέα έρευνα»: επιβεβαίωση όταν υπάρχουν αποτελέσματα
   // Σύγκριση εκδοχών (A/B) — Pro
   const [variants, setVariants] = useState<{ name: string; text: string }[]>([]);
   // Η Persona απαντά το ερωτηματολόγιο (ανά Persona)
@@ -747,6 +748,16 @@ export default function Simulator() {
     setBusy('');
   };
 
+  // Νέα έρευνα: καθαρή αρχή (το παράδειγμα/η κοινοποίηση ανοίγουν το Studio από την αρχή)
+  const resetAll = () => {
+    if (example || shared) { window.location.href = '/simulator'; return; }
+    setStep(0); setBrief(''); setDesign(null); setQs([]); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]);
+    setPhotos({}); setPSurveys({}); setVariants([]); setDeep(false); setImportInfo(null); setImportText(''); setQualifier(null);
+    setShareId(''); setShareMsg(''); setShareOpen(false); setErr(''); setGate(null); setMode('ai'); setByAgeOpen({}); setNewOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const newGo = () => { if (run && !example && !shared) setNewOpen((v) => !v); else resetAll(); };
+
   const personaSurveyGo = async () => {
     if (!persona || !run) return;
     if (example) { exGate(); return; }
@@ -854,10 +865,12 @@ export default function Simulator() {
   const toggle = (arr: any[], v: any, set: (x: any[]) => void) =>
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
+  // Βήματα: πηγαίνεις σε όποιο βήμα έχει ήδη περιεχόμενο — μπρος ή πίσω, χωρίς να χάνεται τίποτα
+  const canGo = (i: number) => !example && i !== step && (i === 0 || (i <= 2 && qs.length > 0) || (i === 3 && Boolean(run)));
   const StepDot = ({ i, label }: { i: number; label: string }) => (
-    <button onClick={() => { if (example) return; if (i < step || (i === 2 && qs.length)) setStep(i); }}
+    <button onClick={() => { if (canGo(i)) setStep(i); }} title={canGo(i) ? `Μετάβαση: ${label}` : undefined}
       className="flex items-center gap-2 text-sm font-semibold"
-      style={{ color: step === i ? INK : MUT, cursor: i < step ? 'pointer' : 'default' }}>
+      style={{ color: step === i ? INK : MUT, cursor: canGo(i) ? 'pointer' : 'default', textDecoration: canGo(i) && step !== i ? 'underline' : 'none', textUnderlineOffset: 3 }}>
       <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
         style={step >= i ? { background: '#141413', color: NEON } : { background: '#EDEAE2', color: MUT }}>{i + 1}</span>
       <span className={step === i ? '' : 'hidden md:inline'}>{label}</span>
@@ -909,6 +922,9 @@ export default function Simulator() {
               </a>
             )
           )}
+          {me?.logged_in && (step > 0 || example) && (
+            <button onClick={newGo} className="rounded-full border px-3 py-1 text-xs font-bold" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>+ Νέα έρευνα</button>
+          )}
           <StepDot i={0} label="Ερώτημα" />
           <StepDot i={1} label="Ερωτηματολόγιο" />
           <StepDot i={2} label="Δείγμα" />
@@ -917,6 +933,15 @@ export default function Simulator() {
       </header>
 
       <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+        {newOpen && (
+          <div className="no-print mb-4 flex flex-wrap items-center gap-2 rounded-2xl border bg-white px-4 py-3 text-sm" style={{ borderColor: '#141413' }}>
+            <p className="flex-1 basis-full sm:basis-0">Η τωρινή έρευνα θα κλείσει. Θες πρώτα να κρατήσεις τον σύνδεσμό της;</p>
+            <button onClick={async () => { await copyLink(); }} className="rounded-xl border px-3 py-2 text-xs font-bold" style={{ borderColor: LINE, color: INK }}>🔗 Αντιγραφή συνδέσμου</button>
+            <button onClick={resetAll} className="rounded-xl px-3 py-2 text-xs font-bold" style={{ background: '#141413', color: NEON }}>Νέα έρευνα →</button>
+            <button onClick={() => setNewOpen(false)} className="px-2 py-2 text-xs font-semibold underline" style={{ color: MUT }}>Άκυρο</button>
+            {shareMsg && <p className="basis-full text-xs" style={{ color: MUT }}>{shareMsg}</p>}
+          </div>
+        )}
         {err && <div className="no-print mb-4 rounded-xl border px-4 py-3 text-sm" style={{ borderColor: '#E3B9B9', background: '#FBF0F0', color: '#8A3B3B' }}>{err}</div>}
         {gate && (
           <div className="no-print mb-4 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-4" style={{ background: '#141413', color: '#fff' }}>
@@ -939,6 +964,12 @@ export default function Simulator() {
           </div>
         )}
         {busy === 'example' && <p className="mt-10 text-center text-sm" style={{ color: MUT }}>Φορτώνω το παράδειγμα…</p>}
+
+        {run && step < 3 && !example && (
+          <div className="no-print mb-4 flex justify-end">
+            <button onClick={() => setStep(3)} className="rounded-full px-4 py-1.5 text-xs font-bold" style={{ background: NEON, color: '#141413' }}>Επιστροφή στα αποτελέσματα →</button>
+          </div>
+        )}
 
         {/* ΒΗΜΑ 0: Brief */}
         {step === 0 && !example && (
