@@ -26,3 +26,22 @@ export function bottom2Of(dist: { label: string; pct: number }[]): number {
   return Math.round((dist[o[0]].pct + dist[o[1]].pct) * 10) / 10;
 }
 
+
+// Ναι/Όχι → ΠΑΝΤΑ δυαδική (αλλιώς το heatmap/δείκτες δείχνουν το «Όχι» σε κάποιες ερωτήσεις και το «Ναι» σε άλλες)
+const YN_N = (x: string) => scN(x);
+export function normalizeYesNo<T extends { type: string; options?: string[] }>(q: T): T {
+  const o = (q.options ?? []).map(YN_N);
+  if ((q.type === 'single' || q.type === 'likert' || q.type === 'binary') && o.length === 2 && /^(ναι|yes)$/.test(o[0]) && /^(οχι|no)$/.test(o[1])) return { ...q, type: 'binary', options: ['Ναι', 'Όχι'] };
+  return q;
+}
+// Ειλικρίνεια: «μετρημένο» λέγεται ΜΟΝΟ ό,τι μετρήθηκε στο πάνελ. Σε εκτιμήσεις ο κώδικας το διορθώνει.
+export function honestWhy(t: string, kind: string): string {
+  let s = String(t ?? '');
+  if (kind === 'measured') return s;
+  s = s.replace(/μετρημένα δεδομένα του δείγματος/gi, 'το προφίλ του δείγματος')
+    .replace(/μετρημένα δεδομένα/gi, 'στοιχεία του προφίλ')
+    .replace(/μετρημένα ποσοστά/gi, 'εκτιμώμενα ποσοστά')
+    .replace(/μετρημένων/gi, 'εκτιμώμενων').replace(/μετρημένα/gi, 'εκτιμώμενα').replace(/μετρημένο/gi, 'εκτιμώμενο').replace(/μετρημένη/gi, 'εκτιμώμενη')
+    .replace(/μέτρηση/gi, 'εκτίμηση');
+  return s;
+}

@@ -261,6 +261,7 @@ function buildCsv(run: any, brief: string): string {
   row('Ερώτημα', brief);
   row('Ημερομηνία', new Date().toLocaleDateString('el-GR'));
   row('Δείγμα', `${s.n ?? ''} προφίλ`, s.region ?? '', (s.ages ?? []).join(', ') || 'όλες οι ηλικίες', s.sex ?? '', s.years ? `${s.years[0]}–${s.years[1]}` : '');
+  row('Ποιοι απαντούν', s.audience ? `Μόνο ${s.audience}` : 'Όλοι οι ενήλικες', s.audience_share ? `≈${s.audience_share}% των ενηλίκων (εκτίμηση)` : '');
   row('Σημείωση', 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών. Ποσοστά (%) σε επίπεδο δείγματος — όχι απαντήσεις ανά ερωτώμενο.');
   lines.push('');
   row('ΑΠΟΤΕΛΕΣΜΑΤΑ');
@@ -453,6 +454,13 @@ export default function Simulator() {
   const [sex, setSex] = useState<number[]>([]);
   const [region, setRegion] = useState('Πανελλαδικά');
   const [regionFree, setRegionFree] = useState('');
+  // «Ποιοι απαντούν» (βάση): όλοι οι ενήλικες ή μόνο μια ομάδα — πρόταση του AI από την περιγραφή
+  const [audMode, setAudMode] = useState<'all' | 'sub'>('all');
+  const [audText, setAudText] = useState('');
+  const [audShare, setAudShare] = useState<number | null>(null);
+  const [audSug, setAudSug] = useState<{ scope: string; label: string | null; share_pct: number | null; why: string } | null>(null);
+  const [audTouched, setAudTouched] = useState(false);
+  const [audBusy, setAudBusy] = useState(false);
   const [years, setYears] = useState<[number, number]>([2015, 2025]);
   const [run, setRun] = useState<any>(null);
   const [advise, setAdvise] = useState<any>(null);
@@ -608,7 +616,25 @@ export default function Simulator() {
   };
 
   const regionValue = () => (region === '__free' ? regionFree.trim() || 'Πανελλαδικά' : region);
-  const sampleBody = () => ({ n, bands, sex, region: regionValue(), years });
+  const audienceVal = () => (audMode === 'sub' && audText.trim() ? audText.trim() : null);
+  const sampleBody = () => ({ n, bands, sex, region: regionValue(), years, audience: audienceVal(), audience_share: audienceVal() ? audShare : null });
+  // πρόταση «Ποιοι απαντούν» μόλις φτάσουμε στο Δείγμα (μία φορά ανά ερωτηματολόγιο)
+  useEffect(() => {
+    if (step !== 2 || audSug || audBusy || !(brief || design?.goal)) return;
+    setAudBusy(true);
+    api({ action: 'audience', brief: [design?.title, design?.goal, brief, importInfo?.sample?.qualifier ? `Κριτήριο: ${importInfo.sample.qualifier}` : ''].filter(Boolean).join(' · '), questions: qs.slice(0, 15) })
+      .then((d: any) => {
+        const a = d?.audience; if (!a) return;
+        setAudSug(a);
+        if (!audTouched) { if (a.scope === 'sub' && a.label) { setAudMode('sub'); setAudText(a.label); setAudShare(a.share_pct ?? null); } else { setAudMode('all'); } }
+      })
+      .catch(() => {}).finally(() => setAudBusy(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+  const audShareFor = async (label: string) => {
+    if (!label.trim()) return;
+    try { const d = await api({ action: 'audience', brief: `Η έρευνα αφορά ΜΟΝΟ: ${label}` }); setAudShare(d?.audience?.share_pct ?? null); } catch { /* */ }
+  };
   // Όριο δείγματος του πακέτου (δωρεάν: 100) — το μέγεθος δεν ξεπερνά ποτέ ό,τι επιτρέπεται
   useEffect(() => {
     if (me && n > maxN) setN(SIZES.filter((x) => x <= maxN).pop() ?? SIZES[0]);
@@ -619,7 +645,7 @@ export default function Simulator() {
     if (me && !me.logged_in) { exGate(); return; }
     // έτοιμο ερωτηματολόγιο στο κουτί της περιγραφής → ΔΕΝ το ξαναγράφουμε· προτείνουμε αυτούσια εισαγωγή
     if (!force) { const det = detectInput(brief); if (det.kind !== 'brief') { setImportOffer({ kind: det.kind, count: det.count, adds: det.adds }); return; } }
-    setImportOffer(null);
+    setImportOffer(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null);
     setDeep(false); setImportInfo(null); setQualifier(null);
     setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({});
     try {
@@ -673,7 +699,7 @@ export default function Simulator() {
   const importGo = async (textArg?: string) => {
     if (me && !me.logged_in) { exGate(); return; }
     const text = typeof textArg === 'string' ? textArg : importText;
-    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null); setReview(null);
+    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null); setReview(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null);
     try {
       let d = await api({ action: 'import', text }).catch(() => ({ ok: false }));
       if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
@@ -846,7 +872,7 @@ export default function Simulator() {
   const resetAll = () => {
     if (example || shared) { window.location.href = '/simulator'; return; }
     setStep(0); setBrief(''); setDesign(null); setQs([]); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]);
-    setPhotos({}); setPSurveys({}); setVariants([]); setDeep(false); setImportInfo(null); setImportText(''); setQualifier(null);
+    setPhotos({}); setPSurveys({}); setVariants([]); setDeep(false); setImportInfo(null); setImportText(''); setQualifier(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null); setImportCheck(null); setReview(null);
     setShareId(''); setShareMsg(''); setShareOpen(false); setErr(''); setGate(null); setMode('ai'); setByAgeOpen({}); setNewOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -1356,7 +1382,47 @@ export default function Simulator() {
             <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Διάλεξε το δείγμα σου</h2>
             <p className="mt-1 text-sm" style={{ color: MUT }}>Το δείγμα στήνεται από τα προφίλ 74.503 πραγματικών ερωτώμενων. Διάλεξε πόσα προφίλ θα έχει και ποιο κοινό αφορά.</p>
 
-            <div className="mt-6 rounded-3xl border bg-white p-6 shadow-sm" style={{ borderColor: LINE }}>
+            <div className="mt-6 rounded-3xl border-2 bg-white p-6 shadow-sm" style={{ borderColor: '#141413' }}>
+              <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΠΟΙΟΙ ΑΠΑΝΤΟΥΝ</p>
+              <p className="mt-1 text-sm" style={{ color: MUT }}>Όλα τα ποσοστά της έρευνας θα αφορούν <b style={{ color: INK }}>μόνο</b> αυτή την ομάδα.</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {([['all', 'Όλοι οι ενήλικες', 'Γενικός πληθυσμός'], ['sub', 'Μόνο μια ομάδα', 'π.χ. όσοι πίνουν αλκοόλ · όσοι δεν πίνουν · χρήστες AI']] as const).map(([v, t, d]) => (
+                  <button key={v} onClick={() => { setAudMode(v); setAudTouched(true); }}
+                    className="rounded-2xl border-2 p-4 text-left" style={audMode === v ? { borderColor: '#141413', background: '#F7FBE0' } : { borderColor: LINE, background: '#fff' }}>
+                    <p className="flex items-center gap-2 text-sm font-bold">
+                      <span className="inline-block h-4 w-4 rounded-full border-2" style={{ borderColor: '#141413', background: audMode === v ? '#141413' : '#fff', boxShadow: audMode === v ? 'inset 0 0 0 3px #F7FBE0' : 'none' }} />{t}
+                    </p>
+                    <p className="mt-1 pl-6 text-[12px]" style={{ color: MUT }}>{d}</p>
+                  </button>
+                ))}
+              </div>
+              {audMode === 'sub' && (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-bold">Μόνο</span>
+                  <input value={audText} onChange={(e) => { setAudText(e.target.value); setAudShare(null); setAudTouched(true); }} onBlur={() => audShareFor(audText)}
+                    placeholder="όσοι πίνουν αλκοόλ · όσοι δεν πίνουν αλκοόλ · χρήστες εφαρμογών AI · γονείς παιδιών κάτω των 12"
+                    className="min-w-0 flex-1 rounded-xl border px-4 py-2.5 text-sm outline-none" style={{ borderColor: '#141413', background: '#FDFCFA' }} />
+                </div>
+              )}
+              {audBusy && <p className="mt-2 text-[12px]" style={{ color: MUT }}>✦ Διαβάζω την περιγραφή σου…</p>}
+              {audSug && !audBusy && (
+                <p className="mt-2 text-[12px]" style={{ color: MUT }}>
+                  ✦ Από την περιγραφή σου: <b style={{ color: INK }}>{audSug.scope === 'sub' && audSug.label ? `μόνο ${audSug.label}` : 'όλοι οι ενήλικες'}</b>
+                  {audSug.scope === 'sub' && audSug.share_pct ? ` · ≈${audSug.share_pct}% των ενηλίκων (εκτίμηση)` : ''}
+                  {((audSug.scope === 'sub' && (audMode !== 'sub' || audText !== audSug.label)) || (audSug.scope !== 'sub' && audMode !== 'all')) && (
+                    <button onClick={() => { if (audSug.scope === 'sub' && audSug.label) { setAudMode('sub'); setAudText(audSug.label); setAudShare(audSug.share_pct ?? null); } else setAudMode('all'); }}
+                      className="ml-2 font-bold underline" style={{ color: INK }}>Χρησιμοποίησέ το</button>
+                  )}
+                </p>
+              )}
+              {audMode === 'sub' && audText.trim() && (
+                <p className="mt-3 inline-block rounded-full px-3 py-1 text-[12px] font-bold" style={{ background: '#141413', color: NEON }}>
+                  Βάση: μόνο {audText.trim()}{audShare ? ` · ≈${audShare}% των ενηλίκων` : ''}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-4 rounded-3xl border bg-white p-6 shadow-sm" style={{ borderColor: LINE }}>
               <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΜΕΓΕΘΟΣ ΔΕΙΓΜΑΤΟΣ</p>
               <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {SIZES.map((s) => (
@@ -1462,6 +1528,10 @@ export default function Simulator() {
                   {run.sample.ages?.length ? ` · ${run.sample.ages.join(', ')}` : ''} · {run.sample.sex} · {run.sample.years[0]}–{run.sample.years[1]}
                 </p>
                 {run.sample.region_note && <p className="text-xs" style={{ color: MUT }}>({run.sample.region_note})</p>}
+                <p className="mt-2 inline-block rounded-full px-3 py-1 text-[12px] font-bold" style={{ background: '#141413', color: NEON }}>
+                  Ποιοι απαντούν: {run.sample.audience ? `μόνο ${run.sample.audience}` : 'όλοι οι ενήλικες'}{run.sample.audience_share ? ` · ≈${run.sample.audience_share}% των ενηλίκων` : ''}
+                </p>
+                {run.sample.as_of && <p className="mt-1 text-xs" style={{ color: MUT }}>Δοκιμή «σαν τότε»: {run.sample.as_of}</p>}
               </div>
             </div>
             {run.market_ctx && <MarketCtx c={run.market_ctx} />}

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
-  designSurvey, runSurvey, adviseSurvey, personaStart, personaChat, personaCandidates, personaCustom, personaPhoto, personaSurvey,
+  designSurvey, runSurvey, adviseSurvey, personaStart, suggestAudience, personaChat, personaCandidates, personaCustom, personaPhoto, personaSurvey,
   brainErrors, webErrors, marginOfError
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
@@ -12,6 +12,19 @@ import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
 import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q } from '@/lib/hyperadar/deep';
 import type { Rule } from '@/lib/hyperadar/importer';
+import { normalizeYesNo } from '@/lib/hyperadar/scale';
+// δείγμα: «Ποιοι απαντούν» για όλους· «σαν τότε» (as_of) και «τυφλό» (web_exclude) ΜΟΝΟ για admin (δοκιμές ακρίβειας)
+function cleanAudience(sample: any, caller: any) {
+  const a = String(sample?.audience ?? '').trim().slice(0, 120);
+  sample.audience = a && !/^(όλοι|ολοι|all)/i.test(a) ? a : null;
+  const sh = Number(sample?.audience_share);
+  sample.audience_share = sample.audience && sh > 0 && sh < 100 ? Math.round(sh) : null;
+  sample.as_of = caller?.plan === 'admin' && sample?.as_of ? String(sample.as_of).slice(0, 40) : null;
+  return sample;
+}
+// η Persona ανήκει στο κοινό «Ποιοι απαντούν»
+const briefAud = (body: any) => { const b = String(body?.brief ?? '').slice(0, 800); const a = String(body?.sample?.audience ?? '').trim().slice(0, 120); return a ? `${b}\nΚΟΙΝΟ-ΣΤΟΧΟΣ: ΜΟΝΟ ${a} — η Persona ΑΝΗΚΕΙ σε αυτή την ομάδα.` : b; };
+const webExclude = (body: any, caller: any) => (caller?.plan === 'admin' && Array.isArray(body?.web_exclude) ? body.web_exclude.slice(0, 10).map((x: any) => String(x).slice(0, 60)).filter(Boolean) : []);
 
 // ---- Βαθιά έρευνα: αποθήκευση «job» (κοινά anchors) στο hyperadar_usage ----
 const SB = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL || '', key: process.env.SUPABASE_SERVICE_ROLE_KEY || '' });
@@ -36,14 +49,14 @@ const DEEP_TYPES = ['likert', 'single', 'binary', 'multi', 'grid', 'open', 'nume
 function cleanQ(x: any, i: number): SurveyQ | null {
   if (!x || !x.text || !DEEP_TYPES.includes(x.type)) return null;
   const arr = (v: any, n: number, len: number) => (Array.isArray(v) ? v.slice(0, n).map((o: any) => String(o).slice(0, len)).filter(Boolean) : []);
-  return {
+  return normalizeYesNo({
     id: String(x.id ?? 'd' + (i + 1)).replace(/[^a-z0-9_-]/gi, '').slice(0, 12) || 'd' + (i + 1),
     text: String(x.text).slice(0, 400), type: x.type, purpose: String(x.purpose ?? '').slice(0, 200),
     options: arr(x.options, 20, 80), rows: arr(x.rows, 20, 90), unit: x.unit ? String(x.unit).slice(0, 12) : null,
     max_choices: Number(x.max_choices) > 0 ? Number(x.max_choices) : null, base: x.base ? String(x.base).slice(0, 160) : null,
     stimulus: x.stimulus ? String(x.stimulus).slice(0, 1200) : null, screener: Boolean(x.screener), section: x.section ? String(x.section).slice(0, 80) : null,
     link_var: null, web: false, funnel_stage: ['awareness', 'interest', 'intent', 'purchase'].includes(x.funnel_stage) ? x.funnel_stage : null
-  } as SurveyQ;
+  } as SurveyQ);
 }
 const deepAllowed = (c: any) => ['pro', 'custom', 'admin'].includes(c.plan);
 const DEEP_PAYWALL = 'Ερωτηματολόγια πάνω από 10 ερωτήσεις (έως 50 — Βαθιά έρευνα) περιλαμβάνονται στο Pro. Στο πακέτο σου τρέχουν έως 10: σβήσε όσες δεν χρειάζεσαι ή αναβάθμισε.';
@@ -158,6 +171,14 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       return NextResponse.json(dbg({ ok: true, questions: r.questions, issues: r.issues }));
     }
 
+    // «Ποιοι απαντούν»: πρόταση από την περιγραφή / το ερωτηματολόγιο
+    if (action === 'audience') {
+      if (anonymous) return LOGIN(SIGNUP_MSG);
+      const qs = (Array.isArray(body.questions) ? body.questions : []).slice(0, 15).map((q: any) => ({ text: String(q?.text ?? '').slice(0, 200) }));
+      const a = await suggestAudience(String(body.brief ?? ''), qs);
+      return NextResponse.json({ ok: Boolean(a), audience: a });
+    }
+
     // «Βελτίωσε με AI»: ΜΟΝΟ πληρωμένο Pro (όχι δωρεάν, όχι Starter, όχι η δωρεάν δοκιμαστική) — μόνο προτάσεις
     if (action === 'import_review') {
       if (anonymous) return LOGIN(SIGNUP_MSG);
@@ -187,14 +208,14 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (big && !deepAllowed(caller) && !trialProActive(caller, 'run')) return PAYWALL(DEEP_PAYWALL);
       const qs = all;
       if (qs.length < 3) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
-      const sample = { ...(body.sample ?? { n: 1000 }) };
+      const sample = cleanAudience({ ...(body.sample ?? { n: 1000 }) }, caller);
       sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n);
       const cost = big ? DEEP_CREDITS : 1;
       if (caller.plan !== 'admin' && !caller.tester && caller.credits < cost) return PAYWALL(big ? `Η Βαθιά έρευνα χρειάζεται ${DEEP_CREDITS} πιστώσεις — σου έχουν μείνει ${caller.credits}.` : (caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.'));
       const left = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, cost);
       if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
       const brief = String(body.brief ?? '').slice(0, 800);
-      const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: body.qualifier ? String(body.qualifier).slice(0, 200) : null });
+      const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller) });
       const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups };
       const id = await saveJob(caller.user_id!, job);
       if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
@@ -234,10 +255,10 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
     }
 
     if (action === 'run') {
-      const questions = Array.isArray(body.questions) ? body.questions.slice(0, 12) : [];
+      const questions = (Array.isArray(body.questions) ? body.questions.slice(0, 12) : []).map((q: any) => (q && typeof q === 'object' ? normalizeYesNo(q) : q));
       if (questions.length < 3) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
       if (anonymous) return LOGIN(SIGNUP_MSG);
-      const sample = { ...(body.sample ?? { n: 1000 }) };
+      const sample = cleanAudience({ ...(body.sample ?? { n: 1000 }) }, caller);
       sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n); // όριο δείγματος ανά πακέτο
       // Σύγκριση εκδοχών (A/B): 2–4 εκδοχές, μόνο Pro (ή 1η δωρεάν έρευνα)
       const variants = (Array.isArray(body.variants) ? body.variants : [])
@@ -263,7 +284,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         category_label: body.category_label ? String(body.category_label).slice(0, 60) : null,
         competitors: Array.isArray(body.competitors) ? body.competitors.slice(0, 5).map(String) : [],
         attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : [],
-        variants: variants.length >= 2 ? variants : undefined
+        variants: variants.length >= 2 ? variants : undefined,
+        web_exclude: webExclude(body, caller)
       });
       // Αναλυτικά διαγράμματα: μόνο όπου το πακέτο τα περιλαμβάνει (ή 1η δωρεάν έρευνα = Pro)
       const proTrial = trialProActive(caller, 'run');
@@ -290,7 +312,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
     if (action === 'persona_start') {
       if (anonymous) return LOGIN('Ο συνθετικός ερωτώμενος είναι διαθέσιμος σε συνδεδεμένους χρήστες — συνδέσου και πάρε 4 δωρεάν έρευνες.');
       if (!caller.features.persona) return PAYWALL('Ο συνθετικός ερωτώμενος περιλαμβάνεται από το Starter και πάνω.');
-      const p = await personaStart({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 } });
+      const p = await personaStart({ brief: briefAud(body), sample: body.sample ?? { n: 1000 } });
       if (!p) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκε ερωτώμενος για αυτά τα φίλτρα.' }), { status: 404 });
       return NextResponse.json(dbg({ ok: true, ...p, persona_msgs: caller.features.persona_msgs }));
     }
@@ -299,7 +321,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
     if (action === 'persona_candidates') {
       if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με συνθετική Persona.');
       if (!caller.features.persona) return PAYWALL('Οι συνθετικές Personas περιλαμβάνονται από το Starter και πάνω.');
-      const list = await personaCandidates({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 }, intent: Number(body.intent) });
+      const list = await personaCandidates({ brief: briefAud(body), sample: body.sample ?? { n: 1000 }, intent: Number(body.intent) });
       if (!list?.length) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκαν ερωτώμενοι για αυτά τα φίλτρα.' }), { status: 404 });
       const pro = caller.plan === 'pro' || caller.plan === 'custom' || caller.plan === 'admin' || trialProActive(caller, 'after');
       return NextResponse.json(dbg({ ok: true, candidates: list, multi: pro, persona_msgs: pro ? PLANS.pro.persona_msgs : caller.features.persona_msgs }));
@@ -311,7 +333,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const pro = caller.plan === 'pro' || caller.plan === 'custom' || caller.plan === 'admin' || trialProActive(caller, 'after');
       if (!pro) return PAYWALL('Στο Pro διαλέγεις ακριβώς με ποιον θα μιλήσεις: φύλο, ηλικία, πόλη, στάση.');
       const f = body.filters ?? {};
-      const c = await personaCustom({ brief: String(body.brief ?? '').slice(0, 800), sample: body.sample ?? { n: 1000 },
+      const c = await personaCustom({ brief: briefAud(body), sample: body.sample ?? { n: 1000 },
         sex: [1, 2].includes(Number(f.sex)) ? Number(f.sex) : undefined, age: Number(f.age) || undefined,
         city: f.city ? String(f.city).slice(0, 60) : undefined, stance: f.stance });
       if (!c) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκε τέτοιος ερωτώμενος — άλλαξε λίγο τα χαρακτηριστικά.' }), { status: 404 });

@@ -11,7 +11,7 @@ import { ask } from './engine';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
 import {
-  runSurvey, realism, metricOf, scaleOrder, top2Of, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
+  runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
   AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
@@ -300,7 +300,7 @@ function mergeGrids(qs: any[], blocks: { i: number; text: string }[]) {
 
 const PROFILE_SYSTEM = `Είσαι αναλυτής αγοράς για την Ελλάδα. Για το κοινό-στόχο και το θέμα της έρευνας, γράψε 8-12 σύντομα ΠΟΣΟΤΙΚΑ χαρακτηριστικά του κοινού (ρεαλιστικές εκτιμήσεις με δεκαδικά), που θα κρατήσουν ΣΥΝΕΠΕΙΑ ανάμεσα σε πολλές ερωτήσεις. Π.χ. «Περίπου 41.3% έχει βαμμένα μαλλιά», «Το 62.8% αγοράζει κυρίως από σούπερ μάρκετ». Λάβε υπόψη τα measured (πραγματικά δεδομένα του δείγματος) και το δημογραφικό προφίλ. ΜΟΝΟ JSON: {"facts": ["...", "..."]}`;
 
-export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null }) {
+export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null; web_exclude?: string[] }) {
   const sample = input.sample;
   const years: [number, number] = sample.years ?? [2015, 2025];
   const ageGroups = bandsToGroups(sample.bands);
@@ -316,7 +316,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
   // Έως 3 δημοσιευμένα στοιχεία για όλη την έρευνα (τα κείμενα μένουν στον server)
   const webQs = input.questions.filter((q) => !q.screener && (q.type === 'single' || q.type === 'multi' || q.type === 'likert')).slice(0, 3);
   const [web, prof, off, ctx] = await Promise.all([
-    Promise.all(webQs.map((q) => webStat(q.text, input.brief).catch(() => null))),
+    Promise.all(webQs.map((q) => webStat(q.text, input.brief, { exclude: input.web_exclude ?? [], until: sample.as_of ?? null }).catch(() => null))),
     llmJson(PROFILE_SYSTEM, JSON.stringify({
       brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
       sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
@@ -324,13 +324,14 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
     officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
-    marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] }))
+    sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) : marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] }))
   ]);
   const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
   published.push(...off.lines, ...ctx.lines);
   const facts: string[] = Array.isArray(prof?.facts) ? prof.facts.slice(0, 12).map((x: any) => String(x).slice(0, 200)) : [];
   for (let i = 0; i < facts.length; i++) facts[i] = `(εκτίμηση μοντέλου) ${facts[i]}`;
-  if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}`);
+  if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}${sample.audience_share ? ` (≈${sample.audience_share}% των ενηλίκων)` : ''} — ΟΛΑ τα ποσοστά αφορούν ΜΟΝΟ αυτή την ομάδα`);
+  if (sample.as_of) facts.unshift(`Περίοδος έρευνας: ${sample.as_of}`);
   const groups = ageGroups?.length ? ageGroups : [1, 2, 3, 4];
   const sampleBlock = {
     n, margin_of_error: marginOfError(n),
@@ -338,7 +339,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'Άνδρες' : 'Γυναίκες') : 'Όλα τα φύλα',
     region: sample.region || 'Πανελλαδικά', region_note: rr.note, years,
     band_note: (sample.bands ?? []).length ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.' : null,
-    qualifier: input.qualifier ?? null
+    qualifier: input.qualifier ?? null, audience: sample.audience ?? input.qualifier ?? null, audience_share: sample.audience_share ?? null, as_of: sample.as_of ?? null
   };
   return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card };
 }
@@ -354,7 +355,8 @@ const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτί
   ΑΝ type=numeric: "median", "p25", "p75" (αριθμοί στη μονάδα unit), "buckets": [4-6 διαστήματα {"label": "π.χ. 3–5 €", "pct"} με άθροισμα 100],
   "confidence": "μέτρια" | "χαμηλή",
   "rationale": "μία σύντομη πρόταση: σε τι στηρίχθηκε"}]}
-ΚΑΝΟΝΕΣ: ΕΙΛΙΚΡΙΝΕΙΑ — «μετρημένα» είναι ΜΟΝΟ τα measured του δείγματος· τα χαρακτηριστικά του κοινού (population_profile) είναι ΕΚΤΙΜΗΣΕΙΣ του μοντέλου και ΠΟΤΕ δεν τα λες «μετρημένα» ή «μέτρηση». Στο rationale ΜΟΝΟ ελληνικά — ΠΟΤΕ αγγλικοί όροι (measured, anchors, published, profile)· γράψε «μετρημένα δεδομένα του δείγματος», «δημοσιευμένα στοιχεία», «χαρακτηριστικά του κοινού». Ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.
+ΒΑΣΗ: αν υπάρχει «Κριτήριο συμμετοχής» (π.χ. «χρήστες AI», «όσοι πίνουν αλκοόλ»), ΟΛΑ τα ποσοστά αφορούν ΜΟΝΟ αυτή την ομάδα — όχι τον γενικό πληθυσμό· τα επίσημα στατιστικά/measured αφορούν τον γενικό πληθυσμό και χρησιμοποιούνται μόνο ως πλαίσιο. Αν δίνεται «Περίοδος έρευνας», απάντησε όπως θα απαντούσε ο κόσμος ΤΟΤΕ.
+ΚΑΝΟΝΕΣ: ΕΙΛΙΚΡΙΝΕΙΑ — «μετρημένα» είναι ΜΟΝΟ τα measured του δείγματος· τα χαρακτηριστικά του κοινού (population_profile) είναι ΕΚΤΙΜΗΣΕΙΣ του μοντέλου και ΠΟΤΕ δεν τα λες «μετρημένα» ή «μέτρηση». Στο rationale ΜΟΝΟ ελληνικά — ΠΟΤΕ αγγλικοί όροι (measured, anchors, published, profile)· γράψε «το προφίλ του δείγματος», «δημοσιευμένα στοιχεία», «χαρακτηριστικά του κοινού» — τη λέξη «μετρημένα» ΜΟΝΟ αν η ερώτηση μετράει ΑΚΡΙΒΩΣ ό,τι μετράει κάποιο measured. Ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.
 Όσα published ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ήδη προσαρμοσμένα στο δείγμα: όπου μια ερώτηση μετράει την ίδια συμπεριφορά, η εκτίμηση πρέπει να συμφωνεί μαζί τους· στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», χωρίς όνομα πηγής. Όσα ξεκινούν με [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ] βγαίνουν από χώρες με παρόμοιο προφίλ (η Ελλάδα δεν μετρήθηκε): χρησιμοποίησέ τα ως βάση με λίγο μεγαλύτερη ελευθερία· στο rationale γράψε «ευρωπαϊκά στατιστικά». Όσα ξεκινούν με [ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ] είναι επίσημα νούμερα για τιμές, δαπάνη νοικοκυριών, εισόδημα και λιανική: σέβασέ τα (π.χ. μεγάλη άνοδος τιμών στην κατηγορία → περισσότερη ευαισθησία στην τιμή· χαμηλότερο εισόδημα στην περιοχή → φθηνότερες επιλογές)· στο rationale γράψε «στοιχεία της αγοράς».`;
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -441,7 +443,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
   for (const q of ext) {
     const e = est.get(q.id);
     const conf = e?.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή';
-    const common = { ...q, kind: 'estimate', confidence: conf, rationale: deJargon(String(e?.rationale ?? '')).slice(0, 220), source_label: `Μοντέλο Hyperadar · ${conf === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}` };
+    const common = { ...q, kind: 'estimate', confidence: conf, rationale: honestWhy(deJargon(String(e?.rationale ?? '')), 'estimate').slice(0, 220), source_label: `Μοντέλο Hyperadar · ${conf === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}` };
     const hyp = { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Η ερώτηση αυτή πάει πέρα από όσα καλύπτουν τα δεδομένα μας — τη σημειώνουμε για μέτρηση με πραγματικούς ερωτώμενους, αντί να δώσουμε νούμερο χωρίς βάση.' };
     if (!e) { byId.set(q.id, hyp); continue; }
 
@@ -508,7 +510,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
       const r = byId.get(q.id);
       if (!r) return { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Δεν στάθηκε δυνατή αξιόπιστη εκτίμηση εδώ.' };
       // διατήρησε τα πεδία της βαθιάς έρευνας (ενότητα, βάση, concept) και στα βασικά
-      return { ...r, rationale: r.rationale ? deJargon(String(r.rationale)) : r.rationale, section: q.section ?? null, base: q.base ?? null, stimulus: q.stimulus ?? null, id: q.id };
+      return { ...r, rationale: r.rationale ? honestWhy(deJargon(String(r.rationale)), r.kind) : r.rationale, section: q.section ?? null, base: q.base ?? null, stimulus: q.stimulus ?? null, id: q.id };
     })
   };
 }

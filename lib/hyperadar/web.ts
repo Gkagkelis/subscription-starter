@@ -53,13 +53,14 @@ async function withTimeout(p: Promise<Response>, ms: number): Promise<Response> 
   ])) as Response;
 }
 
-export async function webStat(question: string, topic: string): Promise<WebStat | null> {
+// opt (ΜΟΝΟ δοκιμές admin): exclude = λέξεις/domains που ΔΕΝ επιτρέπονται (π.χ. η ίδια η έρευνα που ελέγχουμε) · until = «σκέψου σαν τότε»
+export async function webStat(question: string, topic: string, opt?: { exclude?: string[]; until?: string | null }): Promise<WebStat | null> {
   const key = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (!key) return null;
   const prompt = `Είσαι βοηθός ερευνητή αγοράς. Ψάξε στο διαδίκτυο για ΠΡΑΓΜΑΤΙΚΟ, πρόσφατο, δημοσιευμένο στατιστικό ή έρευνα (προτίμηση: Ελλάδα· αλλιώς ΕΕ ή διεθνές) που απαντά στην ερώτηση: «${question}» (θέμα: ${topic}).
 Απάντησε ΜΟΝΟ με JSON:
 {"found": true/false, "stat_text": "μία πρόταση στα ελληνικά με το εύρημα και το νούμερο, και πού αφορά (Ελλάδα/ΕΕ/διεθνές)", "pct": κεντρικό ποσοστό ως αριθμός ή null, "source_title": "όνομα πηγής/έρευνας", "source_url": "πλήρες https link", "year": "έτος"}
-Αν δεν βρεις κάτι αξιόπιστο με συγκεκριμένη πηγή, βάλε found:false. ΜΗΝ εφεύρεις νούμερα ή πηγές.`;
+Αν δεν βρεις κάτι αξιόπιστο με συγκεκριμένη πηγή, βάλε found:false. ΜΗΝ εφεύρεις νούμερα ή πηγές.${opt?.until ? `\nΧρησιμοποίησε ΜΟΝΟ στοιχεία που είχαν δημοσιευτεί ΠΡΙΝ από: ${opt.until}.` : ''}${opt?.exclude?.length ? `\nΜΗΝ χρησιμοποιήσεις: ${opt.exclude.join(', ')}.` : ''}`;
 
   const call = (toolType: string) =>
     withTimeout(
@@ -91,6 +92,15 @@ export async function webStat(question: string, topic: string): Promise<WebStat 
     }
     const out = parse(extractText(await r.json()));
     if (!out) webErrors.push('websearch_parse_fail');
+    // «τυφλή» δοκιμή: αν η πηγή είναι αυτή που ελέγχουμε (ή μεταγενέστερη) → πετιέται
+    if (out && opt?.exclude?.length) {
+      const blob = JSON.stringify(out).toLowerCase();
+      if (opt.exclude.some((k) => k && blob.includes(k.toLowerCase()))) { webErrors.push('blind_drop'); return null; }
+    }
+    if (out && opt?.until) {
+      const uy = Number((opt.until.match(/(20\d\d)/) ?? [])[1]); const y = Number((String((out as any).year ?? '').match(/(20\d\d)/) ?? [])[1]);
+      if (uy && y && y > uy) { webErrors.push('after_drop'); return null; }
+    }
     return out;
   } catch (e: any) {
     webErrors.push('websearch_err_' + String(e?.message ?? e));

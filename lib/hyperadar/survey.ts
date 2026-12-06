@@ -47,6 +47,9 @@ export type Sample = {
   urban?: number[];
   region_note?: string;
   years?: [number, number];
+  audience?: string | null;      // «Ποιοι απαντούν»: π.χ. «όσοι πίνουν αλκοόλ» (κενό = όλοι οι ενήλικες)
+  audience_share?: number | null; // ≈ % των ενηλίκων (εκτίμηση)
+  as_of?: string | null;          // ΜΟΝΟ για δοκιμές (admin): «Μάρτιος 2026»
 };
 
 export function marginOfError(n: number): number {
@@ -217,8 +220,9 @@ export async function designSurvey(brief: string, region?: string) {
   const qs: SurveyQ[] = (Array.isArray(j.questions) ? j.questions : [])
     .slice(0, 10)
     .map((x: any, i: number) => {
-      const type: QType = x?.type === 'binary' ? 'binary' : x?.type === 'single' ? 'single' : 'likert';
+      let type: QType = x?.type === 'binary' ? 'binary' : x?.type === 'single' ? 'single' : 'likert';
       let options = (Array.isArray(x?.options) ? x.options : []).slice(0, 6).map((o: any) => String(o).slice(0, 80));
+      ({ type, options } = normalizeYesNo({ type, options }) as { type: QType; options: string[] });
       if (type === 'binary') options = ['Ναι', 'Όχι'];
       return {
         id: 'q' + (i + 1),
@@ -268,8 +272,8 @@ function crosstab(v: string, base: any, sample: { n: number; seed: number }) {
   return { byAge, bySex };
 }
 
-export { scaleOrder, top2Of, bottom2Of } from './scale';
-import { top2Of, bottom2Of } from './scale';
+export { scaleOrder, top2Of, bottom2Of, normalizeYesNo, honestWhy } from './scale';
+import { top2Of, bottom2Of, normalizeYesNo, honestWhy } from './scale';
 
 // Δείκτης-κλειδί ανά ερώτηση (γλώσσα αναλυτή)
 export function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
@@ -302,6 +306,8 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 - market: στοιχεία αγοράς (τιμές, πλήθος προϊόντων)
 - published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται. Όσα ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ΗΔΗ προσαρμοσμένα στο δείγμα αυτής της έρευνας (και ανά ηλικία): όταν μια ερώτηση μετράει την ΙΔΙΑ συμπεριφορά, η εκτίμηση ΠΡΕΠΕΙ να συμφωνεί μαζί τους (π.χ. όσοι αγόρασαν online τον τελευταίο χρόνο ≈ το προσαρμοσμένο ποσοστό· τα by_age ≈ τα ποσοστά ανά ηλικία)· όταν η ερώτηση είναι συγγενική, να είναι λογικά συνεπής. Στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», ΧΩΡΙΣ όνομα πηγής. Όσα ξεκινούν με [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ] βγαίνουν από χώρες με παρόμοιο προφίλ (η Ελλάδα δεν μετρήθηκε): χρησιμοποίησέ τα ως βάση με λίγο μεγαλύτερη ελευθερία· στο rationale γράψε «ευρωπαϊκά στατιστικά». Όσα ξεκινούν με [ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ] είναι επίσημα νούμερα για τιμές, δαπάνη νοικοκυριών, εισόδημα και λιανική: σέβασέ τα (π.χ. μεγάλη άνοδος τιμών στην κατηγορία → περισσότερη ευαισθησία στην τιμή· χαμηλότερο εισόδημα στην περιοχή → φθηνότερες επιλογές)· στο rationale γράψε «στοιχεία της αγοράς».
 - sample_profile: ηλικίες, φύλο, περιοχή — πρέπει να επηρεάζουν λογικά (νέοι σε μεγάλες πόλεις ≠ 55+ σε χωριά)
+- sample_profile.audience = ΠΟΙΟΙ ΑΠΑΝΤΟΥΝ. ΟΛΑ τα ποσοστά (και by_age/by_sex) αφορούν ΜΟΝΟ αυτή την ομάδα — π.χ. «ΜΟΝΟ χρήστες AI» → ποσοστά ΑΝΑΜΕΣΑ στους χρήστες AI (πολύ υψηλότερα από τον γενικό πληθυσμό για ό,τι σχετίζεται με τη χρήση). Τα measured, τα επίσημα στατιστικά και η αγορά αφορούν τον ΓΕΝΙΚΟ πληθυσμό: χρησιμοποίησέ τα μόνο ως πλαίσιο, ΠΟΤΕ αυτούσια για την υποομάδα.
+- sample_profile.reference_period (αν δίνεται): η έρευνα έγινε ΤΟΤΕ — απάντησε όπως θα απαντούσε ο κόσμος εκείνη την περίοδο (τιμές, γεγονότα, ανησυχίες εκείνων των μηνών).
 - population_profile (αν δίνεται): ΕΚΤΙΜΩΜΕΝΑ χαρακτηριστικά του κοινού-στόχου — ΤΗΡΗΣΕ τα με συνέπεια σε ΚΑΘΕ ερώτηση, αλλά ΠΟΤΕ μην τα αποκαλείς «μετρημένα» στο rationale (μετρημένα είναι μόνο τα measured)
 - whole_questionnaire (αν δίνεται): όλο το ερωτηματολόγιο — οι απαντήσεις σου πρέπει να «δένουν» με τις υπόλοιπες ερωτήσεις
 - σε κάθε ερώτηση: base = ποιοι απαντούν (αν όχι όλοι), concept = περιγραφή προϊόντος που διάβασαν πριν απαντήσουν
@@ -415,8 +421,10 @@ export async function runSurvey(input: {
   population_profile?: string[];
   context_questions?: string[];
   variants?: Variant[];
+  web_exclude?: string[];   // ΜΟΝΟ δοκιμές admin («τυφλό»)
 }) {
   const seed = (Date.now() % 2147483647) >>> 0;
+  const webOpt = { exclude: input.web_exclude ?? [], until: input.sample.as_of ?? null };
   const years: [number, number] = input.sample.years ?? [2015, 2025];
   const ageGroups = bandsToGroups(input.sample.bands);
   const rr = await resolveRegionFull(input.sample);
@@ -442,8 +450,10 @@ export async function runSurvey(input: {
   const results: any[] = new Array(input.questions.length).fill(null);
   const webIdx: number[] = [];
   const estIdx: number[] = [];
+  const subgroup = Boolean(input.sample.audience);
   input.questions.forEach((q, i) => {
-    if (q.link_var && q.link_var in VARS) {
+    // «μετρημένο στο πάνελ» ισχύει για τον γενικό πληθυσμό· σε υποομάδα (π.χ. «χρήστες AI») γίνεται εκτίμηση
+    if (q.link_var && q.link_var in VARS && !subgroup) {
       const r: any = ask({ var: q.link_var, ...base, sample });
       if (r.status === 'ok' && r.distribution?.length) {
         const dist = r.distribution.map((d: any) => ({ label: d.label, pct: d.pct }));
@@ -484,12 +494,12 @@ export async function runSurvey(input: {
   });
 
   const [webRes, off, ctx] = await Promise.all([
-    input.published_override ? Promise.resolve([] as any[]) : Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief))),
+    input.published_override ? Promise.resolve([] as any[]) : Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief, webOpt))),
     // Σύντηξη: επίσημα ελληνικά στατιστικά (Eurostat), προσαρμοσμένα στο δείγμα μέσω του πάνελ
     input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
       : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική, τουρισμός (επίσημα νούμερα) — κάρτα + γείωση
-    input.published_override ? Promise.resolve({ card: null, lines: [] as string[] })
+    input.published_override || input.sample.as_of ? Promise.resolve({ card: null, lines: [] as string[] }) // δοκιμή «σαν τότε»: χωρίς σημερινά στοιχεία αγοράς
       : marketContext(input.brief, input.sample.region).catch(() => ({ card: null, lines: [] as string[] }))
   ]);
   const published: string[] = [];
@@ -511,7 +521,7 @@ export async function runSurvey(input: {
         anchors: {
           measured: [...coreAnchors, ...results.filter((r) => r?.kind === 'measured').map((r) => ({ what: r.text, value_pct: r.value }))],
           published, market: input.category ? stats(input.category) : null, population_profile: input.population_profile ?? null,
-          sample_profile: { n, ages: input.sample.bands?.length ? input.sample.bands.map((b) => AGE_BAND_LABELS[b]) : 'όλες', sex: input.sample.sex?.length === 1 ? (input.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: input.sample.region ?? 'Πανελλαδικά' }
+          sample_profile: { n, ages: input.sample.bands?.length ? input.sample.bands.map((b) => AGE_BAND_LABELS[b]) : 'όλες', sex: input.sample.sex?.length === 1 ? (input.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: input.sample.region ?? 'Πανελλαδικά', audience: input.sample.audience ? `ΜΟΝΟ ${input.sample.audience}` : 'όλοι οι ενήλικες' }
         }
       }).catch(() => null)
     : Promise.resolve(null);
@@ -535,7 +545,9 @@ export async function runSurvey(input: {
       sample_profile: {
         n, ages: input.sample.bands?.length ? input.sample.bands.map((b) => AGE_BAND_LABELS[b]) : 'όλες',
         sex: input.sample.sex?.length === 1 ? (input.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα',
-        region: input.sample.region ?? 'Πανελλαδικά', region_note: rr.note
+        region: input.sample.region ?? 'Πανελλαδικά', region_note: rr.note,
+        audience: input.sample.audience ? `ΜΟΝΟ ${input.sample.audience}${input.sample.audience_share ? ` (≈${input.sample.audience_share}% των ενηλίκων)` : ''}` : 'όλοι οι ενήλικες',
+        reference_period: input.sample.as_of ?? null
       }
     };
     const wantAge = groups.length >= 2;
@@ -613,7 +625,7 @@ export async function runSurvey(input: {
         ? {
             ...q, kind: 'estimate', distribution: dist, kpi: kpiFor(q.type, dist), by_age, by_sex,
             confidence: e.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή',
-            rationale: String(e.rationale ?? '').slice(0, 220),
+            rationale: honestWhy(String(e.rationale ?? ''), 'estimate').slice(0, 220),
             source_label: `Μοντέλο Hyperadar · ${e.confidence === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}`
           }
         : { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Η ερώτηση αυτή πάει πέρα από όσα καλύπτουν τα δεδομένα μας — τη σημειώνουμε για μέτρηση με πραγματικούς ερωτώμενους, αντί να δώσουμε νούμερο χωρίς βάση.' };
@@ -666,7 +678,8 @@ export async function runSurvey(input: {
       ages: (input.sample.bands ?? []).map((b) => AGE_BAND_LABELS[b]),
       sex: input.sample.sex?.length === 1 ? (input.sample.sex[0] === 1 ? 'Άνδρες' : 'Γυναίκες') : 'Όλα τα φύλα',
       region: input.sample.region || 'Πανελλαδικά',
-      region_note: rr.note, years, band_note: bandNote
+      region_note: rr.note, years, band_note: bandNote,
+      audience: input.sample.audience ?? null, audience_share: input.sample.audience_share ?? null, as_of: input.sample.as_of ?? null
     },
     results: final,
     age_groups: groupLabels,
@@ -684,6 +697,21 @@ export async function runSurvey(input: {
 }
 
 // ---------- 3) Συμβουλή σε βάθος ----------
+
+// «Ποιοι απαντούν»: πρόταση από την περιγραφή/ερωτηματολόγιο (φθηνή κλήση)
+const AUDIENCE_SYSTEM = `Διαβάζεις την περιγραφή μιας έρευνας αγοράς (και ίσως τις ερωτήσεις της) και αποφασίζεις ΠΟΙΟΙ ΑΠΑΝΤΟΥΝ.
+- "all": αν αφορά όλους τους ενήλικες (π.χ. γνώμη/συνήθειες του γενικού πληθυσμού, «αξίζει να βγάλω Χ;» όπου ρωτάμε όλους).
+- "sub": ΜΟΝΟ αν η περιγραφή ή οι ερωτήσεις δείχνουν ΡΗΤΑ συγκεκριμένη ομάδα (π.χ. «χρήστες AI», «όσοι πίνουν αλκοόλ», «όσοι ΔΕΝ πίνουν αλκοόλ», «γονείς παιδιών κάτω των 12», «οδηγοί αυτοκινήτου»).
+label: σύντομη φράση που ξεκινά με «όσοι/όσες» ή είναι ουσιαστικό (π.χ. «όσοι πίνουν αλκοόλ», «χρήστες εφαρμογών AI»).
+share_pct: ρεαλιστική εκτίμηση του % των ενηλίκων στην Ελλάδα που ανήκουν στην ομάδα (ακέραιος) ή null αν all.
+ΜΟΝΟ JSON: {"scope": "all" | "sub", "label": "..." ή null, "share_pct": αριθμός ή null, "why": "μία σύντομη πρόταση"}`;
+export async function suggestAudience(brief: string, questions?: { text: string }[]) {
+  const j = await llmJson(AUDIENCE_SYSTEM, JSON.stringify({ brief: brief.slice(0, 1200), questions: (questions ?? []).slice(0, 15).map((q) => q.text) }), 300, 15000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+  if (!j) return null;
+  const sub = j.scope === 'sub' && j.label;
+  const share = Number(j.share_pct);
+  return { scope: sub ? 'sub' : 'all', label: sub ? String(j.label).slice(0, 120) : null, share_pct: sub && share > 0 && share < 100 ? Math.round(share) : null, why: String(j.why ?? '').slice(0, 200) };
+}
 
 const ADVISE_SYSTEM = `Είσαι ο ανώτερος ερευνητικός σύμβουλος του Hyperadar. Σου δίνεται ολόκληρη συνθετική έρευνα (brief, δείγμα, αποτελέσματα ανά ερώτηση με προέλευση και δείκτη-κλειδί). Κάνε ανάλυση ΣΕ ΒΑΘΟΣ σαν senior strategist.
 
