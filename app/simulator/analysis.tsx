@@ -205,10 +205,10 @@ export default function Analysis({ micro, brief, evidence, onGround, grounded }:
             {!seg.key.startsWith('_') && onGround && !seg.key.includes('_') && (
               <div className="basis-full">
                 {grounded?.[seg.key]
-                  ? <p className="text-[12px] font-semibold" style={{ color: '#2F7A5B' }}>✓ Ποιοι είναι μέσα σε κάθε ομάδα: γειωμένο με στοιχεία αγοράς ({grounded[seg.key]})</p>
+                  ? <p className="text-[12px] font-semibold" style={{ color: '#2F7A5B' }}>✓ Ποιοι είναι μέσα σε κάθε ομάδα: {grounded[seg.key] === 'category' ? 'ρυθμισμένο με το γνωστό προφίλ της κατηγορίας' : 'γειωμένο με στοιχεία αγοράς'}</p>
                   : <button disabled={!!gBusy} onClick={async () => { setGBusy(seg.key); const m = await onGround(seg.key); setGMsg({ ...gMsg, [seg.key]: m }); setGBusy(''); }}
                       className="rounded-xl border px-3 py-1.5 text-[12px] font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK }}>
-                      {gBusy === seg.key ? 'Ψάχνω δημοσιευμένα στοιχεία…' : '🔎 Γείωσε τις ομάδες με στοιχεία αγοράς'}
+                      {gBusy === seg.key ? 'Ψάχνω δημοσιευμένα στοιχεία… (έως 1 λεπτό)' : '🔎 Γείωσε τις ομάδες με στοιχεία αγοράς'}
                     </button>}
                 {gMsg[seg.key] && !grounded?.[seg.key] && <p className="mt-1 text-[11px]" style={{ color: MUT }}>{gMsg[seg.key]}</p>}
               </div>

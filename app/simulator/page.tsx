@@ -788,7 +788,7 @@ export default function Simulator() {
     try {
       const g = await api({ action: 'segment_ground', brief, question: r.text, options: r.distribution.map((d: any) => d.label), dist: r.distribution.map((d: any) => d.pct) });
       if (!g.ok) return g.message ?? 'Δεν έγινε — δοκίμασε ξανά.';
-      if (!g.found) return 'Δεν βρέθηκαν δημοσιευμένα στοιχεία για το προφίλ αυτών των ομάδων — μένουν εκτίμηση του Μοντέλου Hyperadar.';
+      if (!g.found) return 'Η αναζήτηση στοιχείων δεν ολοκληρώθηκε αυτή τη φορά — πάτα ξανά σε λίγο.';
       // μισό-μισό: εκτίμηση της έρευνας + «σχήμα» από τα δημοσιευμένα στοιχεία (για να μην απομακρυνθεί από το report)
       const blend = (a: any[] | undefined, b: number[] | undefined) => (a && b ? a.map((x: any, k: number) => ({ label: x.label, pct: Math.round((0.5 * x.pct + 0.5 * (b[k] ?? x.pct)) * 10) / 10 }))
         : b ? r.distribution.map((x: any, k: number) => ({ label: x.label, pct: b[k] })) : a);
@@ -800,7 +800,7 @@ export default function Simulator() {
       });
       const d = await api({ action: 'microdata', brief, results: next, sample: { ...sampleBody(), n: run.sample?.n ?? n } });
       if (!d.ok) return d.message ?? 'Δεν έγινε — δοκίμασε ξανά.';
-      setMicro(d as MicroData); setMicroResults(next); setGrounded({ ...grounded, [qid]: g.where });
+      setMicro(d as MicroData); setMicroResults(next); setGrounded({ ...grounded, [qid]: g.basis === 'category' ? 'category' : 'data' });
       return '';
     } catch { return 'Πρόβλημα σύνδεσης.'; }
   };

@@ -7,7 +7,7 @@ import type { SurveyQ } from '@/lib/hyperadar/survey';
 import { getCaller, spendCredit, publicCaller, trialProActive, PLANS, TESTER_VIEW_COOKIE } from '@/lib/hyperadar/credits';
 import { reconcileUser } from '@/lib/hyperadar/polar';
 import { buildMicrodata } from '@/lib/hyperadar/microdata';
-import { segmentProfile } from '@/lib/hyperadar/web';
+import { groundSegments, type OptProf } from '@/lib/hyperadar/segground';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
 import { outlineQuestionnaire, parseBlocks, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS } from '@/lib/hyperadar/deep';
@@ -326,24 +326,23 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const opts = (Array.isArray(body.options) ? body.options : []).slice(0, 12).map((o: any) => String(o).slice(0, 80));
       const pct = (Array.isArray(body.dist) ? body.dist : []).slice(0, 12).map((x: any) => Math.max(0, Number(x) || 0));
       if (opts.length < 2 || pct.length !== opts.length) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
-      const sp = await segmentProfile(String(body.question ?? '').slice(0, 300), opts, String(body.brief ?? '').slice(0, 300));
-      if (!sp || !sp.found) return NextResponse.json(dbg({ ok: true, found: false }));
+      const gr = await groundSegments(String(body.question ?? '').slice(0, 300), opts, String(body.brief ?? '').slice(0, 300));
       // σχήμα → πολλαπλασιαστές ανά ηλικιακή ομάδα / φύλο για κάθε επιλογή (σχετικά με τον μέσο όρο των επιλογών)
       const G = ['<25', '25–39', '40–54', '55+'];
       const SKEW: Record<string, number[]> = { younger: [1.45, 1.2, 0.9, 0.7], older: [0.7, 0.85, 1.1, 1.3], average: [1, 1, 1, 1] };
-      const ageMul = opts.map((o: string) => {
-        const x = sp.options?.[o] ?? Object.entries(sp.options ?? {}).find(([k]) => k.toLowerCase() === o.toLowerCase())?.[1];
-        if (x?.age && G.every((g) => Number((x.age as any)[g]) >= 0)) { const v = G.map((g) => Number((x.age as any)[g]) || 0); const s = v.reduce((a, b) => a + b, 0); if (s > 0) return v.map((a) => (a / s) * 4); }
-        return x?.age_skew && SKEW[x.age_skew] ? SKEW[x.age_skew] : null;
-      });
-      const male = opts.map((o: string) => { const x = sp.options?.[o]; const m = Number(x?.male_share); return Number.isFinite(m) && m > 0 && m < 100 ? m / 50 : null; });
-      if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json(dbg({ ok: true, found: false, ...(debug && caller.plan === 'admin' ? { raw: sp } : {}) }));
+      const profs = opts.map((o: string) => gr.options[o] ?? null);
+      const ageMul = profs.map((x: OptProf | null) => (x?.age ? x.age.map((a) => (a / 100) * 4) : x?.skew ? SKEW[x.skew] : null));
+      const male = profs.map((x: OptProf | null) => (x?.male != null ? x.male / 50 : null));
+      if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json(dbg({ ok: true, found: false }));
       const by_age: Record<string, number[]> = {};
       G.forEach((g, gi) => { const v = pct.map((p: number, k: number) => p * (ageMul[k] ? ageMul[k]![gi] : 1)); const s = v.reduce((a: number, b: number) => a + b, 0) || 1; by_age[g] = v.map((x: number) => Math.round((x / s) * 1000) / 10); });
       const by_sex: Record<string, number[]> = {};
       [['Άνδρες', 1], ['Γυναίκες', 0]].forEach(([lab, isM]) => { const v = pct.map((p: number, k: number) => p * (male[k] != null ? (isM ? male[k]! : Math.max(0.05, 2 - male[k]!)) : 1)); const s = v.reduce((a: number, b: number) => a + b, 0) || 1; by_sex[lab as string] = v.map((x: number) => Math.round((x / s) * 1000) / 10); });
-      return NextResponse.json(dbg({ ok: true, found: true, where: sp.where || 'χώρα με παρόμοιο προφίλ', by_age, by_sex: male.some((m: number | null) => m != null) ? by_sex : null,
-        ...(caller.plan === 'admin' ? { source: { title: sp.source_title, url: sp.source_url, year: sp.year } } : {}) }));
+      // basis: 'data' = στοιχεία αγοράς (της ίδιας επιλογής ή κοντινής κατηγορίας) · 'category' = μόνο γενική γνώση κατηγορίας
+      const basis = profs.some((x: OptProf | null) => x && x.level !== 'model') ? 'data' : 'category';
+      return NextResponse.json(dbg({ ok: true, found: true, basis, by_age, by_sex: male.some((m: number | null) => m != null) ? by_sex : null,
+        ...(caller.plan === 'admin' ? { where: profs.map((x: OptProf | null, k: number) => `${opts[k]}: ${x ? x.level + ' ' + x.where : '—'}`).join(' · '), cached: gr.cached, calls: gr.calls,
+          sources: profs.map((x: OptProf | null) => x?.src ?? null) } : {}) }));
     }
 
     // Η Persona απαντά ολόκληρο το ερωτηματολόγιο (σύμφωνα με τα αποτελέσματα της έρευνας) + σύνοψη
