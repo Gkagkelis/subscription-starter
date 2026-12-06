@@ -137,12 +137,6 @@ export async function groundSegments(question: string, options: string[], topic:
   const M1 = process.env.HYPERADAR_SEG_MODEL || 'gpt-4.1';
   const M2 = process.env.HYPERADAR_SEG_MODEL2 || 'gpt-4.1-mini';
 
-  const allPrompt = `Είσαι ερευνητής αγοράς. Ψάξε στο διαδίκτυο ΔΗΜΟΣΙΕΥΜΕΝΑ στοιχεία για το ΠΡΟΦΙΛ (ηλικία, φύλο) των ανθρώπων σε κάθε μία από αυτές τις ομάδες.
-Ερώτηση έρευνας: «${question}» (θέμα: ${topic})
-Ομάδες: ${eligible.map((o) => `«${o}»`).join(', ')}
-${LADDER}
-Κάθε ομάδα μπορεί να έχει διαφορετικό σκαλί/πηγή.
-Απάντησε ΜΟΝΟ με JSON: {"options": {"<ομάδα ακριβώς όπως δόθηκε>": {${FORMAT}} ή null}}`;
   const onePrompt = (o: string) => `Είσαι ερευνητής αγοράς. Ψάξε στο διαδίκτυο ΔΗΜΟΣΙΕΥΜΕΝΑ στοιχεία για το ΠΡΟΦΙΛ (ηλικία, φύλο) των ανθρώπων που ανήκουν στην ομάδα «${o}»
 (από την ερώτηση έρευνας «${question}», θέμα: ${topic} — π.χ. οδηγοί/αγοραστές/χρήστες αυτής της επιλογής).
 ${LADDER}
@@ -153,15 +147,10 @@ ${LADDER}
 Απάντησε ΜΟΝΟ με JSON: {"options": {"<ομάδα>": {"age_skew": "...", "male_share": αριθμός}}}`;
   const knowP = llmJson(KNOW, JSON.stringify({ question, topic, groups: eligible }), 600, 25000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
 
-  // Γύρος 1: όλες μαζί (καλό μοντέλο) + κάθε επιλογή χωριστά (παράλληλα)
+  // Γύρος 1: κάθε επιλογή χωριστά, παράλληλα (η κοινή αναζήτηση «όλες μαζί» στις δοκιμές δεν έδινε ποτέ κάτι παραπάνω)
   const per = eligible.slice(0, 6);
-  calls += 2 + per.length;
-  const [all, ...ones] = await Promise.all([
-    webJson(allPrompt, M1, 40000),
-    ...per.map((o) => webJson(onePrompt(o), M2, 36000))
-  ]);
-  for (const o of eligible) { const x = findOpt(all?.options ?? all, o); const p = toProf(x, 'eu'); trace.push(`all:${o}:${p ? p.level : why(x)}`); out[o] = better(out[o], p); }
-  if (!all) trace.push('all:FAILED'); else trace.push('allkeys:' + Object.keys(all).slice(0, 6).join(',') + '|' + Object.keys(all?.options ?? {}).slice(0, 6).join(','));
+  calls += 1 + per.length;
+  const ones = await Promise.all(per.map((o) => webJson(onePrompt(o), M2, 36000)));
   per.forEach((o, i) => { const p = toProf(ones[i], 'eu'); trace.push(`one:${o}:${p ? p.level : why(ones[i])}`); out[o] = better(out[o], p); });
 
   // Γύρος 2: όσες λείπουν — δεύτερη προσπάθεια με το καλό μοντέλο (μόνο αν προλαβαίνουμε το όριο χρόνου)
