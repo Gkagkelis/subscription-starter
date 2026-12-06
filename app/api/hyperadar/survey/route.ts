@@ -337,7 +337,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         return x?.age_skew && SKEW[x.age_skew] ? SKEW[x.age_skew] : null;
       });
       const male = opts.map((o: string) => { const x = sp.options?.[o]; const m = Number(x?.male_share); return Number.isFinite(m) && m > 0 && m < 100 ? m / 50 : null; });
-      if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json({ ok: true, found: false });
+      if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json(dbg({ ok: true, found: false, ...(debug ? { raw: sp } : {}) }));
       const by_age: Record<string, number[]> = {};
       G.forEach((g, gi) => { const v = pct.map((p: number, k: number) => p * (ageMul[k] ? ageMul[k]![gi] : 1)); const s = v.reduce((a: number, b: number) => a + b, 0) || 1; by_age[g] = v.map((x: number) => Math.round((x / s) * 1000) / 10); });
       const by_sex: Record<string, number[]> = {};
