@@ -18,6 +18,7 @@ import { stats } from './market';
 import { llmJson, llmText, brainErrors } from './brain';
 import { webStat, webErrors } from './web';
 import { officialAnchors } from './official';
+import { marketContext } from './context';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -295,7 +296,7 @@ export function dominantIndex(dist: { label: string; pct: number }[]): number {
 const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ κατανομών απάντησης για ερωτήσεις έρευνας στην Ελλάδα, ΔΕΜΕΝΕΣ στα anchors που σου δίνονται:
 - measured: ΜΕΤΡΗΜΕΝΑ ποσοστά του ίδιου δείγματος (74.503 πραγματικοί ερωτώμενοι)
 - market: στοιχεία αγοράς (τιμές, πλήθος προϊόντων)
-- published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται. Όσα ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ΗΔΗ προσαρμοσμένα στο δείγμα αυτής της έρευνας (και ανά ηλικία): όταν μια ερώτηση μετράει την ΙΔΙΑ συμπεριφορά, η εκτίμηση ΠΡΕΠΕΙ να συμφωνεί μαζί τους (π.χ. όσοι αγόρασαν online τον τελευταίο χρόνο ≈ το προσαρμοσμένο ποσοστό· τα by_age ≈ τα ποσοστά ανά ηλικία)· όταν η ερώτηση είναι συγγενική, να είναι λογικά συνεπής. Στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», ΧΩΡΙΣ όνομα πηγής
+- published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται. Όσα ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ΗΔΗ προσαρμοσμένα στο δείγμα αυτής της έρευνας (και ανά ηλικία): όταν μια ερώτηση μετράει την ΙΔΙΑ συμπεριφορά, η εκτίμηση ΠΡΕΠΕΙ να συμφωνεί μαζί τους (π.χ. όσοι αγόρασαν online τον τελευταίο χρόνο ≈ το προσαρμοσμένο ποσοστό· τα by_age ≈ τα ποσοστά ανά ηλικία)· όταν η ερώτηση είναι συγγενική, να είναι λογικά συνεπής. Στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», ΧΩΡΙΣ όνομα πηγής. Όσα ξεκινούν με [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ] βγαίνουν από χώρες με παρόμοιο προφίλ (η Ελλάδα δεν μετρήθηκε): χρησιμοποίησέ τα ως βάση με λίγο μεγαλύτερη ελευθερία· στο rationale γράψε «ευρωπαϊκά στατιστικά». Όσα ξεκινούν με [ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ] είναι επίσημα νούμερα για τιμές, δαπάνη νοικοκυριών, εισόδημα και λιανική: σέβασέ τα (π.χ. μεγάλη άνοδος τιμών στην κατηγορία → περισσότερη ευαισθησία στην τιμή· χαμηλότερο εισόδημα στην περιοχή → φθηνότερες επιλογές)· στο rationale γράψε «στοιχεία της αγοράς».
 - sample_profile: ηλικίες, φύλο, περιοχή — πρέπει να επηρεάζουν λογικά (νέοι σε μεγάλες πόλεις ≠ 55+ σε χωριά)
 - population_profile (αν δίνεται): ΕΚΤΙΜΩΜΕΝΑ χαρακτηριστικά του κοινού-στόχου — ΤΗΡΗΣΕ τα με συνέπεια σε ΚΑΘΕ ερώτηση, αλλά ΠΟΤΕ μην τα αποκαλείς «μετρημένα» στο rationale (μετρημένα είναι μόνο τα measured)
 - whole_questionnaire (αν δίνεται): όλο το ερωτηματολόγιο — οι απαντήσεις σου πρέπει να «δένουν» με τις υπόλοιπες ερωτήσεις
@@ -470,16 +471,19 @@ export async function runSurvey(input: {
     estIdx.push(i);
   });
 
-  const [webRes, off] = await Promise.all([
+  const [webRes, off, ctx] = await Promise.all([
     input.published_override ? Promise.resolve([] as any[]) : Promise.all(webIdx.map((i) => webStat(input.questions[i].text, input.brief))),
     // Σύντηξη: επίσημα ελληνικά στατιστικά (Eurostat), προσαρμοσμένα στο δείγμα μέσω του πάνελ
     input.published_override || !estIdx.length ? Promise.resolve({ lines: [] as string[], used: [] as string[] })
-      : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] }))
+      : officialAnchors(input.brief, estIdx.map((i) => input.questions[i]), { age: ageGroups, sex: input.sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
+    // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική, τουρισμός (επίσημα νούμερα) — κάρτα + γείωση
+    input.published_override ? Promise.resolve({ card: null, lines: [] as string[] })
+      : marketContext(input.brief, input.sample.region).catch(() => ({ card: null, lines: [] as string[] }))
   ]);
   const published: string[] = [];
   const publishedInternal: any[] = [];
   if (input.published_override) published.push(...input.published_override);
-  published.push(...off.lines);
+  published.push(...off.lines, ...ctx.lines);
   for (const id of off.used) publishedInternal.push({ stat: id, title: 'Eurostat (επίσημα στατιστικά, σύντηξη με το πάνελ)', url: 'https://ec.europa.eu/eurostat/databrowser/view/' + id.split(':')[0].replace('hbs', 'hbs_str_t211') + '/default/table', year: null });
   webRes.forEach((w) => {
     if (w && w.found && w.source_url) {
@@ -642,6 +646,7 @@ export async function runSurvey(input: {
     bubbles: bubbles.length >= 3 ? { category_label: input.category_label || prettyCat(input.category ?? null), points: bubbles } : null,
     radar,
     ab,
+    market_ctx: ctx.card,
     published_internal: publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,
     confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',

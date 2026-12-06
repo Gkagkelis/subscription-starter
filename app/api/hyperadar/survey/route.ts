@@ -170,7 +170,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups };
       const id = await saveJob(caller.user_id!, job);
       if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
-      return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
+      return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, market_ctx: st.marketCard ?? null, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
     }
 
     if (action === 'deep_chunk') {

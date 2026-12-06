@@ -5,6 +5,7 @@ import { getCaller, type Plan } from '@/lib/hyperadar/credits';
 import { createClient as createAdmin } from '@supabase/supabase-js';
 import { polarConfigured, polarMode, ensurePackages, activatePrepaid } from '@/lib/hyperadar/polar';
 import { refreshOfficial, saveOfficial, loadOfficial, fuseSeries, officialAnchors } from '@/lib/hyperadar/official';
+import { refreshContext, saveContext, loadContext, marketContext } from '@/lib/hyperadar/context';
 
 async function findUserIdByEmail(email: string): Promise<string | null> {
   const ad = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
@@ -115,6 +116,19 @@ export async function GET(req: NextRequest) {
     const d = await refreshOfficial();
     const saved = d.series.length ? await saveOfficial(d) : false;
     return NextResponse.json({ ok: saved, series: d.series.length, report: d.report, fetched_at: d.fetched_at });
+  }
+  // Πλαίσιο αγοράς (τιμές, δαπάνη, εισόδημα, λιανική, τουρισμός)
+  if (action === 'context_refresh') {
+    const r = await refreshContext();
+    const saved = await saveContext(r.data);
+    return NextResponse.json({ ok: saved, report: r.report, fetched_at: r.data.fetched_at });
+  }
+  if (action === 'context_try') {
+    const brief = req.nextUrl.searchParams.get('brief') ?? '';
+    const region = req.nextUrl.searchParams.get('region');
+    const d = await loadContext();
+    const r = await marketContext(brief, region);
+    return NextResponse.json({ fetched_at: d?.fetched_at ?? null, ...r });
   }
   if (action === 'official_status') {
     const d = await loadOfficial();

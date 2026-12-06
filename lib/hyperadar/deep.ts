@@ -9,6 +9,7 @@ import { llmJson } from './brain';
 import { webStat } from './web';
 import { ask } from './engine';
 import { officialAnchors } from './official';
+import { marketContext } from './context';
 import {
   runSurvey, realism, metricOf, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
   AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG
@@ -229,17 +230,19 @@ export async function deepStart(input: { brief: string; goal?: string; questions
   }
   // Έως 3 δημοσιευμένα στοιχεία για όλη την έρευνα (τα κείμενα μένουν στον server)
   const webQs = input.questions.filter((q) => !q.screener && (q.type === 'single' || q.type === 'multi' || q.type === 'likert')).slice(0, 3);
-  const [web, prof, off] = await Promise.all([
+  const [web, prof, off, ctx] = await Promise.all([
     Promise.all(webQs.map((q) => webStat(q.text, input.brief).catch(() => null))),
     llmJson(PROFILE_SYSTEM, JSON.stringify({
       brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
       sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
     }), 1200, 20000, 0.2, MINI),
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
-    officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] }))
+    officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
+    // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
+    marketContext(input.brief, sample.region).catch(() => ({ card: null, lines: [] as string[] }))
   ]);
   const published = web.filter((w: any) => w && w.found && w.stat_text).map((w: any) => String(w.stat_text));
-  published.push(...off.lines);
+  published.push(...off.lines, ...ctx.lines);
   const facts: string[] = Array.isArray(prof?.facts) ? prof.facts.slice(0, 12).map((x: any) => String(x).slice(0, 200)) : [];
   for (let i = 0; i < facts.length; i++) facts[i] = `(εκτίμηση μοντέλου) ${facts[i]}`;
   if (input.qualifier) facts.unshift(`Κριτήριο συμμετοχής: ${input.qualifier}`);
@@ -252,7 +255,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     band_note: (sample.bands ?? []).length ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.' : null,
     qualifier: input.qualifier ?? null
   };
-  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]) };
+  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card };
 }
 
 // ---------- 3) Ένα κομμάτι ερωτήσεων ----------
@@ -267,7 +270,7 @@ const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτί
   "confidence": "μέτρια" | "χαμηλή",
   "rationale": "μία σύντομη πρόταση: σε τι στηρίχθηκε"}]}
 ΚΑΝΟΝΕΣ: ΕΙΛΙΚΡΙΝΕΙΑ — «μετρημένα» είναι ΜΟΝΟ τα measured του δείγματος· τα χαρακτηριστικά του κοινού (population_profile) είναι ΕΚΤΙΜΗΣΕΙΣ του μοντέλου και ΠΟΤΕ δεν τα λες «μετρημένα» ή «μέτρηση». Στο rationale ΜΟΝΟ ελληνικά — ΠΟΤΕ αγγλικοί όροι (measured, anchors, published, profile)· γράψε «μετρημένα δεδομένα του δείγματος», «δημοσιευμένα στοιχεία», «χαρακτηριστικά του κοινού». Ρεαλισμός· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4), ΟΧΙ στρογγυλά πολλαπλάσια του 5, ΟΧΙ ομοιόμορφες κατανομές· τιμές σε € συμβατές με την ελληνική αγορά και την οικονομική πίεση που δείχνουν τα measured.
-Όσα published ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ήδη προσαρμοσμένα στο δείγμα: όπου μια ερώτηση μετράει την ίδια συμπεριφορά, η εκτίμηση πρέπει να συμφωνεί μαζί τους· στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», χωρίς όνομα πηγής.`;
+Όσα published ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ήδη προσαρμοσμένα στο δείγμα: όπου μια ερώτηση μετράει την ίδια συμπεριφορά, η εκτίμηση πρέπει να συμφωνεί μαζί τους· στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», χωρίς όνομα πηγής. Όσα ξεκινούν με [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ] βγαίνουν από χώρες με παρόμοιο προφίλ (η Ελλάδα δεν μετρήθηκε): χρησιμοποίησέ τα ως βάση με λίγο μεγαλύτερη ελευθερία· στο rationale γράψε «ευρωπαϊκά στατιστικά». Όσα ξεκινούν με [ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ] είναι επίσημα νούμερα για τιμές, δαπάνη νοικοκυριών, εισόδημα και λιανική: σέβασέ τα (π.χ. μεγάλη άνοδος τιμών στην κατηγορία → περισσότερη ευαισθησία στην τιμή· χαμηλότερο εισόδημα στην περιοχή → φθηνότερες επιλογές)· στο rationale γράψε «στοιχεία της αγοράς».`;
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 // Γραμμές πίνακα: δεχόμαστε [[..],[..]] ή [{row, distribution}] ή {"γραμμή": [..]}

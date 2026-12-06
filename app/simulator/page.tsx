@@ -300,6 +300,16 @@ function buildCsv(run: any, brief: string): string {
     row('Αδύναμο σημείο', ...ab.variants.map((v: any) => v.weakness));
     if (ab.why) row('Γιατί', ab.why);
   }
+  if (run.market_ctx) {
+    const c = run.market_ctx;
+    lines.push('');
+    row('ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ (επίσημα στατιστικά)');
+    if (c.category) row('Δαπάνη νοικοκυριών', c.category.label, `${c.category.meur} εκατ. € (${c.category.year})`, c.category.per_hh ? `${c.category.per_hh} € ανά νοικοκυριό` : '', `${num(c.category.share)}% της κατανάλωσης`);
+    for (const p of c.prices?.items ?? []) row('Τιμές σε 12 μήνες', p.label, `${num(p.el)}%`, p.eu != null ? `ΕΕ ${num(p.eu)}%` : '', c.prices.month);
+    if (c.category?.ratio_rich_poor) row('Πλουσιότερο 20% / φτωχότερο 20%', c.category.label, num(c.category.ratio_rich_poor), c.category.hbs_year);
+    if (c.region?.income_index) row('Εισόδημα ανά κάτοικο (Ελλάδα=100)', c.region.name, c.region.income_index, c.region.year);
+    if (c.retail) row('Λιανική σε 12 μήνες', c.retail.label, `${num(c.retail.el)}%`, c.retail.month);
+  }
   if (Array.isArray(run.funnel) && run.funnel.length) {
     lines.push('');
     row('ΧΟΑΝΗ', 'Στάδιο', '%', 'Ερώτηση');
@@ -314,6 +324,50 @@ function downloadCsvFile(content: string, name: string) {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+// ---------- Πλαίσιο αγοράς: επίσημα νούμερα (τιμές, δαπάνη, εισόδημα, περιοχή, λιανική, τουρισμός) ----------
+const MONTHS_EL = ['Ιαν.', 'Φεβ.', 'Μαρ.', 'Απρ.', 'Μάιος', 'Ιούν.', 'Ιούλ.', 'Αύγ.', 'Σεπτ.', 'Οκτ.', 'Νοέ.', 'Δεκ.'];
+const monthEl = (m?: string) => { if (!m) return ''; const [y, mm] = m.split('-'); return mm ? `${MONTHS_EL[+mm - 1]} ${y}` : m; };
+const gr = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',');
+const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + gr(Math.abs(v));
+function MarketCtx({ c }: { c: any }) {
+  const tiles: { k: string; big: string; sub: string; tone?: 'up' | 'down' }[] = [];
+  if (c.category) tiles.push({ k: 'ΜΕΓΕΘΟΣ ΚΑΤΗΓΟΡΙΑΣ', big: `${Number(c.category.meur).toLocaleString('el-GR')} εκατ. €`,
+    sub: `«${c.category.label}» τον χρόνο (${c.category.year})${c.category.per_hh ? ` · ≈ ${Number(c.category.per_hh).toLocaleString('el-GR')} € ανά νοικοκυριό` : ''} · ${gr(c.category.share)}% της κατανάλωσης${c.category.eu_share != null ? ` (ΕΕ ${gr(c.category.eu_share)}%)` : ''}` });
+  if (c.prices?.items?.length) {
+    const p = c.prices.items[0];
+    tiles.push({ k: 'ΤΙΜΕΣ ΣΕ 12 ΜΗΝΕΣ', big: `${sg(p.el)}%`, tone: p.el > 0 ? 'up' : 'down',
+      sub: `«${p.label}» · ${monthEl(c.prices.month)}${p.eu != null ? ` · ΕΕ ${sg(p.eu)}%` : ''}${c.prices.total ? ` · γενικός πληθωρισμός ${sg(c.prices.total.el)}%` : ''}` });
+  }
+  if (c.category?.ratio_rich_poor) tiles.push({ k: 'ΕΙΣΟΔΗΜΑ & ΔΑΠΑΝΗ', big: `${gr(c.category.ratio_rich_poor)}×`,
+    sub: `το πλουσιότερο 20% ξοδεύει ${gr(c.category.ratio_rich_poor)} φορές όσο το φτωχότερο 20% σε αυτή την κατηγορία${c.category.kids ? ` · ζευγάρι με παιδιά ${gr(c.category.kids)}× ζευγάρι χωρίς` : ''} (${c.category.hbs_year})` });
+  if (c.region?.income_index) tiles.push({ k: 'ΑΓΟΡΑΣΤΙΚΗ ΔΥΝΑΜΗ ΠΕΡΙΟΧΗΣ', big: `${c.region.income_index}`, tone: c.region.income_index >= 100 ? 'up' : 'down',
+    sub: `εισόδημα ανά κάτοικο: ${c.region.name} (Ελλάδα = 100, ${c.region.year})${c.region.gdp_index ? ` · ΑΕΠ ανά κάτοικο ${c.region.gdp_index}` : ''}` });
+  if (c.retail) tiles.push({ k: 'ΛΙΑΝΙΚΗ ΣΕ 12 ΜΗΝΕΣ', big: `${sg(c.retail.el)}%`, tone: c.retail.el >= 0 ? 'up' : 'down',
+    sub: `όγκος πωλήσεων «${c.retail.label}» · ${monthEl(c.retail.month)}${c.retail.eu != null ? ` · ΕΕ ${sg(c.retail.eu)}%` : ''}${c.retail.online != null ? ` · ηλεκτρονικό εμπόριο ${sg(c.retail.online)}%` : ''}` });
+  const t = c.region?.tourism ?? c.tourism;
+  if (t) tiles.push({ k: 'ΤΟΥΡΙΣΜΟΣ', big: `${gr(t.nights / 1e6)} εκατ.`, tone: (t.change ?? 0) >= 0 ? 'up' : 'down',
+    sub: `διανυκτερεύσεις ${c.region?.tourism ? 'στην ' + c.region.name : 'στην Ελλάδα'} (${t.year})${t.change != null ? ` · ${sg(t.change)}% σε έναν χρόνο` : ''}` });
+  if (!tiles.length) return null;
+  return (
+    <div className="mt-5 rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <h3 className="text-lg font-semibold" style={{ fontFamily: SERIF }}>Πλαίσιο αγοράς</h3>
+        <span className="text-[11px]" style={{ color: MUT }}>επίσημα στατιστικά για την Ελλάδα</span>
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {tiles.map((x) => (
+          <div key={x.k} className="rounded-xl px-4 py-3" style={{ background: '#FAF7F2' }}>
+            <p className="text-[10px] font-bold tracking-wide" style={{ color: MUT }}>{x.k}</p>
+            <p className="mt-0.5 text-2xl font-bold" style={{ fontFamily: SERIF, color: x.tone === 'up' ? '#2F7A5B' : x.tone === 'down' ? '#B0564F' : INK }}>{x.big}</p>
+            <p className="mt-0.5 text-[12px] leading-snug" style={{ color: INK }}>{x.sub}</p>
+          </div>
+        ))}
+      </div>
+      {c.category && <p className="mt-2 text-[11px]" style={{ color: MUT }}>Η δαπάνη αφορά την ευρύτερη κατηγορία στην οποία ανήκει το θέμα σου, όχι μόνο το συγκεκριμένο προϊόν.</p>}
+    </div>
+  );
 }
 
 // ---------- Σύγκριση εκδοχών (A/B) ----------
@@ -616,7 +670,7 @@ export default function Simulator() {
       }
       const results = runnable.map((q) => byId[q.id] ?? { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Αυτό το κομμάτι δεν ολοκληρώθηκε — τρέξε ξανά την έρευνα.' });
       const fin = await api({ action: 'deep_finalize', job: st.job, results });
-      setRun({ ok: true, deep: true, title: design?.title, sample: st.sample, results, age_groups: st.age_groups, ...(fin.ok ? fin : {}) });
+      setRun({ ok: true, deep: true, title: design?.title, sample: st.sample, market_ctx: st.market_ctx ?? null, results, age_groups: st.age_groups, ...(fin.ok ? fin : {}) });
       setStep(3);
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
     setBusy(''); setProgress(null);
@@ -1167,6 +1221,7 @@ export default function Simulator() {
                 {run.sample.region_note && <p className="text-xs" style={{ color: MUT }}>({run.sample.region_note})</p>}
               </div>
             </div>
+            {run.market_ctx && <MarketCtx c={run.market_ctx} />}
 
             <div className="mt-5 flex flex-col gap-4">
               {run.results.map((r: any, i: number) => {

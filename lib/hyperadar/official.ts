@@ -17,7 +17,15 @@ type Margins = Partial<Record<Dim, Record<string, number>>>;
 export type OfficialSeries = {
   id: string; ds: string; topic: string; label: string;
   unit: 'pct' | 'budget'; year: string; total: number; m: Margins; extra?: Record<string, number>;
+  eu?: number;                    // μέσος όρος ΕΕ (για σύγκριση)
+  src?: 'el' | 'mix' | 'est';     // el: ελληνικό · mix: ελληνικό σύνολο + «σχήμα» από όμοιες χώρες · est: εκτίμηση από όμοιες χώρες (λείπει η Ελλάδα)
 };
+
+// Χώρες με παρόμοιο προφίλ (ψηφιακές συνήθειες + δομή δαπάνης· ανάλυση 6/12) — τα βάρη υπολογίζονται σε κάθε ανανέωση
+export const NEIGHBOURS = ['PT', 'HR', 'SI', 'CY', 'IT', 'ES'];
+const EU = 'EU27_2020';
+const LGT = (p: number) => { const q = Math.min(0.995, Math.max(0.005, p)); return Math.log(q / (1 - q)); };
+const SIG = (z: number) => 1 / (1 + Math.exp(-z));
 
 // ---------- Πίνακες ----------
 const ISOC = ['isoc_ec_ib20', 'isoc_ec_ibgs', 'isoc_ci_ac_i', 'isoc_ci_ifp_iu', 'isoc_ci_ifp_fu', 'isoc_iiot_use', 'isoc_cisci_prv20', 'isoc_sk_dskl_i21', 'isoc_ec_ibos'];
@@ -29,10 +37,10 @@ const HBS = { total: 'hbs_str_t211', age: 'hbs_str_t225', urban: 'hbs_str_t226',
 
 type JStat = { id: string[]; size: number[]; value: Record<string, number>; label: string; dimension: Record<string, { category: { index: Record<string, number>; label: Record<string, string> } }> };
 
-async function fetchTable(code: string, extra = '', periods = 1): Promise<JStat | null> {
+export async function fetchTable(code: string, extra = '', periods = 1, geos: string[] = ['EL']): Promise<JStat | null> {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 40000);
   try {
-    const r = await fetch(`${EUROSTAT}${code}?geo=EL&lang=EN&lastTimePeriod=${periods}${extra}`, { signal: ctl.signal, cache: 'no-store' });
+    const r = await fetch(`${EUROSTAT}${code}?${geos.map((g) => 'geo=' + g).join('&')}&lang=EN&lastTimePeriod=${periods}${extra}`, { signal: ctl.signal, cache: 'no-store' });
     if (!r.ok) return null;
     const j = await r.json();
     return j?.value && j?.id ? j : null;
@@ -40,7 +48,7 @@ async function fetchTable(code: string, extra = '', periods = 1): Promise<JStat 
 }
 
 // Πίνακας JSON-stat → λίστα εγγραφών {dim: code, ..., v}
-function cells(j: JStat) {
+export function cells(j: JStat) {
   const ids = j.id, sz = j.size;
   const codes = ids.map((d) => { const ix = j.dimension[d].category.index; return Object.keys(ix).sort((a, b) => ix[a] - ix[b]); });
   const out: Record<string, any>[] = [];
@@ -52,7 +60,7 @@ function cells(j: JStat) {
   }
   return out;
 }
-const lab = (j: JStat, dim: string, code: string) => j.dimension[dim]?.category.label[code] ?? code;
+export const lab = (j: JStat, dim: string, code: string) => j.dimension[dim]?.category.label[code] ?? code;
 
 // ---------- Ηλικίες: ζώνες της πηγής → οι 4 ομάδες του πάνελ ----------
 const GROUPS: Record<string, [number, number]> = { '1': [15, 24], '2': [25, 39], '3': [40, 54], '4': [55, 85] };
@@ -83,25 +91,72 @@ const pick = (o: Record<string, number>, map: Record<string, string>) => {
 const TOTAL_AGE = ['TOTAL', 'Y_GE16', 'Y_GE15', 'Y16-74', 'Y_GE18'];
 
 // ---------- Κανονικοποίηση ----------
-function normIsoc(code: string, j: JStat): OfficialSeries[] {
+type IsocT = Record<string, Record<string, Record<string, Record<string, number>>>>; // geo → δείκτης → έτος → ind_type → τιμή
+function isocTable(j: JStat): IsocT {
   const cs = cells(j); const unitPick = cs.some((c) => c.unit === 'PC_IND') ? 'PC_IND' : null;
-  // ανά δείκτη: η πιο πρόσφατη χρονιά που έχει τιμή για το σύνολο (οι θεματικές ενότητες εναλλάσσονται ανά έτος)
-  const byT: Record<string, Record<string, Record<string, number>>> = {};
-  for (const c of cs) { if (unitPick && c.unit !== unitPick) continue; ((byT[c.indic_is] ??= {})[c.time] ??= {})[c.ind_type] = c.v; }
+  const T: IsocT = {};
+  for (const c of cs) { if (unitPick && c.unit !== unitPick) continue; (((T[c.geo] ??= {})[c.indic_is] ??= {})[c.time] ??= {})[c.ind_type] = c.v; }
+  return T;
+}
+// ανά δείκτη: η πιο πρόσφατη χρονιά που έχει τιμή για το σύνολο (οι θεματικές ενότητες εναλλάσσονται ανά έτος)
+function latestOf(T: IsocT, geo: string, ind: string): { year: string; o: Record<string, number> } | null {
+  const perYear = T[geo]?.[ind]; if (!perYear) return null;
+  const years = Object.keys(perYear).filter((y) => perYear[y].IND_TOTAL != null).sort();
+  return years.length ? { year: years[years.length - 1], o: perYear[years[years.length - 1]] } : null;
+}
+// Ομοιότητα κάθε χώρας με την Ελλάδα στους κοινούς δείκτες (logit-απόσταση) → βάρος
+export function neighbourWeights(tables: IsocT[]): Record<string, number> {
+  const w: Record<string, number> = {};
+  for (const g of NEIGHBOURS) {
+    let n = 0, ss = 0;
+    for (const T of tables) for (const ind of Object.keys(T.EL ?? {})) {
+      const a = latestOf(T, 'EL', ind), b = latestOf(T, g, ind);
+      if (a && b) { const d = LGT(a.o.IND_TOTAL / 100) - LGT(b.o.IND_TOTAL / 100); ss += d * d; n++; }
+    }
+    w[g] = n >= 5 ? 1 / (0.15 + Math.sqrt(ss / n)) : 1;
+  }
+  return w;
+}
+const wmean = (xs: { v: number; w: number }[]) => { const sw = xs.reduce((a, b) => a + b.w, 0); return sw ? xs.reduce((a, b) => a + b.v * b.w, 0) / sw : NaN; };
+
+// Ελληνικό ΣΥΝΟΛΟ πάντα· ό,τι σπάσιμο λείπει → «σχήμα» από όμοιες χώρες (απόκλιση από το δικό τους σύνολο, σε logit).
+// Αν λείπει εντελώς η Ελλάδα → εκτίμηση από όμοιες χώρες, ΜΟΝΟ αν συμφωνούν αρκετά μεταξύ τους.
+function normIsoc(code: string, j: JStat, w: Record<string, number>): OfficialSeries[] {
+  const T = isocTable(j);
+  const inds = new Set<string>();
+  for (const g of ['EL', ...NEIGHBOURS]) for (const ind of Object.keys(T[g] ?? {})) inds.add(ind);
   const out: OfficialSeries[] = [];
-  for (const [ind, perYear] of Object.entries(byT)) {
-    const years = Object.keys(perYear).filter((y) => perYear[y].IND_TOTAL != null).sort();
-    if (!years.length) continue;
-    const year = years[years.length - 1]; const o = perYear[year];
+  Array.from(inds).forEach((ind) => {
+    const el = latestOf(T, 'EL', ind);
+    const eu = latestOf(T, EU, ind);
+    const nbs = NEIGHBOURS.map((g) => ({ g, x: latestOf(T, g, ind) })).filter((n) => n.x && (!el || Math.abs(+n.x.year - +el.year) <= 3)) as { g: string; x: { year: string; o: Record<string, number> } }[];
+    let year: string, o: Record<string, number>, src: 'el' | 'mix' | 'est' = 'el';
+    if (el) { year = el.year; o = { ...el.o }; }
+    else {
+      if (nbs.length < 3) return;
+      const vals = nbs.map((n) => n.x.o.IND_TOTAL);
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length);
+      if (sd > Math.max(4, 0.3 * mean)) return; // οι χώρες διαφωνούν πολύ → καλύτερα τίποτα
+      const est = SIG(wmean(nbs.map((n) => ({ v: LGT(n.x.o.IND_TOTAL / 100), w: w[n.g] ?? 1 }))));
+      year = nbs.map((n) => n.x.year).sort().pop() as string; o = { IND_TOTAL: Math.round(est * 1000) / 10 }; src = 'est';
+    }
+    const z0 = LGT(o.IND_TOTAL / 100);
+    for (const key of ISOC_IND) {
+      if (key === 'IND_TOTAL' || o[key] != null) continue;
+      const offs = nbs.filter((n) => n.x.o[key] != null && n.x.o.IND_TOTAL != null).map((n) => ({ v: LGT(n.x.o[key] / 100) - LGT(n.x.o.IND_TOTAL / 100), w: w[n.g] ?? 1 }));
+      if (offs.length >= 2) { o[key] = Math.round(SIG(z0 + wmean(offs)) * 1000) / 10; if (src === 'el') src = 'mix'; }
+    }
     const m: Margins = {
-      age: ageMargins(Object.entries(o).map(([k, v]) => ({ code: k, v }))),
+      age: ageMargins(Object.entries(o).map(([k2, v]) => ({ code: k2, v }))),
       sex: pick(o, { M_Y16_74: '1', F_Y16_74: '2' }),
       edu: pick(o, { I0_2: '1', I3_4: '2', I5_8: '3' }),
       urban: pick(o, { IND_DEG1: '1', IND_DEG2: '2', IND_DEG3: '3' })
     };
     const extra = pick(o, { HHI_Q1: 'εισόδημα: χαμηλότερο 25%', HHI_Q2: 'εισόδημα: 2ο τέταρτο', HHI_Q3: 'εισόδημα: 3ο τέταρτο', HHI_Q4: 'εισόδημα: υψηλότερο 25%', STUD: 'φοιτητές', UNE: 'άνεργοι', RETIR: 'συνταξιούχοι', SAL_SELF_FAM: 'εργαζόμενοι' });
-    out.push({ id: `${code}:${ind}`, ds: code, topic: j.label, label: lab(j, 'indic_is', ind), unit: 'pct', year, total: o.IND_TOTAL, m, extra });
-  }
+    out.push({ id: `${code}:${ind}`, ds: code, topic: j.label, label: lab(j, 'indic_is', ind), unit: 'pct', year, total: o.IND_TOTAL, m, extra,
+      eu: eu ? eu.o.IND_TOTAL : undefined, src });
+  });
   return out;
 }
 
@@ -112,12 +167,12 @@ const CAT_MAP: Record<Dim, Record<string, string>> = {
   age: {}, sex: { M: '1', F: '2' }, edu: { 'ED0-2': '1', 'ED3_4': '2', 'ED5-8': '3' }, urban: { DEG1: '1', DEG2: '2', DEG3: '3' }
 };
 const GROUPING = new Set(['hhcomp', 'rskpovth', 'quant_inc', 'incgrp', 'hhtyp']);
-function normDemo(code: string, j: JStat): OfficialSeries[] {
-  const cs0 = cells(j);
+function normDemo(code: string, j: JStat, geo = 'EL'): OfficialSeries[] {
+  const cs0 = cells(j).filter((c) => !c.geo || c.geo === geo);
   const units = Object.keys(j.dimension.unit?.category.index ?? {});
   const unit = ['PC', 'PC_POP', 'PC_IND', 'PC_HH'].find((u) => units.includes(u)) ?? units[0];
   const cs = unit ? cs0.filter((c) => c.unit === unit) : cs0;
-  const year = Object.keys(j.dimension.time.category.index)[0];
+  const year = Object.keys(j.dimension.time.category.index).pop() as string;
   const have = (d: string) => Object.keys(j.dimension[d].category.index);
   const demo = j.id.filter((d) => DEMO_DIMS[d]);
   const grp = j.id.filter((d) => GROUPING.has(d));
@@ -171,8 +226,17 @@ async function hbsSeries(): Promise<OfficialSeries[]> {
 
 export async function refreshOfficial() {
   const indq = '&unit=PC_IND&' + ISOC_IND.map((k) => 'ind_type=' + k).join('&');
-  const isoc = await Promise.all(ISOC.map(async (c) => { const j = await fetchTable(c, indq, 3); return [c, j ? normIsoc(c, j) : null] as const; }));
-  const demo = await Promise.all(DEMO_TABLES.map(async (c) => { const j = await fetchTable(c); return [c, j ? normDemo(c, j) : null] as const; }));
+  // Ελλάδα + ΕΕ + όμοιες χώρες (για σύγκριση και για «σχήμα» όπου λείπει το ελληνικό σπάσιμο)
+  const raw = await Promise.all(ISOC.map(async (c) => [c, await fetchTable(c, indq, 3, ['EL', EU, ...NEIGHBOURS])] as const));
+  const w = neighbourWeights(raw.filter(([, j]) => j).map(([, j]) => isocTable(j as JStat)));
+  const isoc = raw.map(([c, j]) => [c, j ? normIsoc(c, j, w) : null] as const);
+  const demo = await Promise.all(DEMO_TABLES.map(async (c) => {
+    const j = await fetchTable(c, '', 1, ['EL', EU]);
+    if (!j) return [c, null] as const;
+    const el = normDemo(c, j, 'EL'); const euS = normDemo(c, j, EU);
+    const euBy: Record<string, number> = {}; for (const x of euS) euBy[x.id] = x.total;
+    return [c, el.map((x) => ({ ...x, eu: euBy[x.id], src: 'el' as const }))] as const;
+  }));
   const hbs = await hbsSeries();
   const all: OfficialSeries[] = [];
   const report: [string, number | string][] = [];
@@ -180,7 +244,9 @@ export async function refreshOfficial() {
   report.push(['hbs (δαπάνες νοικοκυριών)', hbs.length]); all.push(...hbs);
   // Μόνο σειρές με λογικές τιμές
   const clean = all.filter((s) => Number.isFinite(s.total) && s.total >= 0 && s.total <= 100);
-  return { series: clean, report, fetched_at: new Date().toISOString() };
+  report.push(['όμοιες χώρες (βάρος)', NEIGHBOURS.map((g) => `${g} ${Math.round((w[g] ?? 0) * 100) / 100}`).join(' · ')]);
+  report.push(['πηγή σειρών', `ελληνικές ${clean.filter((x) => x.src === 'el').length} · ελληνικές με σχήμα από όμοιες χώρες ${clean.filter((x) => x.src === 'mix').length} · εκτίμηση από όμοιες χώρες ${clean.filter((x) => x.src === 'est').length}`]);
+  return { series: clean, report, fetched_at: new Date().toISOString(), weights: w };
 }
 
 // ---------- Αποθήκευση / φόρτωση ----------
@@ -270,9 +336,10 @@ export async function officialAnchors(brief: string, questions: { text: string }
     const unit = s.unit === 'budget' ? '% του οικογενειακού προϋπολογισμού' : '% των ατόμων';
     const ages = Object.entries(fu.by_age).map(([g, v]) => `${AGE_L[g]} ${v}%`).join(', ');
     const extra = s.extra ? Object.entries(s.extra).map(([k, v]) => `${k} ${v}%`).join(', ') : '';
-    lines.push(`[ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ ${s.year}] ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()} — ${s.label}: σύνολο χώρας ${s.total}${s.unit === 'budget' ? '' : '%'} (${unit})`
+    const tag = s.src === 'est' ? `[ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ από ευρωπαϊκά στατιστικά χωρών με παρόμοιο προφίλ ${s.year}]` : `[ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ ${s.year}]`;
+    lines.push(`${tag} ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()} — ${s.label}: σύνολο χώρας ${s.total}${s.unit === 'budget' ? '' : '%'} (${unit})`
       + (fu.sample != null ? ` · προσαρμοσμένο στο δείγμα αυτής της έρευνας: ${fu.sample}%` : '')
-      + (ages ? ` · ανά ηλικία στο δείγμα: ${ages}` : '') + (extra ? ` · ${extra}` : ''));
+      + (ages ? ` · ανά ηλικία στο δείγμα: ${ages}` : '') + (extra ? ` · ${extra}` : '') + (s.eu != null ? ` · μέσος όρος ΕΕ ${s.eu}%` : ''));
     used.push(id);
   }
   return { lines, used };
