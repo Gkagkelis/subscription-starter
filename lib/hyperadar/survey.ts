@@ -140,7 +140,8 @@ const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγ�
 
 ΔΟΜΗ ΤΩΝ 10 (σειρά αναλυτή): 1 γνώση/χρήση κατηγορίας · 2 τρέχουσα συμπεριφορά/συχνότητα · 3 ανταγωνισμός/τι χρησιμοποιεί σήμερα · 4 πρόθεση για το ΣΥΓΚΕΚΡΙΜΕΝΟ προϊόν/ιδέα · 5 ευαισθησία τιμής ΜΕ ΣΥΓΚΕΚΡΙΜΕΝΑ ΠΟΣΑ (σκάλα τιμών γύρω από τη διάμεση της αγοράς αν δίνεται, αλλιώς λογικά ποσά) · 6 βασικό κίνητρο αγοράς · 7 βασικό εμπόδιο · 8 κανάλι/πλατφόρμα · 9 χαρακτηριστικό που θα έκρινε την απόφαση (π.χ. ποικιλία, ποιότητα, τοπικότητα) · 10 σύσταση σε άλλους (πρόθεση σύστασης).
 ΚΛΙΜΑΚΕΣ: likert = 5 συμμετρικές διαβαθμίσεις από αρνητικό σε θετικό (π.χ. «Καθόλου πιθανό, Μάλλον απίθανο, Ούτε/ούτε, Μάλλον πιθανό, Πολύ πιθανό»). single = 4-6 αμοιβαία αποκλειόμενες κατηγορίες, συγκεκριμένες (ονόματα ανταγωνιστών/καναλιών, ποσά σε €). binary = ["Ναι","Όχι"].
-ΠΟΙΟΤΗΤΑ: κάθε ερώτηση να μπορεί να οδηγήσει σε απόφαση. Χωρίς διπλές ερωτήσεις («και… και…»), χωρίς καθοδηγητικές διατυπώσεις.`;
+ΠΟΙΟΤΗΤΑ: κάθε ερώτηση να μπορεί να οδηγήσει σε απόφαση. Χωρίς διπλές ερωτήσεις («και… και…»), χωρίς καθοδηγητικές διατυπώσεις.
+ΕΥΡΟΣ (ΑΥΣΤΗΡΟ): μένεις ΑΚΡΙΒΩΣ στο θέμα και στο εύρος του brief. Αν το brief είναι ΓΕΝΙΚΟ (γενική συμπεριφορά, πολλές κατηγορίες, π.χ. «προϊόντα που αγοράζουν συχνά»), ΜΗΝ το στενεύεις σε συγκεκριμένη κατηγορία, προϊόν, συσκευασία ή μάρκα που ο πελάτης δεν ανέφερε. Τότε η δομή των 10 προσαρμόζεται: όσα σημεία δεν ταιριάζουν (ανταγωνίστριες μάρκες, σκάλα τιμών συγκεκριμένου προϊόντος, κανάλι συγκεκριμένης κατηγορίας) αντικαθίστανται με ερωτήσεις πάνω στο ίδιο το θέμα, και τα competitors/attributes είναι [] (κενά).`;
 
 // Ρεαλισμός εκτιμήσεων: το μοντέλο συχνά δίνει «στρογγυλά» (20/25/30) ή ίδια νούμερα σε δύο ερωτήσεις,
 // κάτι που ο κανόνας απαγορεύει. Μικρή, ντετερμινιστική εξομάλυνση (±2 μονάδες το πολύ, ανάλογα με το μέγεθος)
@@ -176,7 +177,7 @@ async function verifiedCategory(brief: string, query: string): Promise<{ slug: s
   const cands = [f.category, ...(f.alternatives ?? [])].filter(Boolean).slice(0, 4) as string[];
   if (!cands.length) return null;
   const v = await llmJson(
-    'Είσαι αυστηρός ελεγκτής. Σου δίνεται ένα brief και υποψήφιες κατηγορίες προϊόντων ενός e-shop. Διάλεξε κατηγορία ΜΟΝΟ αν πουλάει ΤΟ ΙΔΙΟ ΕΙΔΟΣ προϊόντος με αυτό του brief (όχι αξεσουάρ, όχι συγγενικό, όχι κάτι με κοινή λέξη). Υπηρεσίες (ξενοδοχεία, τράπεζες, κάρτες, συνδρομές, leasing, εστίαση, εκπαίδευση, καμπάνιες) → null. JSON: {"pick": αριθμός θέσης (0..n-1) ή null}',
+    'Είσαι αυστηρός ελεγκτής. Σου δίνεται ένα brief και υποψήφιες κατηγορίες προϊόντων ενός e-shop. Διάλεξε κατηγορία ΜΟΝΟ αν πουλάει ΤΟ ΙΔΙΟ ΕΙΔΟΣ προϊόντος με αυτό του brief (όχι αξεσουάρ, όχι συγγενικό, όχι κάτι με κοινή λέξη). Υπηρεσίες (ξενοδοχεία, τράπεζες, κάρτες, συνδρομές, leasing, εστίαση, εκπαίδευση, καμπάνιες) → null. Γενικό brief που αφορά πολλές κατηγορίες ή γενική συμπεριφορά → null. JSON: {"pick": αριθμός θέσης (0..n-1) ή null}',
     JSON.stringify({ brief, candidates: cands.map((c, i) => ({ i, category: prettyCat(c) })) }), 40, 8000
   );
   const k = v?.pick;
@@ -188,7 +189,7 @@ async function verifiedCategory(brief: string, query: string): Promise<{ slug: s
 export async function designSurvey(brief: string, region?: string) {
   // Πρώτα η αγορά (για σκάλες τιμών), μετά ο σχεδιασμός
   const pre = await llmJson(
-    'Από το brief, δώσε ΜΟΝΟ JSON {"market_query": "2-4 ελληνικές λέξεις ως τίτλος κατηγορίας e-shop ή null"}. Αν το brief αφορά ΥΠΗΡΕΣΙΑ (ξενοδοχείο, τράπεζα/κάρτα, συνδρομή, leasing, εστίαση, εκπαίδευση, δημόσια καμπάνια) ή κάτι που δεν πουλιέται ως προϊόν σε e-shop, βάλε null.',
+    'Από το brief, δώσε ΜΟΝΟ JSON {"market_query": "2-4 ελληνικές λέξεις ως τίτλος κατηγορίας e-shop ή null"}. Αν το brief αφορά ΥΠΗΡΕΣΙΑ (ξενοδοχείο, τράπεζα/κάρτα, συνδρομή, leasing, εστίαση, εκπαίδευση, δημόσια καμπάνια) ή κάτι που δεν πουλιέται ως προϊόν σε e-shop, βάλε null. Αν το brief είναι ΓΕΝΙΚΟ και δεν αφορά ΕΝΑ συγκεκριμένο είδος προϊόντος (π.χ. «προϊόντα που αγοράζουν συχνά», «αλλαγή μάρκας γενικά», «καταναλωτικές συνήθειες»), βάλε null.',
     brief, 120, 8000
   );
   let category: string | null = null;
@@ -397,6 +398,10 @@ export async function runSurvey(input: {
   const usedSigs = new Set<string>(results.filter((r) => r?.distribution).map((r) => r.distribution.map((d: any) => d.pct).join(',')));
   // 2ο πέρασμα: συνθετικές εκτιμήσεις με γείωση — ΜΙΑ κλήση για όλες
   let radar: { attributes: string[]; scores: Record<string, number[]> } | null = null;
+  // Radar ΜΟΝΟ αν οι ανταγωνιστές εμφανίζονται ακόμα στις ερωτήσεις (ο χρήστης μπορεί να τις έχει σβήσει)
+  const qBlob = input.questions.map((q) => [q.text, ...(q.options ?? []), ...(q.rows ?? [])].join(' ')).join(' ').toLowerCase();
+  const liveComp = (input.competitors ?? []).filter((c) => c && qBlob.includes(String(c).toLowerCase()));
+  const radarComp = liveComp.length >= 2 ? liveComp : null;
   if (estIdx.length) {
     estIdx.sort((a, b) => a - b);
     const anchors = {
@@ -420,8 +425,8 @@ export async function runSurvey(input: {
         brief: input.brief, goal: input.goal ?? null, anchors,
         whole_questionnaire: input.context_questions ?? null,
         age_groups: wantAge ? groupLabels : null,
-        competitors: input.competitors?.length ? input.competitors : null,
-        attributes: input.attributes?.length ? input.attributes : null,
+        competitors: radarComp,
+        attributes: radarComp && input.attributes?.length ? input.attributes : null,
         questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options, base: input.questions[i].base ?? undefined, concept: input.questions[i].stimulus ?? undefined }))
       }),
       wantAge ? 5000 : 3000, 40000, 0.35, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'
@@ -429,7 +434,7 @@ export async function runSurvey(input: {
     const byId = new Map<string, any>();
     for (const e of j?.estimates ?? []) if (e?.id) byId.set(String(e.id), e);
     // Radar ανταγωνιστών (ΣΥΝΘΕΤΙΚΗ ΕΚΤΙΜΗΣΗ)
-    if (j?.competitor_radar?.scores && input.attributes?.length) {
+    if (radarComp && j?.competitor_radar?.scores && input.attributes?.length) {
       const scores: Record<string, number[]> = {};
       for (const [name, arr] of Object.entries(j.competitor_radar.scores)) {
         if (Array.isArray(arr) && arr.length === input.attributes.length)
@@ -549,7 +554,22 @@ const ADVISE_SYSTEM = `Είσαι ο ανώτερος ερευνητικός σ�
  "recommendations": ["4-5 συγκεκριμένες συστάσεις δράσης, πρακτικές, στον ενικό, με προτεραιότητα"],
  "next_steps": ["2-3 επόμενα βήματα: τι να μετρήσει/δοκιμάσει μετά"]}
 
-ΚΑΝΟΝΕΣ: ΜΟΝΟ τα νούμερα που σου δόθηκαν, ΑΥΤΟΥΣΙΑ. Ξεχώρισε τα μετρημένα από τις εκτιμήσεις όπου είναι κρίσιμο. Γράψε καθαρά, χωρίς φλυαρία, με θέση — όχι «ίσως/ενδεχομένως» παντού.`;
+ΚΑΝΟΝΕΣ: ΜΟΝΟ τα νούμερα που σου δόθηκαν, ΑΥΤΟΥΣΙΑ. Ξεχώρισε τα μετρημένα από τις εκτιμήσεις όπου είναι κρίσιμο. Γράψε καθαρά, χωρίς φλυαρία, με θέση — όχι «ίσως/ενδεχομένως» παντού.
+ΓΛΩΣΣΑ: ΜΟΝΟ απλά ελληνικά, για επιχειρηματία που δεν είναι ερευνητής. ΚΑΜΙΑ αγγλική λέξη ή ορολογία (όχι switching, advocacy, conversion rate, A/B test, focus groups, loyalty, price-sensitive, entry-level, tactical, value-for-money, insight, KPI, awareness, engagement, retention, churn, pricing, positioning, benchmark, trade-off, trial, sampling). Γράψε π.χ. «αλλαγή μάρκας», «διάθεση σύστασης», «ποσοστό αγορών», «δοκιμή δύο εκδοχών», «ομαδικές συζητήσεις με καταναλωτές», «πιστότητα», «ευαίσθητοι στην τιμή». Μόνο ονόματα μαρκών επιτρέπονται στα λατινικά.`;
+
+// Δίχτυ ασφαλείας: αγγλική ορολογία που ξεφεύγει → απλά ελληνικά
+const GLOSS: [RegExp, string][] = [
+  [/\bA\/B\s*tests?\b/gi, 'δοκιμή δύο εκδοχών'], [/\bfocus\s*groups?\b/gi, 'ομαδικές συζητήσεις με καταναλωτές'],
+  [/\bconversion\s*rates?\b/gi, 'ποσοστό αγορών'], [/\bswitching\b/gi, 'αλλαγή μάρκας'], [/\badvocacy\b/gi, 'διάθεση σύστασης'],
+  [/\badvocates?\b/gi, 'υποστηρικτές της μάρκας'], [/\bbrand\s*loyalty\b/gi, 'πιστότητα στη μάρκα'], [/\bloyalty\b/gi, 'πιστότητα'],
+  [/\bprice[- ]sensitive\b/gi, 'ευαίσθητοι στην τιμή'], [/\bentry[- ]level\b/gi, 'οικονομικές'], [/\btactical\s+offers?\b/gi, 'στοχευμένες προσφορές'],
+  [/\bvalue[- ]for[- ]money\b/gi, 'καλή σχέση τιμής-ποιότητας'], [/\binsights?\b/gi, 'ευρήματα'], [/\bKPIs?\b/g, 'δείκτες'],
+  [/\bbrand\s*awareness\b/gi, 'αναγνωρισιμότητα'], [/\bengagement\b/gi, 'ανταπόκριση'], [/\bretention\b/gi, 'διατήρηση πελατών'],
+  [/\bchurn\b/gi, 'απώλεια πελατών'], [/\bpricing\b/gi, 'τιμολόγηση'], [/\bpositioning\b/gi, 'τοποθέτηση'], [/\bbenchmark\b/gi, 'σύγκριση'],
+  [/\btrade[- ]offs?\b/gi, 'συμβιβασμός'], [/\bin[- ]home\s*use\s*tests?\b/gi, 'δοκιμή στο σπίτι'], [/\bsampling\b/gi, 'δωρεάν δείγματα'],
+  [/\bvs\.?(?=\s)/gi, 'έναντι']
+];
+export function greekify(t: string) { let s = t; for (const [re, g] of GLOSS) s = s.replace(re, g); return s; }
 
 export async function adviseSurvey(brief: string, runResult: any) {
   const slim = {
@@ -563,9 +583,9 @@ export async function adviseSurvey(brief: string, runResult: any) {
   };
   const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null }), 2800, 40000, 0, STRONG);
   if (!j) return null;
-  const arr = (x: any, max: number) => (Array.isArray(x) ? x.slice(0, max).map(String) : []);
+  const arr = (x: any, max: number) => (Array.isArray(x) ? x.slice(0, max).map((v: any) => greekify(String(v))) : []);
   return {
-    headline: String(j.headline ?? '').slice(0, 200),
+    headline: greekify(String(j.headline ?? '')).slice(0, 200),
     findings: arr(j.findings, 6),
     segments: arr(j.segments, 3),
     risks: arr(j.risks, 3),
