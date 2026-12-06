@@ -111,22 +111,19 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
   if (pq.length >= 2) {
     const mean = (id: string) => { const v = numvals[id].filter((x): x is number => x != null); return v.reduce((a, b) => a + b, 0) / Math.max(1, v.length); };
     const ord = pq.map((q) => q.id).sort((a, b) => mean(a) - mean(b));
+    // μόνο μέσα στο ίδιο διάστημα (ο κωδικός δεν αλλάζει → τα σύνολα μένουν ακριβή)
     for (let i = 0; i < exp.rows.length; i++) {
-      const vals = ord.map((id) => numvals[id][i]);
-      if (vals.some((x) => x == null)) continue;
-      const sorted = (vals as number[]).slice().sort((a, b) => a - b);
-      ord.forEach((id, k) => {
-        if (numvals[id][i] === sorted[k]) return;
-        numvals[id][i] = sorted[k];
-        // ο κωδικός διαστήματος ακολουθεί την τιμή
-        const R = rangesOf[id]; const c = exp.cols.indexOf(id);
-        const j = R.findIndex((r) => r != null && sorted[k] >= r[0] && sorted[k] <= r[1]);
-        if (j >= 0 && c >= 0) exp.rows[i][c] = j + 1;
-      });
+      let prev = -Infinity;
+      for (const id of ord) {
+        const v = numvals[id][i]; if (v == null) continue;
+        const c = exp.cols.indexOf(id); const R = rangesOf[id][exp.rows[i][c] - 1];
+        if (v < prev && R && prev <= R[1]) numvals[id][i] = prev;
+        prev = Math.max(prev, numvals[id][i] as number);
+      }
     }
   }
   const ana = draw(Math.max(n, input.analysisN ?? 4000), seed ^ 0x51ed27);
-  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), unit: units[q.id] ?? null, has_val: Boolean(numvals[q.id]), dir: struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
+  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), unit: units[q.id] ?? null, has_val: Boolean(numvals[q.id]), dir: q.type === 'numeric' && numvals[q.id] ? 'last' : struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
   const pack = (x: typeof exp) => ({ cols: x.cols, rows: x.rows, prof: x.prof.age.map((_, i) => [x.prof.age[i], x.prof.sex[i], x.prof.urban[i], x.prof.edu[i], x.prof.cls[i], x.ages[i], x.hh[i]].map((v) => (Number.isNaN(v) ? 0 : v))) });
   return { meta, structured: Object.keys(struct).length, export: { ...pack(exp), nums: numvals }, analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
 }

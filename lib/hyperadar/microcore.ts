@@ -204,7 +204,8 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
       continue;
     }
     const out = new Array(n).fill(0);
-    const dir = st.dir ?? (q.type === 'likert' || q.type === 'numeric' ? 'last' : q.type === 'binary' ? 'first' : 'none');
+    // αριθμητικές με διαστήματα: η σειρά των επιλογών ΕΙΝΑΙ η σειρά της τιμής (μικρό → μεγάλο)
+    const dir = q.type === 'numeric' && bucketRanges(q.options).ranges.filter(Boolean).length >= 2 ? 'last' : st.dir ?? (q.type === 'likert' || q.type === 'numeric' ? 'last' : q.type === 'binary' ? 'first' : 'none');
     cells.forEach((cell, c) => {
       const counts = C![c].slice();
       let pool = cell.idx.slice();
