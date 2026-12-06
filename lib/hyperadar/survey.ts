@@ -1032,9 +1032,19 @@ function pickCat(dist: { label: string; pct: number }[], r: number) { return pic
 // Κλίμακα «αρνητικό → θετικό»; Ναι/Όχι έχει το θετικό πρώτο.
 const isBinaryYesFirst = (opts: string[]) => opts.length === 2 && /^ναι/i.test(opts[0]);
 
-export function personaPickAnswers(qs: PQ[], ageGroup: string, stance: Stance, seed: number) {
+// Ταίριασμα με τη ζωή της Persona: απίθανες επιλογές (π.χ. «καφέ/μπαρ» για συνταξιούχο σε χωριό) παίρνουν πολύ μικρό βάρος,
+// οι ταιριαστές λίγο μεγαλύτερο — η βάση μένει πάντα τα ποσοστά της ομάδας της.
+const FIT_FACTOR = [0.08, 1, 1.6];
+function fitDist(dist: { label: string; pct: number }[], w?: number[]) {
+  if (!w || w.length !== dist.length) return dist;
+  const out = dist.map((d, k) => ({ label: d.label, pct: d.pct * (FIT_FACTOR[Math.max(0, Math.min(2, Math.round(Number(w[k]) || 0)))] ?? 1) }));
+  return out.reduce((a, b) => a + b.pct, 0) > 0 ? out : dist;
+}
+
+export function personaPickAnswers(qs: PQ[], ageGroup: string, stance: Stance, seed: number, fit: Record<string, number[]> = {}) {
   return qs.slice(0, 50).map((q, i) => {
-    const dist = (q.by_age && q.by_age[ageGroup]) || q.distribution || null;
+    const base = (q.by_age && q.by_age[ageGroup]) || q.distribution || null;
+    const dist = base && (q.type === 'single' || q.type === 'multi') ? fitDist(base, fit[q.id]) : base;
     const u = quantileFor(stance, seed, 200 + i);
     if (q.type === 'grid' && Array.isArray(q.grid) && q.grid.length) {
       const rows = q.grid.slice(0, 20).map((g, k) => `${g.row}: ${pickOrdered(g.dist, quantileFor(stance, seed, 400 + i * 20 + k))}`);
@@ -1067,8 +1077,28 @@ const PERSONA_SURVEY_SYSTEM = `Είσαι ΣΥΝΘΕΤΙΚΗ PERSONA (απλός
 Μετά γράψε σύνοψη 3-4 προτάσεων σε ΤΡΙΤΟ πρόσωπο για τον ερευνητή: ποιος/α είναι, πώς αντιδρά στην ιδέα, τι θα τον/την έκανε να αγοράσει, τι τον/την κρατάει πίσω. ΧΩΡΙΣ ποσοστά, ΧΩΡΙΣ αγγλικούς όρους, ΧΩΡΙΣ πολιτικά/κόμματα.
 Απάντησε ΜΟΝΟ με JSON: {"items":[{"id":"...","why":"...","open":"... (μόνο για open, αλλιώς null)"}], "summary":"..."}`;
 
+const FIT_SYSTEM = `Σου δίνεται το προφίλ ενός ανθρώπου (ηλικία, τόπος, δουλειά, οικονομικά κ.λπ.) και ερωτήσεις επιλογής. Για ΚΑΘΕ επιλογή κάθε ερώτησης βαθμολόγησε πόσο ρεαλιστικό είναι να την απαντήσει ΑΥΤΟΣ ο άνθρωπος, με βάση ΜΟΝΟ τη ζωή του (όχι γούστα που δεν ξέρεις):
+0 = πρακτικά απίθανο για τη ζωή του (π.χ. κανάλι που δεν υπάρχει εκεί που ζει, ακριβή επιλογή με πολύ σφιχτά οικονομικά, συνήθεια ασύμβατη με την ηλικία/δουλειά)
+1 = πιθανό / ουδέτερο (ΑΥΤΟ είναι το συνηθισμένο — όταν δεν είσαι σίγουρος, βάλε 1)
+2 = ταιριάζει ιδιαίτερα με τη ζωή του
+Μην αποκλείεις επιλογές από στερεότυπα· 0 μόνο όταν το προφίλ το κάνει πραγματικά απίθανο. Τουλάχιστον μία επιλογή ανά ερώτηση πρέπει να είναι ≥1.
+Απάντησε ΜΟΝΟ με JSON: {"fit": {"<id ερώτησης>": [βαθμός ανά επιλογή, ίδια σειρά]}}`;
+
 export async function personaSurvey(opts: { brief: string; identity: any; facts: string[]; stance: Stance; ageGroup: string; seed: number; questions: PQ[] }) {
-  const picked = personaPickAnswers(opts.questions, opts.ageGroup, opts.stance, opts.seed);
+  const cat = opts.questions.slice(0, 50).filter((q) => (q.type === 'single' || q.type === 'multi') && ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution));
+  const fit: Record<string, number[]> = {};
+  if (cat.length) {
+    const fj = await llmJson(FIT_SYSTEM, JSON.stringify({
+      person: { age: opts.identity?.age, occupation: opts.identity?.occupation, bio: opts.identity?.bio, facts: opts.facts },
+      questions: cat.map((q) => ({ id: q.id, text: q.text, options: ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution || []).map((d) => d.label) }))
+    }), 1500, 20000, 0).catch(() => null);
+    for (const q of cat) {
+      const w = fj?.fit?.[q.id];
+      const n = ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution || []).length;
+      if (Array.isArray(w) && w.length === n && w.some((x: any) => Number(x) >= 1)) fit[q.id] = w.map((x: any) => Number(x) || 0);
+    }
+  }
+  const picked = personaPickAnswers(opts.questions, opts.ageGroup, opts.stance, opts.seed, fit);
   const j = await llmJson(PERSONA_SURVEY_SYSTEM, JSON.stringify({
     persona: { name: opts.identity?.name, age: opts.identity?.age, occupation: opts.identity?.occupation, bio: opts.identity?.bio, facts: opts.facts },
     topic: opts.brief,
