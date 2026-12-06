@@ -59,7 +59,6 @@ const BANDS: [string, string][] = [
   ['45-54', '45–54'], ['55-64', '55–64'], ['65plus', '65+']
 ];
 const SIZES = [500, 700, 1000, 2000];
-const moe = (n: number) => (1.96 * Math.sqrt(0.25 / n) * 100).toFixed(1);
 
 function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -832,7 +831,7 @@ export default function Simulator() {
         {step === 2 && (
           <div className="mx-auto mt-8 max-w-3xl">
             <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Διάλεξε το δείγμα σου</h2>
-            <p className="mt-1 text-sm" style={{ color: MUT }}>Τραβάμε πραγματικούς ερωτώμενους από τη δεξαμενή των 74.503 — όσο μεγαλύτερο το δείγμα, τόσο μικρότερο το περιθώριο σφάλματος.</p>
+            <p className="mt-1 text-sm" style={{ color: MUT }}>Το δείγμα στήνεται από τα προφίλ 74.503 πραγματικών ερωτώμενων. Διάλεξε πόσα προφίλ θα έχει και ποιο κοινό αφορά.</p>
 
             <div className="mt-6 rounded-3xl border bg-white p-6 shadow-sm" style={{ borderColor: LINE }}>
               <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΜΕΓΕΘΟΣ ΔΕΙΓΜΑΤΟΣ</p>
@@ -842,7 +841,7 @@ export default function Simulator() {
                     className="rounded-2xl border px-4 py-3 text-center"
                     style={n === s ? { borderColor: '#141413', background: '#141413', color: '#fff' } : { borderColor: LINE, background: '#FDFCFA' }}>
                     <p className="text-lg font-bold" style={{ color: n === s ? NEON : INK }}>{s.toLocaleString('el-GR')}</p>
-                    <p className="text-[11px]" style={{ color: n === s ? '#CFCBC0' : MUT }}>±{moe(s)} μονάδες</p>
+                    <p className="text-[11px]" style={{ color: n === s ? '#CFCBC0' : MUT }}>{s > 1000 && !['pro', 'custom', 'admin'].includes(me?.plan ?? '') ? 'στο Pro' : 'προφίλ'}</p>
                   </button>
                 ))}
               </div>
@@ -932,7 +931,7 @@ export default function Simulator() {
               <div>
                 <h2 className="text-2xl font-semibold" style={{ fontFamily: SERIF }}>Αποτελέσματα έρευνας</h2>
                 <p className="mt-1 text-sm" style={{ color: MUT }}>
-                  Δείγμα {run.sample.n.toLocaleString('el-GR')} · ±{run.sample.margin_of_error} μονάδες · {run.sample.region}
+                  Δείγμα {run.sample.n.toLocaleString('el-GR')} προφίλ · {run.sample.region}
                   {run.sample.ages?.length ? ` · ${run.sample.ages.join(', ')}` : ''} · {run.sample.sex} · {run.sample.years[0]}–{run.sample.years[1]}
                 </p>
                 {run.sample.region_note && <p className="text-xs" style={{ color: MUT }}>({run.sample.region_note})</p>}

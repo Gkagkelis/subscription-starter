@@ -47,7 +47,7 @@ function emailHtml(rep: any, from: string, note: string, link: string) {
     <p style="margin:0;font-size:15px;font-weight:bold"><span style="display:inline-block;background:#D9F21C;border-radius:6px;padding:2px 7px;margin-right:6px">h</span>hyperadar</p>
     <p style="margin:18px 0 4px;font-size:14px">${esc(from)} μοιράστηκε μαζί σου μια έρευνα:</p>
     <h2 style="margin:0 0 6px;font-family:Georgia,serif;font-size:21px;line-height:1.3">«${esc(rep.brief)}»</h2>
-    <p style="margin:0;font-size:12px;color:#6B675F">Δείγμα ${esc(Number(s.n || 0).toLocaleString('el-GR'))} · ±${esc(s.margin_of_error)} μονάδες · ${esc(s.region)} · ${esc(s.sex)}</p>
+    <p style="margin:0;font-size:12px;color:#6B675F">Δείγμα ${esc(Number(s.n || 0).toLocaleString('el-GR'))} προφίλ · ${esc(s.region)} · ${esc(s.sex)}</p>
     ${note ? `<p style="margin:16px 0 0;padding:12px 14px;background:#fff;border-left:3px solid #141413;font-size:13px">${esc(note)}</p>` : ''}
     ${adv?.headline ? `<p style="margin:22px 0 0;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΤΟ ΣΥΜΠΕΡΑΣΜΑ</p><p style="margin:4px 0 0;font-family:Georgia,serif;font-size:16px">${esc(adv.headline)}</p>` : ''}
     <p style="margin:22px 0 4px;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΒΑΣΙΚΑ ΝΟΥΜΕΡΑ</p>
