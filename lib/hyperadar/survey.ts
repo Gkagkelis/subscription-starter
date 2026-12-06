@@ -250,6 +250,7 @@ export async function designSurvey(brief: string, region?: string) {
 // ---------- 2) Τρέξιμο έρευνας ----------
 
 export const AGE_GROUP_LABELS: Record<number, string> = { 1: '<25', 2: '25–39', 3: '40–54', 4: '55+' };
+export const SEX_GROUP_LABELS: Record<number, string> = { 1: 'Άνδρες', 2: 'Γυναίκες' };
 
 function crosstab(v: string, base: any, sample: { n: number; seed: number }) {
   const byAge: any[] = [];
@@ -306,6 +307,7 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 {"estimates": [για ΚΑΘΕ ερώτηση με τη σειρά που δόθηκε:
   {"id": "...", "distribution": [ποσοστό ανά επιλογή — ΑΚΡΙΒΩΣ όσα στοιχεία όσες οι options, ΙΔΙΑ σειρά, άθροισμα 100],
    "by_age": {"<ετικέτα ομάδας>": [κατανομή για την ομάδα, ίδια σειρά], ...} — ΜΟΝΟ για τις ομάδες που δίνονται στο age_groups (αν δίνονται)· οι ομάδες πρέπει να ΔΙΑΦΕΡΟΥΝ λογικά μεταξύ τους,
+   "by_sex": {"Άνδρες": [κατανομή], "Γυναίκες": [κατανομή]} — ΜΟΝΟ αν δίνεται sex_groups· ρεαλιστικές διαφορές φύλου (όπου δεν υπάρχει λόγος για διαφορά, κοντινές τιμές· ο μέσος όρος των δύο ≈ το σύνολο),
    "confidence": "μέτρια" | "χαμηλή",
    "rationale": "μία σύντομη πρόταση σε απλά ελληνικά: σε τι στηρίχθηκε η εκτίμηση — ΧΩΡΙΣ αγγλικούς όρους (anchor, measured, published)"}],
  "competitor_radar": {"scores": {"<ανταγωνιστής>": [βαθμός 1-5 ανά attribute, ίδια σειρά με τα attributes], ...}} — ΜΟΝΟ αν δίνονται competitors και attributes, αλλιώς null}
@@ -449,6 +451,12 @@ export async function runSurvey(input: {
           const rg: any = ask({ var: q.link_var, ...base, age: [g], sample: { n: Math.ceil(n / groups.length), seed: seed + g } });
           if (rg.status === 'ok' && rg.distribution?.length) by_age[AGE_GROUP_LABELS[g]] = rg.distribution.map((d: any) => ({ label: d.label, pct: d.pct }));
         }
+        // Ανά φύλο — ΜΕΤΡΗΜΕΝΗ (μόνο αν το δείγμα έχει και τα δύο φύλα)
+        const by_sex: Record<string, { label: string; pct: number }[]> = {};
+        if (!(input.sample.sex?.length === 1)) for (const sx of [1, 2]) {
+          const rs: any = ask({ var: q.link_var, ...base, sex: [sx], sample: { n: Math.ceil(n / 2), seed: seed + 10 + sx } });
+          if (rs.status === 'ok' && rs.distribution?.length) by_sex[SEX_GROUP_LABELS[sx]] = rs.distribution.map((d: any) => ({ label: d.label, pct: d.pct }));
+        }
         // Τάση στον χρόνο — ΜΕΤΡΗΜΕΝΗ στα παράθυρα 2015→2025
         const trend: { period: string; pct: number }[] = [];
         for (const w of TREND_WINDOWS) {
@@ -461,6 +469,7 @@ export async function runSurvey(input: {
           kpi: kpiFor(mType, dist),
           crosstab: crosstab(q.link_var, base, sample),
           by_age: Object.keys(by_age).length >= 2 ? by_age : null,
+          by_sex: Object.keys(by_sex).length === 2 ? by_sex : null,
           trend: trend.length >= 2 ? trend : null,
           source_label: `Μετρημένο στο πάνελ · n=${r.n.toLocaleString('el-GR')}`
         };
@@ -527,17 +536,19 @@ export async function runSurvey(input: {
       }
     };
     const wantAge = groups.length >= 2;
+    const wantSex = !(input.sample.sex?.length === 1);
     const j = await llmJson(
       ESTIMATE_SYSTEM,
       JSON.stringify({
         brief: input.brief, goal: input.goal ?? null, anchors,
         whole_questionnaire: input.context_questions ?? null,
         age_groups: wantAge ? groupLabels : null,
+        sex_groups: wantSex ? ['Άνδρες', 'Γυναίκες'] : null,
         competitors: radarComp,
         attributes: radarComp && input.attributes?.length ? input.attributes : null,
         questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options, base: input.questions[i].base ?? undefined, concept: input.questions[i].stimulus ?? undefined }))
       }),
-      wantAge ? 5000 : 3000, 40000, 0.35, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'
+      (wantAge ? 5000 : 3000) + (wantSex ? 2200 : 0), 45000, 0.35, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'
     );
     const byId = new Map<string, any>();
     for (const e of j?.estimates ?? []) if (e?.id) byId.set(String(e.id), e);
@@ -580,9 +591,24 @@ export async function runSurvey(input: {
         }
         if (Object.keys(by_age).length < 2) by_age = null;
       }
+      // Ανά φύλο (κανονικοποίηση στον κώδικα)
+      let by_sex: Record<string, { label: string; pct: number }[]> | null = null;
+      if (dist && wantSex && e?.by_sex && typeof e.by_sex === 'object') {
+        by_sex = {};
+        for (const sl of ['Άνδρες', 'Γυναίκες']) {
+          const arr0 = e.by_sex[sl];
+          if (Array.isArray(arr0) && Math.abs(arr0.length - q.options.length) <= 1 && arr0.length >= 2) {
+            const arr = arr0.slice(0, q.options.length); while (arr.length < q.options.length) arr.push(0);
+            let v = arr.map((x: any) => Math.max(0, Number(x) || 0));
+            const sm = v.reduce((a: number, b: number) => a + b, 0);
+            if (sm > 0) { v = v.map((x: number) => Math.round((x / sm) * 1000) / 10); by_sex[sl] = q.options.map((label, k) => ({ label, pct: v[k] })); }
+          }
+        }
+        if (Object.keys(by_sex).length < 2) by_sex = null;
+      }
       results[i] = dist
         ? {
-            ...q, kind: 'estimate', distribution: dist, kpi: kpiFor(q.type, dist), by_age,
+            ...q, kind: 'estimate', distribution: dist, kpi: kpiFor(q.type, dist), by_age, by_sex,
             confidence: e.confidence === 'μέτρια' ? 'μέτρια' : 'χαμηλή',
             rationale: String(e.rationale ?? '').slice(0, 220),
             source_label: `Μοντέλο Hyperadar · ${e.confidence === 'μέτρια' ? 'τεκμηριωμένο' : 'κατευθυντικό'}`
@@ -1118,8 +1144,10 @@ const FIT_SYSTEM = `Σου δίνεται το προφίλ ενός ανθρώ�
 Μην αποκλείεις επιλογές από στερεότυπα· 0 μόνο όταν το προφίλ ή οι προηγούμενες απαντήσεις το κάνουν πραγματικά απίθανο. Τουλάχιστον μία επιλογή ανά ερώτηση πρέπει να είναι ≥1.
 Απάντησε ΜΟΝΟ με JSON: {"fit": {"<id ερώτησης>": [βαθμός ανά επιλογή, ίδια σειρά]}}`;
 
-export async function personaSurvey(opts: { brief: string; identity: any; facts: string[]; stance: Stance; ageGroup: string; seed: number; questions: PQ[] }) {
-  const cat = opts.questions.slice(0, 50).filter((q) => (q.type === 'single' || q.type === 'multi') && ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution));
+export async function personaSurvey(opts: { brief: string; identity: any; facts: string[]; stance: Stance; ageGroup: string; seed: number; questions: PQ[]; fixed?: Record<string, string> }) {
+  // Αν δόθηκαν απαντήσεις από τα δεδομένα ανά ερωτώμενο (η Persona είναι γραμμή του ίδιου αρχείου), χρησιμοποιούνται αυτούσιες
+  const fixed = opts.fixed && Object.keys(opts.fixed).length ? opts.fixed : null;
+  const cat = fixed ? [] : opts.questions.slice(0, 50).filter((q) => (q.type === 'single' || q.type === 'multi') && ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution));
   const fit: Record<string, number[]> = {};
   if (cat.length) {
     // Οι απαντήσεις κλίμακας/αριθμών βγαίνουν από τη στάση (ίδιες και στο τελικό πέρασμα) — δίνονται για συνέπεια
@@ -1136,7 +1164,8 @@ export async function personaSurvey(opts: { brief: string; identity: any; facts:
       if (Array.isArray(w) && w.length === n && w.some((x: any) => Number(x) >= 1)) fit[q.id] = w.map((x: any) => Number(x) || 0);
     }
   }
-  const picked = personaPickAnswers(opts.questions, opts.ageGroup, opts.stance, opts.seed, fit);
+  const picked0 = personaPickAnswers(opts.questions, opts.ageGroup, opts.stance, opts.seed, fit);
+  const picked = fixed ? picked0.map((p: any) => (fixed[p.id] != null ? { ...p, a: String(fixed[p.id]).slice(0, 300), type: p.type === 'open' ? 'single' : p.type } : p)) : picked0;
   const j = await llmJson(PERSONA_SURVEY_SYSTEM, JSON.stringify({
     persona: { name: opts.identity?.name, age: opts.identity?.age, occupation: opts.identity?.occupation, bio: opts.identity?.bio, facts: opts.facts },
     topic: opts.brief,
@@ -1152,7 +1181,7 @@ export async function personaSurvey(opts: { brief: string; identity: any; facts:
     const it = byId[p.id] ?? {};
     let a = p.type === 'open' ? personaGuard(String(it.open ?? '').slice(0, 300) || '—', 1).reply : p.a;
     // Διόρθωση αντίφασης: δεκτή ΜΟΝΟ αν είναι επιλογή της ίδιας ερώτησης
-    if (it.fix && (p.type === 'single' || p.type === 'multi')) {
+    if (!fixed && it.fix && (p.type === 'single' || p.type === 'multi')) {
       const q = opts.questions.find((x) => x.id === p.id);
       const labels = ((q?.by_age && q.by_age[opts.ageGroup]) || q?.distribution || []).map((d) => d.label);
       const parts = String(it.fix).split(p.type === 'multi' ? /\s*,\s*/ : /$^/).map((x) => x.trim()).filter(Boolean);

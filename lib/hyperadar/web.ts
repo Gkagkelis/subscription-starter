@@ -97,3 +97,36 @@ export async function webStat(question: string, topic: string): Promise<WebStat 
     return null;
   }
 }
+
+// ---------- Γείωση ομάδων (segments): ποιοι είναι μέσα σε κάθε ομάδα ----------
+// Ψάχνει δημοσιευμένο προφίλ (ηλικία/φύλο) για κάθε επιλογή μιας ερώτησης — Ελλάδα πρώτα, αλλιώς χώρα με παρόμοιο προφίλ.
+// Κρατάμε ΜΟΝΟ το «σχήμα» (ποιοι είναι νεότεροι/μεγαλύτεροι, περισσότεροι άνδρες/γυναίκες)· τα μεγέθη μένουν της έρευνας.
+export type SegProfile = { found: boolean; where: string; source_title: string; source_url: string; year: string | null;
+  options: Record<string, { age?: Record<string, number> | null; age_skew?: string | null; male_share?: number | null }> };
+export async function segmentProfile(question: string, options: string[], topic: string): Promise<SegProfile | null> {
+  const key = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
+  if (!key) return null;
+  const prompt = `Είσαι βοηθός ερευνητή αγοράς. Ψάξε στο διαδίκτυο ΔΗΜΟΣΙΕΥΜΕΝΑ στοιχεία για το ΠΡΟΦΙΛ (ηλικία, φύλο) των ανθρώπων που ανήκουν σε κάθε μία από αυτές τις ομάδες:
+Ερώτηση: «${question}» (θέμα: ${topic})
+Ομάδες: ${options.map((o) => `«${o}»`).join(', ')}
+Προτίμηση: στοιχεία για την ΕΛΛΑΔΑ. Αν δεν υπάρχουν, από χώρα με παρόμοιο προφίλ (Κύπρος, Ιταλία, Ισπανία, Πορτογαλία, Κροατία, Σλοβενία) — γράψε ποια.
+Απάντησε ΜΟΝΟ με JSON:
+{"found": true/false, "where": "Ελλάδα" ή η χώρα, "source_title": "...", "source_url": "πλήρες https link", "year": "...",
+ "options": {"<ομάδα, όπως δόθηκε>": {"age": {"<25": %, "25–39": %, "40–54": %, "55+": %} ή null, "age_skew": "younger" | "older" | "average" | null, "male_share": % ανδρών ή null}}}
+Βάλε ΜΟΝΟ ό,τι στηρίζεται σε πηγή· όπου δεν βρίσκεις, null. Αν δεν βρεις τίποτα αξιόπιστο, found:false. ΜΗΝ εφεύρεις νούμερα.`;
+  const call = (toolType: string) => withTimeout(oaFetch('https://api.openai.com/v1/responses', {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ model: process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini', tools: [{ type: toolType }], input: prompt })
+  }), 40000);
+  try {
+    let r = await call('web_search');
+    if (!r.ok) { const t = await r.text(); if (r.status === 400 && t.includes('web_search')) r = await call('web_search_preview'); else { webErrors.push('seg_' + r.status); return null; } }
+    if (!r.ok) return null;
+    const text = extractText(await r.json());
+    const m = text.match(/\{[\s\S]*\}/); if (!m) return null;
+    const j = JSON.parse(m[0]);
+    const url = String(j.source_url ?? '');
+    return { found: Boolean(j.found) && /^https?:\/\//.test(url), where: String(j.where ?? '').slice(0, 40), source_title: String(j.source_title ?? '').slice(0, 200),
+      source_url: url.slice(0, 500), year: j.year ? String(j.year).slice(0, 12) : null, options: j.options && typeof j.options === 'object' ? j.options : {} };
+  } catch (e: any) { webErrors.push('seg_err_' + String(e?.message ?? e)); return null; }
+}

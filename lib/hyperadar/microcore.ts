@@ -1,0 +1,215 @@
+// Hyperadar — Συνθετικά δεδομένα ανά ερωτώμενο (πυρήνας, χωρίς εξαρτήσεις: τρέχει παντού)
+// Παίρνει τα ΗΔΗ εκτιμημένα αποτελέσματα (σύνολο, ανά ηλικία, ανά φύλο) και τα «μοιράζει» σε πραγματικά προφίλ:
+//  1) τα σύνολα βγαίνουν ΑΚΡΙΒΩΣ όπως στην έρευνα (με στρογγυλοποίηση σε 1 άτομο), ηλικία/φύλο όσο πιο κοντά γίνεται·
+//  2) κάθε άτομο είναι συνεπές: κοινοί «λανθάνοντες» παράγοντες (στάση, οικονομική άνεση, χρήση κατηγορίας, νεωτερισμός)
+//     που επηρεάζουν όλες τις απαντήσεις του, με φορτίσεις από το μοντέλο·
+//  3) «μη χρήστης» αποφασίζεται μία φορά (φωλιασμένα σύνολα): όποιος λέει «Ποτέ» δεν δηλώνει μάρκα/κανάλι.
+
+export type MQ = {
+  id: string; text: string; type: string; options: string[];
+  dist: number[];                                   // σύνολο (ποσοστά ή κλάσματα)
+  byAge?: Record<number, number[]>;                 // ομάδα ηλικίας 1–4 → κατανομή
+  bySex?: Record<number, number[]>;                 // 1 άνδρες, 2 γυναίκες → κατανομή
+  rows?: { row: string; dist: number[] }[];         // πίνακας (grid): κάθε γραμμή = κλίμακα
+  multi?: boolean;                                  // πολλαπλές απαντήσεις (ποσοστά που δεν αθροίζουν 100)
+};
+export type QStruct = { dir?: 'first' | 'last' | 'none'; load?: number[]; opt?: number[][]; usage?: boolean };
+export type Profiles = { age: number[]; sex: number[]; urban: number[]; edu: number[]; cls: number[] };
+
+const K = 4; // παράγοντες: 0 στάση/ενδιαφέρον · 1 οικονομική άνεση · 2 χρήση κατηγορίας · 3 νεωτερισμός
+
+export const NONUSER_RE = /(^|[\s(«])(ποτέ|ποτε)($|[\s.,)»])|δεν\s+(το\s+|τα\s+)?(αγοράζ|αγοραζ|καταναλών|καταναλων|χρησιμοποι|πίνω|πινω|ψωνίζ|ψωνιζ|τρώω|τρωω|οδηγ|έχω|εχω)|^\s*κανέν|^\s*κανεν|^\s*καμία\b|^\s*καμια\b/i;
+export const USAGE_Q_RE = /αγοράζ|αγοραζ|καταναλών|καταναλων|χρησιμοποι|πίνετε|πινετε|κανάλι|καναλι|μάρκα|μαρκα|συχνότ|συχνοτ|ψωνίζ|ψωνιζ|οδηγ/i;
+
+// ---------- τυχαίοι αριθμοί με σπόρο ----------
+export function rng(seed: number) {
+  let s = (seed >>> 0) || 1;
+  return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+}
+function gauss(r: () => number) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+export function hashStr(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+const norm = (v: number[]) => { const x = v.map((a) => Math.max(0, Number(a) || 0)); const s = x.reduce((a, b) => a + b, 0); return s > 0 ? x.map((a) => a / s) : x.map(() => 1 / x.length); };
+
+// Ακέραιες μονάδες με «μεγαλύτερο υπόλοιπο»: άθροισμα ακριβώς total
+export function lrRound(w: number[], total: number): number[] {
+  const s = w.reduce((a, b) => a + b, 0) || 1;
+  const raw = w.map((x) => (x / s) * total);
+  const out = raw.map(Math.floor);
+  let left = total - out.reduce((a, b) => a + b, 0);
+  const ord = raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; k < ord.length && left > 0; k++, left--) out[ord[k][1]]++;
+  return out;
+}
+
+// ---------- στόχοι ανά κελί (ηλικία × φύλο) ----------
+// IPF: σύνολο, ανά ηλικία, ανά φύλο → πίνακας κελί × απάντηση· μετά ακέραιοι με ΑΚΡΙΒΗ σύνολα στήλης.
+function cellTargets(cells: { key: string; a: number; s: number; n: number }[], P: number[], byAge?: Record<number, number[]>, bySex?: Record<number, number[]>) {
+  const m = P.length, N = cells.reduce((a, c) => a + c.n, 0);
+  let T = cells.map((c) => P.map((p) => p * c.n));
+  const proj = (sel: (c: { a: number; s: number }) => boolean, tgt: number[]) => {
+    const idx = cells.map((c, i) => (sel(c) ? i : -1)).filter((i) => i >= 0);
+    const nn = idx.reduce((a, i) => a + cells[i].n, 0); if (!nn) return;
+    for (let j = 0; j < m; j++) {
+      const cur = idx.reduce((a, i) => a + T[i][j], 0); const want = tgt[j] * nn;
+      if (cur > 0) for (const i of idx) T[i][j] *= want / cur;
+    }
+  };
+  const rowFix = () => { T = T.map((r, i) => { const s = r.reduce((a, b) => a + b, 0); return s > 0 ? r.map((x) => (x / s) * cells[i].n) : P.map((p) => p * cells[i].n); }); };
+  for (let it = 0; it < 40; it++) {
+    if (byAge) for (const g of Object.keys(byAge)) proj((c) => c.a === +g, norm(byAge[+g]));
+    if (bySex) for (const g of Object.keys(bySex)) proj((c) => c.s === +g, norm(bySex[+g]));
+    proj(() => true, P);
+    rowFix();
+  }
+  // ακέραιοι: κάθε κελί σωστό πλήθος, και ΣΥΝΟΛΟ στήλης ακριβώς όπως η έρευνα
+  const C = T.map((r, i) => lrRound(r, cells[i].n));
+  const target = lrRound(P, N);
+  for (let guard = 0; guard < 10 * N; guard++) {
+    const col = Array.from({ length: m }, (_, j) => C.reduce((a, r) => a + r[j], 0));
+    const over = col.findIndex((v, j) => v > target[j]); const under = col.findIndex((v, j) => v < target[j]);
+    if (over < 0 || under < 0) break;
+    // κελί όπου η μετακίνηση «πονάει» λιγότερο
+    let best = -1, bestScore = -Infinity;
+    for (let i = 0; i < C.length; i++) if (C[i][over] > 0) { const sc = (C[i][over] - T[i][over]) - (C[i][under] - T[i][under]); if (sc > bestScore) { bestScore = sc; best = i; } }
+    if (best < 0) break;
+    C[best][over]--; C[best][under]++;
+  }
+  return C;
+}
+
+// ---------- παράγοντες ανά άτομο ----------
+export function latents(p: Profiles, seed: number): number[][] {
+  const r = rng(seed); const n = p.age.length;
+  const std = (a: number[]) => { const v = a.filter((x) => !Number.isNaN(x)); const mu = v.reduce((x, y) => x + y, 0) / (v.length || 1); const sd = Math.sqrt(v.reduce((x, y) => x + (y - mu) ** 2, 0) / (v.length || 1)) || 1; return a.map((x) => (Number.isNaN(x) ? 0 : (x - mu) / sd)); };
+  const cls = std(p.cls), edu = std(p.edu);
+  const Z: number[][] = [];
+  for (let i = 0; i < n; i++) {
+    const z = Array.from({ length: K }, () => gauss(r));
+    z[1] = 0.5 * cls[i] + 0.3 * edu[i] + Math.sqrt(1 - 0.25 - 0.09) * z[1]; // οικονομική άνεση ~ τάξη, μόρφωση
+    Z.push(z);
+  }
+  return Z;
+}
+
+const dot = (a: number[] | undefined, b: number[]) => (a ? a.reduce((s, x, k) => s + (Number(x) || 0) * (b[k] ?? 0), 0) : 0);
+const clampLoad = (l?: number[]) => {
+  if (!l) return [0, 0, 0, 0];
+  const v = l.slice(0, K).map((x) => Math.max(-0.85, Math.min(0.85, Number(x) || 0)));
+  while (v.length < K) v.push(0);
+  const ss = v.reduce((a, b) => a + b * b, 0);
+  return ss > 0.8 ? v.map((x) => x * Math.sqrt(0.8 / ss)) : v;
+};
+
+export type Micro = { cols: string[]; rows: number[][]; missing: number };
+
+// ---------- κύρια συνάρτηση ----------
+// Επιστρέφει για κάθε άτομο: [ερώτηση → κωδικός 1..m (0 = δεν απαντά/δεν αφορά)]· multi → bitmask· grid → μία στήλη ανά γραμμή.
+export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruct>, seed: number) {
+  const n = prof.age.length;
+  const Z = latents(prof, seed);
+  const r = rng(seed ^ 0x9e3779b9);
+  // κελιά
+  const cellOf: number[] = []; const cellMap: Record<string, number> = {}; const cells: { key: string; a: number; s: number; n: number; idx: number[] }[] = [];
+  for (let i = 0; i < n; i++) {
+    const key = `${prof.age[i]}|${prof.sex[i]}`;
+    if (cellMap[key] == null) { cellMap[key] = cells.length; cells.push({ key, a: prof.age[i], s: prof.sex[i], n: 0, idx: [] }); }
+    const c = cellMap[key]; cellOf.push(c); cells[c].n++; cells[c].idx.push(i);
+  }
+  // «μη χρήστης»: φωλιασμένα σύνολα — οι πιο «αποστασιοποιημένοι» από την κατηγορία (χαμηλός παράγοντας χρήσης)
+  const useRank = cells.map((c) => c.idx.slice().sort((x, y) => Z[x][2] - Z[y][2]));
+  const nuMax = cells.map(() => 0);
+  const nuIdx = (q: MQ) => q.options.map((o, j) => (NONUSER_RE.test(o) ? j : -1)).filter((j) => j >= 0);
+  const prepared = qs.map((q) => {
+    const P = norm(q.dist);
+    const nu = q.multi ? [] : nuIdx(q);
+    let C: number[][] | null = null;
+    if (!q.rows && !q.multi) {
+      C = cellTargets(cells, P, q.byAge && Object.keys(q.byAge).length ? q.byAge : undefined, q.bySex && Object.keys(q.bySex).length ? q.bySex : undefined);
+      if (nu.length) cells.forEach((_, c) => { nuMax[c] = Math.max(nuMax[c], nu.reduce((a, j) => a + C![c][j], 0)); });
+    }
+    return { q, P, nu, C };
+  });
+  const nonUser = new Uint8Array(n);
+  cells.forEach((_, c) => { for (let k = 0; k < nuMax[c]; k++) nonUser[useRank[c][k]] = 1; });
+
+  const cols: string[] = []; const ans: number[][] = []; let missing = 0;
+  for (const { q, P, nu, C } of prepared) {
+    const st = struct[q.id] ?? {};
+    const load = clampLoad(st.load);
+    const noiseSd = Math.sqrt(Math.max(0.2, 1 - load.reduce((a, b) => a + b * b, 0)));
+    const usageOnly = !nu.length && !q.multi && (st.usage ?? USAGE_Q_RE.test(q.text)) && !/πιθαν|θα\s/i.test(q.text);
+    if (q.rows) {
+      // πίνακας: κάθε γραμμή είναι διατεταγμένη κλίμακα με την ίδια «κατεύθυνση»
+      q.rows.forEach((row, ri) => {
+        const Pr = norm(row.dist); const out = new Array(n).fill(0);
+        const Cr = cellTargets(cells, Pr);
+        const order = st.dir === 'first' ? Pr.map((_, j) => Pr.length - 1 - j) : Pr.map((_, j) => j);
+        cells.forEach((cell, c) => {
+          const u = cell.idx.map((i) => ({ i, u: dot(load, Z[i]) + noiseSd * gauss(r) })).sort((a, b) => a.u - b.u);
+          let p = 0; for (const j of order) for (let k = 0; k < Cr[c][j]; k++) out[u[p++].i] = j + 1;
+        });
+        cols.push(`${q.id}_${ri + 1}`); ans.push(out);
+      });
+      continue;
+    }
+    if (q.multi) {
+      // πολλαπλές: κάθε επιλογή ανεξάρτητη (ποσοστό ανά κελί), οι «μη χρήστες» μόνο την επιλογή «κανένα»
+      const raw = q.dist.map((x) => Math.max(0, Math.min(1, (Number(x) || 0) > 1 ? (Number(x) || 0) / 100 : Number(x) || 0)));
+      const nuJ = nuIdx(q);
+      const out = new Array(n).fill(0);
+      q.options.forEach((_, j) => {
+        const isNu = nuJ.includes(j);
+        const lj = clampLoad(st.opt?.[j] ?? load);
+        cells.forEach((cell) => {
+          const elig = cell.idx.filter((i) => (isNu ? true : !(nonUser[i] && nuJ.length)));
+          const cnt = Math.round(raw[j] * cell.n);
+          const pool = isNu ? cell.idx.slice().sort((x, y) => Z[x][2] - Z[y][2]) : elig.map((i) => ({ i, u: dot(lj, Z[i]) + 0.9 * gauss(r) })).sort((a, b) => b.u - a.u).map((x) => x.i);
+          for (let k = 0; k < Math.min(cnt, pool.length); k++) out[pool[k]] |= 1 << j;
+        });
+      });
+      cols.push(q.id); ans.push(out);
+      continue;
+    }
+    const out = new Array(n).fill(0);
+    const dir = st.dir ?? (q.type === 'likert' || q.type === 'numeric' ? 'last' : q.type === 'binary' ? 'first' : 'none');
+    cells.forEach((cell, c) => {
+      const counts = C![c].slice();
+      let pool = cell.idx.slice();
+      // 1) μη χρήστες → επιλογή «Ποτέ/Δεν αγοράζω» (οι πιο αποστασιοποιημένοι, ίδιοι σε όλες τις ερωτήσεις)
+      if (nu.length) {
+        const k = nu.reduce((a, j) => a + counts[j], 0);
+        const nus = useRank[c].slice(0, k);
+        let p = 0;
+        for (const j of nu) for (let t = 0; t < counts[j]; t++) out[nus[p++]] = j + 1;
+        const set = new Set(nus); pool = pool.filter((i) => !set.has(i));
+        nu.forEach((j) => { counts[j] = 0; });
+      } else if (usageOnly) {
+        // ερώτηση μόνο για χρήστες (π.χ. κανάλι αγοράς) → οι μη χρήστες «δεν αφορά», οι υπόλοιποι μοιράζονται την κατανομή
+        const users = pool.filter((i) => !nonUser[i]);
+        missing += pool.length - users.length;
+        pool = users;
+        const re = lrRound(P.map((p, j) => (counts[j] > 0 || p > 0 ? counts[j] : 0)), users.length);
+        for (let j = 0; j < re.length; j++) counts[j] = re[j];
+      }
+      if (dir === 'none') {
+        const lj = P.map((_, j) => clampLoad(st.opt?.[j]));
+        const pairs: { i: number; j: number; u: number }[] = [];
+        for (const i of pool) for (let j = 0; j < P.length; j++) if (counts[j] > 0) pairs.push({ i, j, u: dot(lj[j], Z[i]) + 0.9 * gauss(r) });
+        pairs.sort((a, b) => b.u - a.u);
+        const done = new Set<number>();
+        for (const pr of pairs) { if (done.has(pr.i) || counts[pr.j] <= 0) continue; out[pr.i] = pr.j + 1; counts[pr.j]--; done.add(pr.i); }
+        // ό,τι περίσσεψε (σπάνιο): στην επιλογή με χώρο
+        for (const i of pool) if (!done.has(i)) { const j = counts.findIndex((x) => x > 0); if (j >= 0) { out[i] = j + 1; counts[j]--; } }
+      } else {
+        const order = (dir === 'first' ? P.map((_, j) => P.length - 1 - j) : P.map((_, j) => j)).filter((j) => !nu.includes(j));
+        const u = pool.map((i) => ({ i, u: dot(load, Z[i]) + noiseSd * gauss(r) })).sort((a, b) => a.u - b.u);
+        let p = 0; for (const j of order) for (let k = 0; k < counts[j] && p < u.length; k++) out[u[p++].i] = j + 1;
+      }
+    });
+    cols.push(q.id); ans.push(out);
+  }
+  const rows: number[][] = [];
+  for (let i = 0; i < n; i++) rows.push(ans.map((a) => a[i]));
+  return { cols, rows, missing, nonUserShare: nonUser.reduce((a: number, b) => a + b, 0) / n };
+}

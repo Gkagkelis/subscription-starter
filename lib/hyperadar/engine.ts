@@ -344,5 +344,5 @@ export function panelDemo(years: [number, number] = [2015, 2025]) {
     const yr = col.year[i];
     if (yr >= years[0] && yr <= years[1] && !Number.isNaN(col.age[i]) && !Number.isNaN(col.sex[i])) idx.push(i);
   }
-  return { idx, age: col.age, sex: col.sex, edu: col.education, urban: col.urban };
+  return { idx, age: col.age, sex: col.sex, edu: col.education, urban: col.urban, cls: col.social_class, hh: col.household, occ: col.occupation, year: col.year };
 }

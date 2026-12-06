@@ -1,0 +1,86 @@
+// Hyperadar — συνθετικά δεδομένα ανά ερωτώμενο (server): προφίλ από το πάνελ + 1 κλήση «πώς δένουν οι ερωτήσεις» + κατανομή
+// Χρησιμοποιείται από: CSV ανά ερωτώμενο + SPSS, ομάδες (segments), διασταυρώσεις, Personas.
+import { llmJson } from './brain';
+import { panelDemo } from './engine';
+import { allocate, hashStr, rng, type MQ, type QStruct } from './microcore';
+import { bandsToGroups, resolveRegionFull, AGE_GROUP_LABELS, type Sample } from './survey';
+
+const STRUCT_SYSTEM = `Είσαι στατιστικός ερευνών αγοράς. Σου δίνεται το θέμα και οι ερωτήσεις μιας έρευνας με τις επιλογές τους. Θέλουμε να φτιάξουμε ΣΥΝΕΠΗ συνθετικά δεδομένα ανά ερωτώμενο: κάθε άτομο έχει 4 κρυφά χαρακτηριστικά (τιμές από -∞ έως +∞):
+F0 = θετική στάση / ενδιαφέρον για το θέμα ή το προϊόν της έρευνας
+F1 = οικονομική άνεση (υψηλό) — αντίθετο της ευαισθησίας στην τιμή (χαμηλό)
+F2 = χρήση / εμπλοκή με την κατηγορία (πόσο συχνά αγοράζει/χρησιμοποιεί)
+F3 = νεωτερισμός / διάθεση να δοκιμάσει καινούργια πράγματα
+Για ΚΑΘΕ ερώτηση δώσε:
+- "dir": "last" αν η ΤΕΛΕΥΤΑΙΑ επιλογή είναι το «ψηλό/θετικό/συχνό» άκρο μιας διατεταγμένης κλίμακας, "first" αν είναι η ΠΡΩΤΗ (π.χ. «Καθημερινά … Ποτέ» → first· «Ναι/Όχι» → first), "none" αν οι επιλογές ΔΕΝ είναι διατεταγμένες (μάρκες, κανάλια, λόγοι)
+- για διατεταγμένες: "load": [F0,F1,F2,F3] — πόσο κάθε χαρακτηριστικό σπρώχνει προς το ψηλό άκρο (−0.8 … 0.8· 0 αν δεν σχετίζεται)
+- για μη διατεταγμένες: "opt": [[F0,F1,F2,F3] για ΚΑΘΕ επιλογή, ίδια σειρά] — ποιοι διαλέγουν την κάθε επιλογή (π.χ. ακριβότερη μάρκα: F1 θετικό· φθηνότερη: F1 αρνητικό· «καινούργιο» κανάλι: F3 θετικό)
+- "usage": true αν η ερώτηση αφορά ΜΟΝΟ όσους ήδη αγοράζουν/χρησιμοποιούν (π.χ. «από πού αγοράζετε συνήθως»), αλλιώς false
+Ρεαλισμός: μέτριες τιμές (0.2–0.6) για καθαρές σχέσεις, 0 όπου δεν υπάρχει σχέση. Οι πιθανότητες αγοράς/σύστασης δένουν με F0 και F2· οι ερωτήσεις τιμής με F1.
+Απάντησε ΜΟΝΟ με JSON: {"q": {"<id>": {"dir": "...", "load": [...], "opt": [[...]], "usage": false}}}`;
+
+type InQ = { id: string; text: string; type: string; options?: string[]; distribution?: { label: string; pct: number }[] | null;
+  by_age?: Record<string, { label: string; pct: number }[]> | null; by_sex?: Record<string, { label: string; pct: number }[]> | null;
+  grid?: { row: string; dist: { label: string; pct: number }[] }[] | null; themes?: { theme: string; pct: number }[] | null; kind?: string; max_choices?: number | null };
+
+const AGE_CODE: Record<string, number> = Object.fromEntries(Object.entries(AGE_GROUP_LABELS).map(([k, v]) => [v, Number(k)]));
+const AGE_RANGE: Record<number, [number, number]> = { 1: [18, 24], 2: [25, 39], 3: [40, 54], 4: [55, 79] };
+const BAND_LIMITS: Record<string, [number, number]> = { 'u18': [18, 18], '18-24': [18, 24], '25-34': [25, 34], '35-44': [35, 44], '45-54': [45, 54], '55-64': [55, 64], '65plus': [65, 80] };
+
+function toMQ(r: InQ): MQ | null {
+  const vec = (d?: { label: string; pct: number }[] | null) => (d ? d.map((x) => Number(x.pct) || 0) : null);
+  if (r.kind === 'hypothesis') return null;
+  if (r.type === 'grid' && r.grid?.length) {
+    const opts = r.grid[0].dist.map((d) => d.label);
+    return { id: r.id, text: r.text, type: 'grid', options: opts, dist: vec(r.grid[0].dist)!, rows: r.grid.map((g) => ({ row: g.row, dist: vec(g.dist)! })) };
+  }
+  if (r.type === 'open' && r.themes?.length) return { id: r.id, text: r.text, type: 'open', options: r.themes.map((t) => t.theme), dist: r.themes.map((t) => t.pct), multi: true };
+  const d = vec(r.distribution); if (!d || d.length < 2) return null;
+  const byAge: Record<number, number[]> = {}; for (const [k, v] of Object.entries(r.by_age ?? {})) if (AGE_CODE[k] && v?.length === d.length) byAge[AGE_CODE[k]] = vec(v)!;
+  const bySex: Record<number, number[]> = {}; for (const [k, v] of Object.entries(r.by_sex ?? {})) { const c = k.startsWith('Άνδρ') ? 1 : k.startsWith('Γυν') ? 2 : 0; if (c && v?.length === d.length) bySex[c] = vec(v)!; }
+  return { id: r.id, text: r.text, type: r.type, options: (r.distribution ?? []).map((x) => x.label), dist: d, byAge, bySex, multi: r.type === 'multi' };
+}
+
+export async function buildMicrodata(input: { brief: string; results: InQ[]; sample: Sample; n: number; analysisN?: number }) {
+  const qs = input.results.map(toMQ).filter(Boolean) as MQ[];
+  if (!qs.length) return null;
+  const seed = hashStr(input.brief + '|' + qs.map((q) => q.id + q.dist.join(',')).join(';'));
+  // 1) πώς δένουν οι ερωτήσεις (μία κλήση)
+  const j = await llmJson(STRUCT_SYSTEM, JSON.stringify({ topic: input.brief, questions: qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options })) }),
+    2500, 30000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+  const struct: Record<string, QStruct> = {};
+  for (const q of qs) {
+    const x = j?.q?.[q.id];
+    if (!x) continue;
+    struct[q.id] = { dir: ['first', 'last', 'none'].includes(x.dir) ? x.dir : undefined, load: Array.isArray(x.load) ? x.load.map(Number) : undefined,
+      opt: Array.isArray(x.opt) && x.opt.length === q.options.length ? x.opt.map((o: any) => (Array.isArray(o) ? o.map(Number) : [0, 0, 0, 0])) : undefined, usage: typeof x.usage === 'boolean' ? x.usage : undefined };
+  }
+  // 2) προφίλ από το πάνελ (ίδια φίλτρα με το δείγμα)
+  const ageGroups = bandsToGroups(input.sample.bands as any);
+  const rr = await resolveRegionFull(input.sample);
+  const P = panelDemo(input.sample.years ?? [2015, 2025]);
+  const inSet = (a: number[] | undefined, v: number) => !a || !a.length || a.includes(v);
+  const pool = P.idx.filter((i) => inSet(ageGroups, P.age[i]) && inSet(input.sample.sex, P.sex[i]) && inSet(rr.urban, P.urban[i]));
+  if (pool.length < 50) return null;
+  const lim = (input.sample.bands ?? []).map((b: string) => BAND_LIMITS[b]).filter(Boolean);
+  const draw = (m: number, s: number) => {
+    const r = rng(s); const ids: number[] = [];
+    const sh = pool.slice(); for (let i = sh.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [sh[i], sh[k]] = [sh[k], sh[i]]; }
+    for (let i = 0; i < m; i++) ids.push(sh[i % sh.length]);
+    const v = (a: Float64Array | number[], i: number) => { const x = (a as any)[i]; return Number.isNaN(x) ? NaN : Number(x); };
+    const prof = { age: ids.map((i) => v(P.age, i)), sex: ids.map((i) => v(P.sex, i)), urban: ids.map((i) => v(P.urban, i)), edu: ids.map((i) => v(P.edu, i)), cls: ids.map((i) => v(P.cls, i)) };
+    // ακριβής ηλικία (συνθετική) μέσα στην ομάδα και στις ζώνες του δείγματος
+    const ages = prof.age.map((g) => {
+      let [lo, hi] = AGE_RANGE[g] ?? [18, 79];
+      if (lim.length) { const L = Math.min(...lim.map((x) => x[0])), H = Math.max(...lim.map((x) => x[1])); lo = Math.max(lo, L); hi = Math.min(hi, H); if (lo > hi) [lo, hi] = AGE_RANGE[g]; }
+      return lo + Math.floor(r() * (hi - lo + 1));
+    });
+    const a = allocate(qs, prof, struct, s);
+    return { prof, ages, hh: ids.map((i) => v(P.hh, i)), ...a };
+  };
+  const n = Math.max(50, Math.min(input.n || 1000, 5000));
+  const exp = draw(n, seed);
+  const ana = draw(Math.max(n, input.analysisN ?? 4000), seed ^ 0x51ed27);
+  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), dir: struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
+  const pack = (x: typeof exp) => ({ cols: x.cols, rows: x.rows, prof: x.prof.age.map((_, i) => [x.prof.age[i], x.prof.sex[i], x.prof.urban[i], x.prof.edu[i], x.prof.cls[i], x.ages[i], x.hh[i]].map((v) => (Number.isNaN(v) ? 0 : v))) });
+  return { meta, structured: Object.keys(struct).length, export: pack(exp), analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
+}

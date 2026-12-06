@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { StackedBars, Heatmap, Funnel, TrendLine, BubbleMap, Radar, Face } from './charts';
 import HeroVideo from '../hyperadar/HeroVideo';
+import Analysis, { type MicroData, personaRow } from './analysis';
 
 // Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
 // Brief → Ερωτηματολόγιο (επεξεργάσιμο) → Δείγμα → Αποτελέσματα
@@ -254,6 +255,7 @@ function buildCsv(run: any, brief: string): string {
   const row = (...cells: any[]) => lines.push(cells.map(q).join(';'));
   const s = run.sample ?? {};
   const groups: string[] = Array.isArray(run.age_groups) ? run.age_groups : [];
+  const sexes: string[] = (run.results ?? []).some((r: any) => r.by_sex) ? ['Άνδρες', 'Γυναίκες'] : [];
   row('Hyperadar · Έρευνα');
   row('Ερώτημα', brief);
   row('Ημερομηνία', new Date().toLocaleDateString('el-GR'));
@@ -261,29 +263,30 @@ function buildCsv(run: any, brief: string): string {
   row('Σημείωση', 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών. Ποσοστά (%) σε επίπεδο δείγματος — όχι απαντήσεις ανά ερωτώμενο.');
   lines.push('');
   row('ΑΠΟΤΕΛΕΣΜΑΤΑ');
-  row('Α/Α', 'Ερώτηση', 'Γραμμή', 'Απάντηση', 'Σύνολο %', ...groups.map((g) => `${g} %`), 'Προέλευση');
+  row('Α/Α', 'Ερώτηση', 'Γραμμή', 'Απάντηση', 'Σύνολο %', ...groups.map((g) => `${g} %`), ...sexes.map((g) => `${g} %`), 'Προέλευση');
+  const blank = () => [...groups.map(() => ''), ...sexes.map(() => '')];
   (run.results ?? []).forEach((r: any, i: number) => {
     const src = r.kind === 'measured' ? 'Μετρημένο στο πάνελ' : r.kind === 'estimate' ? 'Μοντέλο Hyperadar' : 'Προτείνεται μέτρηση πεδίου';
     const id = `Q${i + 1}`;
-    if (r.kind === 'hypothesis') { row(id, r.text, '', '—', '', ...groups.map(() => ''), src); return; }
+    if (r.kind === 'hypothesis') { row(id, r.text, '', '—', '', ...blank(), src); return; }
     if (r.type === 'grid' && Array.isArray(r.grid)) {
-      for (const g of r.grid) for (const d of g.dist ?? []) row(id, r.text, g.row, d.label, num(d.pct), ...groups.map(() => ''), src);
+      for (const g of r.grid) for (const d of g.dist ?? []) row(id, r.text, g.row, d.label, num(d.pct), ...blank(), src);
       return;
     }
     if (r.type === 'open' && Array.isArray(r.themes)) {
-      for (const t of r.themes) row(id, r.text, '', t.theme, num(t.pct), ...groups.map(() => ''), src);
-      if (r.none_pct) row(id, r.text, '', 'Δεν ανέφεραν κάτι / δεν ξέρω', num(r.none_pct), ...groups.map(() => ''), src);
+      for (const t of r.themes) row(id, r.text, '', t.theme, num(t.pct), ...blank(), src);
+      if (r.none_pct) row(id, r.text, '', 'Δεν ανέφεραν κάτι / δεν ξέρω', num(r.none_pct), ...blank(), src);
       return;
     }
     if (r.type === 'numeric' && r.numeric) {
-      row(id, r.text, '', `Διάμεσος (${r.numeric.unit ?? ''})`, num(r.numeric.median), ...groups.map(() => ''), src);
-      row(id, r.text, '', `Μεσαίο 50%: από`, num(r.numeric.p25), ...groups.map(() => ''), src);
-      row(id, r.text, '', `Μεσαίο 50%: έως`, num(r.numeric.p75), ...groups.map(() => ''), src);
+      row(id, r.text, '', `Διάμεσος (${r.numeric.unit ?? ''})`, num(r.numeric.median), ...blank(), src);
+      row(id, r.text, '', `Μεσαίο 50%: από`, num(r.numeric.p25), ...blank(), src);
+      row(id, r.text, '', `Μεσαίο 50%: έως`, num(r.numeric.p75), ...blank(), src);
     }
     (r.distribution ?? []).forEach((d: any, k: number) => {
-      row(id, r.text, '', d.label, num(d.pct), ...groups.map((g) => num(r.by_age?.[g]?.[k]?.pct)), src);
+      row(id, r.text, '', d.label, num(d.pct), ...groups.map((g) => num(r.by_age?.[g]?.[k]?.pct)), ...sexes.map((g) => num(r.by_sex?.[g]?.[k]?.pct)), src);
     });
-    if (r.kpi && r.type !== 'numeric') row(id, r.text, '', `Δείκτης: ${r.kpi.label}`, num(r.kpi.value), ...groups.map(() => ''), src);
+    if (r.kpi && r.type !== 'numeric') row(id, r.text, '', `Δείκτης: ${r.kpi.label}`, num(r.kpi.value), ...blank(), src);
   });
   if (run.ab?.variants?.length) {
     const ab = run.ab;
@@ -465,6 +468,7 @@ export default function Simulator() {
   const [trialUsed, setTrialUsed] = useState(false);
   const [gate, setGate] = useState<{ kind: 'login' | 'paywall'; message: string; href: string } | null>(null);
   const [byAgeOpen, setByAgeOpen] = useState<Record<number, boolean>>({});
+  const [bySexOpen, setBySexOpen] = useState<Record<number, boolean>>({});
   const [err, setErr] = useState('');
   // «Δες ένα παράδειγμα»: πραγματική έρευνα, μόνο για ανάγνωση
   const [example, setExample] = useState(false);
@@ -484,7 +488,12 @@ export default function Simulator() {
   const [shareNote, setShareNote] = useState('');
   const [shareMsg, setShareMsg] = useState('');
   const [videoOpen, setVideoOpen] = useState(false);
-  const [newOpen, setNewOpen] = useState(false); // «Νέα έρευνα»: επιβεβαίωση όταν υπάρχουν αποτελέσματα
+  const [newOpen, setNewOpen] = useState(false);
+  // Ανάλυση ανά ερωτώμενο (Pro)
+  const [view, setView] = useState<'results' | 'analysis'>('results');
+  const [micro, setMicro] = useState<MicroData | null>(null);
+  const [grounded, setGrounded] = useState<Record<string, string>>({});
+  const [microResults, setMicroResults] = useState<any[] | null>(null); // «Νέα έρευνα»: επιβεβαίωση όταν υπάρχουν αποτελέσματα
   // Σύγκριση εκδοχών (A/B) — Pro
   const [variants, setVariants] = useState<{ name: string; text: string }[]>([]);
   // Η Persona απαντά το ερωτηματολόγιο (ανά Persona)
@@ -538,6 +547,20 @@ export default function Simulator() {
   }, []);
 
   useEffect(() => { if (!example) { setShareId(''); setShareMsg(''); } }, [run, advise, example]);
+  useEffect(() => { setMicro(null); setView('results'); setGrounded({}); setMicroResults(null); }, [run]);
+  const analysisGo = async () => {
+    setView('analysis');
+    if (micro || !run) return;
+    if (example) { exGate(); setView('results'); return; }
+    setBusy('micro'); setErr('');
+    try {
+      const results = (run.results ?? []).map((r: any) => ({ id: r.id, text: r.text, type: r.type, kind: r.kind, distribution: r.distribution ?? null, by_age: r.by_age ?? null, by_sex: r.by_sex ?? null, grid: r.grid ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null }));
+      const d = await api({ action: 'microdata', brief, results, sample: { ...sampleBody(), n: run.sample?.n ?? n } });
+      if (d.ok) { setMicro(d as MicroData); setMicroResults(results); }
+      else { setView('results'); if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η ανάλυση δεν ετοιμάστηκε — δοκίμασε ξανά.'); }
+    } catch { setErr('Πρόβλημα σύνδεσης.'); setView('results'); }
+    setBusy('');
+  };
 
   const regionValue = () => (region === '__free' ? regionFree.trim() || 'Πανελλαδικά' : region);
   const sampleBody = () => ({ n, bands, sex, region: regionValue(), years });
@@ -758,6 +781,30 @@ export default function Simulator() {
   };
   const newGo = () => { if (run && !example && !shared) setNewOpen((v) => !v); else resetAll(); };
 
+  // Γείωση ομάδων: δημοσιευμένο προφίλ ανά επιλογή (Ελλάδα ή όμοια χώρα) → νέα δεδομένα ανά ερωτώμενο
+  const groundGo = async (qid: string): Promise<string> => {
+    const r = (run?.results ?? []).find((x: any) => x.id === qid);
+    if (!r?.distribution || !microResults) return 'Δεν βρέθηκε η ερώτηση.';
+    try {
+      const g = await api({ action: 'segment_ground', brief, question: r.text, options: r.distribution.map((d: any) => d.label), dist: r.distribution.map((d: any) => d.pct) });
+      if (!g.ok) return g.message ?? 'Δεν έγινε — δοκίμασε ξανά.';
+      if (!g.found) return 'Δεν βρέθηκαν δημοσιευμένα στοιχεία για το προφίλ αυτών των ομάδων — μένουν εκτίμηση του Μοντέλου Hyperadar.';
+      // μισό-μισό: εκτίμηση της έρευνας + «σχήμα» από τα δημοσιευμένα στοιχεία (για να μην απομακρυνθεί από το report)
+      const blend = (a: any[] | undefined, b: number[] | undefined) => (a && b ? a.map((x: any, k: number) => ({ label: x.label, pct: Math.round((0.5 * x.pct + 0.5 * (b[k] ?? x.pct)) * 10) / 10 }))
+        : b ? r.distribution.map((x: any, k: number) => ({ label: x.label, pct: b[k] })) : a);
+      const next = microResults.map((x: any) => {
+        if (x.id !== qid) return x;
+        const by_age: any = {}; for (const lab of Object.keys(g.by_age ?? {})) { if (!r.by_age || r.by_age[lab]) by_age[lab] = blend(r.by_age?.[lab], g.by_age[lab]); }
+        const by_sex: any = g.by_sex ? Object.fromEntries(Object.keys(g.by_sex).map((lab) => [lab, blend(r.by_sex?.[lab], g.by_sex[lab])])) : x.by_sex;
+        return { ...x, by_age: Object.keys(by_age).length ? by_age : x.by_age, by_sex };
+      });
+      const d = await api({ action: 'microdata', brief, results: next, sample: { ...sampleBody(), n: run.sample?.n ?? n } });
+      if (!d.ok) return d.message ?? 'Δεν έγινε — δοκίμασε ξανά.';
+      setMicro(d as MicroData); setMicroResults(next); setGrounded({ ...grounded, [qid]: g.where });
+      return '';
+    } catch { return 'Πρόβλημα σύνδεσης.'; }
+  };
+
   const personaSurveyGo = async () => {
     if (!persona || !run) return;
     if (example) { exGate(); return; }
@@ -768,7 +815,9 @@ export default function Simulator() {
         id: r.id, text: r.text, type: r.type, options: r.options, distribution: r.distribution ?? null, by_age: r.by_age ?? null,
         grid: r.grid ?? null, numeric: r.numeric ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null
       }));
-      const d = await api({ action: 'persona_survey', brief, identity: persona.identity, facts: persona.profile?.facts ?? [], stance: persona.stance, age_group: persona.profile?.age_group, seed: persona.seed, questions });
+      // Αν υπάρχουν δεδομένα ανά ερωτώμενο, η Persona είναι γραμμή του ίδιου αρχείου (ίδιες απαντήσεις με το CSV)
+      const fixed = micro ? personaRow(micro, persona.profile?.age_group, Number(persona.profile?.sex) || 0, persona.stance, Number(persona.seed) || 1) : null;
+      const d = await api({ action: 'persona_survey', brief, identity: persona.identity, facts: persona.profile?.facts ?? [], stance: persona.stance, age_group: persona.profile?.age_group, seed: persona.seed, questions, fixed });
       if (d.ok && d.answers?.length) {
         setPSurveys((m) => ({ ...m, [pid]: { answers: d.answers, summary: d.summary, shown: 0 } }));
         // «Ζωντανή» συμπλήρωση: οι απαντήσεις εμφανίζονται μία-μία
@@ -1258,6 +1307,19 @@ export default function Simulator() {
             </div>
             {run.market_ctx && <MarketCtx c={run.market_ctx} />}
 
+            {!run.deep && (
+              <div className="no-print mt-5 flex gap-1 rounded-full border p-1 text-sm font-bold" style={{ borderColor: LINE, background: '#fff', width: 'fit-content' }}>
+                <button onClick={() => setView('results')} className="rounded-full px-4 py-1.5" style={view === 'results' ? { background: '#141413', color: NEON } : { color: INK }}>Αποτελέσματα</button>
+                <button onClick={analysisGo} className="rounded-full px-4 py-1.5" style={view === 'analysis' ? { background: '#141413', color: NEON } : { color: INK }}>
+                  Ανάλυση{me?.features?.csv || run.trial_pro ? '' : ' · Pro'}
+                </button>
+              </div>
+            )}
+            {view === 'analysis' && (busy === 'micro'
+              ? <p className="mt-6 text-center text-sm" style={{ color: MUT }}>Ετοιμάζω τους συνθετικούς ερωτώμενους…</p>
+              : micro ? <Analysis micro={micro} brief={brief} onGround={groundGo} grounded={grounded} evidence={Object.fromEntries((run.results ?? []).map((r: any) => [r.id, evidenceOf(r).label]))} /> : null)}
+
+            {view === 'results' && (<>
             <div className="mt-5 flex flex-col gap-4">
               {run.results.map((r: any, i: number) => {
                 const st = SRC_STYLE[r.kind] ?? SRC_STYLE.hypothesis;
@@ -1310,13 +1372,20 @@ export default function Simulator() {
                     {r.kind === 'estimate' && r.rationale && (
                       <p className="mt-3 text-[11px]" style={{ color: MUT }}><b>Πού στηρίζεται:</b> {r.rationale}</p>
                     )}
-                    {r.by_age && (
+                    {(r.by_age || r.by_sex) && (
                       <div className="mt-3">
-                        <button onClick={() => setByAgeOpen({ ...byAgeOpen, [i]: !byAgeOpen[i] })}
-                          className="rounded-full border px-3 py-1 text-[11px] font-bold" style={{ borderColor: LINE, color: INK }}>
-                          {byAgeOpen[i] ? '− Κρύψε ανά ηλικία' : '+ Ανά ηλικιακή ομάδα'}
-                        </button>
-                        {byAgeOpen[i] && <StackedBars byAge={r.by_age} type={r.type} />}
+                        <div className="flex flex-wrap gap-2">
+                          {r.by_age && <button onClick={() => setByAgeOpen({ ...byAgeOpen, [i]: !byAgeOpen[i] })}
+                            className="rounded-full border px-3 py-1 text-[11px] font-bold" style={{ borderColor: LINE, color: INK }}>
+                            {byAgeOpen[i] ? '− Κρύψε ανά ηλικία' : '+ Ανά ηλικιακή ομάδα'}
+                          </button>}
+                          {r.by_sex && <button onClick={() => setBySexOpen({ ...bySexOpen, [i]: !bySexOpen[i] })}
+                            className="rounded-full border px-3 py-1 text-[11px] font-bold" style={{ borderColor: LINE, color: INK }}>
+                            {bySexOpen[i] ? '− Κρύψε ανά φύλο' : '+ Ανά φύλο'}
+                          </button>}
+                        </div>
+                        {byAgeOpen[i] && r.by_age && <StackedBars byAge={r.by_age} type={r.type} />}
+                        {bySexOpen[i] && r.by_sex && <StackedBars byAge={r.by_sex} type={r.type} />}
                       </div>
                     )}
                     {r.trend && (
@@ -1594,6 +1663,7 @@ export default function Simulator() {
               );
             })()}
 
+            </>)}
             <p className="mt-8 text-center text-xs" style={{ color: MUT }}>{run.disclaimer}</p>
           </div>
         )}
