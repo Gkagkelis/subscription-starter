@@ -30,6 +30,9 @@ export default function HyperadarSignin() {
   const next = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('next') || '/simulator' : '/simulator';
 
   const go = async () => {
+    // Το κουμπί δεν «κλειδώνει» σιωπηλά — λέμε τι λείπει
+    if (!email.trim() || !email.includes('@')) { setMsg({ ok: false, text: 'Γράψε το email σου.' }); return; }
+    if (pass.length < 6) { setMsg({ ok: false, text: mode === 'in' ? 'Γράψε τον κωδικό σου (τουλάχιστον 6 χαρακτήρες). Αν τον ξέχασες, πάτα «Ξέχασα τον κωδικό μου».' : 'Διάλεξε έναν κωδικό με τουλάχιστον 6 χαρακτήρες — μετά σου στέλνουμε email με 6ψήφιο κωδικό επιβεβαίωσης.' }); return; }
     setBusy(true); setMsg(null);
     try {
       if (mode === 'up') {
@@ -154,7 +157,7 @@ export default function HyperadarSignin() {
             <span>Θέλω να λαμβάνω ενημερώσεις και προσφορές του Hyperadar στο email μου. Μπορώ να το αλλάξω όποτε θέλω.</span>
           </label>
         )}
-        <button onClick={go} disabled={busy || !email.trim() || pass.length < 6}
+        <button onClick={go} disabled={busy}
           className="mt-4 w-full rounded-xl py-3 text-sm font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
           {busy ? 'Μια στιγμή…' : mode === 'in' ? 'Σύνδεση →' : 'Δημιουργία λογαριασμού →'}
         </button>
