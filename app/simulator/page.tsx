@@ -1202,7 +1202,7 @@ export default function Simulator() {
                   </details>
                 )}
                 {review?.list.some((x) => x.status === 'applied') && (
-                  <p className="mt-1 text-[12px]" style={{ color: INK }}>+ {review.list.filter((x) => x.status === 'applied').length} αλλαγές από τη «Βελτίωση με AI» που αποδέχτηκες (σημειώνονται στις ερωτήσεις).</p>
+                  <p className="mt-1 text-[12px]" style={{ color: INK }}>{(() => { const k = review.list.filter((x) => x.status === 'applied').length; return `+ ${k} ${k === 1 ? 'αλλαγή' : 'αλλαγές'} από τη «Βελτίωση με AI» που ${k === 1 ? 'αποδέχτηκες' : 'αποδέχτηκες'} (σημειώνονται στις ερωτήσεις).`; })()}</p>
                 )}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <button onClick={reviewGo} disabled={review?.busy} className="rounded-xl border px-4 py-2 text-sm font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>
