@@ -30,8 +30,8 @@ export default function HyperadarLanding() {
   return (
     <main className="min-h-screen" style={{ background: '#FAF7F2', color: INK }}>
       {/* Μπάρα */}
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <a href="/hyperadar" className="flex items-center gap-2">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5">
+        <a href="/hyperadar" className="flex shrink-0 items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg text-lg font-black" style={{ background: NEON, color: '#141413' }}>h</span>
           <span className="text-lg font-bold tracking-tight">hyperadar</span>
         </a>
@@ -41,16 +41,16 @@ export default function HyperadarLanding() {
           <a href="/simulator/pricing">Τιμές</a>
         </nav>
         <div className="flex items-center gap-3">
-          <a href="/simulator/signin" className="text-sm font-semibold">Σύνδεση</a>
+          <a href="/simulator/signin" className="whitespace-nowrap text-sm font-semibold">Σύνδεση</a>
           <a href="/simulator?example=1" className="hidden text-sm font-semibold md:inline" style={{ color: MUT }}>Δες ένα παράδειγμα</a>
-          <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-4 py-2 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή δωρεάν</a>
+          <a href="/simulator/signin?mode=up&next=/simulator" className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold sm:px-4" style={{ background: NEON, color: '#141413' }}><span className="sm:hidden">Εγγραφή</span><span className="hidden sm:inline">Εγγραφή δωρεάν</span></a>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="mx-auto max-w-3xl px-6 pb-16 pt-14 text-center">
+      <section className="mx-auto max-w-3xl px-5 pb-14 pt-10 text-center sm:px-6 sm:pb-16 sm:pt-14">
         <span className="rounded-full border px-3 py-1 text-xs font-semibold" style={{ borderColor: LINE, color: MUT }}>Συνθετικές έρευνες</span>
-        <h1 className="mt-6 text-5xl font-semibold leading-tight md:text-6xl" style={{ fontFamily: SERIF }}>
+        <h1 className="mt-6 text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl" style={{ fontFamily: SERIF }}>
           Ρώτησε το κοινό σου.<br />Πάρε απαντήσεις σε δευτερόλεπτα.
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-base" style={{ color: MUT }}>
@@ -68,18 +68,18 @@ export default function HyperadarLanding() {
       </section>
 
       {/* Ένας νέος τρόπος */}
-      <section className="mx-auto max-w-6xl px-6">
-        <div className="grid items-center gap-10 rounded-3xl p-10 md:grid-cols-2" style={{ background: '#F3EEE3' }}>
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-8 rounded-3xl p-5 sm:p-10 md:grid-cols-2 md:gap-10" style={{ background: '#F3EEE3' }}>
           <div className="grid grid-cols-2 gap-3">
             {[['74.503', 'Έλληνες ερωτώμενοι', '#F7E4EA', '#7A2E4C'], ['25', 'χρόνια δεδομένων', '#EAF2C8', '#3C4F12'], ['33', 'δείκτες ανά προφίλ', '#F9E3D6', '#8A4A2B'], ['5.398', 'κατηγορίες αγοράς', '#ECEBE7', '#3C3A36']].map(([n, l, bg, fg]) => (
-              <div key={l} className="rounded-2xl p-5" style={{ background: bg }}>
+              <div key={l} className="min-w-0 rounded-2xl p-4 sm:p-5" style={{ background: bg }}>
                 <p className="text-xs" style={{ color: fg }}>{l}</p>
-                <p className="mt-6 text-4xl font-bold" style={{ fontFamily: SERIF, color: fg }}>{n}</p>
+                <p className="mt-5 text-3xl font-bold sm:mt-6 sm:text-4xl" style={{ fontFamily: SERIF, color: fg }}>{n}</p>
               </div>
             ))}
           </div>
           <div>
-            <h2 className="text-3xl font-semibold" style={{ fontFamily: SERIF }}>Ένας νέος τρόπος να ακούς το κοινό σου</h2>
+            <h2 className="text-2xl font-semibold sm:text-3xl" style={{ fontFamily: SERIF }}>Ένας νέος τρόπος να ακούς το κοινό σου</h2>
             <p className="mt-4 text-sm leading-relaxed" style={{ color: MUT }}>
               Κάθε προσομοίωση ξεκινά από πραγματικούς ανθρώπους: 74.503 Έλληνες ερωτώμενους, από κάθε γωνιά της χώρας, επί 25 χρόνια. Κάθε απάντηση φέρει ετικέτα προέλευσης και δείκτη τεκμηρίωσης — ώστε να ξέρεις τι κρύβεται πίσω από κάθε νούμερο.
             </p>
@@ -141,9 +141,9 @@ export default function HyperadarLanding() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <div className="rounded-3xl p-12 text-center" style={{ background: '#141413', color: '#fff' }}>
-          <h2 className="text-4xl font-semibold" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="rounded-3xl px-6 py-10 text-center sm:p-12" style={{ background: '#141413', color: '#fff' }}>
+          <h2 className="text-3xl font-semibold sm:text-4xl" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή — 4 δωρεάν έρευνες</a>

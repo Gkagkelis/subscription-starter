@@ -619,7 +619,7 @@ export default function Simulator() {
       style={{ color: step === i ? INK : MUT, cursor: i < step ? 'pointer' : 'default' }}>
       <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
         style={step >= i ? { background: '#141413', color: NEON } : { background: '#EDEAE2', color: MUT }}>{i + 1}</span>
-      {label}
+      <span className={step === i ? '' : 'hidden md:inline'}>{label}</span>
     </button>
   );
 
@@ -635,16 +635,17 @@ export default function Simulator() {
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
           @page { margin: 14mm; }
         }
-        .print-only { display: none; }` }} />
+        .print-only { display: none; }
+        .grid > * { min-width: 0; }` }} />
 
       {/* Κεφαλίδα */}
-      <header className="no-print mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+      <header className="no-print mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg text-lg font-black" style={{ background: NEON, color: '#141413' }}>h</span>
           <span className="text-lg font-bold tracking-tight">hyperadar</span>
-          <span className="ml-2 rounded-full border px-2.5 py-0.5 text-xs font-semibold" style={{ borderColor: LINE, color: MUT }}>Studio</span>
+          <span className="ml-2 hidden rounded-full border px-2.5 py-0.5 text-xs font-semibold sm:inline" style={{ borderColor: LINE, color: MUT }}>Studio</span>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-5">
           {me && (
             me.logged_in && me.tester ? (
               <span className="flex items-center gap-1 rounded-full border p-0.5 text-xs font-bold" style={{ borderColor: LINE, background: '#fff' }}
@@ -674,7 +675,7 @@ export default function Simulator() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-5xl px-6 pb-20">
+      <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
         {err && <div className="no-print mb-4 rounded-xl border px-4 py-3 text-sm" style={{ borderColor: '#E3B9B9', background: '#FBF0F0', color: '#8A3B3B' }}>{err}</div>}
         {gate && (
           <div className="no-print mb-4 flex flex-wrap items-center gap-3 rounded-2xl px-5 py-4" style={{ background: '#141413', color: '#fff' }}>
@@ -689,7 +690,7 @@ export default function Simulator() {
           <div className="no-print mb-5 rounded-2xl border bg-white px-5 py-4" style={{ borderColor: LINE }}>
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full px-3 py-1 text-[11px] font-bold tracking-wide" style={{ background: NEON, color: '#141413' }}>{shared ? 'ΚΟΙΝΟΠΟΙΗΣΗ' : 'ΠΑΡΑΔΕΙΓΜΑ'}</span>
-              <p className="flex-1 text-sm" style={{ color: MUT }}>{shared ? 'Έρευνα που μοιράστηκαν μαζί σου μέσω Hyperadar. Το ερώτημα:' : 'Μια πραγματική έρευνα του Hyperadar, έτσι ακριβώς όπως θα τη δεις κι εσύ. Το αρχικό ερώτημα:'} <b style={{ color: INK }}>«{brief}»</b></p>
+              <p className="basis-full text-sm sm:basis-0 sm:flex-1" style={{ color: MUT }}>{shared ? 'Έρευνα που μοιράστηκαν μαζί σου μέσω Hyperadar. Το ερώτημα:' : 'Μια πραγματική έρευνα του Hyperadar, έτσι ακριβώς όπως θα τη δεις κι εσύ. Το αρχικό ερώτημα:'} <b style={{ color: INK }}>«{brief}»</b></p>
               <a href={'/simulator/signin?mode=up&next=/simulator'} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Κάνε τη δική σου →</a>
             </div>
           </div>
@@ -782,15 +783,18 @@ export default function Simulator() {
                   <h3 className="mb-2 mt-3 text-base font-semibold" style={{ fontFamily: SERIF }}>{q.section}</h3>
                 )}
                 <div className="rounded-2xl border bg-white p-4" style={{ borderColor: LINE }}>
-                  <div className="flex items-start gap-3">
+                  <div className="flex flex-wrap items-start gap-x-3 gap-y-1.5 sm:flex-nowrap">
                     <span className="mt-1 text-xs font-bold" style={{ color: MUT }}>Q{i + 1}</span>
+                    <textarea value={q.text} rows={Math.max(1, Math.ceil(q.text.length / 38))}
+                      onChange={(e) => setQs(qs.map((x, k) => (k === i ? { ...x, text: e.target.value } : x)))}
+                      className="min-w-0 flex-1 basis-[65%] resize-none rounded-lg border-0 bg-transparent text-sm font-semibold leading-snug outline-none sm:hidden" />
                     <input value={q.text}
                       onChange={(e) => setQs(qs.map((x, k) => (k === i ? { ...x, text: e.target.value } : x)))}
-                      className="flex-1 rounded-lg border-0 bg-transparent text-sm font-semibold outline-none" />
+                      className="hidden min-w-0 flex-1 rounded-lg border-0 bg-transparent text-sm font-semibold outline-none sm:block" />
                     {(() => {
                       const s = q.link_var ? SRC_STYLE.measured : q.web ? SRC_STYLE.web : SRC_STYLE.estimate;
                       return (
-                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold"
+                        <span className="order-last ml-8 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold sm:order-none sm:ml-0"
                           style={{ background: s.bg, color: s.fg }}>
                           <Bars level={q.link_var ? 3 : q.web ? 2 : 1} color={s.fg} />
                           {q.link_var ? 'Μετριέται στο πάνελ' : q.web ? 'Μοντέλο + δημοσιευμένα στοιχεία' : 'Μοντέλο Hyperadar'}
