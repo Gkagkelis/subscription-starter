@@ -323,7 +323,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     llmJson(PROFILE_SYSTEM, JSON.stringify({
       brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
       sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
-    }), 1200, 20000, 0.2, MINI),
+    }), 1200, 20000, 0, MINI), // θερμοκρασία 0: ίδιο brief → ίδιο προφίλ κοινού (λιγότερος θόρυβος)
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
     officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
