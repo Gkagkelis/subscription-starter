@@ -24,7 +24,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 const ACC: Record<string, string> = { 'ά': 'α', 'έ': 'ε', 'ή': 'η', 'ί': 'ι', 'ό': 'ο', 'ύ': 'υ', 'ώ': 'ω', 'ϊ': 'ι', 'ϋ': 'υ', 'ΐ': 'ι', 'ΰ': 'υ', 'ς': 'σ' };
 const norm = (t: string) => t.toLowerCase().replace(/[άέήίόύώϊϋΐΰς]/g, (c) => ACC[c] ?? c);
 function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
-const keyOf = (q: LadderQ) => 'ld2:' + hash(norm(q.text).replace(/\s+/g, ' ').trim() + '|' + (q.options ?? []).map((o) => norm(o).trim()).join('|'));
+const keyOf = (q: LadderQ) => 'ld3:' + hash(norm(q.text).replace(/\s+/g, ' ').trim() + '|' + (q.options ?? []).map((o) => norm(o).trim()).join('|'));
 
 // χώρες: κωδικός → σκαλί
 const SIMILAR: Record<string, RegExp> = { CY: /κυπρ|cyprus/, IT: /ιταλ|ital/, ES: /ισπαν|spain|spanish/, PT: /πορτογ|portug/, HR: /κροατ|croat/, SI: /σλοβεν|sloven/ };
@@ -73,6 +73,7 @@ ${wide ? 'Αν για την ίδια ακριβώς συμπεριφορά δε
 {"found": true/false, "level": "gr"|"similar"|"eu"|"intl", "country": "χώρα στα ελληνικά", "country_code": "GR|CY|IT|ES|PT|HR|SI|EU|DE|FR|US|UK|…", "year": "ΕΕΕΕ",
  "option": "ποια επιλογή της ερώτησης αφορά το νούμερο, αυτούσια, ή null", "value": ποσοστό (0-100) ή null,
  "stat_text": "μία πρόταση στα ελληνικά: το εύρημα, η χώρα, το νούμερο",
+ "quote": "η ΑΥΤΟΥΣΙΑ φράση της πηγής (στη γλώσσα της, αντιγραφή λέξη προς λέξη) που περιέχει το νούμερο και την απάντηση στην οποία αντιστοιχεί",
  "direction": "με απλά λόγια η κατεύθυνση (π.χ. 'μειοψηφία, κυρίως νέοι', 'πλειοψηφία')",
  "behaviour": "τι ακριβώς μετρά, 3-8 λέξεις", "measure": "people" (ποσοστό ΑΤΟΜΩΝ/νοικοκυριών/πελατών που κάνουν/έχουν/λένε κάτι) | "market_share" (μερίδιο αγοράς σε πελάτες/μετρητές/πωλήσεις μιας εταιρίας) | "money" (μερίδιο σε χρήματα/ασφάλιστρα/τζίρο, όχι άτομα) | "other",
  "source_title": "...", "source_url": "πλήρες https link"}
@@ -80,26 +81,28 @@ ${wide ? 'Αν για την ίδια ακριβώς συμπεριφορά δε
 ΜΗΝ εφεύρεις νούμερα ή πηγές· αν δεν βρεις κάτι με συγκεκριμένη πηγή, found:false.${opt.until ? `\nΜΟΝΟ στοιχεία δημοσιευμένα ΠΡΙΝ από: ${opt.until}.` : ''}${opt.exclude.length ? `\nΜΗΝ χρησιμοποιήσεις: ${opt.exclude.join(', ')}.` : ''}`;
 }
 
-type Raw = { level: 'gr' | 'similar' | 'eu' | 'intl'; cc: string; country: string; year: number; option: string | null; value: number | null; text: string; direction: string; behaviour: string; title: string; url: string; measure: string };
+type Raw = { level: 'gr' | 'similar' | 'eu' | 'intl'; cc: string; country: string; year: number; option: string | null; value: number | null; text: string; direction: string; behaviour: string; title: string; url: string; measure: string; quote: string };
 function validate(x: any, opt: { exclude: string[]; until: string | null }): Raw | null {
   if (!x || !x.found) return null;
   const url = String(x.source_url ?? '');
   if (!/^https?:\/\//.test(url)) return null;
   const text = String(x.stat_text ?? '').slice(0, 400);
   const year = Number((String(x.year ?? '').match(/(20\d\d)/) ?? [])[1]) || 0;
-  if (!year || year < new Date().getFullYear() - 5) return null;
+  if (!year || year < new Date().getFullYear() - 3) return null; // όχι παλαιότερα των 3 ετών (αγορές και συνήθειες αλλάζουν)
   const blob = norm(JSON.stringify(x));
   if (opt.exclude.some((k) => k && blob.indexOf(norm(k)) >= 0)) return null;
   const uy = Number(((opt.until ?? '').match(/(20\d\d)/) ?? [])[1]);
   if (uy && year > uy) return null;
   let value: number | null = Number(x.value);
   if (!Number.isFinite(value) || value <= 0 || value >= 100) value = null;
-  // το νούμερο ΠΡΕΠΕΙ να υπάρχει στο κείμενο της πηγής (όχι εφευρεμένο)
-  if (value != null && text.indexOf(String(value)) < 0 && text.indexOf(String(value).replace('.', ',')) < 0) value = null;
+  // το νούμερο ΠΡΕΠΕΙ να υπάρχει στην ΑΥΤΟΥΣΙΑ φράση της πηγής (όχι εφευρεμένο / όχι παρερμηνεία)
+  const quote = String(x.quote ?? '').slice(0, 400);
+  const inQ = (v: number) => quote.indexOf(String(v)) >= 0 || quote.indexOf(String(v).replace('.', ',')) >= 0;
+  if (value != null && (!quote || !inQ(value))) value = null;
   const lv = levelOf(String(x.level ?? ''), String(x.country ?? ''), String(x.country_code ?? '').toUpperCase());
   return { ...lv, country: String(x.country ?? lv.cc).slice(0, 40), year, option: x.option ? String(x.option).slice(0, 120) : null, value, text,
     direction: String(x.direction ?? '').slice(0, 160), behaviour: String(x.behaviour ?? '').slice(0, 120), title: String(x.source_title ?? '').slice(0, 160), url: url.slice(0, 400),
-    measure: ['people', 'market_share', 'money', 'other'].indexOf(String(x.measure)) >= 0 ? String(x.measure) : 'other' };
+    measure: ['people', 'market_share', 'money', 'other'].indexOf(String(x.measure)) >= 0 ? String(x.measure) : 'other', quote };
 }
 
 // ---------- γέφυρα ----------
@@ -121,7 +124,8 @@ async function adapt(raw: Raw, q: LadderQ): Promise<{ ln: string; how: string; v
   const what = raw.option ? `«${raw.option}»` : raw.behaviour || 'το εύρημα';
   const MEAS: Record<string, string> = { people: 'ποσοστό ΑΤΟΜΩΝ', market_share: 'ΜΕΡΙΔΙΟ ΑΓΟΡΑΣ εταιριών (πελάτες/μετρητές/πωλήσεις)', money: 'μερίδιο σε ΧΡΗΜΑΤΑ (τζίρος/ασφάλιστρα) — ΟΧΙ ποσοστό ατόμων', other: 'άλλο μέτρο — ΟΧΙ απαραίτητα ποσοστό ατόμων' };
   const ms = ` · μετρά: ${MEAS[raw.measure] ?? MEAS.other}`;
-  if (raw.level === 'gr') return { ln: `[ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ ${raw.year}${ms}] ${raw.text}`, how: 'Ελλάδα', val: raw.measure === 'money' ? null : raw.value };
+  const qt = raw.quote ? ` (αυτούσια από την πηγή: «${raw.quote.slice(0, 260)}»)` : '';
+  if (raw.level === 'gr') return { ln: `[ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ από αναζήτηση ${raw.year}${ms}${raw.value == null ? ' · χωρίς επιβεβαιωμένο νούμερο — μόνο κατεύθυνση' : ''}] ${raw.text}${qt}`, how: 'Ελλάδα', val: raw.measure === 'money' ? null : raw.value };
   if (raw.level === 'intl' || raw.value == null || raw.measure === 'money')
     return { ln: `[ΕΝΔΕΙΞΗ ΑΠΟ ΤΟ ΕΞΩΤΕΡΙΚΟ (${raw.country} ${raw.year}) — ΜΟΝΟ ΚΑΤΕΥΘΥΝΣΗ, ΟΧΙ νούμερο για την Ελλάδα] για την ερώτηση «${q.text.slice(0, 140)}»: ${raw.direction || raw.behaviour}`, how: 'μόνο κατεύθυνση', val: null };
   const br = await bridgeFor(raw.behaviour || q.text, raw.cc);
@@ -161,7 +165,7 @@ export async function ladderFor(input: { brief: string; questions: LadderQ[]; co
       }
     }
     // 1) αναζήτηση (έως 2 προσπάθειες)
-    let raw = validate(await webJson(prompt(q, input.brief, false, { exclude, until }), process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini', Math.min(22000, left())), { exclude, until });
+    let raw = validate(await webJson(prompt(q, input.brief, false, { exclude, until }), process.env.HYPERADAR_LADDER_MODEL || 'gpt-4.1-mini', Math.min(24000, left())), { exclude, until });
     if (!raw && left() > 9000) raw = validate(await webJson(prompt(q, input.brief, true, { exclude, until }), 'gpt-4.1-mini', Math.min(20000, left())), { exclude, until });
     if (!raw) {
       out.trace.push(`${q.id}:τίποτα`);
