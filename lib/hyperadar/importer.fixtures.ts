@@ -1,6 +1,6 @@
 // Τεστ πιστής εισαγωγής: έτοιμα ερωτηματολόγια 5/10/15/20/30 ερωτήσεων σε διαφορετικές μορφές.
 // Κάθε fixture: text (όπως θα το επικολλούσε ο χρήστης) + expected (τι ΠΡΕΠΕΙ να βγει).
-export type Exp = { text: string; type: string; options: string[] };
+export type Exp = { text: string; type: string; options: string[]; alt?: string };
 export type Fixture = { name: string; text: string; expected: Exp[]; kind: 'ready' | 'partial' | 'brief' };
 
 const YN = ['Ναι', 'Όχι'];
@@ -81,7 +81,7 @@ export const FIXTURES: Fixture[] = [
     kind: 'ready'
   },
   { name: '12 · «1.» και επιλογές επίσης «1.»', text: pick(12, 2).map((q, k) => `${k + 1}. ${q.text}${q.type === 'multi' ? ' (πολλές απαντήσεις)' : ''}\n` + q.options.map((o, j) => `   ${j + 1}. ${o}`).join('\n')).join('\n'), expected: pick(12, 2), kind: 'ready' },
-  { name: '6 · επιλογές στην ίδια γραμμή', text: pick(6, 8).map((q, k) => `Q${k + 1}) ${q.text}${q.options.length ? ` (${q.options.join(' / ')})` : ''}`).join('\n'), expected: pick(6, 8).map((q) => ({ ...q, type: q.type === 'multi' ? 'single' : q.type })), kind: 'ready' },
+  { name: '6 · επιλογές στην ίδια γραμμή', text: pick(6, 8).map((q, k) => `Q${k + 1}) ${q.text}${q.options.length ? ` (${q.options.join(' / ')})` : ''}`).join('\n'), expected: pick(6, 8).map((q) => (q.type === 'multi' ? { ...q, type: 'single', alt: 'multi' } : q)), kind: 'ready' },
   { name: 'partial · 4 έτοιμες + «πρόσθεσε 3»', text: fmtQ(pick(4)) + '\n\nΠρόσθεσε ακόμα 3 ερωτήσεις για την τιμή.', expected: pick(4), kind: 'partial' },
 ];
 

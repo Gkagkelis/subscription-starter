@@ -190,6 +190,7 @@ export function sourceOf(blockText: string): { question: string; hint: string; o
 
 const SCALE_W = /καθολου|λιγο|αρκετα|πολυ|μετρια|ικανοποιημ|δυσαρεστ|ουδετερ|πιθαν|απιθαν|συμφων|διαφων|σημαντικ|ασημαντ|συχνα|ποτε|παντα|καλ|κακ|^\d{1,2}(?:\s|$)|likely|agree|satisf|important|never|always|very|somewhat|not at all|neutral/;
 export const looksScale = (o: string[]) => o.length >= 3 && o.length <= 11 && o.filter((x) => SCALE_W.test(norm(x))).length >= Math.ceil(o.length * 0.6) && !o.some((x) => /€|\d{2,}/.test(x) && !/^\d{1,2}\b/.test(x));
+const SCALE_Q = /ποσο|βαθμ|κλιμακα|συμφων|ικανοποι|πιθαν|σημαντικ|αξιολογ|how|rate|agree|likely|satisf|important/;
 const ASKS_WHAT = /^(π[οό]σ|ποι|τι\s|τ[ιί]\s|πο[υύ]\s|π[οό]τε|π[ωώ]ς|γιατ[ιί]|which|what|how|where|when|why)/i;
 const YESNO = (o: string[]) => o.length >= 2 && o.length <= 3 && /^(ναι|yes)$/.test(norm(o[0])) && /^(οχι|no)$/.test(norm(o[1]));
 const MULTI_HINT = /πολλ[εέ][σς]\s+απαντ|πολλαπλ|[οό]σε[σς]\s+ισχ|[οό]σα\s+ισχ|επιλ[εέ]ξτε\s+[οό]σ|select all|all that apply|multiple/i;
@@ -226,6 +227,12 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
 
   qs = qs.map((q0) => {
     const q = { ...q0, options: Array.isArray(q0.options) ? q0.options.slice() : [] };
+    // 2α) το AI κράτησε μέσα στο κείμενο την οδηγία/τις επιλογές της παρένθεσης → αφαιρούνται (δεν είναι μέρος της ερώτησης)
+    if (src.question && src.hint) {
+      const qw = new Set(words(src.question)), hw = new Set(words(src.hint));
+      const extra = words(q.text).filter((w) => !qw.has(w));
+      if (extra.length && extra.every((w) => hw.has(w))) q.text = src.question;
+    }
     // 2) διατύπωση: λέξεις που δεν υπάρχουν στο πρωτότυπο ή κομμάτια που χάθηκαν → αυτούσια από το κείμενο
     if (qs.length === 1 && src.question) {
       const ow = words(q.text), sw = words(src.question);
@@ -261,6 +268,8 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
     if (opts.length >= 2 && YESNO(opts) && opts.length === 2 && q.type !== 'binary') { q.type = 'binary'; push('type', 'Ναι/Όχι'); }
     if (q.type === 'binary' && opts.length >= 2 && !YESNO(opts)) { q.type = opts.length >= 4 && /κλ[ιί]μακα|scale/i.test(block.text) ? 'likert' : 'single'; push('type', 'Δεν ήταν Ναι/Όχι — κρατήθηκαν οι επιλογές σου'); }
     if (q.type === 'single' && MULTI_HINT.test(src.hint + ' ' + block.text.split('\n')[0])) { q.type = 'multi'; push('type', 'Πολλαπλές απαντήσεις'); }
+    // κλίμακα (π.χ. «Πολύ δυσαρεστημένος … Πολύ ικανοποιημένος») → είδος «κλίμακα», με τη σειρά που τη γράφεις
+    if (q.type === 'single' && looksScale(q.options) && SCALE_Q.test(norm(src.question || q.text))) q.type = 'likert';
     if ((q.type === 'single' || q.type === 'multi' || q.type === 'likert') && q.options.length < 2) {
       q.type = NUM_HINT.test(src.question + ' ' + src.hint) && !OPEN_HINT.test(src.hint) ? 'numeric' : 'open'; q.options = [];
       push('converted', q.type === 'numeric' ? 'Χωρίς επιλογές — ως αριθμητική' : 'Χωρίς επιλογές — ως ανοιχτή');

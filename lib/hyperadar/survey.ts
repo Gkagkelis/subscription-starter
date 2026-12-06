@@ -268,12 +268,15 @@ function crosstab(v: string, base: any, sample: { n: number; seed: number }) {
   return { byAge, bySex };
 }
 
+export { scaleOrder, top2Of, bottom2Of } from './scale';
+import { top2Of, bottom2Of } from './scale';
+
 // Δείκτης-κλειδί ανά ερώτηση (γλώσσα αναλυτή)
 export function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
   if (!dist?.length) return null;
   if (type === 'likert' && dist.length >= 4) {
-    const top2 = Math.round((dist[dist.length - 1].pct + dist[dist.length - 2].pct) * 10) / 10;
-    const bottom2 = Math.round((dist[0].pct + dist[1].pct) * 10) / 10;
+    const top2 = top2Of(dist);
+    const bottom2 = bottom2Of(dist);
     return { label: 'Top-2-box', value: top2, note: `Bottom-2-box ${bottom2}% · καθαρό ${Math.round((top2 - bottom2) * 10) / 10}` };
   }
   const max = dist.reduce((a, b) => (b.pct > a.pct ? b : a), dist[0]);
@@ -285,7 +288,7 @@ export function kpiFor(type: QType, dist: { label: string; pct: number }[]) {
 // μερίδιο της (συνολικά) κυρίαρχης επιλογής για κατηγορικές
 export function metricOf(type: QType, dist: { label: string; pct: number }[], refIndex?: number): number {
   if (!dist?.length) return 0;
-  if (type === 'likert' && dist.length >= 4) return Math.round((dist[dist.length - 1].pct + dist[dist.length - 2].pct) * 10) / 10;
+  if (type === 'likert' && dist.length >= 4) return top2Of(dist);
   if (type === 'binary') return dist[0].pct;
   const i = refIndex ?? dist.reduce((bi, d, k, arr) => (d.pct > arr[bi].pct ? k : bi), 0);
   return dist[i]?.pct ?? 0;

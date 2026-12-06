@@ -11,7 +11,7 @@ import { ask } from './engine';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
 import {
-  runSurvey, realism, metricOf, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
+  runSurvey, realism, metricOf, scaleOrder, top2Of, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
   AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
@@ -424,8 +424,10 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
         if (!s) return null;
         const pct = realism(v.map((x: number) => (x / s) * 100), q.id + row + salt, used);
         const dist = q.options.map((label, k) => ({ label, pct: pct[k] }));
-        const t2b = r1(pct[pct.length - 1] + pct[pct.length - 2]);
-        const mean = Math.round((pct.reduce((a: number, p: number, k: number) => a + p * (k + 1), 0) / 100) * 100) / 100;
+        const ord = scaleOrder(q.options);
+        const t2b = top2Of(dist);
+        const sub = ord.reduce((a: number, k: number) => a + pct[k], 0) || 1;
+        const mean = Math.round((ord.reduce((a: number, k: number, r: number) => a + pct[k] * (r + 1), 0) / sub) * 100) / 100;
         return { row, dist, t2b, mean };
       }).filter(Boolean) as { row: string; dist: any[]; t2b: number; mean: number }[];
       if (rows.length < 2) { byId.set(q.id, hyp); continue; }
