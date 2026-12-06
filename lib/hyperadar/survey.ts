@@ -309,7 +309,7 @@ async function completeOptions(brief: string, j: any, facts: MarketFacts | null)
   if (!idx.length) return;
   const r = await llmJson(COMPLETE_SYSTEM, JSON.stringify({ brief: brief.slice(0, 400), market_facts: facts,
     questions: idx.map((i: number) => ({ i, text: String(qs[i].text ?? ''), options: qs[i].options })) }), 900, 15000, 0, 'gpt-4.1-mini').catch(() => null);
-  const TAIL = /^(άλλ|αλλ|δεν\s|δε\s|κανέν|κανεν|τίποτα|τιποτα|δ\/γ)/i;
+  const TAIL = /^(άλλ|αλλ|δεν\s|δε\s|κανέν|κανεν|καμία|καμια|τίποτα|τιποτα|δ\/γ)/i;
   for (const f of (Array.isArray(r?.fix) ? r.fix : [])) {
     const q = qs[Number(f?.i)]; if (!q || idx.indexOf(Number(f?.i)) < 0) continue;
     let opts: string[] = q.options.map(String);
@@ -324,6 +324,33 @@ async function completeOptions(brief: string, j: any, facts: MarketFacts | null)
       opts = head.concat(add).slice(0, 8 - tail.length).concat(tail);
     }
     q.options = opts;
+  }
+  // ΚΩΔΙΚΑΣ (όχι AI): μετονομασίες/συγχωνεύσεις από market_facts.merged («παλιό → νέο») σε ΟΛΕΣ τις επιλογές μαρκών.
+  // Γράφει «νέο (πρώην παλιό)» — πολλοί ακόμα χρησιμοποιούν το παλιό όνομα — και σβήνει διπλά (π.χ. COSMOTE + Telekom).
+  const pairs = (facts?.merged ?? []).map((m) => String(m).split(/\s*(?:→|->|=>)\s*/)).filter((x) => x.length === 2 && x[0] && x[1])
+    .flatMap((x) => x[0].split(/\s*(?:\+|,|&|\bκαι\b|\band\b)\s*/i).filter(Boolean).map((old) => [old.trim(), x[1].trim()] as [string, string]));
+  if (pairs.length) for (const q of qs) {
+    if (!Array.isArray(q?.options)) continue;
+    let opts: string[] = q.options.map(String);
+    for (const [oldN, newN] of pairs) {
+      const lo = oldN.toLowerCase(), ln = newN.toLowerCase();
+      const iOld = opts.findIndex((o) => o.toLowerCase().trim() === lo);
+      if (iOld < 0) continue;
+      const iNew = opts.findIndex((o) => o.toLowerCase().trim() === ln || o.toLowerCase().indexOf(ln + ' (') === 0);
+      const label = `${newN} (πρώην ${oldN})`;
+      if (iNew >= 0) { opts[iNew < iOld ? iNew : iOld] = iNew < iOld && /πρώην/.test(opts[iNew]) ? opts[iNew] : label; opts.splice(iNew < iOld ? iOld : iNew, 1); }
+      else opts[iOld] = label;
+    }
+    // πρώην-ονόματα που έγιναν η ίδια εταιρία (π.χ. WIND, Forthnet → Nova): μία επιλογή
+    const seen: Record<string, boolean> = {};
+    opts = opts.filter((o) => { const k = o.toLowerCase().replace(/\s*\(πρώην.*\)$/, '').trim(); if (seen[k]) return false; seen[k] = true; return true; });
+    q.options = opts;
+  }
+  // «Άλλο / Καμία / Δεν ξέρω» πάντα στο τέλος
+  for (const q of qs) {
+    if (!Array.isArray(q?.options) || q.type === 'likert') continue;
+    const o: string[] = q.options.map(String);
+    q.options = o.filter((x) => !TAIL.test(x.trim())).concat(o.filter((x) => TAIL.test(x.trim())));
   }
 }
 
