@@ -199,6 +199,9 @@ export default function HyperadarPricing() {
         </div>
 
         <p className="mt-8 text-center text-xs" style={{ color: MUT }}>{usePolar ? 'Εφάπαξ πληρωμή — καμία αυτόματη χρέωση · Ο ΦΠΑ υπολογίζεται στην πληρωμή' : 'Τιμές χωρίς ΦΠΑ · Ακύρωση όποτε θέλεις'} · Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</p>
+        <p className="mt-4 text-center text-xs" style={{ color: MUT }}>
+          Ένα προϊόν της <a href="https://viewscope.gr/omada" target="_blank" rel="noreferrer" className="font-semibold underline">Viewscope</a> · Ερωτήσεις ή Custom πακέτο: <a href="mailto:info@viewscope.gr" className="font-semibold underline">info@viewscope.gr</a>
+        </p>
       </div>
     </main>
   );

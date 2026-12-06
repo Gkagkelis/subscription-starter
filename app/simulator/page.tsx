@@ -16,6 +16,15 @@ const MUT = '#6B675F';
 const LINE = '#E8E3D9';
 const BG = '#FAF7F2';
 const SERIF = 'Literata, Georgia, serif';
+// Σύντομος τίτλος έρευνας από το brief: η πρώτη πρόταση, χωρίς «Έρευνα για/σχετικά με», έως ~80 χαρακτήρες
+function reportTitle(brief: string): string {
+  let t = String(brief || '').replace(/[«»"]/g, '').replace(/\s+/g, ' ').trim();
+  t = t.split(/[.;!?]\s|\s[—–-]\s|:\s/)[0] || t;
+  t = t.replace(/^(η\s+)?(πανελλαδική\s+)?(έρευνα|μελέτη)\s+(για|σχετικά με|που αφορά|αφορά)\s+/i, '').replace(/^η έρευνα αφορά\s+/i, '').replace(/^(την|τον|το|τις|τους|τα|τη)\s+/i, '');
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (t.length > 80) t = t.slice(0, 78).replace(/\s+\S*$/, '') + '…';
+  return t.replace(/[.;,]$/, '') || 'Συνθετική έρευνα';
+}
 
 const SRC_STYLE: Record<string, { bg: string; fg: string; bar: string }> = {
   measured: { bg: '#E4F2E9', fg: '#1D7A5F', bar: '#3E8E6E' },
@@ -61,7 +70,7 @@ const BANDS: [string, string][] = [
   ['u18', 'Κάτω των 18'], ['18-24', '18–24'], ['25-34', '25–34'], ['35-44', '35–44'],
   ['45-54', '45–54'], ['55-64', '55–64'], ['65plus', '65+']
 ];
-const SIZES = [100, 500, 700, 1000, 2000];
+const SIZES = [100, 300, 500, 700, 1000, 2000];
 
 function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -471,6 +480,7 @@ export default function Simulator() {
   const [design, setDesign] = useState<any>(null);
   const [qs, setQs] = useState<any[]>([]);
   const [n, setN] = useState(1000);
+  const [nText, setNText] = useState<string | null>(null); // ελεύθερο πεδίο μεγέθους δείγματος
   const [bands, setBands] = useState<string[]>([]);
   const [sex, setSex] = useState<number[]>([]);
   const [region, setRegion] = useState('Πανελλαδικά');
@@ -578,6 +588,13 @@ export default function Simulator() {
   const csvAllowed = Boolean(me?.features?.csv || run?.trial_pro);
   const abList = variants.filter((v) => v.name.trim() || v.text.trim());
   const proGate = (message: string) => { setGate({ kind: 'paywall', message, href: '/simulator/pricing' }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  // PDF: ο τίτλος του αρχείου/εγγράφου = θέμα της έρευνας + ημερομηνία (όχι «Hyperadar Studio — …»)
+  const printGo = () => {
+    const old = document.title;
+    const d = new Date().toLocaleDateString('el-GR', { day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/\//g, '-');
+    document.title = `Hyperadar · ${reportTitle(brief)} · ${d}`.replace(/[\\/:*?"<>|]/g, ' ').slice(0, 120);
+    try { window.print(); } finally { setTimeout(() => { document.title = old; }, 1500); }
+  };
   const csvGo = () => {
     if (example && !shared) { exGate(); return; }
     if (!csvAllowed) { proGate('Η λήψη των αποτελεσμάτων σε CSV (ανοίγει στο Excel) περιλαμβάνεται στο Pro — τη δοκιμάζεις δωρεάν στην πρώτη σου έρευνα.'); return; }
@@ -776,7 +793,7 @@ export default function Simulator() {
         setSex(d.sample?.sex ?? []); setBands(d.sample?.bands ?? []);
         const reg = d.sample?.region || 'Πανελλαδικά';
         if (REGIONS.includes(reg)) setRegion(reg); else { setRegion('__free'); setRegionFree(reg); }
-        if (d.sample?.n) setN(SIZES.reduce((a, b) => (Math.abs(b - d.sample.n) < Math.abs(a - d.sample.n) ? b : a), SIZES[0]));
+        if (d.sample?.n) setN(Math.max(100, Math.round(Number(d.sample.n)) || 100));
         setStep(1);
       } else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν μπόρεσα να διαβάσω το ερωτηματολόγιο.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
@@ -1048,13 +1065,17 @@ export default function Simulator() {
     <main className="min-h-screen" style={{ background: BG, color: INK }}>
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
+          html, body, main { background: #fff !important; color: #1F1E1B !important; }
           body * { visibility: hidden !important; }
           #report, #report * { visibility: visible !important; }
-          #report { position: absolute; left: 0; top: 0; width: 100%; }
+          #report { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #1F1E1B; }
           .no-print { display: none !important; }
           .print-only { display: block !important; }
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-          @page { margin: 14mm; }
+          @page { size: A4; margin: 12mm 12mm 18mm; }
+          #report .rounded-2xl, #report .rounded-3xl, #report table, #report svg { break-inside: avoid; page-break-inside: avoid; }
+          #report h2, #report h3 { break-after: avoid; page-break-after: avoid; }
+          .print-cover { break-after: page; page-break-after: always; }
         }
         .print-only { display: none; }
         .grid > * { min-width: 0; }` }} />
@@ -1445,7 +1466,7 @@ export default function Simulator() {
 
             <div className="mt-4 rounded-3xl border bg-white p-6 shadow-sm" style={{ borderColor: LINE }}>
               <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΜΕΓΕΘΟΣ ΔΕΙΓΜΑΤΟΣ</p>
-              <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
+              <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
                 {SIZES.map((s) => (
                   <button key={s} onClick={() => (s > maxN && me?.logged_in ? proGate(s > 1000 ? 'Δείγμα 2.000 προφίλ υπάρχει στο Pro.' : 'Στη δωρεάν δοκιμή το δείγμα είναι έως 100 προφίλ. Στο Starter φτάνει τα 1.000, στο Pro τα 2.000.') : setN(s))}
                     className="rounded-2xl border px-4 py-3 text-center"
@@ -1455,7 +1476,18 @@ export default function Simulator() {
                   </button>
                 ))}
               </div>
-              {maxN <= 100 && me?.logged_in && (
+              {/* ελεύθερος αριθμός, έως το όριο του πακέτου */}
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                <span style={{ color: MUT }}>ή γράψε όσο θέλεις:</span>
+                <input type="number" inputMode="numeric" min={100} max={maxN} step={10}
+                  value={nText !== null ? nText : String(n)}
+                  onChange={(e) => setNText(e.target.value)}
+                  onBlur={() => { const v = Math.round(Number(nText)); if (nText !== null && Number.isFinite(v) && v > 0) { if (v > maxN && me?.logged_in) proGate(maxN >= 2000 ? `Το όριο του πακέτου σου είναι ${maxN.toLocaleString('el-GR')} προφίλ.` : maxN >= 1000 ? 'Έως 2.000 προφίλ υπάρχει στο Pro.' : 'Στη δωρεάν δοκιμή το δείγμα είναι έως 100 προφίλ.'); setN(Math.min(maxN, Math.max(100, v))); } setNText(null); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+                  className="w-28 rounded-xl border px-3 py-2 text-right font-bold outline-none" style={{ borderColor: SIZES.includes(n) ? LINE : '#141413' }} />
+                <span style={{ color: MUT }}>προφίλ (100 έως {maxN.toLocaleString('el-GR')})</span>
+              </div>
+              {me?.logged_in && (
                 <p className="mt-2 text-[11px]" style={{ color: MUT }}>Δωρεάν: έως 100 προφίλ ανά έρευνα · Starter έως 1.000 · Pro έως 2.000.</p>
               )}
 
@@ -1516,15 +1548,42 @@ export default function Simulator() {
         {/* ΒΗΜΑ 3: Αποτελέσματα */}
         {step === 3 && run && (
           <div className="mt-8" id="report">
-            <div className="print-only mb-6 border-b pb-4" style={{ borderColor: LINE }}>
-              <p className="text-sm font-bold"><span className="mr-1.5 rounded px-1.5" style={{ background: NEON }}>h</span>hyperadar · Έρευνα</p>
-              <p className="mt-2 text-lg font-semibold" style={{ fontFamily: SERIF }}>«{brief}»</p>
-              <p className="text-xs" style={{ color: MUT }}>{new Date().toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })} · hyperadar.eu</p>
+            <div className="print-only print-cover">
+              <div style={{ background: '#141413', color: '#fff', borderRadius: 18, padding: '28px 30px 34px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ background: NEON, color: '#141413', borderRadius: 9, width: 34, height: 34, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 20 }}>h</span>
+                    <span style={{ fontWeight: 800, fontSize: 20, letterSpacing: -0.3 }}>hyperadar</span>
+                  </span>
+                  <span style={{ fontSize: 11, color: '#CFCBC0' }}>{new Date().toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                </div>
+                <p style={{ marginTop: 46, fontSize: 11, fontWeight: 800, letterSpacing: 2, color: NEON }}>ΣΥΝΘΕΤΙΚΗ ΕΡΕΥΝΑ{deep ? ' · ΒΑΘΙΑ ΕΡΕΥΝΑ' : ''}</p>
+                <h1 style={{ marginTop: 10, fontFamily: SERIF, fontSize: 30, lineHeight: 1.2, fontWeight: 600 }}>{reportTitle(brief)}</h1>
+                <p style={{ marginTop: 14, fontSize: 12.5, lineHeight: 1.55, color: '#CFCBC0' }}>{brief}</p>
+              </div>
+              <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+                {[
+                  ['Δείγμα', `${run.sample.n.toLocaleString('el-GR')} προφίλ`],
+                  ['Ποιοι απαντούν', run.sample.audience ? `μόνο ${run.sample.audience}` : 'όλοι οι ενήλικες'],
+                  ['Περιοχή', String(run.sample.region ?? 'Πανελλαδικά')],
+                  ['Ερωτήσεις', String((run.results ?? []).length)]
+                ].map(([k, v]) => (
+                  <div key={k} style={{ border: `1px solid ${LINE}`, borderRadius: 12, padding: '10px 12px' }}>
+                    <div style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: 1, color: MUT }}>{k.toUpperCase()}</div>
+                    <div style={{ marginTop: 3, fontSize: 13, fontWeight: 700 }}>{v}</div>
+                  </div>
+                ))}
+              </div>
+              <p style={{ marginTop: 16, fontSize: 10.5, lineHeight: 1.5, color: MUT }}>
+                Τα αποτελέσματα είναι συνθετικές εκτιμήσεις του Μοντέλου Hyperadar, γειωμένες σε πραγματικά δεδομένα ερευνών, επίσημα στατιστικά και δημοσιευμένα στοιχεία της αγοράς — όχι μέτρηση πεδίου. Κάθε ερώτηση δείχνει πόσο τεκμηριωμένη είναι.
+              </p>
             </div>
+            {/* υποσέλιδο σε κάθε σελίδα του PDF (περιθώρια σελίδας του browser), εκτός από το εξώφυλλο */}
+            <style dangerouslySetInnerHTML={{ __html: `@media print { @page { @bottom-left { content: "hyperadar · ${reportTitle(brief).replace(/[\\"]/g, ' ').replace(/[\r\n]+/g, ' ')}"; font: 600 8.5px -apple-system, system-ui, sans-serif; color: #6B675F; } @bottom-right { content: "hyperadar.eu · Ένα προϊόν της Viewscope · σελ. " counter(page) " / " counter(pages); font: 8.5px -apple-system, system-ui, sans-serif; color: #6B675F; } } @page :first { @bottom-left { content: none; } @bottom-right { content: none; } } }` }} />
 
             <div className="no-print mb-5 flex flex-wrap items-center gap-2 rounded-2xl border bg-white px-4 py-3" style={{ borderColor: LINE }}>
               <span className="mr-1 text-xs font-bold" style={{ color: MUT }}>ΜΟΙΡΑΣΟΥ ΤΗΝ ΕΡΕΥΝΑ</span>
-              <button onClick={() => window.print()} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>⤓ PDF</button>
+              <button onClick={printGo} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>⤓ PDF</button>
               <button onClick={csvGo} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>⤓ CSV{csvAllowed ? '' : ' · Pro'}</button>
               <button onClick={() => { if (example) { exGate(); return; } setShareOpen((v) => !v); setShareMsg(''); }} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>✉ Στείλε στην ομάδα</button>
               <button onClick={copyLink} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: LINE, color: INK }}>🔗 Αντιγραφή συνδέσμου</button>
@@ -1632,7 +1691,7 @@ export default function Simulator() {
                       <p className="mt-3 text-[11px]" style={{ color: MUT }}><b>Πού στηρίζεται:</b> {r.rationale}</p>
                     )}
                     {(r.by_age || r.by_sex) && (
-                      <div className="mt-3">
+                      <div className="no-print mt-3">
                         <div className="flex flex-wrap gap-2">
                           {r.by_age && <button onClick={() => setByAgeOpen({ ...byAgeOpen, [i]: !byAgeOpen[i] })}
                             className="rounded-full border px-3 py-1 text-[11px] font-bold" style={{ borderColor: LINE, color: INK }}>
@@ -1723,7 +1782,7 @@ export default function Simulator() {
                 className="rounded-xl border px-6 py-3 text-sm font-bold disabled:opacity-60" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>
                 {busy === 'persona' ? 'Βρίσκω ανθρώπους από το δείγμα…' : '🗣 Μίλα με συνθετική Persona'}
               </button>
-              <button onClick={() => window.print()}
+              <button onClick={printGo}
                 className="rounded-xl border px-6 py-3 text-sm font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
                 ⤓ Λήψη PDF
               </button>

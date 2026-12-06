@@ -146,6 +146,43 @@ export default function HyperadarLanding() {
         </div>
       </section>
 
+      {/* Ποιοι είμαστε — Viewscope */}
+      <section id="about" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="rounded-3xl border bg-white p-6 sm:p-10" style={{ borderColor: LINE }}>
+          <div className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
+            <div>
+              <p className="text-xs font-bold tracking-widest" style={{ color: MUT }}>ΠΟΙΟΙ ΕΙΜΑΣΤΕ</p>
+              <h2 className="mt-2 text-3xl font-semibold" style={{ fontFamily: SERIF }}>Ένα προϊόν της Viewscope</h2>
+              <p className="mt-3 text-sm leading-relaxed" style={{ color: MUT }}>
+                Πίσω από το Hyperadar είναι η ομάδα της Viewscope: ερευνητές αγοράς και κοινωνικοί ερευνητές που σχεδιάζουν και τρέχουν πραγματικές έρευνες.
+                Το Hyperadar πατάει σε πολλά χρόνια πραγματικών απαντήσεων ερευνών, σε επίσημα στατιστικά και σε δημοσιευμένα στοιχεία της αγοράς.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed" style={{ color: MUT }}>Μιλάτε απευθείας με τους ανθρώπους που θα τρέξουν την έρευνα — και όταν χρειάζεται πραγματική έρευνα πεδίου, την κάνουμε κι αυτή.</p>
+              <div className="mt-5 flex flex-wrap gap-3 text-sm">
+                <a href="https://viewscope.gr/omada" target="_blank" rel="noreferrer" className="rounded-full px-5 py-2.5 font-bold" style={{ background: '#141413', color: NEON }}>Γνώρισε την ομάδα →</a>
+                <a href="mailto:info@viewscope.gr" className="rounded-full border px-5 py-2.5 font-bold" style={{ borderColor: '#141413', color: INK }}>info@viewscope.gr</a>
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                ['Ιωάννης Σκλίας', 'Συνιδρυτής', 'Ερευνητής αγοράς — σχεδιάζει και διευθύνει τις έρευνες.'],
+                ['Βαγγέλης Γκαγκέλης', 'Συνιδρυτής', 'Κοινωνικός ερευνητής και πολιτικός κοινωνιολόγος, υποψήφιος διδάκτορας ΑΠΘ.'],
+                ['Αλέξανδρος Δημητρακόπουλος', 'Υποδομή ανάλυσης', 'Υποψήφιος διδάκτορας Πανεπιστημίου Αιγαίου — σχεδιάζει και συντηρεί την υποδομή ανάλυσης.']
+              ].map(([n, r, d]) => (
+                <div key={n} className="rounded-2xl p-4" style={{ background: '#FAF7F2' }}>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-black" style={{ background: '#141413', color: NEON }}>
+                    {n.split(' ').map((w) => w[0]).join('').slice(0, 2)}
+                  </div>
+                  <p className="mt-3 font-semibold">{n}</p>
+                  <p className="text-xs font-bold" style={{ color: MUT }}>{r}</p>
+                  <p className="mt-2 text-xs leading-relaxed" style={{ color: MUT }}>{d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <div className="rounded-3xl px-6 py-10 text-center sm:p-12" style={{ background: '#141413', color: '#fff' }}>
@@ -159,8 +196,8 @@ export default function HyperadarLanding() {
       </section>
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 pb-10 text-xs" style={{ color: MUT }}>
-        <span>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · Ένα προϊόν της Viewscope</span>
-        <span className="flex gap-4"><a href="/simulator/pricing">Από 99€/μήνα</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
+        <span>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · Ένα προϊόν της <a href="https://viewscope.gr/omada" target="_blank" rel="noreferrer" className="font-semibold underline">Viewscope</a></span>
+        <span className="flex flex-wrap gap-4"><a href="#about">Ποιοι είμαστε</a><a href="mailto:info@viewscope.gr">info@viewscope.gr</a><a href="/simulator/pricing">Από 99€/μήνα</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
       </footer>
     </main>
   );
