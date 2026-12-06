@@ -58,7 +58,7 @@ const BANDS: [string, string][] = [
   ['u18', 'Κάτω των 18'], ['18-24', '18–24'], ['25-34', '25–34'], ['35-44', '35–44'],
   ['45-54', '45–54'], ['55-64', '55–64'], ['65plus', '65+']
 ];
-const SIZES = [500, 700, 1000, 2000];
+const SIZES = [100, 500, 700, 1000, 2000];
 
 function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -244,6 +244,146 @@ function GroupBars({ rows, title }: { rows: { group: string; pct: number }[]; ti
   );
 }
 
+// ---------- Λήψη CSV (Pro): συγκεντρωτικά αποτελέσματα, έτοιμα για ελληνικό Excel ----------
+// Διαχωριστικό «;», δεκαδικό «,», UTF-8 με BOM ώστε να ανοίγει σωστά με ελληνικά.
+function buildCsv(run: any, brief: string): string {
+  const q = (v: any) => { const t = v == null ? '' : String(v); return /[;"\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const num = (v: any) => (v == null || v === '' || !Number.isFinite(Number(v)) ? '' : String(Math.round(Number(v) * 10) / 10).replace('.', ','));
+  const lines: string[] = [];
+  const row = (...cells: any[]) => lines.push(cells.map(q).join(';'));
+  const s = run.sample ?? {};
+  const groups: string[] = Array.isArray(run.age_groups) ? run.age_groups : [];
+  row('Hyperadar · Έρευνα');
+  row('Ερώτημα', brief);
+  row('Ημερομηνία', new Date().toLocaleDateString('el-GR'));
+  row('Δείγμα', `${s.n ?? ''} προφίλ`, s.region ?? '', (s.ages ?? []).join(', ') || 'όλες οι ηλικίες', s.sex ?? '', s.years ? `${s.years[0]}–${s.years[1]}` : '');
+  row('Σημείωση', 'Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών. Ποσοστά (%) σε επίπεδο δείγματος — όχι απαντήσεις ανά ερωτώμενο.');
+  lines.push('');
+  row('ΑΠΟΤΕΛΕΣΜΑΤΑ');
+  row('Α/Α', 'Ερώτηση', 'Γραμμή', 'Απάντηση', 'Σύνολο %', ...groups.map((g) => `${g} %`), 'Προέλευση');
+  (run.results ?? []).forEach((r: any, i: number) => {
+    const src = r.kind === 'measured' ? 'Μετρημένο στο πάνελ' : r.kind === 'estimate' ? 'Μοντέλο Hyperadar' : 'Προτείνεται μέτρηση πεδίου';
+    const id = `Q${i + 1}`;
+    if (r.kind === 'hypothesis') { row(id, r.text, '', '—', '', ...groups.map(() => ''), src); return; }
+    if (r.type === 'grid' && Array.isArray(r.grid)) {
+      for (const g of r.grid) for (const d of g.dist ?? []) row(id, r.text, g.row, d.label, num(d.pct), ...groups.map(() => ''), src);
+      return;
+    }
+    if (r.type === 'open' && Array.isArray(r.themes)) {
+      for (const t of r.themes) row(id, r.text, '', t.theme, num(t.pct), ...groups.map(() => ''), src);
+      if (r.none_pct) row(id, r.text, '', 'Δεν ανέφεραν κάτι / δεν ξέρω', num(r.none_pct), ...groups.map(() => ''), src);
+      return;
+    }
+    if (r.type === 'numeric' && r.numeric) {
+      row(id, r.text, '', `Διάμεσος (${r.numeric.unit ?? ''})`, num(r.numeric.median), ...groups.map(() => ''), src);
+      row(id, r.text, '', `Μεσαίο 50%: από`, num(r.numeric.p25), ...groups.map(() => ''), src);
+      row(id, r.text, '', `Μεσαίο 50%: έως`, num(r.numeric.p75), ...groups.map(() => ''), src);
+    }
+    (r.distribution ?? []).forEach((d: any, k: number) => {
+      row(id, r.text, '', d.label, num(d.pct), ...groups.map((g) => num(r.by_age?.[g]?.[k]?.pct)), src);
+    });
+    if (r.kpi && r.type !== 'numeric') row(id, r.text, '', `Δείκτης: ${r.kpi.label}`, num(r.kpi.value), ...groups.map(() => ''), src);
+  });
+  if (run.ab?.variants?.length) {
+    const ab = run.ab;
+    lines.push('');
+    row('ΣΥΓΚΡΙΣΗ ΕΚΔΟΧΩΝ (A/B)', ab.verdict_label, `Διαφορά πρώτης-δεύτερης: ${num(ab.margin)} μονάδες`);
+    row('Δείκτης %', ...ab.variants.map((v: any) => `${v.key}. ${v.name}`));
+    row('Θα διάλεγαν αυτήν', ...ab.variants.map((v: any) => num(v.preference)));
+    row('Τους αρέσει (Αρκετά + Πολύ)', ...ab.variants.map((v: any) => num(v.appeal_t2b)));
+    row('Θα το αγόραζαν (Μάλλον + Σίγουρα ναι)', ...ab.variants.map((v: any) => num(v.intent_t2b)));
+    row('Διαφορετικό από ό,τι υπάρχει', ...ab.variants.map((v: any) => num(v.unique)));
+    row('Πιστευτό', ...ab.variants.map((v: any) => num(v.believable)));
+    row('Αξίζει τα λεφτά του', ...ab.variants.map((v: any) => num(v.value)));
+    for (const g of Object.keys(ab.by_age ?? {})) row(`Θα διάλεγαν · ${g}`, ...ab.by_age[g].map((x: number) => num(x)));
+    row('Δυνατό σημείο', ...ab.variants.map((v: any) => v.strength));
+    row('Αδύναμο σημείο', ...ab.variants.map((v: any) => v.weakness));
+    if (ab.why) row('Γιατί', ab.why);
+  }
+  if (Array.isArray(run.funnel) && run.funnel.length) {
+    lines.push('');
+    row('ΧΟΑΝΗ', 'Στάδιο', '%', 'Ερώτηση');
+    for (const f of run.funnel) row('', f.stage, num(f.pct), f.question);
+  }
+  return '﻿' + lines.join('\r\n');
+}
+function downloadCsvFile(content: string, name: string) {
+  const blob = new Blob([content], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+// ---------- Σύγκριση εκδοχών (A/B) ----------
+function AbView({ ab }: { ab: any }) {
+  const vs: any[] = ab.variants ?? [];
+  const maxPref = Math.max(...vs.map((v) => v.preference));
+  const metrics: [string, string][] = [['appeal_t2b', 'Τους αρέσει'], ['intent_t2b', 'Θα το αγόραζαν'], ['unique', 'Διαφορετικό'], ['believable', 'Πιστευτό'], ['value', 'Αξίζει τα λεφτά του']];
+  const fmt = (v: any) => (v == null ? '—' : `${String(v).replace('.', ',')}%`);
+  const groups = Object.keys(ab.by_age ?? {});
+  return (
+    <div className="mt-8 rounded-3xl border bg-white p-6" style={{ borderColor: '#141413' }}>
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Σύγκριση εκδοχών</h3>
+        <span className="rounded-full px-3 py-1 text-[11px] font-bold" style={ab.verdict === 'tie' ? { background: '#F3F1EC', color: MUT } : { background: NEON, color: '#141413' }}>{ab.verdict_label}</span>
+      </div>
+      <p className="mt-1 text-[12px]" style={{ color: MUT }}>Το ίδιο δείγμα είδε όλες τις εκδοχές. «Αν έπρεπε να διαλέξεις μόνο μία, ποια θα ήταν;»</p>
+      <div className="mt-4 flex flex-col gap-2.5">
+        {vs.map((v) => (
+          <div key={v.key} className="flex items-center gap-3">
+            <span className="w-40 shrink-0 text-sm font-semibold sm:w-56">{v.key}. {v.name}{ab.winner === v.key ? ' ★' : ''}</span>
+            <div className="h-5 flex-1 rounded-full" style={{ background: '#F0EDE6' }}>
+              <div className="h-5 rounded-full" style={{ width: `${Math.min(100, v.preference)}%`, background: v.preference === maxPref && ab.verdict !== 'tie' ? '#141413' : '#B9B4A8' }} />
+            </div>
+            <span className="w-14 text-right text-sm font-bold">{fmt(v.preference)}</span>
+          </div>
+        ))}
+      </div>
+      {ab.why && <p className="mt-4 rounded-xl px-4 py-3 text-sm" style={{ background: '#FAF7F2' }}>{ab.why}</p>}
+      <div className="mt-5 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-sm">
+          <thead>
+            <tr>
+              <th className="py-2 pr-3 text-left text-[11px] font-bold tracking-wide" style={{ color: MUT }}>ΔΕΙΚΤΗΣ</th>
+              {vs.map((v) => <th key={v.key} className="px-2 py-2 text-right text-[12px] font-bold">{v.key}. {v.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map(([k, l]) => {
+              const best = Math.max(...vs.map((v) => Number(v[k]) || 0));
+              return (
+                <tr key={k} className="border-t" style={{ borderColor: LINE }}>
+                  <td className="py-2 pr-3" style={{ color: INK }}>{l}</td>
+                  {vs.map((v) => <td key={v.key} className="px-2 py-2 text-right" style={{ fontWeight: Number(v[k]) === best ? 700 : 400 }}>{fmt(v[k])}</td>)}
+                </tr>
+              );
+            })}
+            {groups.map((g) => (
+              <tr key={g} className="border-t" style={{ borderColor: LINE }}>
+                <td className="py-2 pr-3" style={{ color: MUT }}>Θα διάλεγαν · {g}</td>
+                {ab.by_age[g].map((x: number, i: number) => <td key={i} className="px-2 py-2 text-right" style={{ color: MUT }}>{fmt(x)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {vs.map((v) => (
+          <div key={v.key} className="rounded-2xl border px-4 py-3 text-[13px]" style={{ borderColor: LINE }}>
+            <p className="font-bold">{v.key}. {v.name}</p>
+            {v.text && v.text !== v.name && <p className="mt-0.5 text-[12px]" style={{ color: MUT }}>{v.text.slice(0, 160)}{v.text.length > 160 ? '…' : ''}</p>}
+            {v.strength && <p className="mt-1.5"><b style={{ color: '#3E8E6E' }}>+</b> {v.strength}</p>}
+            {v.weakness && <p className="mt-0.5"><b style={{ color: '#C9637A' }}>−</b> {v.weakness}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[11px]" style={{ color: MUT }}>«Τους αρέσει» = Αρκετά + Πολύ · «Θα το αγόραζαν» = Μάλλον + Σίγουρα ναι · Διαφορά κάτω από 4 μονάδες = ουσιαστικά ισοπαλία · Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</p>
+    </div>
+  );
+}
+
 export default function Simulator() {
   const [step, setStep] = useState(0);
   const [brief, setBrief] = useState('');
@@ -288,7 +428,20 @@ export default function Simulator() {
   const [shareTo, setShareTo] = useState('');
   const [shareNote, setShareNote] = useState('');
   const [shareMsg, setShareMsg] = useState('');
-  const SIGNUP = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
+  // Σύγκριση εκδοχών (A/B) — Pro
+  const [variants, setVariants] = useState<{ name: string; text: string }[]>([]);
+  const SIGNUP = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
+  const maxN: number = me?.features?.max_n ?? 1000;
+  const abAllowed = Boolean(me?.features?.ab || me?.trial_next);
+  const csvAllowed = Boolean(me?.features?.csv || run?.trial_pro);
+  const abList = variants.filter((v) => v.name.trim() || v.text.trim());
+  const proGate = (message: string) => { setGate({ kind: 'paywall', message, href: '/simulator/pricing' }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const csvGo = () => {
+    if (example && !shared) { exGate(); return; }
+    if (!csvAllowed) { proGate('Η λήψη των αποτελεσμάτων σε CSV (ανοίγει στο Excel) περιλαμβάνεται στο Pro — τη δοκιμάζεις δωρεάν στην πρώτη σου έρευνα.'); return; }
+    const slug = (brief || 'erevna').toLowerCase().replace(/[^0-9a-zα-ωάέήίόύώϊϋΐΰ]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'erevna';
+    downloadCsvFile(buildCsv(run, brief), `hyperadar-${slug}.csv`);
+  };
   const exGate = () => {
     setGate({ kind: 'login', message: SIGNUP, href: '/simulator/signin?mode=up&next=/simulator' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -329,6 +482,10 @@ export default function Simulator() {
 
   const regionValue = () => (region === '__free' ? regionFree.trim() || 'Πανελλαδικά' : region);
   const sampleBody = () => ({ n, bands, sex, region: regionValue(), years });
+  // Όριο δείγματος του πακέτου (δωρεάν: 100) — το μέγεθος δεν ξεπερνά ποτέ ό,τι επιτρέπεται
+  useEffect(() => {
+    if (me && n > maxN) setN(SIZES.filter((x) => x <= maxN).pop() ?? SIZES[0]);
+  }, [me, n, maxN]);
 
   const designGo = async () => {
     if (!brief.trim()) return;
@@ -337,7 +494,7 @@ export default function Simulator() {
     setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({});
     try {
       const d = await api({ action: 'design', brief });
-      if (d.ok) { setDesign(d); setQs(d.questions); setStep(1); }
+      if (d.ok) { setDesign(d); setQs(d.questions); setVariants([]); setStep(1); }
       else if (!d.error || (d.error !== 'login' && d.error !== 'paywall')) setErr(d.message ?? 'Κάτι πήγε στραβά — δοκίμασε ξανά.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
     setBusy('');
@@ -467,7 +624,7 @@ export default function Simulator() {
     if (deep) return runDeep();
     setBusy('run'); setErr(''); setGate(null); setAdvise(null);
     try {
-      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, category_label: design?.category_label, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody() });
+      const d = await api({ action: 'run', brief, goal: design?.goal, questions: qs, category: design?.category, category_label: design?.category_label, competitors: design?.competitors ?? [], attributes: design?.attributes ?? [], sample: sampleBody(), variants: abList.length >= 2 ? abList : undefined });
       if (d.ok) { setRun(d); setStep(3); if (!d.me?.logged_in) setTrialUsed(true); }
       else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η έρευνα δεν έτρεξε — δοκίμασε ξανά.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
@@ -821,6 +978,43 @@ export default function Simulator() {
                 </div>
               ))}
             </div>
+            {!deep && (
+              <div className="mt-5 rounded-2xl border p-4" style={{ borderColor: variants.length ? '#141413' : LINE, background: '#FFFEF8' }}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-bold">Σύγκριση εκδοχών (A/B)</p>
+                  {!abAllowed && <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: '#141413', color: NEON }}>PRO</span>}
+                  {abAllowed && me?.trial_next && !me?.features?.ab && <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: NEON, color: '#141413' }}>ΔΩΡΕΑΝ ΣΤΗΝ 1η ΕΡΕΥΝΑ</span>}
+                </div>
+                <p className="mt-1 text-[12px]" style={{ color: MUT }}>Έχεις 2–4 εκδοχές; Δύο ονόματα, δύο τιμές, δύο συσκευασίες ή δύο μηνύματα. Το ίδιο δείγμα τις βλέπει όλες και μαθαίνεις ποια προτιμά — και γιατί.</p>
+                {variants.length === 0 ? (
+                  <button onClick={() => (abAllowed ? setVariants([{ name: '', text: '' }, { name: '', text: '' }]) : proGate('Η σύγκριση εκδοχών (A/B) περιλαμβάνεται στο Pro — το ίδιο δείγμα αξιολογεί 2 έως 4 εκδοχές σου.'))}
+                    className="mt-3 rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK, background: '#fff' }}>+ Πρόσθεσε εκδοχές</button>
+                ) : (
+                  <div className="mt-3 flex flex-col gap-2.5">
+                    {variants.map((v, k) => (
+                      <div key={k} className="flex items-start gap-2">
+                        <span className="mt-2 w-5 text-sm font-bold">{String.fromCharCode(65 + k)}</span>
+                        <div className="grid min-w-0 flex-1 gap-1.5 sm:grid-cols-[1fr_2fr]">
+                          <input value={v.name} maxLength={60} placeholder="Σύντομο όνομα, π.χ. «Συσκευασία 500g · 2,49€»"
+                            onChange={(e) => setVariants(variants.map((x, j) => (j === k ? { ...x, name: e.target.value } : x)))}
+                            className="rounded-lg border px-3 py-2 text-sm outline-none" style={{ borderColor: LINE, background: '#fff' }} />
+                          <input value={v.text} maxLength={600} placeholder="Τι βλέπει ο ερωτώμενος: περιγραφή, τιμή, μήνυμα…"
+                            onChange={(e) => setVariants(variants.map((x, j) => (j === k ? { ...x, text: e.target.value } : x)))}
+                            className="rounded-lg border px-3 py-2 text-sm outline-none" style={{ borderColor: LINE, background: '#fff' }} />
+                        </div>
+                        <button onClick={() => setVariants(variants.length <= 2 ? [] : variants.filter((_, j) => j !== k))} className="mt-2 text-sm font-bold" style={{ color: '#B98585' }}>✕</button>
+                      </div>
+                    ))}
+                    <div className="flex flex-wrap items-center gap-3">
+                      {variants.length < 4 && <button onClick={() => setVariants([...variants, { name: '', text: '' }])} className="text-sm font-semibold underline" style={{ color: INK }}>+ Ακόμα μία</button>}
+                      <button onClick={() => setVariants([])} className="text-sm font-semibold underline" style={{ color: MUT }}>Χωρίς σύγκριση</button>
+                      {abList.length < 2 && <span className="text-[11px]" style={{ color: '#8A3B3B' }}>Συμπλήρωσε τουλάχιστον 2 εκδοχές.</span>}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="mt-6 flex items-center justify-between">
               <button onClick={() => { setStep(0); if (deep) setMode('own'); }} className="text-sm font-semibold underline" style={{ color: MUT }}>← {deep ? 'Άλλαξε το ερωτηματολόγιο' : 'Άλλαξε το ερώτημα'}</button>
               <button onClick={() => setStep(2)} disabled={qs.length < 3}
@@ -839,16 +1033,19 @@ export default function Simulator() {
 
             <div className="mt-6 rounded-3xl border bg-white p-6 shadow-sm" style={{ borderColor: LINE }}>
               <p className="text-xs font-bold tracking-wide" style={{ color: MUT }}>ΜΕΓΕΘΟΣ ΔΕΙΓΜΑΤΟΣ</p>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {SIZES.map((s) => (
-                  <button key={s} onClick={() => setN(s)}
+                  <button key={s} onClick={() => (s > maxN && me?.logged_in ? proGate(s > 1000 ? 'Δείγμα 2.000 προφίλ υπάρχει στο Pro.' : 'Στη δωρεάν δοκιμή το δείγμα είναι έως 100 προφίλ. Στο Starter φτάνει τα 1.000, στο Pro τα 2.000.') : setN(s))}
                     className="rounded-2xl border px-4 py-3 text-center"
                     style={n === s ? { borderColor: '#141413', background: '#141413', color: '#fff' } : { borderColor: LINE, background: '#FDFCFA' }}>
                     <p className="text-lg font-bold" style={{ color: n === s ? NEON : INK }}>{s.toLocaleString('el-GR')}</p>
-                    <p className="text-[11px]" style={{ color: n === s ? '#CFCBC0' : MUT }}>{s > 1000 && !['pro', 'custom', 'admin'].includes(me?.plan ?? '') ? 'στο Pro' : 'προφίλ'}</p>
+                    <p className="text-[11px]" style={{ color: n === s ? '#CFCBC0' : MUT }}>{s > maxN ? (s > 1000 ? '🔒 στο Pro' : '🔒 στο Starter') : 'προφίλ'}</p>
                   </button>
                 ))}
               </div>
+              {maxN <= 100 && me?.logged_in && (
+                <p className="mt-2 text-[11px]" style={{ color: MUT }}>Δωρεάν: έως 100 προφίλ ανά έρευνα · Starter έως 1.000 · Pro έως 2.000.</p>
+              )}
 
               <p className="mt-6 text-xs font-bold tracking-wide" style={{ color: MUT }}>ΦΥΛΟ</p>
               <div className="mt-2 flex gap-2">
@@ -886,7 +1083,7 @@ export default function Simulator() {
               <button onClick={() => setStep(1)} className="text-sm font-semibold underline" style={{ color: MUT }}>← Πίσω στις ερωτήσεις</button>
               <button onClick={runGo} disabled={busy === 'run'}
                 className="rounded-xl px-8 py-3.5 text-base font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>
-                {busy === 'run' ? (deep ? 'Τρέχει η Βαθιά έρευνα…' : 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…') : deep ? `▶ Τρέξε τη Βαθιά έρευνα (${Math.min(50, qs.filter((q) => !q.screener).length)} ερωτήσεις · 3 πιστώσεις)` : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')})`}
+                {busy === 'run' ? (deep ? 'Τρέχει η Βαθιά έρευνα…' : 'Τρέχει η έρευνα — λίγα δευτερόλεπτα…') : deep ? `▶ Τρέξε τη Βαθιά έρευνα (${Math.min(50, qs.filter((q) => !q.screener).length)} ερωτήσεις · 3 πιστώσεις)` : `▶ Τρέξε την έρευνα (n=${n.toLocaleString('el-GR')}${abList.length >= 2 ? ` · ${abList.length} εκδοχές` : ''})`}
               </button>
             </div>
             {progress && (
@@ -916,6 +1113,7 @@ export default function Simulator() {
             <div className="no-print mb-5 flex flex-wrap items-center gap-2 rounded-2xl border bg-white px-4 py-3" style={{ borderColor: LINE }}>
               <span className="mr-1 text-xs font-bold" style={{ color: MUT }}>ΜΟΙΡΑΣΟΥ ΤΗΝ ΕΡΕΥΝΑ</span>
               <button onClick={() => window.print()} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#141413', color: NEON }}>⤓ PDF</button>
+              <button onClick={csvGo} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>⤓ CSV{csvAllowed ? '' : ' · Pro'}</button>
               <button onClick={() => { if (example) { exGate(); return; } setShareOpen((v) => !v); setShareMsg(''); }} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>✉ Στείλε στην ομάδα</button>
               <button onClick={copyLink} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: LINE, color: INK }}>🔗 Αντιγραφή συνδέσμου</button>
               {shareMsg && <span className="text-xs" style={{ color: MUT }}>{shareMsg}</span>}
@@ -1027,7 +1225,9 @@ export default function Simulator() {
               })}
             </div>
 
-                        {/* Αναλυτικά διαγράμματα — κλειδωμένα στο Starter */}
+            {run.ab?.variants?.length >= 2 && <AbView ab={run.ab} />}
+
+            {/* Αναλυτικά διαγράμματα — κλειδωμένα στο Starter */}
             {run.analytics_locked && (
               <div className="no-print mt-8 rounded-3xl border p-6" style={{ borderColor: LINE, background: '#FFFEF8' }}>
                 <h3 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Αναλυτικά διαγράμματα</h3>
@@ -1080,6 +1280,10 @@ export default function Simulator() {
               <button onClick={() => window.print()}
                 className="rounded-xl border px-6 py-3 text-sm font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
                 ⤓ Λήψη PDF
+              </button>
+              <button onClick={csvGo}
+                className="rounded-xl border px-6 py-3 text-sm font-bold" style={{ borderColor: LINE, color: INK, background: '#fff' }}>
+                ⤓ Λήψη CSV{csvAllowed ? '' : ' · Pro'}
               </button>
               {me?.plan === 'admin' && !example && (
                 <button onClick={saveExample} className="rounded-xl border px-4 py-3 text-xs font-bold" style={{ borderColor: LINE, color: MUT, background: '#fff' }}>

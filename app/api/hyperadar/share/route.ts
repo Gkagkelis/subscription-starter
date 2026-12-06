@@ -41,6 +41,10 @@ function emailHtml(rep: any, from: string, note: string, link: string) {
     `<tr><td style="padding:8px 0;border-top:1px solid #EEE9DF;font-size:13px;color:#1F1E1B">${esc(r.text)}</td>
      <td style="padding:8px 0 8px 14px;border-top:1px solid #EEE9DF;font-size:15px;font-weight:bold;white-space:nowrap;color:#1F1E1B">${esc(r.kpi.value)}${r.kpi.unit ? ' ' + esc(r.kpi.unit) : '%'}<div style="font-size:10px;font-weight:normal;color:#6B675F">${esc(r.kpi.label)}</div></td></tr>`).join('');
   const adv = rep.advise;
+  const ab = run.ab;
+  const abHtml = ab?.variants?.length
+    ? `<p style="margin:22px 0 6px;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΣΥΓΚΡΙΣΗ ΕΚΔΟΧΩΝ · ${esc(ab.verdict_label)}</p><table style="width:100%;border-collapse:collapse">${ab.variants.map((v: any) =>
+        `<tr><td style="padding:6px 0;border-top:1px solid #EEE9DF;font-size:13px">${esc(v.key)}. ${esc(v.name)}${ab.winner === v.key ? ' <b>★</b>' : ''}</td><td style="padding:6px 0 6px 14px;border-top:1px solid #EEE9DF;font-size:15px;font-weight:bold;white-space:nowrap">${esc(v.preference)}%<div style="font-size:10px;font-weight:normal;color:#6B675F">προτίμηση</div></td></tr>`).join('')}</table>` : '';
   const recs = adv?.recommendations?.length
     ? `<p style="margin:22px 0 6px;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΤΙ ΝΑ ΚΑΝΕΙΣ</p><ol style="margin:0;padding-left:18px;font-size:13px;color:#1F1E1B">${adv.recommendations.slice(0, 5).map((f: string) => `<li style="margin:4px 0">${esc(String(f).replace(/^\s*\d+[.)]\s*/, ''))}</li>`).join('')}</ol>` : '';
   return `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:28px;background:#FAF7F2;color:#1F1E1B">
@@ -52,6 +56,7 @@ function emailHtml(rep: any, from: string, note: string, link: string) {
     ${adv?.headline ? `<p style="margin:22px 0 0;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΤΟ ΣΥΜΠΕΡΑΣΜΑ</p><p style="margin:4px 0 0;font-family:Georgia,serif;font-size:16px">${esc(adv.headline)}</p>` : ''}
     <p style="margin:22px 0 4px;font-size:11px;font-weight:bold;color:#6B675F;letter-spacing:.05em">ΒΑΣΙΚΑ ΝΟΥΜΕΡΑ</p>
     <table style="width:100%;border-collapse:collapse">${rows}</table>
+    ${abHtml}
     ${recs}
     <p style="margin:26px 0"><a href="${link}" style="display:inline-block;background:#141413;color:#D9F21C;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:10px">Δες ολόκληρη την έρευνα →</a></p>
     <p style="font-size:11px;color:#6B675F">Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών · hyperadar.eu</p></div>`;

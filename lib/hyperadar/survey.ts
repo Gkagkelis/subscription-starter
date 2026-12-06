@@ -311,6 +311,84 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 
 ΚΑΝΟΝΕΣ: Ρεαλισμός — ΟΧΙ ομοιόμορφες ή συμμετρικές «τεμπέλικες» κατανομές (20/20/20/20/20), ΟΧΙ στρογγυλά πολλαπλάσια του 5· ΠΑΝΤΑ δεκαδικά (π.χ. 23.4, 31.7). Κάθε ερώτηση να έχει ΔΙΑΦΟΡΕΤΙΚΟ σχήμα κατανομής — ποτέ δύο ερωτήσεις με ίδια ή σχεδόν ίδια νούμερα. Οι απαντήσεις μιας σκάλας τιμών γέρνουν προς τα φθηνότερα όταν τα measured δείχνουν οικονομική πίεση. confidence «μέτρια» μόνο όταν στηρίζεσαι σε σχετικό measured ή published.`;
 
+
+// ---------- Σύγκριση εκδοχών (A/B) — Pro ----------
+export type Variant = { name: string; text: string };
+export const AB_SCALE_APPEAL = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Αρκετά', 'Πολύ'];
+export const AB_SCALE_INTENT = ['Σίγουρα όχι', 'Μάλλον όχι', 'Ίσως', 'Μάλλον ναι', 'Σίγουρα ναι'];
+const AB_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Το ΙΔΙΟ δείγμα καταναλωτών αξιολογεί 2-4 ΕΚΔΟΧΕΣ (π.χ. ονόματα, τιμές, συσκευασίες, μηνύματα, concepts) του ίδιου προϊόντος/ιδέας. Κάθε ερωτώμενος βλέπει όλες τις εκδοχές με τυχαία σειρά.
+Δίνονται: brief, anchors (measured = μετρημένα στο πάνελ, published = δημοσιευμένα/επίσημα στοιχεία, market = στοιχεία αγοράς), το προφίλ του δείγματος, οι ηλικιακές ομάδες (αν δίνονται) και οι εκδοχές.
+Για ΚΑΘΕ εκδοχή, με τη σειρά που δόθηκαν:
+{"appeal": [5 ποσοστά για «Πόσο σου αρέσει;» — Καθόλου, Λίγο, Μέτρια, Αρκετά, Πολύ — άθροισμα 100],
+ "intent": [5 ποσοστά για «Θα το αγόραζες/επέλεγες;» — Σίγουρα όχι, Μάλλον όχι, Ίσως, Μάλλον ναι, Σίγουρα ναι — άθροισμα 100],
+ "unique": ποσοστό (0-100) που το βρίσκει «διαφορετικό από ό,τι υπάρχει»,
+ "believable": ποσοστό (0-100) που το βρίσκει «πιστευτό»,
+ "value": ποσοστό (0-100) που το βρίσκει «αξίζει τα λεφτά του» (αν δεν αναφέρεται τιμή, με βάση την τιμή που θα περίμεναν),
+ "strength": "η πιο δυνατή του πλευρά, μία σύντομη φράση",
+ "weakness": "η πιο αδύναμη πλευρά, μία σύντομη φράση"}
+Και συνολικά:
+"preference": [ποσοστό που θα ΔΙΑΛΕΓΕ την κάθε εκδοχή αν έπρεπε να πάρει μόνο μία — άθροισμα 100, ίδια σειρά],
+"preference_by_age": {"<ετικέτα ομάδας>": [ίδια μορφή], ...} — ΜΟΝΟ για τις ομάδες του age_groups (αν δίνονται)· οι ομάδες πρέπει να διαφέρουν λογικά,
+"why": "1-2 προτάσεις σε απλά ελληνικά: γιατί προηγείται η εκδοχή με το μεγαλύτερο preference και τι κρατάει πίσω τις άλλες".
+Απάντησε ΜΟΝΟ με JSON: {"variants": [...], "preference": [...], "preference_by_age": {...} ή null, "why": "..."}
+ΚΑΝΟΝΕΣ: Ρεαλισμός — οι εκδοχές ΣΠΑΝΙΑ απέχουν πολύ· αν είναι παρόμοιες, η διαφορά να είναι μικρή (λίγες μονάδες) και να το λες. Όχι στρογγυλά πολλαπλάσια του 5, δεκαδικά. Δέσου στα anchors (π.χ. οικονομική πίεση → η φθηνότερη εκδοχή κερδίζει στην αξία). ΚΑΜΙΑ αγγλική ορολογία στα κείμενα.`;
+
+export async function abCompare(o: {
+  brief: string; variants: Variant[]; anchors: any; groupLabels: string[] | null; salt: string;
+}) {
+  const vs = o.variants;
+  const j = await llmJson(AB_SYSTEM, JSON.stringify({ brief: o.brief, anchors: o.anchors, age_groups: o.groupLabels, variants: vs.map((v, i) => ({ id: String.fromCharCode(65 + i), name: v.name, description: v.text })) }),
+    2600, 40000, 0.3, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini');
+  if (!j || !Array.isArray(j.variants) || j.variants.length !== vs.length) return null;
+  const used = new Set<string>();
+  const dist5 = (a: any, salt: string) => {
+    if (!Array.isArray(a) || a.length !== 5) return null;
+    const v = a.map((x: any) => Math.max(0, Number(x) || 0)); const s = v.reduce((x: number, y: number) => x + y, 0);
+    return s > 0 ? realism(v.map((x: number) => (x / s) * 100), salt, used) : null;
+  };
+  const pct = (x: any) => { const v = Number(x); return Number.isFinite(v) ? Math.round(Math.min(97, Math.max(2, v)) * 10) / 10 : null; };
+  const t2 = (d: number[]) => Math.round((d[3] + d[4]) * 10) / 10;
+  const items = vs.map((v, i) => {
+    const e = j.variants[i] ?? {};
+    const appeal = dist5(e.appeal, o.salt + 'a' + i), intent = dist5(e.intent, o.salt + 'i' + i);
+    if (!appeal || !intent) return null;
+    return {
+      key: String.fromCharCode(65 + i), name: v.name, text: v.text,
+      appeal: AB_SCALE_APPEAL.map((label, k) => ({ label, pct: appeal[k] })),
+      intent: AB_SCALE_INTENT.map((label, k) => ({ label, pct: intent[k] })),
+      appeal_t2b: t2(appeal), intent_t2b: t2(intent),
+      unique: pct(e.unique), believable: pct(e.believable), value: pct(e.value),
+      strength: greekify(String(e.strength ?? '')).slice(0, 140), weakness: greekify(String(e.weakness ?? '')).slice(0, 140)
+    };
+  });
+  if (items.some((x) => !x)) return null;
+  const norm = (a: any, salt: string) => {
+    if (!Array.isArray(a) || a.length !== vs.length) return null;
+    const v = a.map((x: any) => Math.max(0, Number(x) || 0)); const s = v.reduce((x: number, y: number) => x + y, 0);
+    return s > 0 ? realism(v.map((x: number) => (x / s) * 100), salt) : null;
+  };
+  const pref = norm(j.preference, o.salt + 'p');
+  if (!pref) return null;
+  let by_age: Record<string, number[]> | null = null;
+  if (o.groupLabels && o.groupLabels.length >= 2 && j.preference_by_age && typeof j.preference_by_age === 'object') {
+    by_age = {};
+    for (const g of o.groupLabels) { const r = norm(j.preference_by_age[g], o.salt + g); if (r) by_age[g] = r; }
+    if (Object.keys(by_age).length < 2) by_age = null;
+  }
+  const order = pref.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p);
+  const margin = Math.round((order[0].p - order[1].p) * 10) / 10;
+  const verdict = margin >= 8 ? 'clear' : margin >= 4 ? 'slight' : 'tie';
+  return {
+    variants: items.map((x, i) => ({ ...x!, preference: pref[i] })),
+    winner: verdict === 'tie' ? null : items[order[0].i]!.key,
+    leader: items[order[0].i]!.key,
+    margin, verdict,
+    verdict_label: verdict === 'clear' ? 'Καθαρή προτίμηση' : verdict === 'slight' ? 'Μικρό προβάδισμα' : 'Ουσιαστικά ισοπαλία',
+    why: greekify(String(j.why ?? '')).slice(0, 400),
+    by_age
+  };
+}
+
 export async function runSurvey(input: {
   brief: string;
   goal?: string;
@@ -324,6 +402,7 @@ export async function runSurvey(input: {
   published_override?: string[];
   population_profile?: string[];
   context_questions?: string[];
+  variants?: Variant[];
 }) {
   const seed = (Date.now() % 2147483647) >>> 0;
   const years: [number, number] = input.sample.years ?? [2015, 2025];
@@ -403,6 +482,17 @@ export async function runSurvey(input: {
     }
   });
 
+  // Σύγκριση εκδοχών (Pro): παράλληλα με τις εκτιμήσεις, με τα ίδια anchors
+  const abP = input.variants && input.variants.length >= 2
+    ? abCompare({
+        brief: input.brief, variants: input.variants, groupLabels: groups.length >= 2 ? groupLabels : null, salt: String(seed),
+        anchors: {
+          measured: [...coreAnchors, ...results.filter((r) => r?.kind === 'measured').map((r) => ({ what: r.text, value_pct: r.value }))],
+          published, market: input.category ? stats(input.category) : null, population_profile: input.population_profile ?? null,
+          sample_profile: { n, ages: input.sample.bands?.length ? input.sample.bands.map((b) => AGE_BAND_LABELS[b]) : 'όλες', sex: input.sample.sex?.length === 1 ? (input.sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: input.sample.region ?? 'Πανελλαδικά' }
+        }
+      }).catch(() => null)
+    : Promise.resolve(null);
   const usedSigs = new Set<string>(results.filter((r) => r?.distribution).map((r) => r.distribution.map((d: any) => d.pct).join(',')));
   // 2ο πέρασμα: συνθετικές εκτιμήσεις με γείωση — ΜΙΑ κλήση για όλες
   let radar: { attributes: string[]; scores: Record<string, number[]> } | null = null;
@@ -491,6 +581,8 @@ export async function runSurvey(input: {
     }
   }
 
+  const ab = await abP;
+
   let conf = 30;
   for (const r of results) {
     if (!r) continue;
@@ -543,6 +635,7 @@ export async function runSurvey(input: {
     heatmap: heat.length >= 2 ? { groups: groupLabels, rows: heat } : null,
     bubbles: bubbles.length >= 3 ? { category_label: input.category_label || prettyCat(input.category ?? null), points: bubbles } : null,
     radar,
+    ab,
     published_internal: publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,
     confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
@@ -562,6 +655,7 @@ const ADVISE_SYSTEM = `Είσαι ο ανώτερος ερευνητικός σ�
  "recommendations": ["4-5 συγκεκριμένες συστάσεις δράσης, πρακτικές, στον ενικό, με προτεραιότητα"],
  "next_steps": ["2-3 επόμενα βήματα: τι να μετρήσει/δοκιμάσει μετά"]}
 
+Αν δίνεται variants_comparison (σύγκριση εκδοχών): ένα εύρημα και μία σύσταση ΠΡΕΠΕΙ να αφορούν ποια εκδοχή να προχωρήσει — αν το verdict είναι «Ουσιαστικά ισοπαλία», πες το καθαρά και πρότεινε πώς να ξεχωρίσουν.
 ΚΑΝΟΝΕΣ: ΜΟΝΟ τα νούμερα που σου δόθηκαν, ΑΥΤΟΥΣΙΑ. Ξεχώρισε τα μετρημένα από τις εκτιμήσεις όπου είναι κρίσιμο. Γράψε καθαρά, χωρίς φλυαρία, με θέση — όχι «ίσως/ενδεχομένως» παντού.
 ΓΛΩΣΣΑ: ΜΟΝΟ απλά ελληνικά, για επιχειρηματία που δεν είναι ερευνητής. ΚΑΜΙΑ αγγλική λέξη ή ορολογία (όχι switching, advocacy, conversion rate, A/B test, focus groups, loyalty, price-sensitive, entry-level, tactical, value-for-money, insight, KPI, awareness, engagement, retention, churn, pricing, positioning, benchmark, trade-off, trial, sampling). Γράψε π.χ. «αλλαγή μάρκας», «διάθεση σύστασης», «ποσοστό αγορών», «δοκιμή δύο εκδοχών», «ομαδικές συζητήσεις με καταναλωτές», «πιστότητα», «ευαίσθητοι στην τιμή». Μόνο ονόματα μαρκών επιτρέπονται στα λατινικά.`;
 
@@ -589,7 +683,7 @@ export async function adviseSurvey(brief: string, runResult: any) {
       summary: r.summary ?? undefined, crosstab: r.crosstab ?? null, confidence: r.confidence ?? null
     }))
   };
-  const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null }), 2800, 40000, 0, STRONG);
+  const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null, variants_comparison: runResult.ab ? { verdict: runResult.ab.verdict_label, margin_points: runResult.ab.margin, variants: (runResult.ab.variants ?? []).map((v: any) => ({ key: v.key, name: v.name, preference: v.preference, appeal_t2b: v.appeal_t2b, intent_t2b: v.intent_t2b, unique: v.unique, believable: v.believable, value: v.value })), by_age: runResult.ab.by_age ?? null } : null }), 2800, 40000, 0, STRONG);
   if (!j) return null;
   const arr = (x: any, max: number) => (Array.isArray(x) ? x.slice(0, max).map((v: any) => greekify(String(v))) : []);
   return {

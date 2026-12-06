@@ -66,7 +66,7 @@ async function notifyNewLead(r: any) {
 }
 
 const TRIAL_COOKIE = 'hr_trial';
-const SIGNUP_MSG = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
+const SIGNUP_MSG = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
 const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?mode=up&next=/simulator' }, { status: 401 });
 const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/simulator/pricing' }, { status: 402 });
 
@@ -89,7 +89,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
   // Στο άνοιγμα του Studio: πληρωμές Polar που δεν ενεργοποιήθηκαν (π.χ. έκλεισε τη σελίδα) → ενεργοποίηση
   if (action === 'me' && caller.user_id && caller.plan !== 'admin') {
     try {
-      const known = (caller as any).prepaid_orders ?? [];
+      const known = [...((caller as any).prepaid_orders ?? []), ...(caller.extra_orders ?? [])];
       if ((await reconcileUser(caller.user_id, known)) > 0) caller = await getCaller();
     } catch { /* το Polar δεν απαντά — δεν μπλοκάρουμε */ }
   }
@@ -195,7 +195,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const brief = String(body.brief ?? '').slice(0, 800);
       if (!brief.trim()) return NextResponse.json({ error: 'empty_brief' }, { status: 400 });
       if (anonymous) return LOGIN(SIGNUP_MSG);
-      if (!anonymous && caller.plan !== 'admin' && caller.credits < 1) return PAYWALL('Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
+      if (!anonymous && caller.plan !== 'admin' && caller.credits < 1) return PAYWALL(caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
       const d = await designSurvey(brief, body.region ? String(body.region).slice(0, 80) : undefined);
       if (!d) return NextResponse.json(dbg({ error: 'design_failed', message: 'Ο σχεδιαστής δεν απάντησε — δοκίμασε ξανά σε λίγο.' }), { status: 502 });
       return NextResponse.json(dbg({ ok: true, ...d, me }));
@@ -207,11 +207,20 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (anonymous) return LOGIN(SIGNUP_MSG);
       const sample = { ...(body.sample ?? { n: 1000 }) };
       sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n); // όριο δείγματος ανά πακέτο
+      // Σύγκριση εκδοχών (A/B): 2–4 εκδοχές, μόνο Pro (ή 1η δωρεάν έρευνα)
+      const variants = (Array.isArray(body.variants) ? body.variants : [])
+        .map((v: any) => ({ name: String(v?.name ?? '').trim().slice(0, 60), text: String(v?.text ?? '').trim().slice(0, 600) }))
+        .filter((v: any) => v.name || v.text)
+        .map((v: any, i: number) => ({ name: v.name || `Εκδοχή ${String.fromCharCode(65 + i)}`, text: v.text || v.name }))
+        .slice(0, 4);
+      if (variants.length === 1) return NextResponse.json({ error: 'ab_one', message: 'Για σύγκριση χρειάζονται τουλάχιστον 2 εκδοχές.' }, { status: 400 });
+      if (variants.length >= 2 && !caller.features.ab && !trialProActive(caller, 'run'))
+        return PAYWALL('Η σύγκριση εκδοχών (A/B) περιλαμβάνεται στο Pro — το ίδιο δείγμα αξιολογεί 2 έως 4 εκδοχές σου.');
       // Χρέωση ΠΡΙΝ το τρέξιμο (1 πίστωση)
       let creditsLeft: number | null = caller.credits;
       if (!anonymous) {
         creditsLeft = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n });
-        if (creditsLeft === null) return PAYWALL('Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
+        if (creditsLeft === null) return PAYWALL(caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
       }
       const out: any = await runSurvey({
         brief: String(body.brief ?? '').slice(0, 800),
@@ -221,7 +230,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         category: body.category ?? null,
         category_label: body.category_label ? String(body.category_label).slice(0, 60) : null,
         competitors: Array.isArray(body.competitors) ? body.competitors.slice(0, 5).map(String) : [],
-        attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : []
+        attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : [],
+        variants: variants.length >= 2 ? variants : undefined
       });
       // Αναλυτικά διαγράμματα: μόνο όπου το πακέτο τα περιλαμβάνει (ή 1η δωρεάν έρευνα = Pro)
       const proTrial = trialProActive(caller, 'run');
@@ -232,7 +242,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       }
       if (proTrial) out.trial_pro = true;
       if (caller.plan !== 'admin') delete out.published_internal; // οι πηγές μένουν εσωτερικές
-      const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : creditsLeft, trial_pro: proTrial } }));
+      const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : creditsLeft, trial_pro: proTrial, trial_next: false } }));
       if (anonymous) res.cookies.set(TRIAL_COOKIE, '1', { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
       return res;
     }

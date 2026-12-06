@@ -9,7 +9,7 @@
 
 import { createClient as createAdmin } from '@supabase/supabase-js';
 import { createHmac, timingSafeEqual } from 'crypto';
-import { PLANS, type Plan } from '@/lib/hyperadar/credits';
+import { PLANS, type Plan, changeExtra } from '@/lib/hyperadar/credits';
 
 export type Period = 'month' | 'quarter' | 'semester' | 'year' | 'semester_std' | 'year_std';
 export const PERIOD_MONTHS: Record<Period, number> = { month: 1, quarter: 3, semester: 6, year: 12, semester_std: 6, year_std: 12 };
@@ -62,10 +62,49 @@ export async function listPackages(): Promise<PolarPackage[]> {
   return out;
 }
 
+// ——— Έξτρα έρευνες (top-up): εφάπαξ, χωρίς αλλαγή πακέτου, δεν λήγουν με τη μηνιαία ανανέωση ———
+export const EXTRA_PACKS: Record<string, number> = { '10': 39, '25': 89 }; // έρευνες → €
+export type PolarExtra = { id: string; surveys: number; amount: number };
+export async function listExtras(): Promise<PolarExtra[]> {
+  const out: PolarExtra[] = [];
+  let page = 1;
+  for (;;) {
+    const d = await polar(`/v1/products/?limit=100&page=${page}&is_archived=false`);
+    for (const p of d?.items ?? []) {
+      const m = p.metadata ?? {};
+      if (String(m.hyperadar ?? '') !== '1' || !m.hyperadar_extra) continue;
+      const surveys = Number(m.hyperadar_extra);
+      if (!(surveys > 0)) continue;
+      const price = (p.prices ?? []).find((x: any) => x.amount_type === 'fixed');
+      out.push({ id: p.id, surveys, amount: Math.round((price?.price_amount ?? 0) / 100) });
+    }
+    const max = d?.pagination?.max_page ?? 1;
+    if (page >= max) break;
+    page += 1;
+  }
+  return out.sort((a, b) => a.surveys - b.surveys);
+}
+
 // Δημιουργεί ό,τι λείπει (ασφαλές να τρέξει πολλές φορές)
 export async function ensurePackages() {
   const have = await listPackages();
   const made: any[] = [];
+  const haveX = await listExtras();
+  for (const [k, amount] of Object.entries(EXTRA_PACKS)) {
+    const surveys = Number(k);
+    const ex = haveX.find((h) => h.surveys === surveys && h.amount === amount);
+    if (ex) { made.push({ extra: surveys, amount, id: ex.id, status: 'υπάρχει' }); continue; }
+    const p = await polar('/v1/products/', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: `Hyperadar — ${surveys} έξτρα έρευνες`,
+        description: `${surveys} επιπλέον έρευνες στο πακέτο σου, χωρίς αλλαγή πακέτου. Δεν λήγουν με τη μηνιαία ανανέωση. Εφάπαξ πληρωμή.`,
+        prices: [{ amount_type: 'fixed', price_amount: amount * 100, price_currency: 'eur' }],
+        metadata: { hyperadar: '1', hyperadar_extra: String(surveys) }
+      })
+    });
+    made.push({ extra: surveys, amount, id: p.id, status: 'δημιουργήθηκε' });
+  }
   for (const plan of ['starter', 'pro'] as const) {
     for (const period of Object.keys(PERIOD_MONTHS) as Period[]) {
       const amount = packageAmountEur(plan, period);
@@ -158,7 +197,13 @@ export async function activateFromCheckout(checkoutId: string, expectUserId?: st
   const productId = c?.product_id ?? c?.product?.id;
   const pkgs = await listPackages();
   const pkg = pkgs.find((p) => p.id === productId);
-  if (!pkg) return { ok: false, status: 'unknown_product' };
+  if (!pkg) {
+    const x = (await listExtras()).find((e) => e.id === productId);
+    if (!x) return { ok: false, status: 'unknown_product' };
+    const r = await changeExtra(userId, x.surveys, `polar:${checkoutId}`);
+    if (!r.ok) return { ok: false, status: 'update_failed' };
+    return { ok: true, extra: x.surveys, extra_total: r.credits, already: Boolean(r.already) };
+  }
   const r = await activatePrepaid({ userId, plan: pkg.plan, months: pkg.months, orderRef: `polar:${checkoutId}` });
   return { ok: true, plan: r.prepaid?.plan, until: r.prepaid?.until, already: r.already };
 }
@@ -173,11 +218,17 @@ export async function reconcileUser(userId: string, knownOrders: string[] = []) 
   const pending = items.filter((o) => o.checkout_id && !knownOrders.includes(`polar:${o.checkout_id}`));
   if (!pending.length) return 0;
   const pkgs = await listPackages();
+  let extras: PolarExtra[] | null = null;
   let n = 0;
   // παλαιότερη πρώτα, ώστε οι μήνες να μπαίνουν με τη σειρά
   for (const o of pending.reverse()) {
     const pkg = pkgs.find((p) => p.id === o.product_id);
-    if (!pkg) continue;
+    if (!pkg) {
+      if (!extras) extras = await listExtras();
+      const x = extras.find((e) => e.id === o.product_id);
+      if (x) { const r = await changeExtra(userId, x.surveys, `polar:${o.checkout_id}`); if (r.ok && !r.already) n += 1; }
+      continue;
+    }
     const r = await activatePrepaid({ userId, plan: pkg.plan, months: pkg.months, orderRef: `polar:${o.checkout_id}` });
     if (!r.already) n += 1;
   }

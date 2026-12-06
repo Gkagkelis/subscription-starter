@@ -13,10 +13,11 @@ const LINE = '#E8E3D9';
 const SERIF = 'Literata, Georgia, serif';
 
 type Period = 'month' | 'quarter' | 'semester' | 'year';
+// ΜΟΝΟ ό,τι υπάρχει πραγματικά στο προϊόν. Οι νέες δυνατότητες σημαδεύονται με «★».
 const FEATURES: Record<string, string[]> = {
-  starter: ['30 έρευνες τον μήνα', '1 χρήστης', 'Δείγμα έως 1.000', 'Ερωτηματολόγιο 10 ερωτήσεων, επεξεργάσιμο', 'Γραφήματα ανά ερώτηση & PDF', 'Συνθετικός ερωτώμενος (5 μηνύματα)'],
-  pro: ['100 έρευνες τον μήνα', '3 χρήστες', 'Δείγμα έως 2.000', 'Όλα του Starter', 'Βαθιά έρευνα: το δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις (3 πιστώσεις)', 'Συμβουλή Hyperadar σε βάθος', 'Αναλυτικά διαγράμματα: χοάνη, heatmap, χάρτης ανταγωνισμού, radar', 'Απεριόριστοι συνθετικοί & κουβέντα', 'Ιστορικό ερευνών'],
-  custom: ['Απεριόριστοι χρήστες', '2.000 reports τον χρόνο', 'Δικό σας λογότυπο', 'Σύμβουλος AI', 'Πρόσβαση API', 'Προτεραιότητα υποστήριξης']
+  starter: ['30 έρευνες τον μήνα', '1 χρήστης', 'Δείγμα έως 1.000 προφίλ', 'Ερωτηματολόγιο 10 ερωτήσεων, επεξεργάσιμο', 'Γραφήματα ανά ερώτηση & PDF', 'Συνθετική Persona (5 μηνύματα)', '★ Έξτρα έρευνες όποτε χρειαστείς'],
+  pro: ['100 έρευνες τον μήνα', 'Δείγμα έως 2.000 προφίλ', 'Όλα του Starter', '★ Σύγκριση εκδοχών (A/B): 2–4 εκδοχές στο ίδιο δείγμα', '★ Λήψη αποτελεσμάτων σε CSV (ανοίγει στο Excel)', 'Βαθιά έρευνα: το δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις (3 πιστώσεις)', 'Συμβουλή Hyperadar σε βάθος', 'Αναλυτικά διαγράμματα: χοάνη, heatmap, χάρτης ανταγωνισμού, radar', 'Απεριόριστες Personas & κουβέντα', '★ Έξτρα έρευνες όποτε χρειαστείς'],
+  custom: ['Όλα του Pro', 'Όγκος ερευνών κατά συμφωνία', 'Δείγμα έως 5.000 προφίλ', 'Σύμβαση & τιμολόγηση για εταιρείες', 'Προτεραιότητα υποστήριξης', 'Ειδικές ανάγκες (π.χ. λογότυπο, σύνδεση με τα συστήματά σας) — τις συζητάμε']
 };
 const BASE: Record<string, number> = { starter: 99, pro: 290 };
 // Προσφορά λανσαρίσματος: 3 μήνες. Μετά, κανονικές εκπτώσεις.
@@ -28,7 +29,7 @@ export default function HyperadarPricing() {
   const router = useRouter();
   const [period, setPeriod] = useState<Period>('month');
   const [plans, setPlans] = useState<any>(null);
-  const [polar, setPolar] = useState<{ enabled: boolean; packages: any[] } | null>(null);
+  const [polar, setPolar] = useState<{ enabled: boolean; packages: any[]; extras?: { surveys: number; amount: number }[] } | null>(null);
   const [me, setMe] = useState<any>(null);
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
@@ -81,6 +82,21 @@ export default function HyperadarPricing() {
     } finally { setBusy(''); }
   };
 
+  const buyExtra = async (surveys: number) => {
+    setErr('');
+    if (!me?.logged_in) { router.push(`/simulator/signin?next=${encodeURIComponent('/simulator/pricing#extra')}`); return; }
+    if (!me?.features?.extras) { setErr('Οι έξτρα έρευνες προστίθενται σε πακέτο Starter ή Pro — διάλεξε πρώτα πακέτο.'); return; }
+    setBusy('x' + surveys);
+    try {
+      const r = await fetch('/api/hyperadar/polar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'extra', surveys }) });
+      const d = await r.json();
+      if (d.ok && d.url) { window.location.href = d.url; return; }
+      setErr(d.message || 'Δεν άνοιξε η πληρωμή — δοκίμασε ξανά.');
+    } catch { setErr('Δεν άνοιξε η πληρωμή — δοκίμασε ξανά.'); }
+    setBusy('');
+  };
+  const extras = polar?.extras ?? [];
+
   const Card = ({ plan, title, tag, dark }: { plan: string; title: string; tag?: string; dark?: boolean }) => (
     <div className="flex flex-col rounded-3xl border p-7" style={dark ? { background: '#141413', color: '#fff', borderColor: '#141413' } : { background: '#fff', borderColor: LINE }}>
       <div className="flex items-center justify-between">
@@ -100,7 +116,9 @@ export default function HyperadarPricing() {
         <p className="mt-4 text-2xl font-bold" style={{ fontFamily: SERIF }}>Μίλα μαζί μας</p>
       )}
       <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm">
-        {FEATURES[plan].map((f) => <li key={f}>✓ {f}</li>)}
+        {FEATURES[plan].map((f) => f.startsWith('★ ')
+          ? <li key={f}>✓ {f.slice(2)} <span className="ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold align-middle" style={{ background: NEON, color: '#141413' }}>ΝΕΟ</span></li>
+          : <li key={f}>✓ {f}</li>)}
       </ul>
       <button onClick={() => buy(plan)} disabled={busy === plan}
         className="mt-6 rounded-xl py-3 text-sm font-bold disabled:opacity-60"
@@ -121,7 +139,19 @@ export default function HyperadarPricing() {
           <a href="/simulator" className="ml-auto text-sm font-semibold underline" style={{ color: MUT }}>Στο Studio →</a>
         </div>
         <h1 className="mt-10 text-center text-4xl font-semibold" style={{ fontFamily: SERIF }}>Διάλεξε πακέτο</h1>
-        <p className="mt-2 text-center text-sm" style={{ color: MUT }}>4 δωρεάν έρευνες για να το δοκιμάσεις — η πρώτη με όλα τα Pro. Μετά, ό,τι σου ταιριάζει.</p>
+        <p className="mt-2 text-center text-sm" style={{ color: MUT }}>Ξεκίνα δωρεάν. Μετά, ό,τι σου ταιριάζει.</p>
+
+        {/* Δωρεάν: να φαίνεται καθαρά πόσα δίνουμε */}
+        <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl border bg-white px-6 py-5" style={{ borderColor: LINE }}>
+          <div className="min-w-[200px] flex-1">
+            <p className="text-[11px] font-bold tracking-wide" style={{ color: MUT }}>ΔΩΡΕΑΝ · ΧΩΡΙΣ ΚΑΡΤΑ</p>
+            <p className="mt-1 text-lg font-semibold" style={{ fontFamily: SERIF }}>4 ολόκληρες έρευνες, έως 100 ερωτώμενοι η καθεμία</p>
+            <p className="mt-1 text-sm" style={{ color: MUT }}>Ερωτηματολόγιο έως 10 ερωτήσεων, γραφήματα, PDF και συνθετικές Personas. Η <b style={{ color: INK }}>πρώτη</b> τρέχει με όλα τα Pro: σύγκριση εκδοχών, CSV, συμβουλή σε βάθος, αναλυτικά διαγράμματα.</p>
+          </div>
+          {me?.logged_in
+            ? <a href="/simulator" className="rounded-xl border px-5 py-3 text-sm font-bold" style={{ borderColor: '#141413', color: INK }}>Στο Studio →</a>
+            : <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-xl px-5 py-3 text-sm font-bold" style={{ background: '#141413', color: NEON }}>Ξεκίνα δωρεάν →</a>}
+        </div>
 
         <div className="mx-auto mt-6 flex w-fit rounded-full border p-1" style={{ borderColor: LINE, background: '#fff' }}>
           {([['month', 'Μήνας'], ...(usePolar ? [['quarter', '3 μήνες']] : []), ['semester', `6μηνο · ${DISC.semLabel}`], ['year', `Έτος · ${DISC.yearLabel}`]] as [Period, string][]).map(([k, l]) => (
@@ -145,6 +175,29 @@ export default function HyperadarPricing() {
           <Card plan="pro" title="Pro" tag="ΔΗΜΟΦΙΛΕΣ" dark />
           <Card plan="custom" title="Custom" />
         </div>
+        {/* Έξτρα έρευνες χωρίς αλλαγή πακέτου */}
+        <div id="extra" className="mx-auto mt-10 max-w-4xl rounded-3xl border bg-white p-6" style={{ borderColor: LINE }}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-xl font-semibold" style={{ fontFamily: SERIF }}>Τελείωσαν οι έρευνες του μήνα; Πάρε έξτρα.</h2>
+            {me?.extra > 0 && <span className="text-sm font-semibold">Έχεις {me.extra} έξτρα έρευνες</span>}
+          </div>
+          <p className="mt-1 text-sm" style={{ color: MUT }}>Για Starter και Pro. Χωρίς αλλαγή πακέτου, εφάπαξ πληρωμή. Οι έξτρα έρευνες δεν χάνονται με τη μηνιαία ανανέωση — ξοδεύονται μόνο όταν τελειώσουν οι μηνιαίες.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {(extras.length ? extras : [{ surveys: 10, amount: 39 }, { surveys: 25, amount: 89 }]).map((x) => (
+              <div key={x.surveys} className="flex items-center justify-between gap-3 rounded-2xl border px-5 py-4" style={{ borderColor: LINE, background: '#FDFCFA' }}>
+                <div>
+                  <p className="text-lg font-bold" style={{ fontFamily: SERIF }}>+{x.surveys} έρευνες</p>
+                  <p className="text-xs" style={{ color: MUT }}>{x.amount}€ εφάπαξ · {(x.amount / x.surveys).toFixed(2).replace('.', ',')}€ ανά έρευνα</p>
+                </div>
+                <button onClick={() => buyExtra(x.surveys)} disabled={!extras.length || busy === 'x' + x.surveys}
+                  className="rounded-xl px-4 py-2.5 text-sm font-bold disabled:opacity-50" style={{ background: '#141413', color: NEON }}>
+                  {!extras.length ? 'Σύντομα' : busy === 'x' + x.surveys ? 'Άνοιγμα…' : 'Αγορά →'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <p className="mt-8 text-center text-xs" style={{ color: MUT }}>{usePolar ? 'Εφάπαξ πληρωμή — καμία αυτόματη χρέωση · Ο ΦΠΑ υπολογίζεται στην πληρωμή' : 'Τιμές χωρίς ΦΠΑ · Ακύρωση όποτε θέλεις'} · Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</p>
       </div>
     </main>

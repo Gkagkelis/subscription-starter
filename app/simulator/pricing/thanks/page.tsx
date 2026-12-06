@@ -9,7 +9,7 @@ const MUT = '#6B675F';
 const SERIF = 'Literata, Georgia, serif';
 
 export default function Thanks() {
-  const [st, setSt] = useState<{ phase: 'wait' | 'ok' | 'pending' | 'err'; plan?: string; until?: string }>({ phase: 'wait' });
+  const [st, setSt] = useState<{ phase: 'wait' | 'ok' | 'pending' | 'err'; plan?: string; until?: string; extra?: number; extra_total?: number }>({ phase: 'wait' });
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('checkout_id');
@@ -20,7 +20,7 @@ export default function Thanks() {
       try {
         const r = await fetch('/api/hyperadar/polar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'confirm', checkout_id: id }) });
         const d = await r.json();
-        if (d.ok) { setSt({ phase: 'ok', plan: d.plan, until: d.until }); return; }
+        if (d.ok) { setSt({ phase: 'ok', plan: d.plan, until: d.until, extra: d.extra, extra_total: d.extra_total }); return; }
         if (['open', 'confirmed'].includes(d.status) && tries < 10) { setSt({ phase: 'pending' }); setTimeout(tick, 2500); return; }
         setSt({ phase: tries >= 10 ? 'pending' : 'err' });
       } catch { if (tries < 10) setTimeout(tick, 2500); else setSt({ phase: 'err' }); }
@@ -43,7 +43,9 @@ export default function Thanks() {
         {st.phase === 'ok' && (
           <>
             <h1 className="mt-5 text-2xl font-semibold" style={{ fontFamily: SERIF }}>Ευχαριστούμε!</h1>
-            <p className="mt-2">Το <b>{label}</b> σου είναι ενεργό{until ? <> έως <b>{until}</b></> : ''}.</p>
+            {st.extra
+              ? <p className="mt-2">Προστέθηκαν <b>{st.extra} έξτρα έρευνες</b> στον λογαριασμό σου{st.extra_total ? <> (σύνολο έξτρα: <b>{st.extra_total}</b>)</> : ''}. Δεν λήγουν με τη μηνιαία ανανέωση.</p>
+              : <p className="mt-2">Το <b>{label}</b> σου είναι ενεργό{until ? <> έως <b>{until}</b></> : ''}.</p>}
             <p className="mt-1 text-xs" style={{ color: MUT }}>Εφάπαξ πληρωμή — δεν θα γίνει καμία αυτόματη χρέωση. Η επιβεβαίωση έρχεται με email· το τιμολόγιο (με επωνυμία και ΑΦΜ) το κατεβάζεις από τον σύνδεσμο του email.</p>
           </>
         )}

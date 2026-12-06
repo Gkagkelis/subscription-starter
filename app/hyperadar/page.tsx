@@ -64,7 +64,7 @@ export default function HyperadarLanding() {
             Δες ένα παράδειγμα
           </a>
         </div>
-        <p className="mt-3 text-xs" style={{ color: MUT }}>Η πρώτη έρευνα με όλα τα Pro. Χωρίς κάρτα.</p>
+        <p className="mt-3 text-xs" style={{ color: MUT }}>Έως 100 ερωτώμενοι η καθεμία · η πρώτη με όλα τα Pro · Χωρίς κάρτα.</p>
       </section>
 
       {/* Ένας νέος τρόπος */}
@@ -93,8 +93,8 @@ export default function HyperadarLanding() {
         <div className="mt-8 divide-y" style={{ borderColor: LINE }}>
           {[
             ['Γράψε τι θες να μάθεις', 'Με δικά σου λόγια. Το Hyperadar φτιάχνει αυτόματα ερωτηματολόγιο 10 ερωτήσεων — το διαβάζεις, αλλάζεις τη διατύπωση ή βγάζεις όποια ερώτηση δεν θέλεις πριν τρέξει. Στο Pro ανεβάζεις και το δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις.'],
-            ['Διάλεξε το δείγμα σου', 'Μέγεθος (500–1.000, έως 2.000 στο Pro), φύλο, ηλικίες, πόλη ή περιοχή. Το δείγμα στήνεται από τα προφίλ 74.503 πραγματικών ερωτώμενων, από έρευνες 25 ετών· οι απαντήσεις είναι συνθετικές εκτιμήσεις πάνω σε αυτά τα δεδομένα.'],
-            ['Δες τα αποτελέσματα', 'Για κάθε ερώτηση: γράφημα, βασικό εύρημα και πού στηρίζεται η εκτίμηση. Μιλάς με συνθετικές Personas του δείγματός σου, κατεβάζεις PDF ή στέλνεις την έρευνα στην ομάδα σου. Στο Pro επιπλέον: η Συμβουλή του Hyperadar σε βάθος, σύγκριση ανά ηλικία, χοάνη αγοράς και χάρτης ανταγωνισμού (όπου υπάρχουν στοιχεία αγοράς).']
+            ['Διάλεξε το δείγμα σου', 'Μέγεθος (έως 100 προφίλ στη δωρεάν δοκιμή, έως 1.000 στο Starter, έως 2.000 στο Pro), φύλο, ηλικίες, πόλη ή περιοχή. Το δείγμα στήνεται από τα προφίλ 74.503 πραγματικών ερωτώμενων, από έρευνες 25 ετών· οι απαντήσεις είναι συνθετικές εκτιμήσεις πάνω σε αυτά τα δεδομένα.'],
+            ['Δες τα αποτελέσματα', 'Για κάθε ερώτηση: γράφημα, βασικό εύρημα και πού στηρίζεται η εκτίμηση. Μιλάς με συνθετικές Personas του δείγματός σου, κατεβάζεις PDF ή στέλνεις την έρευνα στην ομάδα σου. Στο Pro επιπλέον: σύγκριση 2–4 εκδοχών (A/B) στο ίδιο δείγμα, λήψη σε CSV για Excel, η Συμβουλή του Hyperadar σε βάθος, σύγκριση ανά ηλικία, χοάνη αγοράς και χάρτης ανταγωνισμού (όπου υπάρχουν στοιχεία αγοράς).']
           ].map(([t, d]) => (
             <div key={t} className="grid gap-2 py-6 md:grid-cols-[260px_1fr]" style={{ borderColor: LINE }}>
               <p className="text-lg font-semibold">{t}</p>
@@ -144,7 +144,7 @@ export default function HyperadarLanding() {
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <div className="rounded-3xl px-6 py-10 text-center sm:p-12" style={{ background: '#141413', color: '#fff' }}>
           <h2 className="text-3xl font-semibold sm:text-4xl" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή — 4 δωρεάν έρευνες</a>
             <a href="/simulator?example=1" className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες ένα παράδειγμα</a>

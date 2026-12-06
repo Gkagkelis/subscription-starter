@@ -7,11 +7,15 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { cookies } from 'next/headers';
+import { createClient as createAdmin } from '@supabase/supabase-js';
 
 export type Plan = 'free' | 'starter' | 'pro' | 'custom' | 'admin';
 export type Features = {
   advise: boolean;        // Συμβουλή σε βάθος
   analytics: boolean;     // Χοάνη / heatmap / χάρτης / radar
+  ab: boolean;            // Σύγκριση εκδοχών (A/B)
+  csv: boolean;           // Λήψη αποτελεσμάτων σε CSV
+  extras: boolean;        // Αγορά έξτρα ερευνών χωρίς αλλαγή πακέτου
   persona: boolean;       // Συνθετικός ερωτώμενος
   persona_msgs: number;   // μηνύματα ανά συνθετικό
   max_n: number;          // μέγιστο δείγμα
@@ -19,26 +23,37 @@ export type Features = {
 };
 
 export const PLANS: Record<Plan, Features & { label: string; price: string }> = {
-  free:    { label: 'Δοκιμή',  price: 'δωρεάν', advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 4 }, // η 1η έρευνα παίρνει Pro (βλ. FREE_TOTAL)
-  starter: { label: 'Starter', price: '99€',    advise: false, analytics: false, persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 30 },
-  pro:     { label: 'Pro',     price: '290€',   advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 2000, credits_month: 100 },
-  custom:  { label: 'Custom',  price: '—',      advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 5000, credits_month: 2000 },
-  admin:   { label: 'Admin',   price: '—',      advise: true,  analytics: true,  persona: true, persona_msgs: 999, max_n: 5000, credits_month: 999999 }
+  free:    { label: 'Δοκιμή',  price: 'δωρεάν', advise: false, analytics: false, ab: false, csv: false, extras: false, persona: true, persona_msgs: 5,   max_n: 100,  credits_month: 4 }, // η 1η έρευνα παίρνει Pro (βλ. FREE_TOTAL)
+  starter: { label: 'Starter', price: '99€',    advise: false, analytics: false, ab: false, csv: false, extras: true,  persona: true, persona_msgs: 5,   max_n: 1000, credits_month: 30 },
+  pro:     { label: 'Pro',     price: '290€',   advise: true,  analytics: true,  ab: true,  csv: true,  extras: true,   persona: true, persona_msgs: 999, max_n: 2000, credits_month: 100 },
+  custom:  { label: 'Custom',  price: '—',      advise: true,  analytics: true,  ab: true,  csv: true,  extras: true,   persona: true, persona_msgs: 999, max_n: 5000, credits_month: 2000 },
+  admin:   { label: 'Admin',   price: '—',      advise: true,  analytics: true,  ab: true,  csv: true,  extras: true,   persona: true, persona_msgs: 999, max_n: 5000, credits_month: 999999 }
 };
 
 export const FREE_TOTAL = 4; // 1 Pro + 3 Starter
+export const FREE_MAX_N = 100; // δωρεάν: έως 100 ερωτώμενοι ανά έρευνα (και στην 1η, που έχει όλα τα Pro)
+
+// Τα χαρακτηριστικά που ισχύουν για ΑΥΤΗ την έρευνα (η 1η δωρεάν παίρνει Pro, αλλά με 100 ερωτώμενους)
+export function effectiveFeatures(c: Caller, stage: 'run' | 'after'): Features {
+  if (trialProActive(c, stage)) return { ...PLANS.pro, max_n: FREE_MAX_N, credits_month: PLANS.free.credits_month, extras: false };
+  return c.features;
+}
 
 // Δοκιμή: η πρώτη έρευνα τρέχει με όλα τα Pro· μετά Starter-επίπεδο
 export function trialProActive(c: Caller, stage: 'run' | 'after'): boolean {
   if (c.plan !== 'free' || !c.user_id) return false;
-  return stage === 'run' ? c.credits === FREE_TOTAL : c.credits === FREE_TOTAL - 1;
+  const m = c.monthly ?? c.credits;
+  return stage === 'run' ? m === FREE_TOTAL : m === FREE_TOTAL - 1;
 }
 
 export type Caller = {
   user_id: string | null;
   email: string | null;
   plan: Plan;
-  credits: number;          // υπόλοιπο (admin: 999999)
+  credits: number;          // συνολικό υπόλοιπο = μηνιαίες + έξτρα (admin: 999999)
+  monthly?: number;         // πιστώσεις του πακέτου (ανανεώνονται κάθε μήνα)
+  extra?: number;           // έξτρα έρευνες που αγοράστηκαν (δεν λήγουν με την ανανέωση)
+  extra_orders?: string[];
   features: Features;
   credits_unavailable?: boolean; // οι πίνακες δεν υπάρχουν — επιτρέπουμε, αλλά το λέμε
   plan_until?: string | null;     // προπληρωμένο πακέτο (Polar/τιμολόγιο): ισχύει έως
@@ -53,6 +68,30 @@ function prepaidOf(user: any): { plan: Plan; until: string } | null {
   const p = user?.app_metadata?.hyperadar_prepaid;
   if (!p || !p.until || !(p.plan in PLANS)) return null;
   return new Date(p.until).getTime() > Date.now() ? { plan: p.plan as Plan, until: String(p.until) } : null;
+}
+
+// Έξτρα έρευνες (top-up) — app_metadata.hyperadar_extra = { credits, orders }
+export function extraOf(user: any): { credits: number; orders: string[] } {
+  const e = user?.app_metadata?.hyperadar_extra;
+  return { credits: Math.max(0, Number(e?.credits) || 0), orders: Array.isArray(e?.orders) ? e.orders : [] };
+}
+function srAdmin() {
+  return createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
+}
+// Πρόσθεση (θετικό) ή αφαίρεση (αρνητικό) έξτρα ερευνών. Με orderRef: δεν ξαναμετράει την ίδια παραγγελία.
+export async function changeExtra(userId: string, delta: number, orderRef?: string): Promise<{ ok: boolean; credits: number; already?: boolean }> {
+  const ad = srAdmin();
+  const { data, error } = await ad.auth.admin.getUserById(userId);
+  if (error || !data?.user) return { ok: false, credits: 0 };
+  const meta: any = data.user.app_metadata ?? {};
+  const cur = extraOf(data.user);
+  if (orderRef && cur.orders.includes(orderRef)) return { ok: true, credits: cur.credits, already: true };
+  const next = cur.credits + delta;
+  if (next < 0) return { ok: false, credits: cur.credits };
+  const orders = orderRef ? [...cur.orders, orderRef].slice(-100) : cur.orders;
+  const { error: e2 } = await ad.auth.admin.updateUserById(userId, { app_metadata: { ...meta, hyperadar_extra: { credits: next, orders } } });
+  if (e2) return { ok: false, credits: cur.credits };
+  return { ok: true, credits: next };
 }
 
 const SR_URL = () => process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -141,7 +180,9 @@ export async function getCaller(): Promise<Caller> {
         body: JSON.stringify({ plan, updated_at: new Date().toISOString() })
       });
     }
-    return { user_id: user.id, email: user.email, plan, credits: Number(row.credits) || 0, features: PLANS[plan], plan_until: !subPlan && pre ? pre.until : null, prepaid_orders: user?.app_metadata?.hyperadar_prepaid?.orders ?? [] };
+    const ex = extraOf(user);
+    const monthly = Number(row.credits) || 0;
+    return { user_id: user.id, email: user.email, plan, credits: monthly + ex.credits, monthly, extra: ex.credits, extra_orders: ex.orders, features: PLANS[plan], plan_until: !subPlan && pre ? pre.until : null, prepaid_orders: user?.app_metadata?.hyperadar_prepaid?.orders ?? [] };
   } catch {
     return { user_id: user.id, email: user.email, plan: 'free', credits: PLANS.free.credits_month, features: PLANS.free, credits_unavailable: true };
   }
@@ -158,21 +199,31 @@ export async function spendCredit(caller: Caller, meta: { brief: string; n: numb
     return caller.credits;
   }
   if (!caller.user_id || caller.credits_unavailable) return caller.credits; // χωρίς πίνακες: επιτρέπουμε
+  const log = () => fetch(`${SR_URL()}/rest/v1/hyperadar_usage`, {
+    method: 'POST', headers: srHeaders({ Prefer: 'return=minimal' }),
+    body: JSON.stringify({ user_id: caller.user_id, question: meta.brief.slice(0, 300), var: 'survey', match: String(meta.n), result_type: amount > 1 ? 'deep_run' : 'run', model: 'gpt-4.1+mini' })
+  }).catch(() => {});
+  const monthly = caller.monthly ?? caller.credits;
+  const extra = caller.extra ?? 0;
   try {
+    // Πρώτα από τις μηνιαίες πιστώσεις του πακέτου· αν δεν φτάνουν, από τις έξτρα έρευνες
+    if (monthly < amount) {
+      if (extra < amount) return null;
+      const x = await changeExtra(caller.user_id, -amount);
+      if (!x.ok) return null;
+      log();
+      return monthly + x.credits;
+    }
     const r = await fetch(
       `${SR_URL()}/rest/v1/hyperadar_credits?user_id=eq.${encodeURIComponent(caller.user_id)}&credits=gte.${amount}`,
       { method: 'PATCH', headers: srHeaders({ Prefer: 'return=representation' }),
-        body: JSON.stringify({ credits: caller.credits - amount, updated_at: new Date().toISOString() }) }
+        body: JSON.stringify({ credits: monthly - amount, updated_at: new Date().toISOString() }) }
     );
     if (!r.ok) return null;
     const rows = await r.json();
     if (!Array.isArray(rows) || !rows.length) return null; // δεν είχε πίστωση
-    // Καταγραφή χρήσης (δεν μπλοκάρει)
-    fetch(`${SR_URL()}/rest/v1/hyperadar_usage`, {
-      method: 'POST', headers: srHeaders({ Prefer: 'return=minimal' }),
-      body: JSON.stringify({ user_id: caller.user_id, question: meta.brief.slice(0, 300), var: 'survey', match: String(meta.n), result_type: amount > 1 ? 'deep_run' : 'run', model: 'gpt-4.1+mini' })
-    }).catch(() => {});
-    return Number(rows[0].credits);
+    log();
+    return Number(rows[0].credits) + extra;
   } catch { return null; }
 }
 
@@ -185,6 +236,8 @@ export function publicCaller(c: Caller) {
     tester: Boolean(c.tester),
     features: c.features,
     credits_unavailable: Boolean(c.credits_unavailable),
-    plan_until: c.plan_until ?? null
+    plan_until: c.plan_until ?? null,
+    extra: c.plan === 'admin' || c.tester ? 0 : (c.extra ?? 0),
+    trial_next: trialProActive(c, 'run') // η επόμενη έρευνα τρέχει με όλα τα Pro (1η δωρεάν)
   };
 }
