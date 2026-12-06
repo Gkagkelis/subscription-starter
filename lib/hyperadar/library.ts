@@ -140,8 +140,8 @@ function line(f: Finding): string {
 // Αν η κλήση πέσει, μένει η επιλογή του κώδικα.
 const PICK_SYSTEM = `Σου δίνονται οι ερωτήσεις μιας νέας έρευνας αγοράς και ένας κατάλογος ΠΡΑΓΜΑΤΙΚΩΝ ευρημάτων από ελληνικές έρευνες (με ημερομηνία και κοινό).
 Διάλεξε έως 12 ευρήματα που θα βοηθούσαν έναν ερευνητή να εκτιμήσει ΡΕΑΛΙΣΤΙΚΑ τις απαντήσεις: ίδιο ή συγγενικό θέμα/συμπεριφορά, ή ίδια περίσταση (π.χ. γιορτές, εκπτώσεις, ακρίβεια, ψηφιακή χρήση). ΜΗΝ διαλέξεις άσχετα μόνο και μόνο επειδή μοιάζουν οι λέξεις. Αν κανένα δεν βοηθά, άδεια λίστα.
-Επίσης, για ΚΑΘΕ ερώτηση, πες αν «καλύπτεται»: υπάρχει στον κατάλογο εύρημα που μετρά την ΙΔΙΑ ή σχεδόν την ίδια συμπεριφορά/άποψη (όχι απλώς το ίδιο γενικό θέμα), ώστε να ΜΗΝ χρειάζεται νέα αναζήτηση στο ίντερνετ.
-ΜΟΝΟ JSON: {"ids": ["...", ...], "covered": ["id ερώτησης", ...]}`;
+Επίσης, για κάθε ερώτηση που «καλύπτεται», δώσε το εύρημα που την καλύπτει: «καλύπτεται» ΜΟΝΟ αν το εύρημα μετρά την ΙΔΙΑ συμπεριφορά/άποψη με τις ίδιες ή σχεδόν ίδιες επιλογές (π.χ. «τρόποι πληρωμής online» καλύπτεται ΜΟΝΟ από εύρημα για τρόπους πληρωμής — όχι από «συχνότητα ηλεκτρονικών συναλλαγών»). Το ίδιο γενικό θέμα ΔΕΝ αρκεί. Αν έχεις αμφιβολία → δεν καλύπτεται.
+ΜΟΝΟ JSON: {"ids": ["...", ...], "covered": [{"q": "id ερώτησης", "f": "id ευρήματος"}, ...]}`;
 export async function libraryContext(input: { brief: string; questions: { id?: string; text: string; options?: string[] }[] } & LibOpt): Promise<{ lines: string[]; used: string[]; covered: string[] }> {
   try {
     const pool = await usable(input);
@@ -167,7 +167,11 @@ export async function libraryContext(input: { brief: string; questions: { id?: s
       }), 400, 15000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
       if (Array.isArray(j?.ids)) {
         ids = j.ids.map(String).filter((id: string) => byId[id]).slice(0, 12);
-        if (Array.isArray(j?.covered)) covered = j.covered.map(String);
+        // ο κώδικας ελέγχει ότι ερώτηση και εύρημα μοιράζονται πραγματικά λέξεις-κλειδιά (όχι μόνο «ίδιο θέμα»)
+        if (Array.isArray(j?.covered)) covered = j.covered.filter((c: any) => {
+          const f = byId[String(c?.f ?? '')]; const q = input.questions.find((x, i) => (x.id ?? String(i)) === String(c?.q ?? ''));
+          return f && q && score(stems(q.text + ' ' + (q.options ?? []).join(' ')), f) >= 0.9;
+        }).map((c: any) => String(c.q));
       } else ids = Object.keys(sc).filter((id) => sc[id] >= 0.75).sort((a, b) => sc[b] - sc[a]).slice(0, 10);
     }
     const qids = input.questions.map((q, i) => q.id ?? String(i));
