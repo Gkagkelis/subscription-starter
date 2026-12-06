@@ -11,7 +11,7 @@ import { hashStr, NONUSER_RE } from './microcore';
 export type Level = 'gr' | 'similar' | 'eu' | 'intl' | 'proxy' | 'model';
 export type OptProf = { age: number[] | null; skew: 'younger' | 'older' | 'average' | null; male: number | null; level: Level; where: string;
   src?: { title: string; url: string; year: string | null } | null };
-export type Grounding = { options: Record<string, OptProf>; cached: boolean; calls: number };
+export type Grounding = { options: Record<string, OptProf>; cached: boolean; calls: number; trace: string[] };
 
 const RANK: Record<Level, number> = { gr: 6, similar: 5, eu: 4, intl: 3, proxy: 2, model: 1 };
 const GENERIC_OPT = /^(άλλ|αλλ|κανέν|κανεν|κανένα|δεν\s|δε\s|δ\/γ|ούτε|ουτε|τίποτα|τιποτα|other|none)/i;
@@ -117,16 +117,18 @@ async function cachePut(key: string, data: Record<string, OptProf>) {
 }
 
 // ---------- κύρια ----------
-export async function groundSegments(question: string, options: string[], topic: string): Promise<Grounding> {
+export async function groundSegments(question: string, options: string[], topic: string, fresh = false): Promise<Grounding> {
   const t0 = Date.now();
   const normQ = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
-  const key = 'seg:' + hashStr(normQ(question) + '|' + options.map(normQ).join('|')).toString(36);
-  const hit = await cacheGet(key);
-  if (hit && Object.keys(hit).length) return { options: hit, cached: true, calls: 0 };
+  const key = 'seg2:' + hashStr(normQ(question) + '|' + options.map(normQ).join('|')).toString(36);
+  const hit = fresh ? null : await cacheGet(key);
+  if (hit && Object.keys(hit).length) return { options: hit, cached: true, calls: 0, trace: ['cache'] };
 
   const eligible = options.filter((o) => !GENERIC_OPT.test(o.trim()) && !NONUSER_RE.test(o));
   const out: Record<string, OptProf | null> = {};
   let calls = 0;
+  const trace: string[] = [];
+  const why = (x: any) => (!x ? 'null' : !/^https?:\/\//.test(String(x.source_url ?? '')) ? 'nourl' : 'noprof');
   const M1 = process.env.HYPERADAR_SEG_MODEL || 'gpt-4.1';
   const M2 = process.env.HYPERADAR_SEG_MODEL2 || 'gpt-4.1-mini';
 
@@ -153,8 +155,9 @@ ${LADDER}
     webJson(allPrompt, M1, 40000),
     ...per.map((o) => webJson(onePrompt(o), M2, 36000))
   ]);
-  for (const o of eligible) out[o] = better(out[o], toProf(findOpt(all?.options, o), 'eu'));
-  per.forEach((o, i) => { out[o] = better(out[o], toProf(ones[i], 'eu')); });
+  for (const o of eligible) { const x = findOpt(all?.options, o); const p = toProf(x, 'eu'); trace.push(`all:${o}:${p ? p.level : why(x)}`); out[o] = better(out[o], p); }
+  if (!all) trace.push('all:FAILED');
+  per.forEach((o, i) => { const p = toProf(ones[i], 'eu'); trace.push(`one:${o}:${p ? p.level : why(ones[i])}`); out[o] = better(out[o], p); });
 
   // Γύρος 2: όσες λείπουν — δεύτερη προσπάθεια με το καλό μοντέλο (μόνο αν προλαβαίνουμε το όριο χρόνου)
   const missing = eligible.filter((o) => !out[o]);
@@ -162,7 +165,7 @@ ${LADDER}
     calls += Math.min(4, missing.length);
     const left = Math.max(8000, 50000 - (Date.now() - t0));
     const again = await Promise.all(missing.slice(0, 4).map((o) => webJson(onePrompt(o), M1, left)));
-    missing.slice(0, 4).forEach((o, i) => { out[o] = better(out[o], toProf(again[i], 'proxy')); });
+    missing.slice(0, 4).forEach((o, i) => { const p = toProf(again[i], 'proxy'); trace.push(`again:${o}:${p ? p.level : why(again[i])}`); out[o] = better(out[o], p); });
   }
 
   // Τελευταίο δίχτυ
@@ -180,5 +183,6 @@ ${LADDER}
   for (const [o, p] of Object.entries(out)) if (p) res[o] = p;
   // μνήμη: μόνο αν βρέθηκε κάτι από το ίντερνετ (αν έπεσε όλο το ψάξιμο, να ξαναδοκιμάσει την επόμενη φορά)
   if (Object.values(res).some((p) => p.level !== 'model')) await cachePut(key, res);
-  return { options: res, cached: false, calls };
+  trace.push(`t=${Date.now() - t0}ms`);
+  return { options: res, cached: false, calls, trace };
 }

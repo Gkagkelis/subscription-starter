@@ -326,22 +326,31 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const opts = (Array.isArray(body.options) ? body.options : []).slice(0, 12).map((o: any) => String(o).slice(0, 80));
       const pct = (Array.isArray(body.dist) ? body.dist : []).slice(0, 12).map((x: any) => Math.max(0, Number(x) || 0));
       if (opts.length < 2 || pct.length !== opts.length) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
-      const gr = await groundSegments(String(body.question ?? '').slice(0, 300), opts, String(body.brief ?? '').slice(0, 300));
-      // σχήμα → πολλαπλασιαστές ανά ηλικιακή ομάδα / φύλο για κάθε επιλογή (σχετικά με τον μέσο όρο των επιλογών)
+      const gr = await groundSegments(String(body.question ?? '').slice(0, 300), opts, String(body.brief ?? '').slice(0, 300), Boolean(body.fresh) && caller.plan === 'admin');
+      // σχήμα → πολλαπλασιαστές ανά ηλικιακή ομάδα / φύλο για κάθε επιλογή, ΣΧΕΤΙΚΑ με τον μέσο όρο των επιλογών
+      // (αν μόνο μία επιλογή έχει στοιχεία: σχετικά με τον ενήλικο πληθυσμό). Απόσβεση (ρίζα) + όρια 0,6–1,6: κρατάμε κατεύθυνση, όχι ακρότητες.
       const G = ['<25', '25–39', '40–54', '55+'];
-      const SKEW: Record<string, number[]> = { younger: [1.45, 1.2, 0.9, 0.7], older: [0.7, 0.85, 1.1, 1.3], average: [1, 1, 1, 1] };
+      const POP = [10, 22, 27, 41];
+      const SKEW: Record<string, number[]> = { younger: [1.35, 1.15, 0.92, 0.8], older: [0.8, 0.9, 1.08, 1.2], average: [1, 1, 1, 1] };
+      const damp = (m: number) => Math.min(1.6, Math.max(0.6, Math.sqrt(Math.max(0, m))));
       const profs = opts.map((o: string) => gr.options[o] ?? null);
-      const ageMul = profs.map((x: OptProf | null) => (x?.age ? x.age.map((a) => (a / 100) * 4) : x?.skew ? SKEW[x.skew] : null));
-      const male = profs.map((x: OptProf | null) => (x?.male != null ? x.male / 50 : null));
-      if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json(dbg({ ok: true, found: false }));
+      const withAge = profs.filter((x: OptProf | null) => x?.age) as OptProf[];
+      const baseA = withAge.length >= 2 ? G.map((_, g) => withAge.reduce((a, x) => a + x.age![g], 0) / withAge.length) : POP;
+      const ageMul = profs.map((x: OptProf | null) => (x?.age ? x.age.map((a, g) => damp(a / Math.max(1, baseA[g]))) : x?.skew ? SKEW[x.skew] : null));
+      const withM = profs.filter((x: OptProf | null) => x?.male != null) as OptProf[];
+      const baseM = withM.length >= 2 ? withM.reduce((a, x) => a + x.male!, 0) / withM.length : 50;
+      const menMul = profs.map((x: OptProf | null) => (x?.male != null ? damp(x.male / baseM) : null));
+      const womenMul = profs.map((x: OptProf | null) => (x?.male != null ? damp((100 - x.male) / Math.max(1, 100 - baseM)) : null));
+      const male = menMul;
+      if (!ageMul.some(Boolean) && !male.some((m: number | null) => m != null)) return NextResponse.json(dbg({ ok: true, found: false, ...(caller.plan === 'admin' ? { trace: gr.trace } : {}) }));
       const by_age: Record<string, number[]> = {};
       G.forEach((g, gi) => { const v = pct.map((p: number, k: number) => p * (ageMul[k] ? ageMul[k]![gi] : 1)); const s = v.reduce((a: number, b: number) => a + b, 0) || 1; by_age[g] = v.map((x: number) => Math.round((x / s) * 1000) / 10); });
       const by_sex: Record<string, number[]> = {};
-      [['Άνδρες', 1], ['Γυναίκες', 0]].forEach(([lab, isM]) => { const v = pct.map((p: number, k: number) => p * (male[k] != null ? (isM ? male[k]! : Math.max(0.05, 2 - male[k]!)) : 1)); const s = v.reduce((a: number, b: number) => a + b, 0) || 1; by_sex[lab as string] = v.map((x: number) => Math.round((x / s) * 1000) / 10); });
+      [['Άνδρες', 1], ['Γυναίκες', 0]].forEach(([lab, isM]) => { const v = pct.map((p: number, k: number) => p * (menMul[k] != null ? (isM ? menMul[k]! : womenMul[k]!) : 1)); const s = v.reduce((a: number, b: number) => a + b, 0) || 1; by_sex[lab as string] = v.map((x: number) => Math.round((x / s) * 1000) / 10); });
       // basis: 'data' = στοιχεία αγοράς (της ίδιας επιλογής ή κοντινής κατηγορίας) · 'category' = μόνο γενική γνώση κατηγορίας
       const basis = profs.some((x: OptProf | null) => x && x.level !== 'model') ? 'data' : 'category';
       return NextResponse.json(dbg({ ok: true, found: true, basis, by_age, by_sex: male.some((m: number | null) => m != null) ? by_sex : null,
-        ...(caller.plan === 'admin' ? { where: profs.map((x: OptProf | null, k: number) => `${opts[k]}: ${x ? x.level + ' ' + x.where : '—'}`).join(' · '), cached: gr.cached, calls: gr.calls,
+        ...(caller.plan === 'admin' ? { where: profs.map((x: OptProf | null, k: number) => `${opts[k]}: ${x ? x.level + ' ' + x.where : '—'}`).join(' · '), cached: gr.cached, calls: gr.calls, trace: gr.trace,
           sources: profs.map((x: OptProf | null) => x?.src ?? null) } : {}) }));
     }
 
