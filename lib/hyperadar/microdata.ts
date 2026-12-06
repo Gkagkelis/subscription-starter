@@ -29,7 +29,7 @@ const LINKS_SYSTEM = `Σου δίνονται οι ερωτήσεις μιας �
 type InQ = { id: string; text: string; type: string; options?: string[]; distribution?: { label: string; pct: number }[] | null;
   by_age?: Record<string, { label: string; pct: number }[]> | null; by_sex?: Record<string, { label: string; pct: number }[]> | null;
   grid?: { row: string; dist: { label: string; pct: number }[] }[] | null; themes?: { theme: string; pct: number }[] | null; kind?: string; max_choices?: number | null;
-  numeric?: { median?: number; p25?: number; p75?: number; unit?: string } | null };
+  numeric?: { median?: number; p25?: number; p75?: number; unit?: string } | null; shares?: { row: string; pct: number; zero?: number }[] | null };
 
 const AGE_CODE: Record<string, number> = Object.fromEntries(Object.entries(AGE_GROUP_LABELS).map(([k, v]) => [v, Number(k)]));
 const AGE_RANGE: Record<number, [number, number]> = { 1: [18, 24], 2: [25, 39], 3: [40, 54], 4: [55, 79] };
@@ -41,6 +41,10 @@ function toMQ(r: InQ): MQ | null {
   if (r.type === 'grid' && r.grid?.length) {
     const opts = r.grid[0].dist.map((d) => d.label);
     return { id: r.id, text: r.text, type: 'grid', options: opts, dist: vec(r.grid[0].dist)!, rows: r.grid.map((g) => ({ row: g.row, dist: vec(g.dist)! })) };
+  }
+  if (r.type === 'sum' && Array.isArray(r.shares) && r.shares.length >= 2) {
+    const sh = r.shares;
+    return { id: r.id, text: r.text, type: 'sum', options: sh.map((x) => x.row), dist: sh.map((x) => Number(x.pct) || 0), zero: sh.map((x) => Number(x.zero) || 0) };
   }
   if (r.type === 'open' && r.themes?.length) return { id: r.id, text: r.text, type: 'open', options: r.themes.map((t) => t.theme), dist: r.themes.map((t) => t.pct), multi: true };
   const d = vec(r.distribution); if (!d || d.length < 2) return null;
@@ -153,7 +157,7 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
     }
   }
   const ana = draw(Math.max(n, input.analysisN ?? 4000), seed ^ 0x51ed27);
-  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), unit: units[q.id] ?? null, has_val: Boolean(numvals[q.id]), dir: q.type === 'numeric' && numvals[q.id] ? 'last' : struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
+  const meta = qs.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.options, rows: q.type === 'sum' ? q.options : q.rows?.map((r) => r.row) ?? null, multi: Boolean(q.multi), unit: q.type === 'sum' ? '%' : units[q.id] ?? null, has_val: Boolean(numvals[q.id]), dir: q.type === 'numeric' && numvals[q.id] ? 'last' : struct[q.id]?.dir ?? (q.type === 'likert' ? 'last' : q.type === 'binary' ? 'first' : 'none') }));
   const pack = (x: typeof exp) => ({ cols: x.cols, rows: x.rows, prof: x.prof.age.map((_, i) => [x.prof.age[i], x.prof.sex[i], x.prof.urban[i], x.prof.edu[i], x.prof.cls[i], x.ages[i], x.hh[i]].map((v) => (Number.isNaN(v) ? 0 : v))) });
   return { meta, links: links.length, structured: Object.keys(struct).length, export: { ...pack(exp), nums: numvals }, analysis: pack(ana), non_user_share: Math.round(exp.nonUserShare * 1000) / 10 };
 }

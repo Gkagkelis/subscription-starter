@@ -29,6 +29,7 @@ function variables(m: MicroData, pack: Pack): Var[] {
   const out: Var[] = [];
   m.meta.forEach((q, qi) => {
     const n = `Q${qi + 1}`;
+    if (q.type === 'sum') return; // «μοίρασε 100%»: αριθμοί, όχι κατηγορίες — μόνο στο αρχείο
     if (q.rows) q.rows.forEach((row, ri) => {
       const c = pack.cols.indexOf(`${q.id}_${ri + 1}`); if (c < 0) return;
       out.push({ key: `${q.id}_${ri + 1}`, label: `${n} · ${row}`, short: `${n}.${ri + 1}`, options: q.options, multi: false, get: (i) => pack.rows[i][c] });
@@ -122,7 +123,8 @@ function exportZip(m: MicroData, brief: string) {
   m.meta.forEach((mq, qi) => {
     const base = `q${qi + 1}`;
     const vals = Object.fromEntries(mq.options.map((o, j) => [j + 1, o]));
-    if (mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' }); });
+    if (mq.type === 'sum' && mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row} (% · σύνολο 100)`, values: null, get: (i) => (c >= 0 ? P.rows[i][c] : null), fmt: 'F3.0' }); });
+    else if (mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' }); });
     else if (mq.multi) { const c = P.cols.indexOf(mq.id); mq.options.forEach((o, j) => cols.push({ name: `${base}_${j + 1}`, label: `Q${qi + 1}. ${mq.text} — ${o}`, values: { 0: 'Όχι', 1: 'Ναι' }, get: (i) => ((P.rows[i][c] >> j) & 1), fmt: 'F1.0' })); }
     else {
       const c = P.cols.indexOf(mq.id); cols.push({ name: base, label: `Q${qi + 1}. ${mq.text}`, values: vals, get: (i) => P.rows[i][c] || null, fmt: 'F2.0' });
@@ -278,6 +280,7 @@ export function personaRow(m: MicroData, ageGroup: string, sex: number, stance: 
   const pick = cand[lo + (Math.abs(seed) % (hi - lo + 1))].i;
   const out: Record<string, string> = {};
   m.meta.forEach((q) => {
+    if (q.type === 'sum' && q.rows) { out[q.id] = q.rows.map((row, ri) => `${row}: ${P.rows[pick][P.cols.indexOf(`${q.id}_${ri + 1}`)] ?? 0}%`).join(' · '); return; }
     if (q.rows) { const parts = q.rows.map((row, ri) => { const v = P.rows[pick][P.cols.indexOf(`${q.id}_${ri + 1}`)]; return v > 0 ? `${row}: ${q.options[v - 1]}` : null; }).filter(Boolean); if (parts.length) out[q.id] = parts.join(' · '); return; }
     const v = P.rows[pick][P.cols.indexOf(q.id)];
     if (q.multi) { const l = q.options.filter((_, j) => v & (1 << j)); out[q.id] = l.length ? l.join(', ') : '—'; return; }

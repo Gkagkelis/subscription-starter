@@ -162,6 +162,23 @@ function OpenView({ themes, none }: { themes: { theme: string; pct: number; quot
 }
 
 // Αριθμητική ερώτηση: διάμεσος + εύρος + κατανομή
+// «Μοίρασε 100%»: μέσο μερίδιο κάθε στοιχείου (+ πόσοι δίνουν 0%)
+function SumView({ shares }: { shares: { row: string; pct: number; zero?: number }[] }) {
+  const max = Math.max(...shares.map((x) => x.pct), 1);
+  return (
+    <div className="mt-3 flex flex-col gap-2">
+      {shares.map((x, k) => (
+        <div key={k}>
+          <div className="flex justify-between text-[13px]"><span>{x.row}</span><b>{x.pct}%</b></div>
+          <div className="mt-1 h-2.5 rounded-full" style={{ background: '#F0EDE6' }}><div className="h-2.5 rounded-full" style={{ width: `${(x.pct / max) * 100}%`, background: '#141413' }} /></div>
+          {x.zero != null && x.zero > 0 && <p className="mt-0.5 text-[10px]" style={{ color: MUT }}>{x.zero}% δίνουν 0% εδώ</p>}
+        </div>
+      ))}
+      <p className="text-[10px]" style={{ color: MUT }}>Μέσο μερίδιο ανά ερωτώμενο — κάθε ερωτώμενος μοιράζει 100%.</p>
+    </div>
+  );
+}
+
 function NumericView({ num, dist }: { num: { median: number; p25: number; p75: number; unit: string }; dist: { label: string; pct: number }[] | null }) {
   return (
     <div className="mt-3">
@@ -273,6 +290,10 @@ function buildCsv(run: any, brief: string): string {
     if (r.kind === 'hypothesis') { row(id, r.text, '', '—', '', ...blank(), src); return; }
     if (r.type === 'grid' && Array.isArray(r.grid)) {
       for (const g of r.grid) for (const d of g.dist ?? []) row(id, r.text, g.row, d.label, num(d.pct), ...blank(), src);
+      return;
+    }
+    if (r.type === 'sum' && Array.isArray(r.shares)) {
+      for (const x of r.shares) row(id, r.text, x.row, 'Μέσο μερίδιο (σύνολο 100%)', num(x.pct), ...blank(), src);
       return;
     }
     if (r.type === 'open' && Array.isArray(r.themes)) {
@@ -607,7 +628,7 @@ export default function Simulator() {
     if (example) { exGate(); setView('results'); return; }
     setBusy('micro'); setErr('');
     try {
-      const results = (run.results ?? []).map((r: any) => ({ id: r.id, text: r.text, type: r.type, kind: r.kind, distribution: r.distribution ?? null, by_age: r.by_age ?? null, by_sex: r.by_sex ?? null, grid: r.grid ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null, numeric: r.numeric ?? null }));
+      const results = (run.results ?? []).map((r: any) => ({ id: r.id, text: r.text, type: r.type, kind: r.kind, distribution: r.distribution ?? null, by_age: r.by_age ?? null, by_sex: r.by_sex ?? null, grid: r.grid ?? null, themes: r.themes ? r.themes.map((t: any) => ({ theme: t.theme, pct: t.pct })) : null, max_choices: r.max_choices ?? null, numeric: r.numeric ?? null, shares: r.shares ?? null }));
       const d = await api({ action: 'microdata', brief, results, sample: { ...sampleBody(), n: run.sample?.n ?? n } });
       if (d.ok) { setMicro(d as MicroData); setMicroResults(results); }
       else { setView('results'); if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Η ανάλυση δεν ετοιμάστηκε — δοκίμασε ξανά.'); }
@@ -729,7 +750,7 @@ export default function Simulator() {
             if (prev) q.options = prev.options.filter((o: string) => !/κανένα|κανενα|τίποτα/i.test(o));
           }
         });
-        let qsAll = sortedQ.map((q) => (q.type === 'open' || q.type === 'numeric' || q.type === 'grid' || q.options?.length >= 2 ? q : { ...q, type: 'open', options: [] }));
+        let qsAll = sortedQ.map((q) => (q.type === 'open' || q.type === 'numeric' || q.type === 'grid' || q.type === 'sum' || q.options?.length >= 2 ? q : { ...q, type: 'open', options: [] }));
         // «μισό» ερωτηματολόγιο: οι δικές σου μένουν ίδιες· προστίθενται ΜΟΝΟ όσες ζήτησες (σημαδεμένες «Νέα · AI»)
         let added = 0;
         if (d.kind === 'partial' && d.adds?.length) {
@@ -1314,13 +1335,13 @@ export default function Simulator() {
                   {q.purpose && <p className="mt-1 pl-8 text-[12px]" style={{ color: MUT }}>Γιατί: {q.purpose}</p>}
                   <div className="mt-2 flex flex-wrap gap-1.5 pl-8">
                     <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: '#F3F1EC', color: MUT }}>
-                      {({ likert: 'ΚΛΙΜΑΚΑ', binary: 'ΝΑΙ/ΟΧΙ', single: 'ΕΠΙΛΟΓΗ', multi: q.max_choices ? `ΠΟΛΛΑΠΛΕΣ · έως ${q.max_choices}` : 'ΠΟΛΛΑΠΛΕΣ', grid: `ΠΙΝΑΚΑΣ · ${q.rows?.length ?? 0} γραμμές`, open: 'ΑΝΟΙΧΤΗ', numeric: `ΑΡΙΘΜΟΣ${q.unit ? ' · ' + q.unit : ''}` } as Record<string, string>)[q.type] ?? 'ΕΠΙΛΟΓΗ'}
+                      {({ likert: 'ΚΛΙΜΑΚΑ', binary: 'ΝΑΙ/ΟΧΙ', single: 'ΕΠΙΛΟΓΗ', multi: q.max_choices ? `ΠΟΛΛΑΠΛΕΣ · έως ${q.max_choices}` : 'ΠΟΛΛΑΠΛΕΣ', grid: `ΠΙΝΑΚΑΣ · ${q.rows?.length ?? 0} γραμμές`, sum: `ΜΟΙΡΑΣΙΑ 100% · ${q.rows?.length ?? 0} στοιχεία`, open: 'ΑΝΟΙΧΤΗ', numeric: `ΑΡΙΘΜΟΣ${q.unit ? ' · ' + q.unit : ''}` } as Record<string, string>)[q.type] ?? 'ΕΠΙΛΟΓΗ'}
                     </span>
                     {(q.options ?? []).map((o: string, k: number) => (
                       <span key={k} className="rounded-full border px-2.5 py-0.5 text-[11px]" style={{ borderColor: LINE, color: MUT }}>{o}</span>
                     ))}
                   </div>
-                  {q.type === 'grid' && q.rows?.length > 0 && (
+                  {(q.type === 'grid' || q.type === 'sum') && q.rows?.length > 0 && (
                     <p className="mt-2 pl-8 text-[11px]" style={{ color: MUT }}>Γραμμές: {q.rows.join(' · ')}</p>
                   )}
                   {q.base && <p className="mt-1 pl-8 text-[11px]" style={{ color: MUT }}>Βάση: {q.base}</p>}
@@ -1600,11 +1621,12 @@ export default function Simulator() {
                     )}
                     {r.type === 'multi' && dist && <><MultiBars dist={dist} /><p className="mt-1 text-[10px]" style={{ color: MUT }}>Πολλαπλές απαντήσεις{r.max_choices ? ` (έως ${r.max_choices})` : ''} — τα ποσοστά δεν αθροίζουν 100.</p></>}
                     {r.type === 'grid' && r.grid && <GridView rows={r.grid} scale={r.options} />}
+                    {r.type === 'sum' && r.shares && <SumView shares={r.shares} />}
                     {r.type === 'open' && r.themes && <OpenView themes={r.themes} none={r.none_pct} />}
                     {r.type === 'numeric' && r.numeric && <NumericView num={r.numeric} dist={dist} />}
-                    {!['multi', 'grid', 'open', 'numeric'].includes(r.type) && chartType === 'binary' && dist && <YesNo dist={dist} />}
-                    {!['multi', 'grid', 'open', 'numeric'].includes(r.type) && chartType === 'single' && dist && <Donut dist={dist} />}
-                    {!['multi', 'grid', 'open', 'numeric'].includes(r.type) && chartType === 'likert' && dist && <LikertBars dist={dist} />}
+                    {!['multi', 'grid', 'open', 'numeric', 'sum'].includes(r.type) && chartType === 'binary' && dist && <YesNo dist={dist} />}
+                    {!['multi', 'grid', 'open', 'numeric', 'sum'].includes(r.type) && chartType === 'single' && dist && <Donut dist={dist} />}
+                    {!['multi', 'grid', 'open', 'numeric', 'sum'].includes(r.type) && chartType === 'likert' && dist && <LikertBars dist={dist} />}
                     {r.kind === 'hypothesis' && <p className="mt-2 text-sm" style={{ color: MUT }}>{r.note}</p>}
                     {r.kind === 'estimate' && r.rationale && (
                       <p className="mt-3 text-[11px]" style={{ color: MUT }}><b>Πού στηρίζεται:</b> {r.rationale}</p>

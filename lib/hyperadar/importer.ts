@@ -5,7 +5,7 @@
 // 4) sourceOf: η ερώτηση και οι επιλογές ΟΠΩΣ γράφτηκαν
 // 5) checkBlock: σύγκριση με ό,τι έβγαλε το AI → διόρθωση από το πρωτότυπο + καταγραφή κάθε αλλαγής (τίποτα σιωπηλά)
 
-export type IType = 'single' | 'multi' | 'likert' | 'binary' | 'grid' | 'open' | 'numeric';
+export type IType = 'single' | 'multi' | 'likert' | 'binary' | 'grid' | 'open' | 'numeric' | 'sum';
 export type Rule = { from: number; to: number; type: IType; options?: string[]; raw: string };
 export type Block = { i: number; num: number | null; section: string | null; text: string };
 export type Issue = { block: number; num: number | null; kind: 'text' | 'options' | 'type' | 'rebuilt' | 'split' | 'ai_options' | 'rule' | 'converted'; note: string };
@@ -193,6 +193,7 @@ export const looksScale = (o: string[]) => o.length >= 3 && o.length <= 11 && o.
 const SCALE_Q = /ποσο|βαθμ|κλιμακα|συμφων|ικανοποι|πιθαν|σημαντικ|αξιολογ|how|rate|agree|likely|satisf|important/;
 const ASKS_WHAT = /^(π[οό]σ|ποι|τι\s|τ[ιί]\s|πο[υύ]\s|π[οό]τε|π[ωώ]ς|γιατ[ιί]|which|what|how|where|when|why)/i;
 const YESNO = (o: string[]) => o.length >= 2 && o.length <= 3 && /^(ναι|yes)$/.test(norm(o[0])) && /^(οχι|no)$/.test(norm(o[1]));
+const SUM_RE = /(?:[αά]θροισμα|σ[υύ]νολο|total|sum|add\s*up|allocate|μοιρ[αά]σ\S*|κατανε[ιί]μ\S*)[^\n]{0,40}100|100\s*(?:%|πόντ|ποντ)[^\n]{0,40}(?:σ[υύ]νολο|μοιρ|κατανε|total)/i;
 const MULTI_HINT = /πολλ[εέ][σς]\s+απαντ|πολλαπλ|[οό]σε[σς]\s+ισχ|[οό]σα\s+ισχ|επιλ[εέ]ξτε\s+[οό]σ|select all|all that apply|multiple/i;
 const NUM_HINT = /σε\s*€|€|ευρ[ωώ]|αριθμ|π[οό]σα\s+(?:χρ[ηή]ματα|ευρ|κιλ|λ[ιί]τρ|[αά]τομα|χρ[οό]νια)|π[οό]σε[σς]\s+φορ[εέ][σς]|π[οό]σο\s+(?:κοστ|πληρ|ξοδε)|how many|how much|number of/i;
 const OPEN_HINT = /ανοιχτ|ελε[υύ]θερ|open|γρ[αά]ψτε|περιγρ[αά]ψτε/i;
@@ -207,6 +208,13 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
   const push = (kind: Issue['kind'], note: string) => issues.push({ block: block.i, num: block.num, kind, note });
   let qs = parsed.slice();
 
+  // «μοίρασε 100%»: αν το κείμενο το λέει ρητά, οι επιλογές είναι τα στοιχεία που μοιράζονται
+  const isSum = SUM_RE.test(block.text) && (src.options.length >= 2 || qs.some((x) => Array.isArray(x.rows) && x.rows.length >= 2));
+  if (isSum && !qs.some((x) => x.type === 'sum')) {
+    const rows = src.options.length >= 2 ? src.options : (qs.find((x) => Array.isArray(x.rows) && x.rows.length >= 2)?.rows ?? []);
+    qs = [{ text: src.question || qs[0]?.text, type: 'sum', options: [], rows }];
+    push('type', 'Μοιρασιά 100% (σταθερό άθροισμα)');
+  }
   // 0) το AI δεν έδωσε τίποτα → φτιάχνουμε την ερώτηση από το πρωτότυπο
   if (!qs.length) {
     const opts = src.options.length >= 2 ? src.options : src.inline;
@@ -218,7 +226,7 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
 
   // 1) μία ερώτηση πρωτοτύπου → μία ερώτηση (εκτός από πίνακα/διπλή ερώτηση)
   const qMarks = (block.text.match(/[?;;]/g) ?? []).length;
-  if (qs.length > 1 && !qs.every((x) => x.type === 'grid') && qMarks < qs.length && !qs.some((x) => x.type === 'grid')) {
+  if (qs.length > 1 && !qs.some((x) => x.type === 'grid' || x.type === 'sum') && qMarks < qs.length) {
     // το AI «έσπασε» μια απλή ερώτηση σε πολλές → κρατάμε μία
     const main = qs.find((x) => x.type !== 'numeric' || qs.length === 1) ?? qs[0];
     push('split', `Το AI είχε χωρίσει την ερώτηση σε ${qs.length}· κρατήθηκε ως μία`);
@@ -244,7 +252,7 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
     }
     // 3) επιλογές: ίδιες, με την ίδια σειρά, όπως γράφτηκαν
     const so = src.options.length >= 2 ? src.options : src.inline;
-    if (q.type !== 'grid' && q.type !== 'open' && q.type !== 'numeric') {
+    if (q.type !== 'grid' && q.type !== 'sum' && q.type !== 'open' && q.type !== 'numeric') {
       if (so.length >= 2) {
         const same = q.options.length === so.length && q.options.every((o: string, k: number) => norm(o) === norm(so[k]));
         if (!same && !(q.type === 'binary' && YESNO(so) && so.length === 2)) { push('options', 'Οι επιλογές επανήλθαν όπως τις έγραψες'); q.options = so.slice(); }
@@ -259,7 +267,7 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
           }
         }
       }
-    } else if (q.type === 'grid' && Array.isArray(q.rows)) {
+    } else if ((q.type === 'grid' || q.type === 'sum') && Array.isArray(q.rows)) {
       // γραμμές πίνακα: να υπάρχουν στο κείμενο
       const bad = q.rows.filter((r: string) => { const w = words(r); return w.length && w.filter((x) => !blockWords.has(x)).length / w.length > 0.34; });
       if (bad.length) push('text', 'Κάποιες γραμμές του πίνακα δεν βρέθηκαν αυτούσιες στο κείμενο — έλεγξέ τες');

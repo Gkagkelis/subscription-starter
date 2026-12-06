@@ -53,6 +53,11 @@ for (const f of FIXTURES) {
 }
 { const t = '## Α\n1. Πόσο συχνά πίνετε καφέ;\n- Συχνά\n- Σπάνια\n2. Πού τον αγοράζετε;\n- Σούπερ μάρκετ\n- Καφεκοπτείο\n3. Ποια μάρκα προτιμάτε;\n- Α\n- Β\n## Β\n1. Πόσο σας αρέσει η τιμή;\n- Πολύ\n- Λίγο\n2. Θα αλλάζατε μάρκα;\n- Ναι\n- Όχι\n3. Τι θα σας έκανε να αλλάξετε;';
   const cb = codeBlocks(t); ok(cb === null, 'αρίθμηση που ξαναρχίζει: δεν πρέπει να εμπιστευτούμε την αρίθμηση'); const d = detectInput(t); ok(d.kind !== 'brief', 'αρίθμηση που ξαναρχίζει: είναι ερωτηματολόγιο (' + d.kind + ')'); console.log((cb === null && d.kind !== 'brief' ? '✓' : '…') + ' αρίθμηση ανά ενότητα → το AI βρίσκει τις ερωτήσεις, ' + d.count + ' εντοπίστηκαν'); }
+{ const t = 'E1. Τι ποσοστό των αγορών ρούχων σας γίνεται; (σύνολο 100%)\n- Σε φυσικό κατάστημα\n- Σε ελληνικό e-shop\n- Σε ξένη πλατφόρμα\nE2. Πόσο συχνά αγοράζετε ρούχα;\n- Κάθε μήνα\n- Σπανιότερα\nE3. Μοιράζεστε ρούχα με τα αδέλφια σας;\n- Ναι\n- Όχι';
+  const cb = codeBlocks(t)!; const r1 = checkBlock(cb.blocks[0], [{ text: 'Τι ποσοστό των αγορών ρούχων σας γίνεται;', type: 'single', options: ['Σε φυσικό κατάστημα', 'Σε ελληνικό e-shop', 'Σε ξένη πλατφόρμα'] }], []);
+  const r3 = checkBlock(cb.blocks[2], [{ text: 'Μοιράζεστε ρούχα με τα αδέλφια σας;', type: 'binary', options: ['Ναι', 'Όχι'] }], []);
+  const okSum = r1.questions[0].type === 'sum' && r1.questions[0].rows.length === 3 && r3.questions[0].type === 'binary';
+  ok(okSum, 'μοιρασιά 100%: ' + JSON.stringify(r1.questions[0]) + ' / ' + r3.questions[0].type); console.log((okSum ? '✓' : '…') + ' «μοίρασε 100%» αναγνωρίζεται (και το «Μοιράζεστε…;» μένει Ναι/Όχι)'); }
 for (const b of BRIEFS) { const d = detectInput(b); ok(d.kind === 'brief', `brief detected as ${d.kind}: ${b.slice(0, 40)}`); }
 { const t2 = top2Of([{ label: 'Πολύ', pct: 30 }, { label: 'Αρκετά', pct: 25 }, { label: 'Λίγο', pct: 25 }, { label: 'Καθόλου', pct: 20 }]);
   const t3 = top2Of([{ label: 'Καθόλου', pct: 20 }, { label: 'Λίγο', pct: 25 }, { label: 'Αρκετά', pct: 25 }, { label: 'Πολύ', pct: 30 }]);

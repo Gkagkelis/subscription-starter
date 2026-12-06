@@ -12,6 +12,7 @@ export type MQ = {
   bySex?: Record<number, number[]>;                 // 1 άνδρες, 2 γυναίκες → κατανομή
   rows?: { row: string; dist: number[] }[];         // πίνακας (grid): κάθε γραμμή = κλίμακα
   multi?: boolean;                                  // πολλαπλές απαντήσεις (ποσοστά που δεν αθροίζουν 100)
+  zero?: number[];                                  // «μοίρασε 100%»: % που δίνουν 0 σε κάθε στοιχείο
 };
 export type QStruct = { dir?: 'first' | 'last' | 'none'; load?: number[]; opt?: number[][]; usage?: boolean;
   // κλίση ανά επιλογή (ή ανά γραμμή πίνακα) όταν η εκτίμηση δεν έδωσε ανά ηλικία/φύλο: −2…+2 (age: + μεγαλύτεροι · sex: + άνδρες)
@@ -164,12 +165,12 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
   // «μη χρήστης»: φωλιασμένα σύνολα — οι πιο «αποστασιοποιημένοι» από την κατηγορία (χαμηλός παράγοντας χρήσης)
   const useRank = cells.map((c) => c.idx.slice().sort((x, y) => Z[x][2] - Z[y][2]));
   const nuMax = cells.map(() => 0);
-  const nuIdx = (q: MQ) => q.options.map((o, j) => (NONUSER_RE.test(o) ? j : -1)).filter((j) => j >= 0);
+  const nuIdx = (q: MQ) => (q.type === 'sum' ? [] : q.options.map((o, j) => (NONUSER_RE.test(o) ? j : -1)).filter((j) => j >= 0));
   const prepared = qs.map((q) => {
     const P = norm(q.dist);
     const nu = q.multi ? [] : nuIdx(q);
     let C: number[][] | null = null;
-    if (!q.rows && !q.multi) {
+    if (!q.rows && !q.multi && q.type !== 'sum') {
       const tl = struct[q.id]?.tilt;
       const bA = q.byAge && Object.keys(q.byAge).length ? q.byAge : tiltDist(P, tl?.age, AGE_C, 0.22);
       const bS = q.bySex && Object.keys(q.bySex).length ? q.bySex : tiltDist(P, tl?.sex, SEX_C, 0.3);
@@ -215,6 +216,31 @@ export function allocate(qs: MQ[], prof: Profiles, struct: Record<string, QStruc
     const noiseSd = Math.sqrt(Math.max(0.2, 1 - load.reduce((a, b) => a + b * b, 0)));
     // ερώτηση μόνο για όσους αγοράζουν/χρησιμοποιούν: εμπιστευόμαστε τη «δομή»· αλλιώς κανόνας κειμένου (όχι για προθέσεις «θα…/πιθανό»)
     const usageOnly = !nu.length && !q.rows && (st.usage != null ? st.usage : USAGE_Q_RE.test(q.text) && !/πιθαν|θα\s/i.test(q.text));
+    if (q.type === 'sum') {
+      // «μοίρασε 100%»: κάθε άτομο μοιράζει ακριβώς 100 στα στοιχεία· μέσοι όροι = εκτίμηση, μηδενικά = «zero»
+      const m = q.options.length; const target = norm(q.dist);
+      const util = (i: number, j: number) => dot(clampLoad(st.opt?.[j]), Z[i]) + 0.3 * tclip(st.tilt?.age?.[j]) * (AGE_C[prof.age[i]] ?? 0) + 0.3 * tclip(st.tilt?.sex?.[j]) * (SEX_C[prof.sex[i]] ?? 0) + 0.6 * gauss(r) + linkBonus(q.id, i, j);
+      const U = Array.from({ length: n }, (_, i) => q.options.map((_, j) => util(i, j)));
+      const zeroSet = Array.from({ length: n }, () => new Array(m).fill(false));
+      q.options.forEach((_, j) => {
+        const z = Math.round(Math.min(0.95, Math.max(0, (q.zero?.[j] ?? 0) / 100)) * n);
+        const ord = Array.from({ length: n }, (_, i) => i).sort((a, b) => U[a][j] - U[b][j]);
+        for (let k = 0; k < z; k++) zeroSet[ord[k]][j] = true;
+      });
+      for (let i = 0; i < n; i++) if (zeroSet[i].every(Boolean)) { let b = 0; for (let j = 1; j < m; j++) if (U[i][j] > U[i][b]) b = j; zeroSet[i][b] = false; }
+      let W = U.map((u, i) => u.map((x, j) => (zeroSet[i][j] ? 0 : Math.exp(0.9 * x))));
+      const rowN = () => { W = W.map((w) => { const sm = w.reduce((a, b) => a + b, 0) || 1; return w.map((x) => x / sm); }); };
+      rowN();
+      for (let it = 0; it < 40; it++) {
+        for (let j = 0; j < m; j++) { const mean = W.reduce((a, w) => a + w[j], 0) / n; if (mean > 0) { const f = target[j] / mean; for (const w of W) w[j] *= f; } }
+        rowN();
+      }
+      for (let j = 0; j < m; j++) cols.push(`${q.id}_${j + 1}`);
+      const outs = q.options.map(() => new Array(n).fill(0));
+      for (let i = 0; i < n; i++) { const v = lrRound(W[i], 100); v.forEach((x, j) => { outs[j][i] = x; }); }
+      outs.forEach((o) => ans.push(o));
+      continue;
+    }
     if (q.rows) {
       // πίνακας: κάθε γραμμή είναι διατεταγμένη κλίμακα με την ίδια «κατεύθυνση»
       q.rows.forEach((row, ri) => {

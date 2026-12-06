@@ -100,7 +100,7 @@ export async function resolveRegionFull(sample: Sample): Promise<{ urban?: numbe
 
 // ---------- 1) Σχεδιασμός ερωτηματολογίου ----------
 
-export type QType = 'likert' | 'single' | 'binary' | 'multi' | 'grid' | 'open' | 'numeric';
+export type QType = 'likert' | 'single' | 'binary' | 'multi' | 'grid' | 'open' | 'numeric' | 'sum';
 export type SurveyQ = {
   id: string;
   text: string;
@@ -1138,6 +1138,15 @@ export function personaPickAnswers(qs: PQ[], ageGroup: string, stance: Stance, s
     if (q.type === 'grid' && Array.isArray(q.grid) && q.grid.length) {
       const rows = q.grid.slice(0, 20).map((g, k) => `${g.row}: ${pickOrdered(g.dist, quantileFor(stance, seed, 400 + i * 20 + k))}`);
       return { id: q.id, q: q.text, a: rows.join(' · '), type: q.type };
+    }
+    if (q.type === 'sum' && Array.isArray((q as any).shares) && (q as any).shares.length) {
+      // «μοίρασε 100%»: γύρω από τα μέσα μερίδια, με προσωπική απόκλιση· άθροισμα ακριβώς 100
+      const sh = (q as any).shares as { row: string; pct: number }[];
+      const w = sh.map((x, k) => Math.max(0, x.pct * Math.exp(0.9 * (rand(seed, 700 + i * 20 + k) - 0.5) * 2)));
+      const tot = w.reduce((a, b) => a + b, 0) || 1;
+      const raw = w.map((x) => (x / tot) * 100); const fl = raw.map(Math.floor); let left = 100 - fl.reduce((a, b) => a + b, 0);
+      raw.map((x, k) => [x - fl[k], k]).sort((a, b) => b[0] - a[0]).forEach(([, k]) => { if (left > 0) { fl[k]++; left--; } });
+      return { id: q.id, q: q.text, a: sh.map((x, k) => `${x.row}: ${fl[k]}%`).join(' · '), type: q.type };
     }
     if (q.type === 'numeric' && q.numeric) {
       const n = q.numeric;

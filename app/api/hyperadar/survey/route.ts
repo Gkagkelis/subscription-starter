@@ -45,7 +45,7 @@ async function loadJob(id: string, userId: string): Promise<any | null> {
   if (Date.now() - new Date(row.created_at).getTime() > 3 * 3600 * 1000) return null;
   try { return JSON.parse(row.question); } catch { return null; }
 }
-const DEEP_TYPES = ['likert', 'single', 'binary', 'multi', 'grid', 'open', 'numeric'];
+const DEEP_TYPES = ['likert', 'single', 'binary', 'multi', 'grid', 'open', 'numeric', 'sum'];
 function cleanQ(x: any, i: number): SurveyQ | null {
   if (!x || !x.text || !DEEP_TYPES.includes(x.type)) return null;
   const arr = (v: any, n: number, len: number) => (Array.isArray(v) ? v.slice(0, n).map((o: any) => String(o).slice(0, len)).filter(Boolean) : []);

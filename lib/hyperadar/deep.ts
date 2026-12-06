@@ -35,7 +35,7 @@ const OUTLINE_SYSTEM = `Διαβάζεις ερωτηματολόγιο ποσο
 
 const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματολογίου σε δομημένες ερωτήσεις για πλατφόρμα συνθετικών ερευνών. Για ΚΑΘΕ block δώσε μία ή περισσότερες ερωτήσεις. Επέστρεψε ΜΟΝΟ JSON:
 {"questions": [{"block": αριθμός block, "text": "η ερώτηση ΑΥΤΟΥΣΙΑ, λέξη προς λέξη όπως γράφτηκε (χωρίς τον αριθμό της και χωρίς οδηγίες σε παρένθεση) — ΠΟΤΕ αναδιατύπωση",
-  "type": "single" | "multi" | "likert" | "binary" | "grid" | "open" | "numeric",
+  "type": "single" | "multi" | "likert" | "binary" | "grid" | "open" | "numeric" | "sum",
   "options": [...], "rows": [...], "unit": "€"/"ml"/… ή null, "max_choices": αριθμός ή null,
   "screener": true/false, "base": "ποιοι απαντούν, αν όχι όλοι (π.χ. «Όσες ανέφεραν τουλάχιστον ένα πρόβλημα»)" ή null,
   "stimulus": "το κείμενο του concept/περιγραφής που διαβάζει ο ερωτώμενος πριν απαντήσει" ή null,
@@ -52,6 +52,7 @@ const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματο
 - binary: Ναι/Όχι.
 - grid: ΠΟΛΛΑ χαρακτηριστικά (rows, αυτούσια) στην ΙΔΙΑ κλίμακα (options = οι ετικέτες της κλίμακας όπως δίνονται). Π.χ. ικανοποίηση/σημαντικότητα ανά χαρακτηριστικό, αξιολόγηση concept σε πολλούς δείκτες.
 - Πίνακας όπου ΚΑΘΕ γραμμή έχει ΔΙΚΕΣ της επιλογές (π.χ. «Τύπος τρίχας: Ίσια/Σπαστά/Σγουρά», «Μέγεθος: 200ml/300ml») → ΧΩΡΙΣΕ σε ξεχωριστές single ερωτήσεις, μία ανά γραμμή (text: «<ερώτηση> — <γραμμή>»).
+- sum: κατανομή ΣΤΑΘΕΡΟΥ ΑΘΡΟΙΣΜΑΤΟΣ — ο ερωτώμενος μοιράζει 100% (ή 100 πόντους) ανάμεσα σε στοιχεία (π.χ. «Τι ποσοστό των αγορών σας γίνεται: σε φυσικό κατάστημα / σε ελληνικό e-shop / σε ξένη πλατφόρμα — σύνολο 100%»). rows = τα στοιχεία αυτούσια, options: [].
 - open: ανοιχτή ερώτηση/αυθόρμητη αναφορά (options: [], rows: []).
 - numeric: αριθμητικό πεδίο. Αν ζητά δύο αριθμούς (π.χ. ml και €) → ΔΥΟ numeric ερωτήσεις. unit υποχρεωτικό.
 - MaxDiff / Best-Worst → grid με rows = τα χαρακτηριστικά και options = ["Καθόλου","Λίγο","Μέτρια","Πολύ","Πάρα πολύ"] (πόσο αυξάνει το ενδιαφέρον).
@@ -185,7 +186,7 @@ export async function reviewQuestionnaire(brief: string, questions: { text: stri
 // Βήμα 1β: ανάλυση λίγων blocks (καλείται παράλληλα από τη σελίδα)
 export async function parseBlocks(blocks: { i: number; num?: number | null; section: string | null; text: string }[], rules: Rule[] = []) {
   const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ rules: rules.map((r) => r.raw), blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, MINI);
-  const TYPES: QType[] = ['single', 'multi', 'likert', 'binary', 'grid', 'open', 'numeric'];
+  const TYPES: QType[] = ['single', 'multi', 'likert', 'binary', 'grid', 'open', 'numeric', 'sum'];
   const sec = new Map(blocks.map((b) => [b.i, b.section]));
   const out: any[] = [];
   for (const q of Array.isArray(j?.questions) ? j.questions : []) {
@@ -198,13 +199,13 @@ export async function parseBlocks(blocks: { i: number; num?: number | null; sect
     if (type === 'grid' && options.length < 3) options = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Πολύ', 'Πάρα πολύ'];
     const fromPrev = Boolean(q.options_from_previous) && (type === 'single' || type === 'multi');
     if ((type === 'single' || type === 'multi') && options.length < 2 && !fromPrev) continue;
-    if (type === 'grid' && rows.length < 2) continue;
+    if ((type === 'grid' || type === 'sum') && rows.length < 2) continue;
     const bi = Number(q.block);
     out.push({
       block: Number.isFinite(bi) ? bi : blocks[0]?.i ?? 0,
       text: String(q.text).slice(0, 600), type, purpose: '',
-      options: type === 'open' || type === 'numeric' ? [] : options,
-      rows: type === 'grid' ? rows : undefined,
+      options: type === 'open' || type === 'numeric' || type === 'sum' ? [] : options,
+      rows: type === 'grid' || type === 'sum' ? rows : undefined,
       unit: type === 'numeric' ? String(q.unit ?? '').slice(0, 12) || null : null,
       max_choices: type === 'multi' && Number(q.max_choices) > 0 ? Number(q.max_choices) : null,
       base: q.base ? String(q.base).slice(0, 160) : null,
@@ -229,7 +230,7 @@ export async function parseBlocks(blocks: { i: number; num?: number | null; sect
     for (const q of r.questions) final.push({
       ...q, block: b.i, purpose: q.purpose ?? '', section: q.section ?? b.section, screener: Boolean(q.screener), link_var: null, web: false,
       unit: q.type === 'numeric' ? (q.unit ?? (/€|ευρ/i.test(b.text) ? '€' : null)) : null,
-      rows: q.type === 'grid' ? q.rows : undefined, options: q.type === 'open' || q.type === 'numeric' ? [] : q.options
+      rows: q.type === 'grid' || q.type === 'sum' ? q.rows : undefined, options: q.type === 'open' || q.type === 'numeric' || q.type === 'sum' ? [] : q.options
     });
   }
   return { ok: Boolean(j), questions: final, issues };
@@ -353,6 +354,7 @@ const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτί
   ΑΝ type=grid: "rows": [για ΚΑΘΕ γραμμή με τη σειρά, κατανομή στην κλίμακα (ίδια σειρά με options), άθροισμα 100] — οι γραμμές να ΔΙΑΦΕΡΟΥΝ ρεαλιστικά μεταξύ τους,
   ΑΝ type=open: "themes": [4-7 θέματα που θα ανέφεραν αυθόρμητα: {"theme": "σύντομη ετικέτα", "pct": % ερωτώμενων που το αναφέρει, "quotes": ["2 σύντομες ΣΥΝΘΕΤΙΚΕΣ απαντήσεις σε πρώτο πρόσωπο, καθημερινά ελληνικά"]}], "none_pct": % που δεν θα ανέφερε τίποτα/«δεν ξέρω» — για αυθόρμητη αναφορά μάρκας, τα θέματα είναι ΠΡΑΓΜΑΤΙΚΕΣ μάρκες της ελληνικής αγοράς,
   ΑΝ type=numeric: "median", "p25", "p75" (αριθμοί στη μονάδα unit), "buckets": [4-6 διαστήματα {"label": "π.χ. 3–5 €", "pct"} με άθροισμα 100],
+  ΑΝ type=sum: "shares": [ΜΕΣΟ ποσοστό για ΚΑΘΕ γραμμή (rows), ίδια σειρά, άθροισμα 100], "zero": [% ερωτώμενων που δίνουν 0% σε ΚΑΘΕ γραμμή] (π.χ. πολλοί δεν αγοράζουν καθόλου online → υψηλό zero),
   "confidence": "μέτρια" | "χαμηλή",
   "rationale": "μία σύντομη πρόταση: σε τι στηρίχθηκε"}]}
 ΒΑΣΗ: αν υπάρχει «Κριτήριο συμμετοχής» (π.χ. «χρήστες AI», «όσοι πίνουν αλκοόλ»), ΟΛΑ τα ποσοστά αφορούν ΜΟΝΟ αυτή την ομάδα — όχι τον γενικό πληθυσμό· τα επίσημα στατιστικά/measured αφορούν τον γενικό πληθυσμό και χρησιμοποιούνται μόνο ως πλαίσιο. Αν δίνεται «Περίοδος έρευνας», απάντησε όπως θα απαντούσε ο κόσμος ΤΟΤΕ.
@@ -480,6 +482,16 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
       const best = [...rows].sort((a, b) => b.t2b - a.t2b)[0];
       byId.set(q.id, { ...common, grid: rows, kpi: { label: 'Υψηλότερο', value: best.t2b, note: best.row },
         summary: `top-2-box ανά γραμμή: ${[...rows].sort((a, b) => b.t2b - a.t2b).map((r) => `${r.row} ${r.t2b}% (μ.ό. ${r.mean})`).join(', ')}` });
+    } else if (q.type === 'sum' && q.rows?.length && Array.isArray(e.shares)) {
+      const raw = q.rows.map((_, k) => Math.max(0, Number(e.shares[k]) || 0));
+      const sm = raw.reduce((a, b) => a + b, 0);
+      if (!sm) { byId.set(q.id, hyp); continue; }
+      const sh = realism(raw.map((x) => (x / sm) * 100), q.id + salt, used);
+      const zero = q.rows.map((_, k) => r1(Math.min(95, Math.max(0, Number(e.zero?.[k]) || 0))));
+      const shares = q.rows.map((row, k) => ({ row, pct: sh[k], zero: zero[k] }));
+      const top = [...shares].sort((a, b) => b.pct - a.pct)[0];
+      byId.set(q.id, { ...common, shares, kpi: { label: 'Μεγαλύτερο μερίδιο', value: top.pct, note: top.row },
+        summary: `μοιρασιά 100%: ${shares.map((x) => `${x.row} ${x.pct}% (0% δίνει το ${x.zero}%)`).join(', ')}` });
     } else if (q.type === 'open' && Array.isArray(e.themes)) {
       const themes = e.themes.slice(0, 7).map((t: any) => ({
         theme: String(t?.theme ?? '').slice(0, 80),
