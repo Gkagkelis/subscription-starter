@@ -327,7 +327,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const pct = (Array.isArray(body.dist) ? body.dist : []).slice(0, 12).map((x: any) => Math.max(0, Number(x) || 0));
       if (opts.length < 2 || pct.length !== opts.length) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
       const sp = await segmentProfile(String(body.question ?? '').slice(0, 300), opts, String(body.brief ?? '').slice(0, 300));
-      if (!sp || !sp.found) return NextResponse.json({ ok: true, found: false });
+      if (!sp || !sp.found) return NextResponse.json(dbg({ ok: true, found: false }));
       // σχήμα → πολλαπλασιαστές ανά ηλικιακή ομάδα / φύλο για κάθε επιλογή (σχετικά με τον μέσο όρο των επιλογών)
       const G = ['<25', '25–39', '40–54', '55+'];
       const SKEW: Record<string, number[]> = { younger: [1.45, 1.2, 0.9, 0.7], older: [0.7, 0.85, 1.1, 1.3], average: [1, 1, 1, 1] };
