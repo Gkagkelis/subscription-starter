@@ -58,13 +58,13 @@ async function main() {
   const pool = new pg.Pool({ ...CFG, database: DBN, max: 8 });
   const c = await pool.connect();
   const run = async (f: string) => c.query(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql', 'supabase/drafts_2027/003_hyperadar_cron.sql', 'supabase/drafts_2027/004_hyperadar_intelligence.sql', 'supabase/drafts_2027/005_hyperadar_queue.sql', 'supabase/drafts_2027/006_hyperadar_workspaces.sql', 'supabase/drafts_2027/007_hyperadar_corporate.sql', 'supabase/drafts_2027/008_hyperadar_models.sql', 'supabase/drafts_2027/009_hyperadar_billing.sql', 'supabase/drafts_2027/010_hyperadar_decisions.sql']) await run(f);
-  await run('supabase/drafts_2027/010_rollback.sql'); await run('supabase/drafts_2027/009_rollback.sql'); await run('supabase/drafts_2027/008_rollback.sql');
+  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql', 'supabase/drafts_2027/003_hyperadar_cron.sql', 'supabase/drafts_2027/004_hyperadar_intelligence.sql', 'supabase/drafts_2027/005_hyperadar_queue.sql', 'supabase/drafts_2027/006_hyperadar_workspaces.sql', 'supabase/drafts_2027/007_hyperadar_corporate.sql', 'supabase/drafts_2027/008_hyperadar_models.sql', 'supabase/drafts_2027/009_hyperadar_billing.sql', 'supabase/drafts_2027/010_hyperadar_decisions.sql', 'supabase/drafts_2027/011_hyperadar_admin.sql']) await run(f);
+  await run('supabase/drafts_2027/011_rollback.sql'); await run('supabase/drafts_2027/010_rollback.sql'); await run('supabase/drafts_2027/009_rollback.sql'); await run('supabase/drafts_2027/008_rollback.sql');
   const gone = (await c.query("select count(*)::int n from pg_class where relname in ('hyperadar_billing_events','hyperadar_model_config','hyperadar_billing_alerts')")).rows[0].n;
   const kept = (await c.query("select count(*)::int n from pg_class where relname in ('hyperadar_ledger','hyperadar_entitlements','hyperadar_ai_costs','hyperadar_jobs')")).rows[0].n;
   const fnCol = (await c.query("select count(*)::int n from information_schema.columns where table_name='hyperadar_ai_costs' and column_name='fn'")).rows[0].n;
   ok('D0 008+009 εφαρμόζονται · rollback σβήνει ΜΟΝΟ τα νέα (μένουν λογιστήριο/δικαιώματα/κόστη/ουρά)', gone === 0 && kept === 4 && fnCol === 0);
-  for (const f of ['008_hyperadar_models.sql', '008_hyperadar_models.sql', '009_hyperadar_billing.sql', '009_hyperadar_billing.sql', '010_hyperadar_decisions.sql', '010_hyperadar_decisions.sql']) await run('supabase/drafts_2027/' + f);
+  for (const f of ['008_hyperadar_models.sql', '008_hyperadar_models.sql', '009_hyperadar_billing.sql', '009_hyperadar_billing.sql', '010_hyperadar_decisions.sql', '010_hyperadar_decisions.sql', '011_hyperadar_admin.sql', '011_hyperadar_admin.sql']) await run('supabase/drafts_2027/' + f);
   ok('D1 ξαναεφαρμογή 008/009 δύο φορές χωρίς σφάλμα', true);
   const db = pgDb(pool);
 
@@ -229,6 +229,24 @@ async function main() {
   const outSees = await db.fn<boolean>('hyperadar_can_read_study_for', { p_user: outsider, p_acc: ws, p_project: prj });
   const outSeesOwn = await db.fn<boolean>('hyperadar_can_read_study_for', { p_user: outsider, p_acc: outsider, p_project: null });
   ok('A7 Studio (server): ίδιος κανόνας με το RLS — ξένος χρήστης δεν βλέπει περιορισμένο project άλλου χώρου', outSees === false && outSeesOwn === true && (ownerSees === true || ownerSees === false));
+
+  // ── 011 Admin ──
+  const ov = await db.fn<any>('hyperadar_admin_overview', {});
+  ok('AD1 κατάσταση πλατφόρμας: συνδρομές, credits, κόστος AI ανά λειτουργία/μοντέλο, ουρά, βάση', ov && ov.accounts >= 5 && typeof ov.db_bytes === 'number' && ov.unused_credits && ov.queue && 'estimate → gpt-6-luna' in (ov.models_30d ?? {}), JSON.stringify(ov).slice(0, 300));
+  const st1 = await db.fn<any>('hyperadar_setting_set', { p_key: 'launch_date', p_value: JSON.stringify('2027-03-01'), p_actor: admin });
+  const st2 = await db.fn<any>('hyperadar_setting_set', { p_key: 'hack', p_value: 1, p_actor: admin });
+  const st3 = await db.fn<any>('hyperadar_setting_set', { p_key: 'launch_date', p_value: JSON.stringify('2027-03-01'), p_actor: null });
+  ok('AD2 ρυθμίσεις: επιτρεπτά κλειδιά μόνο · χωρίς δράστη → άρνηση · audit πριν/μετά', st1.ok && !st2.ok && !st3.ok && (await c.query("select count(*)::int n from hyperadar_audit_log where action='setting_set' and entity_id='launch_date'")).rows[0].n === 1);
+  await db.fn('hyperadar_billing_alert', { p_account: null, p_kind: 'test', p_ref: 'x', p_detail: {} });
+  const al = await db.fn<any[]>('hyperadar_billing_alerts_open', { p_limit: 50 });
+  const rs = await db.fn<any>('hyperadar_billing_alert_resolve', { p_id: al[0].id, p_actor: admin });
+  const rs2 = await db.fn<any>('hyperadar_billing_alert_resolve', { p_id: al[0].id, p_actor: admin });
+  ok('AD3 ειδοποιήσεις: λίστα ανοιχτών · επίλυση μία φορά · audit', al.length >= 1 && rs.ok && !rs2.ok);
+  await c.query("insert into hyperadar_plan_versions(plan_id, version, def) values ('pro', '2027.2', '{}') on conflict do nothing").catch(() => {});
+  const pv = await db.fn<any>('hyperadar_catalog_publish', { p_plan: 'pro', p_version: '2027.2', p_actor: admin }).catch((e: any) => ({ ok: false, error: String(e.message) }));
+  ok('AD4 κατάλογος: δημοσίευση νέας έκδοσης ΑΡΝΕΙΤΑΙ χωρίς επαληθευμένη συμφωνία με το Polar', pv.ok === false && /polar_agreement|not_found/.test(pv.error ?? ''), JSON.stringify(pv));
+  const au = await db.fn<any[]>('hyperadar_audit_recent', { p_limit: 5 });
+  ok('AD5 ιστορικό αλλαγών (τελευταίες)', Array.isArray(au) && au.length === 5);
 
   c.release(); await pool.end();
   console.log(`\n${pass}/${pass + fail} πέρασαν`);
