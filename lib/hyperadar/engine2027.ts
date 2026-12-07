@@ -10,7 +10,9 @@ import type { Db } from './ledger';
 export const flags = {
   ledger: () => process.env.HYPERADAR_LEDGER === '1',
   costlog: () => process.env.HYPERADAR_COSTLOG === '1',
-  intel: () => process.env.HYPERADAR_INTEL === '1'      // Φάση 3: Insights / Advisor / Strategic (χρειάζεται και LEDGER + migration 004)
+  intel: () => process.env.HYPERADAR_INTEL === '1',     // Φάση 3: Insights / Advisor / Strategic (χρειάζεται και LEDGER + migration 004)
+  queue: () => process.env.HYPERADAR_QUEUE === '1',     // Φάση 4: ουρά ερευνών + εργάτης στο παρασκήνιο (χρειάζεται LEDGER + migration 005)
+  workspaces: () => process.env.HYPERADAR_WORKSPACES === '1' // Φάση 4: εταιρικοί χώροι, μέλη, ρόλοι (χρειάζεται LEDGER + migration 006)
 };
 
 // Supabase (service role) μέσω REST /rpc — μόνο στον server. Τα κλειδιά μένουν στις μεταβλητές του Vercel.

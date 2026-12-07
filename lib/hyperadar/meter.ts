@@ -3,18 +3,22 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
 export type MeterRow = { kind: string; model: string; in: number; cached: number; out: number; web?: number; images?: number; ms: number; web_preview?: boolean };
-type Bucket = { rows: MeterRow[]; pending: Promise<void>[] };
+// fails: αποτυχημένες απαντήσεις του παρόχου (429 όριο, 5xx, δίκτυο=0) — η ουρά τις χρησιμοποιεί για παύση/νέα προσπάθεια
+export type MeterFail = { status: number; retry_after?: number };
+type Bucket = { rows: MeterRow[]; pending: Promise<void>[]; fails?: MeterFail[] };
 const als = new AsyncLocalStorage<Bucket>();
 
 export function withMeter<T>(fn: () => Promise<T>): { bucket: Bucket; result: Promise<T> } {
-  const bucket: Bucket = { rows: [], pending: [] };
+  const bucket: Bucket = { rows: [], pending: [], fails: [] };
   return { bucket, result: als.run(bucket, fn) };
 }
 
 export async function oaFetch(url: string, init: RequestInit): Promise<Response> {
   const t0 = Date.now();
-  const r = await fetch(url, init);
   const b = als.getStore();
+  let r: Response;
+  try { r = await fetch(url, init); } catch (e) { b?.fails?.push({ status: 0 }); throw e; }
+  if (!r.ok && b?.fails) { const ra = Number(r.headers.get('retry-after')); b.fails.push({ status: r.status, retry_after: Number.isFinite(ra) && ra > 0 ? ra : undefined }); }
   if (r.ok && b) {
     let model = ''; let webPreview = false;
     try { const bj = JSON.parse(String(init.body ?? '{}')); model = bj.model ?? ''; webPreview = Array.isArray(bj.tools) && bj.tools.some((t: any) => t?.type === 'web_search_preview'); } catch { /* */ }
@@ -40,3 +44,5 @@ export async function meterRows(b: Bucket): Promise<MeterRow[]> {
   await Promise.allSettled(b.pending);
   return b.rows.slice();
 }
+
+export function meterFails(b: Bucket): MeterFail[] { return (b.fails ?? []).slice(); }

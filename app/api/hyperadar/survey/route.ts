@@ -14,25 +14,15 @@ import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestio
 import type { Rule } from '@/lib/hyperadar/importer';
 import { normalizeYesNo } from '@/lib/hyperadar/scale';
 import { saveQC } from '@/lib/hyperadar/qc';
+import { cleanAudience, webExclude, cleanQ } from '@/lib/hyperadar/requestClean';
 // HYPERADAR 2027 (Φάση 2) — ΟΛΑ πίσω από flags κλειστά από προεπιλογή (βλ. lib/hyperadar/engine2027.ts)
 import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
 import { authorizeRun, authorizeAB, mainPlan, release as releaseHold } from '@/lib/hyperadar/ledger';
 import { startStudy, completeStudy, failStudy } from '@/lib/hyperadar/studio';
 import { persistCosts } from '@/lib/hyperadar/costlog';
 import { countQuestions, searchBudget, limitsOf, RESEARCH_TYPES, type PlanDef, type ResearchType } from '@/lib/hyperadar/plans2027';
-// δείγμα: «Ποιοι απαντούν» για όλους· «σαν τότε» (as_of) και «τυφλό» (web_exclude) ΜΟΝΟ για admin (δοκιμές ακρίβειας)
-function cleanAudience(sample: any, caller: any) {
-  const a = String(sample?.audience ?? '').trim().slice(0, 120);
-  sample.audience = a && !/^(όλοι|ολοι|all)/i.test(a) ? a : null;
-  const sh = Number(sample?.audience_share);
-  sample.audience_share = sample.audience && sh > 0 && sh < 100 ? Math.round(sh) : null;
-  sample.as_of = caller?.plan === 'admin' && sample?.as_of ? String(sample.as_of).slice(0, 40) : null;
-  if (sample.region != null) sample.region = normRegion(String(sample.region).slice(0, 80));
-  return sample;
-}
 // η Persona ανήκει στο κοινό «Ποιοι απαντούν»
 const briefAud = (body: any) => { const b = String(body?.brief ?? '').slice(0, 800); const a = String(body?.sample?.audience ?? '').trim().slice(0, 120); return a ? `${b}\nΚΟΙΝΟ-ΣΤΟΧΟΣ: ΜΟΝΟ ${a} — η Persona ΑΝΗΚΕΙ σε αυτή την ομάδα.` : b; };
-const webExclude = (body: any, caller: any) => (caller?.plan === 'admin' && Array.isArray(body?.web_exclude) ? body.web_exclude.slice(0, 10).map((x: any) => String(x).slice(0, 60)).filter(Boolean) : []);
 
 // ---- Βαθιά έρευνα: αποθήκευση «job» (κοινά anchors) στο hyperadar_usage ----
 const SB = () => ({ url: process.env.NEXT_PUBLIC_SUPABASE_URL || '', key: process.env.SUPABASE_SERVICE_ROLE_KEY || '' });
@@ -52,19 +42,6 @@ async function loadJob(id: string, userId: string): Promise<any | null> {
   if (!row || row.user_id !== userId) return null;
   if (Date.now() - new Date(row.created_at).getTime() > 3 * 3600 * 1000) return null;
   try { return JSON.parse(row.question); } catch { return null; }
-}
-const DEEP_TYPES = ['likert', 'single', 'binary', 'multi', 'grid', 'open', 'numeric', 'sum'];
-function cleanQ(x: any, i: number): SurveyQ | null {
-  if (!x || !x.text || !DEEP_TYPES.includes(x.type)) return null;
-  const arr = (v: any, n: number, len: number) => (Array.isArray(v) ? v.slice(0, n).map((o: any) => String(o).slice(0, len)).filter(Boolean) : []);
-  return normalizeYesNo({
-    id: String(x.id ?? 'd' + (i + 1)).replace(/[^a-z0-9_-]/gi, '').slice(0, 12) || 'd' + (i + 1),
-    text: String(x.text).slice(0, 400), type: x.type, purpose: String(x.purpose ?? '').slice(0, 200),
-    options: arr(x.options, 20, 80), rows: arr(x.rows, 20, 90), unit: x.unit ? String(x.unit).slice(0, 12) : null,
-    max_choices: Number(x.max_choices) > 0 ? Number(x.max_choices) : null, base: x.base ? String(x.base).slice(0, 160) : null,
-    stimulus: x.stimulus ? String(x.stimulus).slice(0, 1200) : null, screener: Boolean(x.screener), section: x.section ? String(x.section).slice(0, 80) : null,
-    link_var: null, web: false, funnel_stage: ['awareness', 'interest', 'intent', 'purchase'].includes(x.funnel_stage) ? x.funnel_stage : null
-  } as SurveyQ);
 }
 const deepAllowed = (c: any) => ['pro', 'custom', 'admin'].includes(c.plan);
 const DEEP_PAYWALL = 'Ερωτηματολόγια πάνω από 10 ερωτήσεις (έως 50 — Βαθιά έρευνα) περιλαμβάνονται στο Pro. Στο πακέτο σου τρέχουν έως 10: σβήσε όσες δεν χρειάζεσαι ή αναβάθμισε.';

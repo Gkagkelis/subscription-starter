@@ -564,7 +564,15 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
 
 export async function deepFinalize(results: any[], groupLabels: string[], publishedCount: number, o: { brief: string; n?: number | null; sample?: any; import_check?: any; budgetMs?: number }) {
   // Έλεγχος ποιότητας σε ΟΛΗ την έρευνα (μαθηματικά + συνέπεια ανάμεσα σε ερωτήσεις) — διορθώνει τα αποτελέσματα πριν τα γραφήματα
-  const qc = await runQC(results, { kind: 'deep', brief: o.brief, n: o.n ?? null, sample: o.sample, import_check: o.import_check, model: STRONG, budgetMs: o.budgetMs ?? 40000 }).catch(() => null);
+  const qc = await deepQC(results, o);
+  return { ...assembleFinal(results, groupLabels, publishedCount), qc_internal: qc };
+}
+// Φάση 4 (ουρά): ο έλεγχος ποιότητας και η «συναρμολόγηση» είναι χωριστά βήματα, ώστε ανάμεσά τους τα αποτελέσματα να
+// ξαναϋπολογιστούν από τα αποθηκευμένα δεδομένα ανά προφίλ (μία πηγή αλήθειας — D-035 Γ). Η deepFinalize μένει ίδια.
+export async function deepQC(results: any[], o: { brief: string; n?: number | null; sample?: any; import_check?: any; budgetMs?: number }) {
+  return runQC(results, { kind: 'deep', brief: o.brief, n: o.n ?? null, sample: o.sample, import_check: o.import_check, model: STRONG, budgetMs: o.budgetMs ?? 40000 }).catch(() => null);
+}
+export function assembleFinal(results: any[], groupLabels: string[], publishedCount: number) {
   const confidence = confidenceOf(results, publishedCount).score; // από την ΠΡΑΓΜΑΤΙΚΗ τεκμηρίωση ανά ερώτηση (qc.ts)
   const STAGES: [string, string][] = [['awareness', 'Γνώση / χρήση'], ['interest', 'Ενδιαφέρον'], ['intent', 'Πρόθεση'], ['purchase', 'Αγορά / σύσταση']];
   const funnel = STAGES.map(([st, label]) => {
@@ -577,7 +585,6 @@ export async function deepFinalize(results: any[], groupLabels: string[], publis
   });
   return {
     results,
-    qc_internal: qc,
     confidence,
     confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
     funnel: realFunnel(funnel as any[]),

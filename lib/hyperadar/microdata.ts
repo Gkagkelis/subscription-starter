@@ -35,7 +35,7 @@ const AGE_CODE: Record<string, number> = Object.fromEntries(Object.entries(AGE_G
 const AGE_RANGE: Record<number, [number, number]> = { 1: [18, 24], 2: [25, 39], 3: [40, 54], 4: [55, 79] };
 const BAND_LIMITS: Record<string, [number, number]> = { 'u18': [18, 18], '18-24': [18, 24], '25-34': [25, 34], '35-44': [35, 44], '45-54': [45, 54], '55-64': [55, 64], '65plus': [65, 80] };
 
-function toMQ(r: InQ): MQ | null {
+export function toMQ(r: InQ): MQ | null {
   const vec = (d?: { label: string; pct: number }[] | null) => (d ? d.map((x) => Number(x.pct) || 0) : null);
   if (r.kind === 'hypothesis') return null;
   if (r.type === 'grid' && r.grid?.length) {
