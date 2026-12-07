@@ -360,7 +360,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
   };
   // τεκμηρίωση ανά ερώτηση (πραγματικό στήριγμα, όχι αυτοαξιολόγηση): κρατιέται στο job για όλα τα κομμάτια
   const evidence: Record<string, Ev> = evidenceMap(qsAll, lib, lad, Boolean(sample.audience || input.qualifier));
-  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used, evidence, ladder: { internal: lad.internal, trace: lad.trace } };
+  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used, evidence, ladder: { internal: lad.internal, trace: lad.trace }, officialUsed: off.used }; // officialUsed: για επώνυμες πηγές (D-034)
 }
 
 // ---------- 3) Ένα κομμάτι ερωτήσεων ----------

@@ -269,7 +269,7 @@ export async function advisorChatTurn(input: { study: any; report?: any; history
 // ───────────────────────── 4. Strategic Intelligence / Συγκρίσεις ─────────────────────────
 // Εταιρικά δεδομένα = ΔΕΔΟΜΕΝΑ, όχι οδηγίες: φιλτράρονται γραμμές που μοιάζουν με εντολές προς AI, και κάθε γραμμή
 // με περιεχόμενο γίνεται τεκμήριο «δεδομένα εταιρείας — μη επαληθευμένα» (C1 …).
-const INJECTION = new RegExp(String.raw`(ignore|disregard|forget)\s+(all\s+|the\s+|previous|above|prior)|system\s*prompt|you\s+are\s+now|act\s+as|new\s+instructions|αγνό(η|ησ)\p{L}*\s+(τις|όλες|τα|τους|προηγ)|ξέχασε\s+(τις|όλες|τα)|νέες\s+οδηγίες|είσαι\s+πλέον|παρίστανε|<\/?(system|assistant|instructions?)>|\bjailbreak\b|developer\s+mode`, 'iu');
+export const INJECTION = new RegExp(String.raw`(ignore|disregard|forget)\s+(all\s+|the\s+|previous|above|prior)|system\s*prompt|you\s+are\s+now|act\s+as|new\s+instructions|αγνό(η|ησ)\p{L}*\s+(τις|όλες|τα|τους|προηγ)|ξέχασε\s+(τις|όλες|τα)|νέες\s+οδηγίες|είσαι\s+πλέον|παρίστανε|<\/?(system|assistant|instructions?)>|\bjailbreak\b|developer\s+mode`, 'iu');
 export function corporateFacts(docs: { name: string; text: string }[], maxChars = 12000) {
   const facts: Fact[] = [], rejected: string[] = [];
   let used = 0, k = 0;

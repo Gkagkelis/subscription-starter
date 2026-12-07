@@ -6,6 +6,7 @@
 // Καμία κλήση AI, καμία εγγραφή — καθαρή συνάρτηση, ίδιο αποτέλεσμα κάθε φορά.
 
 import { top2Of, bottom2Of } from './scale';
+import { bucketRanges } from './microcore';
 
 export type Basis = 'measured' | 'estimate_direct' | 'estimate_indirect' | 'estimate_model' | 'derived' | 'corporate' | 'meta';
 export type Fact = {
@@ -109,6 +110,17 @@ export function buildPack(study: { id?: string | null; title?: string | null; br
     const dist: { label: string; pct: number }[] | null = Array.isArray(r.distribution) ? r.distribution : null;
     if (dist && r.type !== 'numeric') {
       for (const d of dist.slice(0, 15)) add({ q, kind: 'option', label: d.label, value: d.pct, unit: '%', basis, weight: 5, text: `${qt} — «${d.label}»: ${fmt(d.pct)}%` });
+      // Ζώνες τιμών/ποσοτήτων: τα αθροίσματα «έως Χ» / «από Χ και πάνω» τα υπολογίζει ο ΚΩΔΙΚΑΣ (D-035 Β) — ποτέ το μοντέλο
+      const br = dist.length >= 3 && dist.length <= 8 ? bucketRanges(dist.map((d) => d.label)).ranges : [];
+      if (br.length && br.every(Boolean) && br.every((x, i) => i === 0 || x![0] >= br[i - 1]![0])) {
+        let acc = 0;
+        for (let k = 0; k < dist.length - 1; k++) {
+          acc = Math.round((acc + dist[k].pct) * 10) / 10;
+          const hi = br[k]![1], lo = br[k + 1]![0];
+          add({ q, kind: 'kpi', label: `έως ${fmt(hi)}`, value: acc, unit: '%', basis, weight: 4, text: `${qt} — σύνολο ζωνών έως ${fmt(hi)} (δηλ. κάτω από ${fmt(lo)}): ${fmt(acc)}% (άθροισμα από κώδικα)` });
+          add({ q, kind: 'kpi', label: `από ${fmt(lo)} και πάνω`, value: Math.round((100 - acc) * 10) / 10, unit: '%', basis, weight: 3, text: `${qt} — σύνολο ζωνών από ${fmt(lo)} και πάνω: ${fmt(Math.round((100 - acc) * 10) / 10)}% (άθροισμα από κώδικα)` });
+        }
+      }
       if (r.type === 'likert' && dist.length >= 4) {
         add({ q, kind: 'kpi', label: 'θετικές (2 υψηλότερες βαθμίδες)', value: top2(dist), unit: '%', basis, weight: 8, text: `${qt} — θετικές απαντήσεις (δύο υψηλότερες βαθμίδες): ${fmt(top2(dist))}%` });
         add({ q, kind: 'kpi', label: 'αρνητικές (2 χαμηλότερες βαθμίδες)', value: bottom2(dist), unit: '%', basis, weight: 6, text: `${qt} — αρνητικές απαντήσεις (δύο χαμηλότερες βαθμίδες): ${fmt(bottom2(dist))}%` });

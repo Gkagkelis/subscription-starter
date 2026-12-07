@@ -9,9 +9,10 @@
 import { CATALOG, LEGACY_VERSION, legacyPlanFor, type PlanId } from './plans2027';
 import { lots, sumBucket, monthStart, type Db } from './ledger';
 
-export type LegacyUser = { id: string; email?: string | null; hyperadar_meta?: any };
+export type LegacyUser = { id: string; email?: string | null; hyperadar_meta?: any; created_at?: string | null };
 export type LegacyCreditsRow = { user_id: string; credits: number; plan: string; period_start: string | null };
-export type LegacySnapshot = { users: LegacyUser[]; hyperadar_credits: LegacyCreditsRow[] };
+// hyperadar_leads: εγγραφές στο Hyperadar (η κοινή βάση χρηστών έχει ΚΑΙ χρήστες του Noraya — αυτοί ΔΕΝ παίρνουν δικαιώματα Hyperadar)
+export type LegacySnapshot = { users: LegacyUser[]; hyperadar_credits: LegacyCreditsRow[]; hyperadar_leads?: { email: string; user_id?: string | null }[] };
 type Op = { fn: 'hyperadar_entitle' | 'hyperadar_grant'; args: Record<string, unknown> };
 export type PlannedAccount = { user_id: string; plan_id: PlanId; ends_at: string | null; expected: { credits: number; extra: number }; old: { plan: string; credits: number; extra: number; prepaid_until: string | null } };
 export type ImportPlan = { ops: Op[]; accounts: PlannedAccount[]; skipped: { user_id: string; reason: string }[] };
@@ -33,16 +34,28 @@ export function oldView(u: LegacyUser, row: LegacyCreditsRow | undefined, now: s
   return { plan, credits, extra, prepaid_until: preActive ? String(pre.until) : null, tester: Boolean(meta.hyperadar_tester) };
 }
 
-export function planLegacyImport(s: LegacySnapshot, now: string, opts: { adminEmails?: string[] } = {}): ImportPlan {
+// D-033 (P-15): όσοι γράφτηκαν στο Hyperadar ΠΡΙΝ το λανσάρισμα κρατούν τις 4 δωρεάν έρευνες, ακόμη κι αν δεν τις χρησιμοποίησαν ποτέ.
+// Νέοι λογαριασμοί μετά το λανσάρισμα → δωρεάν διαδραστικό demo (D-006), όχι δωρεάν έρευνες.
+export const LEGACY_FREE_TOTAL = 4;
+export function planLegacyImport(s: LegacySnapshot, now: string, opts: { adminEmails?: string[]; launch_date?: string | null } = {}): ImportPlan {
   const ops: Op[] = [], accounts: PlannedAccount[] = [], skipped: ImportPlan['skipped'] = [];
   const admins = (opts.adminEmails ?? []).map((e) => e.toLowerCase());
   const rows = new Map(s.hyperadar_credits.map((r) => [r.user_id, r] as const));
+  const leadIds = new Set((s.hyperadar_leads ?? []).map((l) => l.user_id).filter(Boolean) as string[]);
+  const leadMails = new Set((s.hyperadar_leads ?? []).map((l) => String(l.email ?? '').toLowerCase()).filter(Boolean));
+  const cutoff = opts.launch_date ?? now;
   for (const u of s.users) {
     const row = rows.get(u.id);
     const v = oldView(u, row, now);
     if (u.email && admins.includes(u.email.toLowerCase())) { skipped.push({ user_id: u.id, reason: 'admin (ειδικός λογαριασμός — μένει όπως είναι)' }); continue; }
     if (v.tester) { skipped.push({ user_id: u.id, reason: 'λογαριασμός δοκιμών (μένει όπως είναι)' }); continue; }
-    if (!row && !v.prepaid_until && v.extra === 0) { skipped.push({ user_id: u.id, reason: 'δεν έχει χρησιμοποιήσει το Hyperadar (κανένα δικαίωμα)' }); continue; }
+    if (!row && !v.prepaid_until && v.extra === 0) {
+      const signedUp = leadIds.has(u.id) || (u.email ? leadMails.has(u.email.toLowerCase()) : false);
+      const before = !u.created_at || new Date(u.created_at).getTime() < new Date(cutoff).getTime();
+      if (!signedUp) { skipped.push({ user_id: u.id, reason: 'δεν έχει γραφτεί στο Hyperadar (π.χ. χρήστης Noraya) — κανένα δικαίωμα' }); continue; }
+      if (!before) { skipped.push({ user_id: u.id, reason: 'νέος λογαριασμός μετά το λανσάρισμα → δωρεάν demo (D-006)' }); continue; }
+      v.credits = LEGACY_FREE_TOTAL;   // γράφτηκε πριν το λανσάρισμα, δεν χρησιμοποίησε ποτέ → κρατά τις 4 (D-033)
+    }
 
     const planId = legacyPlanFor(v.plan as 'free' | 'starter' | 'pro' | 'custom');
     const plan = CATALOG[planId];
@@ -85,4 +98,16 @@ export async function verifyLegacyImport(db: Db, p: ImportPlan, now: string) {
     if (ls.some((l) => l.bucket === 'extra' && l.expires_at)) problems.push(`${a.user_id}: extra με λήξη (απαγορεύεται — D-016)`);
   }
   return { ok: problems.length === 0, problems, checked: p.accounts.length };
+}
+
+// D-033 στην πράξη: στη ζωντανή βάση 16 λογαριασμοί δεν έχουν ανοίξει ποτέ το Hyperadar και ΔΕΝ ξεχωρίζει με βεβαιότητα ποιοι
+// γράφτηκαν για το Hyperadar και ποιοι για το Noraya (κοινή βάση χρηστών· 1 μόνο εγγραφή στο hyperadar_leads). Γι' αυτό το
+// δικαίωμα δίνεται ΟΠΩΣ ΣΗΜΕΡΑ: στην ΠΡΩΤΗ επίσκεψη στο Hyperadar, για κάθε λογαριασμό που δημιουργήθηκε ΠΡΙΝ το λανσάρισμα.
+// Idempotent (ίδια κλειδιά με τη μεταφορά): δεύτερη επίσκεψη / ταυτόχρονα αιτήματα = καμία νέα πίστωση.
+export async function legacyFreeOnFirstVisit(db: Db, u: { id: string; created_at: string | null }, launch_date: string | null, hasEntitlement: boolean, now = new Date().toISOString()) {
+  if (hasEntitlement) return { granted: false, reason: 'already_entitled' as const };
+  if (!launch_date || !u.created_at || new Date(u.created_at).getTime() >= new Date(launch_date).getTime()) return { granted: false, reason: 'after_launch_demo' as const };
+  const ent = await db.fn<string>('hyperadar_entitle', { p_account: u.id, p_plan: 'legacy_free', p_version: LEGACY_VERSION, p_family: 'legacy', p_source: 'legacy_import', p_source_ref: `legacy:${u.id}`, p_starts: now, p_ends: null, p_meta: { old_plan: 'free', free_total: LEGACY_FREE_TOTAL, granted: 'first_visit', imported_at: now }, p_kind: 'user' });
+  await db.fn<string>('hyperadar_grant', { p_account: u.id, p_bucket: 'legacy', p_amount: LEGACY_FREE_TOTAL, p_expires: null, p_key: `legacy-free:${u.id}`, p_entitlement: ent, p_scope_study: null, p_note: 'Οι 4 δωρεάν έρευνες της εγγραφής (D-033)', p_kind: 'user', p_actor: null });
+  return { granted: true, reason: 'pre_launch_account' as const };
 }

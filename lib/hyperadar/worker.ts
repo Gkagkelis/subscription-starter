@@ -8,6 +8,7 @@ import { CHUNK, nextStage, classify, degraded, HEAVY } from './queue';
 import { CATALOG, retentionUntil } from './plans2027';
 import type { Db } from './ledger';
 import type { MeterFail, MeterRow } from './meter';
+import { clientSources } from './sources';
 
 export type EngineDeps = {
   deepStart: (i: any) => Promise<any>;
@@ -17,6 +18,7 @@ export type EngineDeps = {
   runSurvey: (i: any) => Promise<any>;
   buildMicrodata: (i: any) => Promise<any>;
   fromMicrodata: (results: any[], m: any) => { results: any[]; report: any };
+  officialMeta?: (ids: string[]) => Promise<import('./sources').OfficialMeta[]>;   // τίτλος/έτος των σειρών Eurostat που χρησιμοποιήθηκαν
   // μετρητής κόστους (ο ίδιος της παραγωγής) — στα τεστ ψεύτικος
   meter: <T>(fn: () => Promise<T>) => { result: Promise<T>; rows: () => Promise<MeterRow[]>; fails: () => MeterFail[] };
   usd: (rows: MeterRow[]) => number;
@@ -35,16 +37,20 @@ function lockAnalytics(out: any) {
 async function execStage(stage: string, job: any, parts: Record<string, any>, d: EngineDeps): Promise<any> {
   const I = job.input ?? {}; const X = I.extra ?? {};
   if (stage === 'run') {
-    return d.runSurvey({ brief: I.brief, goal: I.goal ?? undefined, questions: I.questions, sample: I.sample, category: X.category ?? null, category_label: X.category_label ?? null,
+    const out = await d.runSurvey({ brief: I.brief, goal: I.goal ?? undefined, questions: I.questions, sample: I.sample, category: X.category ?? null, category_label: X.category_label ?? null,
       competitors: X.competitors ?? [], attributes: X.attributes ?? [], variants: (I.variants ?? []).length >= 2 ? I.variants : undefined, web_exclude: X.web_exclude ?? [],
       search_budget: I.search_budget ?? undefined });
+    const ids = (out?.published_internal ?? []).filter((p: any) => /eurostat/i.test(String(p?.title ?? '')) && p?.stat).map((p: any) => String(p.stat));
+    if (out && d.officialMeta) out.official_meta = ids.length ? await d.officialMeta(ids).catch(() => ids.map((id: string) => ({ id }))) : [];
+    return out;
   }
   if (stage === 'start') {
     const st = await d.deepStart({ brief: I.brief, goal: I.goal ?? undefined, questions: I.questions, sample: I.sample, qualifier: I.sample?.audience ?? X.qualifier ?? null,
       web_exclude: X.web_exclude ?? [], no_library: Boolean(X.no_library), search_budget: I.search_budget ?? undefined });
     return { brief: I.brief, goal: I.goal ?? undefined, sample: I.sample, published: st.published, facts: st.facts, context: I.questions.map((q: any) => q.text),
       groupLabels: st.ageGroups, exclude: X.web_exclude ?? [], lib_used: st.libUsed, no_library: Boolean(X.no_library), evidence: st.evidence,
-      sample_block: st.sampleBlock, market_ctx: st.marketCard ?? null };
+      sample_block: st.sampleBlock, market_ctx: st.marketCard ?? null, official_used: st.officialUsed ?? [],
+      official_meta: d.officialMeta && (st.officialUsed ?? []).length ? await d.officialMeta(st.officialUsed).catch(() => st.officialUsed.map((id: string) => ({ id }))) : (st.officialUsed ?? []).map((id: string) => ({ id })) };
   }
   if (stage.startsWith('chunk:')) {
     const k = Number(stage.slice(6));
@@ -84,6 +90,10 @@ function assemble(job: any, parts: Record<string, any>, d: EngineDeps) {
     if (micro?.export) { const s = d.fromMicrodata(out.results ?? [], micro.export); out.results = s.results; single = s.report; }
     qc = out.qc_internal ?? null;
   }
+  // D-034: επώνυμες πηγές ΜΟΝΟ όσες χρησιμοποιήθηκαν, με ρόλο και άδεια (πριν φύγουν τα εσωτερικά πεδία)
+  const offMeta = I.kind === 'deep' ? (parts.start?.official_meta ?? []) : (parts.run?.official_meta ?? []);
+  out.sources = clientSources(out.results ?? [], offMeta);
+  delete out.official_meta;
   if (!I.features?.analytics) lockAnalytics(out);
   out.single_source = single ? { from: 'microdata', n: single.n, weighting: single.weighting, recomputed: single.recomputed } : { from: 'aggregates', weighting: 'none' };
   const qcAll = { ...(qc ?? {}), single_source: single, queue: { version: I.v, stages: I.stages } };
@@ -144,6 +154,11 @@ export async function realDeps(persist?: EngineDeps['persist']): Promise<EngineD
     deepStart: deep.deepStart, deepChunk: deep.deepChunk, deepQC: deep.deepQC, assembleFinal: deep.assembleFinal, runSurvey: survey.runSurvey as any,
     buildMicrodata: micro.buildMicrodata as any, fromMicrodata: single.fromMicrodata,
     meter: (fn) => { const w = meter.withMeter(fn); return { result: w.result, rows: () => meter.meterRows(w.bucket), fails: () => meter.meterFails(w.bucket) }; },
-    usd: cost.totalUsd, persist
+    usd: cost.totalUsd, persist,
+    officialMeta: async (ids) => {
+      const off = await import('./official'); const data = await off.loadOfficial();
+      const byId = new Map((data?.series ?? []).map((x) => [x.id, x] as const));
+      return ids.map((id) => { const x = byId.get(id); return x ? { id, ds: x.ds, topic: x.topic, label: x.label, year: x.year, src: x.src } : { id }; });
+    }
   };
 }

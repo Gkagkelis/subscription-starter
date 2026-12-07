@@ -3,6 +3,7 @@
 // Hyperadar — «Ανάλυση» (Pro): ομάδες (segments), διασταυρώσεις, εξαγωγή ανά ερωτώμενο (CSV + SPSS)
 // Δουλεύει πάνω στα ΣΥΝΘΕΤΙΚΑ δεδομένα ανά ερωτώμενο (ίδια σύνολα με την έρευνα).
 import { useMemo, useState } from 'react';
+import { buildRowFiles, DEMO as EXPORT_DEMO } from '@/lib/hyperadar/exportFiles';
 
 const NEON = '#D9F21C';
 const INK = '#1F1E1B';
@@ -15,13 +16,7 @@ type Pack = { cols: string[]; rows: number[][]; prof: number[][]; nums?: Record<
 export type MicroData = { meta: Meta[]; export: Pack; analysis: Pack; non_user_share?: number };
 
 // Δημογραφικά (στήλες του prof): ηλικιακή ομάδα, φύλο, περιοχή, μόρφωση, τάξη, ηλικία, μέγεθος νοικοκυριού
-const DEMO: { key: string; label: string; col: number; codes: Record<number, string> }[] = [
-  { key: '_age', label: 'Ηλικία', col: 0, codes: { 1: '<25', 2: '25–39', 3: '40–54', 4: '55+' } },
-  { key: '_sex', label: 'Φύλο', col: 1, codes: { 1: 'Άνδρες', 2: 'Γυναίκες' } },
-  { key: '_area', label: 'Περιοχή', col: 2, codes: { 1: 'Μεγάλη πόλη', 2: 'Μικρή/μεσαία πόλη', 3: 'Αγροτική περιοχή' } },
-  { key: '_edu', label: 'Μόρφωση', col: 3, codes: { 1: 'Βασική', 2: 'Μέση', 3: 'Ανώτερη/ανώτατη' } },
-  { key: '_cls', label: 'Κοινωνική τάξη (αυτοπροσδιορισμός)', col: 4, codes: { 1: 'Εργατική', 2: 'Κατώτερη μεσαία', 3: 'Μεσαία', 4: 'Ανώτερη μεσαία' } }
-];
+const DEMO = EXPORT_DEMO;
 
 // Μεταβλητή = ερώτηση (ή γραμμή πίνακα) ή δημογραφικό
 type Var = { key: string; label: string; short: string; options: string[]; multi: boolean; get: (i: number) => number }; // single: 1..m (0=κενό)· multi: bitmask
@@ -126,46 +121,7 @@ function zip(files: { name: string; data: string }[]) {
   return new Blob([...parts, ...central, end] as BlobPart[], { type: 'application/zip' });
 }
 function exportZip(m: MicroData, brief: string) {
-  const P = m.export; const N = P.rows.length;
-  const q = (s: string) => `'${String(s).replace(/'/g, "''").slice(0, 250)}'`;
-  type Col = { name: string; label: string; values: Record<number, string> | null; get: (i: number) => number | null; fmt: string; miss?: boolean };
-  const NA = 99, NA_L = 'Δεν αφορά (δεν ρωτήθηκε)';
-  const cols: Col[] = [
-    { name: 'agegrp', label: 'Ηλικιακή ομάδα', values: DEMO[0].codes, get: (i) => P.prof[i][0] || null, fmt: 'F1.0' },
-    { name: 'age', label: 'Ηλικία (συνθετική, μέσα στην ομάδα)', values: null, get: (i) => P.prof[i][5] || null, fmt: 'F2.0' },
-    { name: 'sex', label: 'Φύλο', values: { 1: 'Άνδρας', 2: 'Γυναίκα' }, get: (i) => P.prof[i][1] || null, fmt: 'F1.0' },
-    { name: 'area', label: 'Περιοχή', values: DEMO[2].codes, get: (i) => P.prof[i][2] || null, fmt: 'F1.0' },
-    { name: 'edu', label: 'Μόρφωση', values: DEMO[3].codes, get: (i) => P.prof[i][3] || null, fmt: 'F1.0' },
-    { name: 'class', label: 'Κοινωνική τάξη (αυτοπροσδιορισμός)', values: DEMO[4].codes, get: (i) => P.prof[i][4] || null, fmt: 'F1.0' },
-    { name: 'hhsize', label: 'Μέλη νοικοκυριού (4 = 4+)', values: null, get: (i) => P.prof[i][6] || null, fmt: 'F1.0' }
-  ];
-  m.meta.forEach((mq, qi) => {
-    const base = `q${qi + 1}`;
-    const vals = Object.fromEntries(mq.options.map((o, j) => [j + 1, o]));
-    if (mq.type === 'sum' && mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row} (% · σύνολο 100)`, values: null, get: (i) => (c >= 0 ? P.rows[i][c] : null), fmt: 'F3.0' }); });
-    else if (mq.rows) mq.rows.forEach((row, ri) => { const c = P.cols.indexOf(`${mq.id}_${ri + 1}`); cols.push({ name: `${base}_${ri + 1}`, label: `Q${qi + 1}. ${mq.text} — ${row}`, values: { ...vals, [NA]: NA_L }, get: (i) => P.rows[i][c] || NA, fmt: 'F2.0', miss: true }); });
-    else if (mq.multi) { const c = P.cols.indexOf(mq.id); mq.options.forEach((o, j) => cols.push({ name: `${base}_${j + 1}`, label: `Q${qi + 1}. ${mq.text} — ${o}`, values: { 0: 'Όχι', 1: 'Ναι', [NA]: NA_L }, get: (i) => (P.rows[i][c] ? ((P.rows[i][c] >> j) & 1) : NA), miss: true, fmt: 'F1.0' })); }
-    else {
-      const c = P.cols.indexOf(mq.id); cols.push({ name: base, label: `Q${qi + 1}. ${mq.text}`, values: { ...vals, [NA]: NA_L }, get: (i) => P.rows[i][c] || NA, fmt: 'F2.0', miss: true });
-      const nv = P.nums?.[mq.id];
-      if (nv) cols.push({ name: `${base}_val`, label: `Q${qi + 1}. ${mq.text} — τιμή${mq.unit ? ` (${mq.unit})` : ''} (συνθετική, μέσα στο διάστημα)`, values: null, get: (i) => (nv[i] == null ? null : nv[i]), fmt: 'F10.1' });
-    }
-  });
-  const csv = '﻿' + ['id;' + cols.map((c) => c.name).join(';'), ...Array.from({ length: N }, (_, i) => `P${String(i + 1).padStart(4, '0')};` + cols.map((c) => { const v = c.get(i); return v == null ? '' : String(v); }).join(';'))].join('\r\n');
-  const sps = [
-    `* Hyperadar — συνθετικά δεδομένα ανά ερωτώμενο (${N} προφίλ).`,
-    `* Έρευνα: ${brief.replace(/\s+/g, ' ').slice(0, 200)}.`,
-    `* Τα σύνολα συμφωνούν με τα αποτελέσματα της έρευνας. Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών.`,
-    `* ΟΔΗΓΙΕΣ: βάλε το hyperadar_data.csv στον ίδιο φάκελο, άλλαξε τη διαδρομή στη γραμμή /FILE και πάτα Run > All.`,
-    `* Για σωστά ελληνικά: Edit > Options > Language > Unicode (πριν ανοίξεις δεδομένα).`,
-    `GET DATA`, `  /TYPE=TXT`, `  /FILE='hyperadar_data.csv'`, `  /ENCODING='UTF8'`, `  /DELCASE=LINE`, `  /DELIMITERS=";"`, `  /ARRANGEMENT=DELIMITED`, `  /FIRSTCASE=2`, `  /VARIABLES=`,
-    `  id A6`, ...cols.map((c) => `  ${c.name} ${c.fmt}`), `.`,
-    `VARIABLE LABELS`, `  id 'Συνθετικός ερωτώμενος'`, ...cols.map((c) => `  /${c.name} ${q(c.label)}`), `.`,
-    `VALUE LABELS`, ...cols.filter((c) => c.values).map((c, k) => `  ${k ? '/' : ''}${c.name} ${Object.entries(c.values!).map(([v, l]) => `${v} ${q(l)}`).join(' ')}`), `.`,
-    ...(cols.some((c) => c.miss) ? [`MISSING VALUES ${cols.filter((c) => c.miss).map((c) => c.name).join(' ')} (99).`] : []),
-    `EXECUTE.`
-  ].join('\r\n');
-  const book = '﻿' + ['Μεταβλητή;Ερώτηση;Κωδικός;Τιμή', ...cols.flatMap((c) => (c.values ? Object.entries(c.values).map(([v, l]) => [c.name, c.label, v, l]) : [[c.name, c.label, '', '']]).map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';')))].join('\r\n');
+  const { csv, sps, book } = buildRowFiles(m, brief);
   const blob = zip([{ name: 'hyperadar_data.csv', data: csv }, { name: 'hyperadar_labels.sps', data: sps }, { name: 'hyperadar_codebook.csv', data: book }]);
   const url = URL.createObjectURL(blob); const a = document.createElement('a');
   a.href = url; a.download = 'hyperadar-dedomena-ana-erotomeno.zip'; document.body.appendChild(a); a.click(); a.remove();

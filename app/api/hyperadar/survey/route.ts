@@ -19,6 +19,8 @@ import { cleanAudience, webExclude, cleanQ } from '@/lib/hyperadar/requestClean'
 import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
 import { authorizeRun, authorizeAB, mainPlan, release as releaseHold } from '@/lib/hyperadar/ledger';
 import { startStudy, completeStudy, failStudy } from '@/lib/hyperadar/studio';
+import { authorizePersona, type PersonaAction } from '@/lib/hyperadar/personas';
+import { capture as captureHold } from '@/lib/hyperadar/ledger';
 import { persistCosts } from '@/lib/hyperadar/costlog';
 import { countQuestions, searchBudget, limitsOf, RESEARCH_TYPES, type PlanDef, type ResearchType } from '@/lib/hyperadar/plans2027';
 // η Persona ανήκει στο κοινό «Ποιοι απαντούν»
@@ -103,6 +105,20 @@ const clientView = (out: any) => { const { published_internal, qc_internal, ...r
 async function guard2027<T>(led: Led | null, fn: () => Promise<T>): Promise<T> {
   try { return await fn(); } catch (e) { if (led?.ok) await failStudy(serviceDb(), led.study, 'engine_error').catch(() => {}); throw e; }
 }
+
+// 2027 (flag): Personas χρεώνουν το ΚΟΙΝΟ μηνιαίο υπόλοιπο Advisor/Personas — δέσμευση → επιτυχία = χρέωση · αποτυχία = επιστροφή
+async function persona2027(caller: any, anonymous: boolean, body: any, action: PersonaAction): Promise<{ ok: true; hold: string | null } | { ok: false; msg: string } | null> {
+  if (!use2027(caller, anonymous)) return null;
+  const plan = mainPlan(await entitlementsOf(caller.user_id));
+  if (!plan) return { ok: false, msg: 'Δεν υπάρχει ενεργό πακέτο.' };
+  const idem = typeof body?.client_id === 'string' && body.client_id.length >= 8 ? body.client_id.slice(0, 80) : crypto.randomUUID();
+  const a = await authorizePersona(serviceDb(), { account: caller.user_id, plan, action, key: `persona:${caller.user_id}:${action}:${idem}` });
+  return a.ok ? { ok: true, hold: a.hold_id } : { ok: false, msg: a.message };
+}
+const settlePersona = async (h: { ok: true; hold: string | null } | null, success: boolean) => {
+  if (!h?.hold) return;
+  await (success ? captureHold(serviceDb(), h.hold) : releaseHold(serviceDb(), h.hold, 'persona_failed')).catch(() => {});
+};
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -477,9 +493,11 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
 
     if (action === 'persona_chat') {
       if (anonymous) return LOGIN('Συνδέσου για να μιλήσεις με τον συνθετικό ερωτώμενο.');
+      const p27 = await persona2027(caller, anonymous, body, 'message');
+      if (p27 && !p27.ok) return PAYWALL(p27.msg);
       const userMsgs = (Array.isArray(body.history) ? body.history : []).filter((m: any) => m?.role === 'user').length;
       const msgLimit = trialProActive(caller, 'after') ? PLANS.pro.persona_msgs : caller.features.persona_msgs;
-      if (userMsgs > msgLimit) return PAYWALL(`Το πακέτο σου επιτρέπει ${caller.features.persona_msgs} μηνύματα ανά συνθετικό ερωτώμενο. Στο Pro η κουβέντα είναι απεριόριστη.`);
+      if (!p27 && userMsgs > msgLimit) return PAYWALL(`Το πακέτο σου επιτρέπει ${caller.features.persona_msgs} μηνύματα ανά συνθετικό ερωτώμενο. Στο Pro η κουβέντα είναι απεριόριστη.`);
       const reply = await personaChat({
         brief: String(body.brief ?? '').slice(0, 800),
         identity: body.identity ?? {},
@@ -488,6 +506,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         answers: Array.isArray(body.answers) ? body.answers.slice(0, 50).map((x: any) => ({ q: String(x?.q ?? '').slice(0, 300), a: String(x?.a ?? '').slice(0, 300), why: x?.why ? String(x.why).slice(0, 240) : undefined })) : undefined,
         summary: body.summary ? String(body.summary).slice(0, 700) : undefined
       });
+      await settlePersona(p27 && p27.ok ? p27 : null, Boolean(reply));
       if (!reply) return NextResponse.json(dbg({ error: 'chat_failed', message: 'Ο ερωτώμενος δεν απάντησε — δοκίμασε ξανά.' }), { status: 502 });
       return NextResponse.json(dbg({ ok: true, reply }));
     }

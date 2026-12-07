@@ -10,6 +10,8 @@ import { mainPlan, lots, summary, sumBucket, authorizeAdvisorMessage } from '@/l
 import { persistCosts } from '@/lib/hyperadar/costlog';
 import { llmJson } from '@/lib/hyperadar/brain';
 import { greekify } from '@/lib/hyperadar/survey';
+import { resolveCtx, permits } from '@/lib/hyperadar/workspaces';
+import { memoryFor } from '@/lib/hyperadar/corporate';
 import { ensureInsights, ensureAdvisorReport, advisorMessage, runAnalysis, intelRights, type Llm, type IntelCtx } from '@/lib/hyperadar/intelligence';
 
 export const maxDuration = 60;
@@ -52,7 +54,14 @@ async function handle(body: any) {
   if (action === 'analysis') {
     if (!clientId) return bad('client_id');
     const mode = body?.mode === 'strategic' ? 'strategic' : 'comparison';
-    const corporate = Array.isArray(body?.corporate) ? body.corporate.slice(0, 5).map((d: any) => ({ name: String(d?.name ?? '').slice(0, 80), text: String(d?.text ?? '').slice(0, 20000) })) : undefined;
+    let corporate = Array.isArray(body?.corporate) ? body.corporate.slice(0, 5).map((d: any) => ({ name: String(d?.name ?? '').slice(0, 80), text: String(d?.text ?? '').slice(0, 20000) })) : undefined;
+    // Φάση 4: εταιρική μνήμη του χώρου (Business) — σχετικά αποσπάσματα εταιρικών αρχείων, πάντα «μη επαληθευμένα»
+    if (flags.workspaces() && body?.use_memory && typeof body?.workspace_id === 'string') {
+      const wctx = await resolveCtx(db, caller.user_id, body.workspace_id, (a) => entitlementsOf(a));
+      if (!wctx || !permits(wctx.role, 'corporate_memory', wctx)) return bad('forbidden', 'Η εταιρική μνήμη είναι διαθέσιμη στα μέλη εταιρικού χώρου Business.', 403);
+      const mem = await memoryFor(db, { ws: body.workspace_id, user: caller.user_id, query: String(body?.title ?? body?.memory_query ?? '').slice(0, 300), limit: 5 });
+      if (mem.ok) corporate = [...(corporate ?? []), ...mem.corporate].slice(0, 8);
+    }
     const r = await runAnalysis(c, { mode, studies: Array.isArray(body?.studies) ? body.studies.slice(0, 60).map(String) : [], corporate, client_id: clientId, title: body?.title ? String(body.title) : undefined });
     return r.ok ? NextResponse.json({ ok: true, analysis_id: r.id, analysis: r.content, replay: r.replay }) : bad(r.error, (r as any).message, r.error === 'not_included' ? 402 : r.error === 'in_progress' ? 202 : 400);
   }

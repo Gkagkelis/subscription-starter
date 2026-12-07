@@ -5,6 +5,12 @@ import { fromMicrodata, singleSourceGaps } from '../lib/hyperadar/single';
 import { toMQ } from '../lib/hyperadar/microdata';
 import { allocate, rng } from '../lib/hyperadar/microcore';
 import { CATALOG } from '../lib/hyperadar/plans2027';
+import { planLegacyImport } from '../lib/hyperadar/legacyImport';
+import { clientSources, REGISTRY } from '../lib/hyperadar/sources';
+import { deprecationReport, mapModel, modelMap } from '../lib/hyperadar/models';
+import { evaluate } from '../lib/hyperadar/modelEval';
+import { buildReport, SIMULATION_NOTICE } from '../lib/hyperadar/reports';
+import { panelValue } from '../lib/hyperadar/panelValue';
 
 let pass = 0, fail = 0;
 const ok = (id: string, c: boolean, d = '') => { if (c) { pass++; console.log('✓ ' + id); } else { fail++; console.log('✗ ' + id + ' ' + d); } };
@@ -84,6 +90,61 @@ const a1 = s.results[0];
 const ageSum = AG.reduce((acc, g) => acc + (a1.by_age[g]?.[0]?.pct ?? 0), 0);
 ok('Γ1-f διασταυρώσεις υπάρχουν για όλες τις ομάδες και αθροίζουν 100 ανά ομάδα', AG.every((g) => Math.abs(a1.by_age[g].reduce((x: number, y: any) => x + y.pct, 0) - 100) < 0.31) && ageSum > 0);
 ok('Γ1-g δεύτερη εφαρμογή = ίδιο αποτέλεσμα (σταθερό)', JSON.stringify(fromMicrodata(s.results, pack).results) === JSON.stringify(s.results));
+
+// ── D-033 (P-15): οι 4 δωρεάν έρευνες των παλιών λογαριασμών ──
+const NOW = '2027-03-10T10:00:00.000Z', LAUNCH = '2027-03-01T00:00:00.000Z';
+const snap = {
+  users: [
+    { id: 'u-unused', email: 'a@x.gr', created_at: '2026-11-20T10:00:00Z' },          // γράφτηκε, δεν έτρεξε ποτέ έρευνα (καμία γραμμή)
+    { id: 'u-partial', email: 'b@x.gr', created_at: '2026-11-21T10:00:00Z' },         // έτρεξε 1 → μένουν 3
+    { id: 'u-noraya', email: 'n@noraya.gr', created_at: '2026-10-01T10:00:00Z' },     // χρήστης Noraya — όχι Hyperadar
+    { id: 'u-new', email: 'new@x.gr', created_at: '2027-03-05T10:00:00Z' }            // γράφτηκε ΜΕΤΑ το λανσάρισμα
+  ],
+  hyperadar_credits: [{ user_id: 'u-partial', credits: 3, plan: 'free', period_start: '2026-11-21' }],
+  hyperadar_leads: [{ email: 'a@x.gr', user_id: 'u-unused' }, { email: 'b@x.gr', user_id: 'u-partial' }, { email: 'NEW@x.gr', user_id: null }]
+};
+const lp = planLegacyImport(snap as any, NOW, { launch_date: LAUNCH });
+const acc = (id: string) => lp.accounts.find((a) => a.user_id === id);
+const grant = (id: string) => lp.ops.find((o) => o.fn === 'hyperadar_grant' && o.args.p_account === id);
+ok('P15-a γράφτηκε πριν, δεν χρησιμοποίησε ποτέ → κρατά τις 4 δωρεάν (legacy_free), χωρίς λήξη', acc('u-unused')?.plan_id === 'legacy_free' && acc('u-unused')?.expected.credits === 4 && grant('u-unused')?.args.p_expires === null);
+ok('P15-b χρησιμοποίησε 1 → κρατά τις 3 που απομένουν', acc('u-partial')?.expected.credits === 3);
+ok('P15-c χρήστης Noraya (χωρίς εγγραφή Hyperadar) → κανένα δικαίωμα · νέος μετά το λανσάρισμα → demo', !acc('u-noraya') && !acc('u-new') && lp.skipped.some((x) => x.user_id === 'u-new' && /demo/.test(x.reason)) && lp.skipped.some((x) => x.user_id === 'u-noraya' && /Noraya/.test(x.reason)));
+
+// ── D-034 (P-16): επώνυμες πηγές ──
+const rs = [{ kind: 'measured' }, { kind: 'estimate', evidence: 'direct' }, { kind: 'estimate', evidence: 'none' }, { kind: 'hypothesis' }];
+const src = clientSources(rs, [{ id: 'isoc_ec_ib20:I_BUY3', ds: 'isoc_ec_ib20', topic: 'Internet purchases by individuals', label: 'Last online purchase: in the last 3 months', year: '2024', src: 'el' }, { id: 'isoc_ec_ib20:I_BLT12', ds: 'isoc_ec_ib20', topic: 'Internet purchases by individuals', label: 'x', year: '2024' }]);
+ok('P16-a επώνυμα ΜΟΝΟ οι πίνακες Eurostat που χρησιμοποιήθηκαν (ένας ανά πίνακα/έτος), με σύνδεσμο, έτος, άδεια και δήλωση προσαρμογής', src.named.length === 1 && src.named[0].url.endsWith('/isoc_ec_ib20/default/table') && src.named[0].year === '2024' && /2011\/833/.test(src.named[0].licence) && /δεν φέρει ευθύνη/.test(src.named[0].notice ?? ''));
+ok('P16-b γενική πηγή ΠΟΤΕ ως άμεση μέτρηση ποσοστού → ρόλος «σημείο αναφοράς»', src.named.every((n) => n.role === 'benchmark') && /όχι άμεση μέτρηση/.test(src.named[0].role_label));
+ok('P16-c ιστορική βάση: κατηγορία ΧΩΡΙΣ όνομα μέχρι να επιβεβαιωθεί η άδεια · κάθε ερώτηση σε μία κατηγορία', src.categories[0].named === false && !/Viewscope/.test(src.categories[0].label) && src.categories.map((c) => c.questions.join()).join('|') === 'Q1|Q2|Q3|Q4');
+ok('P16-d καμία επίσημη πηγή στην έρευνα → καμία επώνυμη · Eurostat «blocked» → καμία', clientSources(rs, []).named.length === 0 && clientSources(rs, [{ id: 'a:b' }], { ...REGISTRY, eurostat: { ...REGISTRY.eurostat, status: 'blocked' } }).named.length === 0);
+
+// ── D-037: μοντέλα ανά λειτουργία, αποσύρσεις, αξιολόγηση ──
+const rep = deprecationReport('2026-12-07T12:00:00Z', {});
+ok('M-a σήμερα: Insights/Advisor/εκτιμήσεις/αναζήτηση σε μοντέλα που σταματούν 14/1/2027 → «σύντομα» (38 ημέρες)', rep.filter((x) => x.risk === 'soon').length >= 9 && rep.find((x) => x.fn === 'estimate')!.days_left === 38, JSON.stringify(rep.map((x) => [x.fn, x.risk, x.days_left])));
+const map = modelMap('{"gpt-4.1-mini":"gpt-6-luna","gpt-4o-mini":"gpt-6-luna","gpt-4.1":"gpt-6-sol","bad key!":"x"}');
+const rep2 = deprecationReport('2026-12-07T12:00:00Z', { HYPERADAR_MODEL_MAP: '{"gpt-4.1-mini":"gpt-6-luna","gpt-4o-mini":"gpt-6-luna","gpt-4.1":"gpt-6-sol"}' });
+ok('M-b μία ρύθμιση (HYPERADAR_MODEL_MAP) αλλάζει ΟΛΑ τα σημεία · άκυρα κλειδιά αγνοούνται · κενή = καμία αλλαγή', mapModel('gpt-4.1', map) === 'gpt-6-sol' && !('bad key!' in map) && mapModel('gpt-4.1', modelMap('')) === 'gpt-4.1' && rep2.filter((x) => x.risk !== 'ok' && x.fn !== 'image').length === 0, JSON.stringify(rep2.filter((x) => x.risk !== 'ok')));
+const est = (q: number, lazy = false) => ({ estimates: [{ id: 'a', pct: lazy ? [20, 20, 30, 30] : [23.4, 31.7, 28.2, 16.7 + q] }, { id: 'b', pct: [41.2, 33.9, 24.9] }] });
+const ev = evaluate([
+  { fn: 'estimate', model: 'gpt-4.1-mini', case: '1', ms: 4000, tokens: { in: 3000, out: 800 }, output: est(0) },
+  { fn: 'estimate', model: 'gpt-4.1-mini', case: '2', ms: 4200, tokens: { in: 3000, out: 800 }, output: est(0) },
+  { fn: 'estimate', model: 'gpt-6-luna', case: '1', ms: 2500, tokens: { in: 3000, out: 800 }, output: est(0) },
+  { fn: 'estimate', model: 'gpt-6-luna', case: '2', ms: 2600, tokens: { in: 3000, out: 800 }, output: est(0) },
+  { fn: 'estimate', model: 'cheap-bad', case: '1', ms: 900, tokens: { in: 3000, out: 800 }, output: est(0, true) }
+], { baseline: { estimate: 'gpt-4.1-mini' }, now: '2026-12-07T12:00:00Z' });
+ok('M-c αξιολόγηση: προτείνεται το φθηνότερο που ΚΡΑΤΑ την ποιότητα και δεν αποσύρεται (όχι το «φθηνό αλλά κακό»)', ev.pick.estimate.model === 'gpt-6-luna' && ev.rows.find((r) => r.model === 'cheap-bad')!.quality < 0.6 && ev.rows.find((r) => r.model === 'gpt-4.1-mini')!.retiring, JSON.stringify(ev.pick));
+
+// ── Εταιρικές αναφορές ──
+const stR = { title: 'Συνδρομή <καφέ>', brief: 'x', results: { results: [{ text: 'Ενδιαφέρον', kind: 'estimate', kpi: { label: 'Top-2-box', value: 55.2 } }, { text: 'Υπ', kind: 'hypothesis' }], confidence_label: 'Κατευθυντική', single_source: { from: 'microdata', n: 1000 }, sources: src }, insights: { answer: { text: 'Υπάρχει ενδιαφέρον.' }, findings: [{ text: 'Στην Q1 το 55,2%.' }] } };
+const ex = buildReport(stR, { kind: 'executive' });
+const wl = buildReport(stR, { kind: 'white_label', brand: { name: 'ACME', logo_url: 'javascript:alert(1)', color: 'red;x' } });
+ok('R1 Executive: σήμανση «προσομοίωση», επίπεδο τεκμηρίωσης, σύνοψη, βασικοί αριθμοί, πηγές με σύνδεσμο · υποθέσεις χωρίς αριθμό · ασφαλές HTML', ex.includes(SIMULATION_NOTICE) && /Κατευθυντική/.test(ex) && /55,2%/.test(ex) && /isoc_ec_ib20/.test(ex) && !/<καφέ>/.test(ex) && !/Υπ<\/td>/.test(ex));
+ok('R2 White-label: όνομα πελάτη αντί για Hyperadar, ΑΛΛΑ η σήμανση προσομοίωσης/μεθοδολογία μένουν · επικίνδυνο λογότυπο/χρώμα αγνοούνται', /<b>ACME<\/b>/.test(wl) && wl.includes(SIMULATION_NOTICE) && /Μεθοδολογία/.test(wl) && !/javascript:/.test(wl) && !/red;x/.test(wl));
+
+// ── D-035 Α: μέτρηση αξίας ιστορικής βάσης ──
+const pv = panelValue([{ id: 'a', dist: [40, 35, 25] }, { id: 'b', dist: [10, 30, 60] }],
+  [{ id: 'a', arm: 'full', dist: [38, 36, 26] }, { id: 'b', arm: 'full', dist: [12, 31, 57] }, { id: 'a', arm: 'no_panel', dist: [33, 33, 34] }, { id: 'b', arm: 'no_panel', dist: [20, 35, 45] }, { id: 'a', arm: 'plain_llm', dist: [20, 30, 50] }, { id: 'b', arm: 'plain_llm', dist: [33, 33, 34] }]);
+ok('A3 τυφλή σύγκριση: σφάλμα σε μονάδες, σωστή «πρώτη επιλογή», συσχέτιση σειράς · κέρδος πάνελ = διαφορά σφαλμάτων', pv.arms.full.mae_points! < pv.arms.no_panel.mae_points! && pv.panel_gain_points! > 0 && pv.vs_plain_llm_points! > pv.panel_gain_points! && pv.arms.full.top_choice_hit === 1, JSON.stringify(pv.arms));
 
 console.log(`\n${pass}/${pass + fail} πέρασαν`);
 if (fail) process.exit(1);

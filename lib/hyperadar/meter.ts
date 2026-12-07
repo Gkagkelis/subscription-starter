@@ -1,6 +1,7 @@
 // Μετρητής κατανάλωσης OpenAI (μόνο για τον διαχειριστή): tokens ανά κλήση → κόστος ανά έρευνα.
 // Ξεχωριστός «κουβάς» ανά αίτημα (AsyncLocalStorage) — ταυτόχρονες κλήσεις δεν μπλέκονται.
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { modelMap } from './models';
 
 export type MeterRow = { kind: string; model: string; in: number; cached: number; out: number; web?: number; images?: number; ms: number; web_preview?: boolean };
 // fails: αποτυχημένες απαντήσεις του παρόχου (429 όριο, 5xx, δίκτυο=0) — η ουρά τις χρησιμοποιεί για παύση/νέα προσπάθεια
@@ -16,6 +17,11 @@ export function withMeter<T>(fn: () => Promise<T>): { bucket: Bucket; result: Pr
 export async function oaFetch(url: string, init: RequestInit): Promise<Response> {
   const t0 = Date.now();
   const b = als.getStore();
+  // D-037: κεντρική αντιστοίχιση μοντέλων (HYPERADAR_MODEL_MAP) — κενή = καμία αλλαγή
+  const map = modelMap();
+  if (Object.keys(map).length && typeof init.body === 'string') {
+    try { const bj = JSON.parse(init.body); if (bj?.model && map[bj.model]) { bj.model = map[bj.model]; init = { ...init, body: JSON.stringify(bj) }; } } catch { /* όχι JSON */ }
+  }
   let r: Response;
   try { r = await fetch(url, init); } catch (e) { b?.fails?.push({ status: 0 }); throw e; }
   if (!r.ok && b?.fails) { const ra = Number(r.headers.get('retry-after')); b.fails.push({ status: r.status, retry_after: Number.isFinite(ra) && ra > 0 ? ra : undefined }); }

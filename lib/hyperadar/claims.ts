@@ -8,11 +8,12 @@
 // Ό,τι αποτύχει ΠΕΤΙΕΤΑΙ (δεν «διορθώνεται» με μάντεμα) και καταγράφεται στον εσωτερικό έλεγχο ποιότητας.
 
 import type { Fact } from './evidence';
+import { semanticIssues } from './semantic';
 
 export type ClaimType = 'finding' | 'interpretation' | 'combo' | 'segment' | 'trend' | 'contradiction' | 'opportunity' | 'risk' | 'alternative'
   | 'recommendation' | 'action' | 'question' | 'assumption' | 'scenario' | 'answer';
 export type Claim = { text: string; refs: string[]; type?: ClaimType; priority?: number; horizon?: 30 | 60 | 90 | null };
-export type Issue = 'unknown_ref' | 'no_refs' | 'number' | 'q_mismatch' | 'certainty' | 'stats' | 'nps' | 'people' | 'named_source' | 'superlative' | 'empty' | 'too_long';
+export type Issue = 'unknown_ref' | 'no_refs' | 'number' | 'q_mismatch' | 'certainty' | 'stats' | 'nps' | 'people' | 'named_source' | 'superlative' | 'empty' | 'too_long' | 'semantic';
 export type Checked = { kept: Claim[]; dropped: { claim: Claim; issues: Issue[]; detail?: string }[] };
 
 // τύποι που ΠΡΕΠΕΙ να στηρίζονται σε τεκμήρια (SPEC §20: «κάθε σημαντικό συμπέρασμα να συνδέεται με …»)
@@ -96,6 +97,8 @@ export function checkClaims(claims: Claim[], seen: Map<string, Fact>, o: { maxLe
       if (SUP_HI.test(c.text) && !SUP_LO.test(c.text) && lacks('max')) { issues.push('superlative'); detail += 'το «υψηλότερο» δεν είναι το υψηλότερο '; }
       if (SUP_LO.test(c.text) && !SUP_HI.test(c.text) && lacks('min')) { issues.push('superlative'); detail += 'το «χαμηλότερο» δεν είναι το χαμηλότερο '; }
     }
+    // D-035 Β: σωστή ερώτηση/ομάδα/εύρος/βάση (όχι μόνο «υπάρχει ο αριθμός»)
+    if (!issues.includes('number')) { const sem = semanticIssues(c.text, refs, seen); if (sem.length) { issues.push('semantic'); detail += sem.map((x) => x.detail).join(' · ') + ' '; } }
     const src = c.text.match(SOURCES);
     if (src && !refs.some((f) => f.text.includes(src[0]))) issues.push('named_source');
     if (issues.length) dropped.push({ claim: c, issues, detail: detail.trim() || undefined });
