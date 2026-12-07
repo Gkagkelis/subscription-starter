@@ -51,10 +51,12 @@ async function handle(b: any) {
   } else if (kase === 'compat') {
     out = await llmJson('Απάντησε ΜΟΝΟ JSON {"answer": "...", "n": αριθμός}.', 'Πόσες είναι οι μέρες της εβδομάδας; Γράψε την απάντηση στα ελληνικά.', 300, 30000, Number(b.temperature ?? 0), tag);
   } else if (kase === 'web') {
-    out = await webStat(String(b.question ?? ''), String(b.topic ?? ''));
+    // ΛΕΙΤΟΥΡΓΙΑ ΔΟΚΙΜΗΣ (exclude): ΧΩΡΙΣ μνήμη αναζητήσεων και ΧΩΡΙΣ βιβλιοθήκη → καμία εγγραφή στη βάση
+    out = await webStat(String(b.question ?? ''), String(b.topic ?? ''), { exclude: ['hyperadar-model-bench'] });
   } else if (kase === 'chat_text') {
     out = await llmText(String(b.system ?? '').slice(0, 8000), (Array.isArray(b.messages) ? b.messages : []).slice(-8), Number(b.max_tokens) || 500, 40000, tag);
   } else if (kase === 'design_full') {
+    return { error: 'disabled: γράφει μνήμη αναζητήσεων στη βάση' };
     out = await designSurvey(String(b.brief ?? ''), b.region ?? undefined, { max_q: b.max_q ?? null });
   } else if (kase === 'image') {
     const key = process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY || '';
