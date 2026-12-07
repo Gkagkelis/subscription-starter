@@ -66,7 +66,7 @@ const reset = () => { sent = []; script = null; };
   ok('M15 legacy ΜΕΤΑ τις 14/1/2027 → η αναφορά αποσύρσεων το δείχνει', M.deprecationReport('2027-01-20', { } as any).filter((r) => r.risk === 'stopped').length >= 20);
 
   reset(); w = withMeter(() => llmJson('sys', 'user', 900, 5000, 0.1, M.fx('estimate', 'gpt-4.1-mini'))); await w.result;
-  ok('M16 v2 εκτίμηση → gpt-6-luna, effort none, temperature 0.1 κρατιέται', sent[0].body.model === 'gpt-6-luna' && sent[0].body.reasoning_effort === 'none' && sent[0].body.temperature === 0.1 && sent[0].body.max_completion_tokens === 900);
+  ok('M16 v2 εκτίμηση → gpt-6-luna, effort low (αξιολόγηση 8/12), χωρίς temperature, +περιθώριο', sent[0].body.model === 'gpt-6-luna' && sent[0].body.reasoning_effort === 'low' && !('temperature' in sent[0].body) && sent[0].body.max_completion_tokens === 900 + 1500);
   reset(); w = withMeter(() => llmJson('sys', 'user', 3200, 5000, 0, M.fx('design', 'gpt-4.1'))); await w.result;
   ok('M17 v2 σχεδιασμός → gpt-6.2-sol, effort low, ΧΩΡΙΣ temperature, +περιθώριο reasoning', sent[0].body.model === 'gpt-6.2-sol' && sent[0].body.reasoning_effort === 'low' && !('temperature' in sent[0].body) && sent[0].body.max_completion_tokens === 3200 + 1500);
   ok('M18 v2: json_object διατηρείται', sent[0].body.response_format?.type === 'json_object');
@@ -102,6 +102,8 @@ const reset = () => { sent = []; script = null; };
   const u13 = meterUses(w.bucket);
   ok('M28 εφεδρικό ίδιας/ανώτερης βαθμίδας σε 404 + καταγραφή fallback', r13?.a === 1 && sent.map((s) => s.body.model).join() === 'gpt-6-luna,gpt-6.2-sol' && u13.some((u) => u.fallback && u.used === 'gpt-6.2-sol'));
   ok('M29 το εφεδρικό sol δεν κουβαλά temperature (effort low)', !('temperature' in sent[1].body) && sent[1].body.reasoning_effort === 'low');
+  reset(); w = withMeter(() => llmText('s', [{ role: 'user', content: 'γεια' }], 300, 5000, M.fx('persona_chat', 'gpt-4o-mini'))); await w.result;
+  ok('M29b Persona: luna effort none + temperature 0.8 (ποικιλία χαρακτήρα)', sent[0]?.body.model === 'gpt-6-luna' && sent[0]?.body.reasoning_effort === 'none' && sent[0]?.body.temperature === 0.8);
   // 429 → ΟΧΙ εφεδρικό (περιμένει η ουρά)
   reset(); script = () => new Response('{"error":{"message":"rate limit"}}', { status: 429, headers: { 'retry-after': '7' } });
   w = withMeter(() => llmJson('s', 'u', 900, 5000, 0.1, M.fx('estimate', 'gpt-4.1-mini'))); await w.result;

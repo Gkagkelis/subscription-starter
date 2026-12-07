@@ -84,14 +84,18 @@ const P = (primary: string, effort: Effort | null, o: Partial<Profile> = {}): Pr
   primary, fallback: null, effort, temperature: null, max_tokens: null,
   max_cost_usd: primary.includes('astra') ? 1.5 : primary.includes('sol') ? 0.5 : 0.08, retries: 1, enabled: true, allow_downgrade: false, ...o
 });
-// v2: η αρχική αντιστοίχιση του ιδιοκτήτη (7/12) — ενημερώνεται ΜΟΝΟ με αποτελέσματα αξιολόγησης (DECISION_LOG D-038/T-04x).
-// Με effort 'none' τα GPT-6 δέχονται temperature (απαραίτητο για εκτιμήσεις ×3 και Personas).
+// v2: αντιστοίχιση ΜΕΤΑ την αξιολόγηση 8/12/2026 (QA_TEST_MATRIX §15 · DECISION_LOG D-038). Αρχική πρόταση ιδιοκτήτη + μετρήσεις:
+//  • εκτιμήσεις: luna low — 3 σετ αναφοράς πάνελ: μέση απόκλιση 7,2 μον. (σήμερα gpt-4.1-mini 15,6 · sol 6,4 με 20× κόστος, 2,5× χρόνο)
+//  • Strategic/Executive: astra low — 0 άκυροι ισχυρισμοί, πιο συγκεκριμένη σύνοψη, 37″ (sol medium 43″ — κοντά στο όριο 60″)
+//  • Advisor έκθεση/QC/σχεδιασμός: sol low — 0 άκυροι ισχυρισμοί / ακριβέστερες σχέσεις / μεθοδολογικότερες ερωτήσεις
+//  • Insights/συνομιλία Advisor/εισαγωγή/αναζητήσεις/Personas: luna — ίδια ή καλύτερη ποιότητα στις δοκιμές, πολύ χαμηλότερο κόστος
+// Με effort 'none' τα GPT-6 δέχονται temperature (Personas). Όσα δεν δοκιμάστηκαν χωριστά σημειώνονται στο QA §15 ως εκκρεμότητα.
 export const DEFAULTS_V2: Record<Fn, Profile> = {
   design: P('gpt-6.2-sol', 'low'), design_aux: P('gpt-6-luna', 'none'), options: P('gpt-6-luna', 'none'), import: P('gpt-6-luna', 'low'),
-  review: P('gpt-6.2-sol', 'low'), profile: P('gpt-6-luna', 'none'), estimate: P('gpt-6-luna', 'none'), qc: P('gpt-6.2-sol', 'low'),
+  review: P('gpt-6.2-sol', 'low'), profile: P('gpt-6-luna', 'none'), estimate: P('gpt-6-luna', 'low'), qc: P('gpt-6.2-sol', 'low'),
   web: P('gpt-6-luna', 'low'), ladder: P('gpt-6-luna', 'low'), segments: P('gpt-6.2-sol', 'low'), segments_aux: P('gpt-6-luna', 'low'),
   insights: P('gpt-6-luna', 'low'), advisor: P('gpt-6.2-sol', 'low'), advisor_chat: P('gpt-6-luna', 'low'), comparison: P('gpt-6.2-sol', 'low'),
-  strategic: P('gpt-6.2-sol', 'medium'), executive: P('gpt-6.2-sol', 'medium'),
+  strategic: P('gpt-6.2-astra', 'low'), executive: P('gpt-6.2-astra', 'low'),
   persona_create: P('gpt-6-luna', 'none'), persona_chat: P('gpt-6-luna', 'none'), persona_survey: P('gpt-6-luna', 'none'),
   advise_legacy: P('gpt-6.2-sol', 'low'), ask: P('gpt-6-luna', 'none'), image: P('gpt-image-2.6-flare', null, { max_cost_usd: 0.15, retries: 0 })
 };
