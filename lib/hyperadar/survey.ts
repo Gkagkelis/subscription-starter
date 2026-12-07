@@ -371,7 +371,10 @@ async function completeOptions(brief: string, j: any, facts: MarketFacts | null)
   }
 }
 
-export async function designSurvey(brief: string, region?: string) {
+// HYPERADAR 2027: ο τύπος έρευνας ορίζει το μέγιστο ερωτήσεων (Quick 5 · Basic 10). Χωρίς max_q → ακριβώς όπως σήμερα (10).
+export const designCap = (max_q?: number | null) => Math.max(3, Math.min(10, Math.floor(Number(max_q) || 10)));
+export async function designSurvey(brief: string, region?: string, opts: { max_q?: number | null } = {}) {
+  const cap = designCap(opts.max_q);
   // Πρώτα η αγορά (για σκάλες τιμών) + η ΤΡΕΧΟΥΣΑ εικόνα της αγοράς (εταιρίες με σημερινά ονόματα, βασικά κανάλια), μετά ο σχεδιασμός
   const factsP: Promise<MarketFacts | null> = marketFacts(brief, region).catch(() => null);
   const pre = await llmJson(
@@ -391,7 +394,7 @@ export async function designSurvey(brief: string, region?: string) {
 
   const facts = await factsP;
   const j = await llmJson(
-    DESIGN_SYSTEM,
+    cap < 10 ? `${DESIGN_SYSTEM}\nΣΗΜΑΝΤΙΚΟ: έως ${cap} ερωτήσεις συνολικά — κράτησε ΜΟΝΟ τις πιο κρίσιμες για τον στόχο.` : DESIGN_SYSTEM,
     JSON.stringify({
       brief, region: region ?? null, market: marketHint, market_facts: facts && (facts.players.length || facts.channels.length) ? facts : null,
       allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
@@ -401,7 +404,7 @@ export async function designSurvey(brief: string, region?: string) {
   if (!j) return null;
   await completeOptions(brief, j, facts).catch(() => {});
   const qs: SurveyQ[] = (Array.isArray(j.questions) ? j.questions : [])
-    .slice(0, 10)
+    .slice(0, cap)
     .map((x: any, i: number) => {
       let type: QType = x?.type === 'binary' ? 'binary' : x?.type === 'single' ? 'single' : 'likert';
       let options = (Array.isArray(x?.options) ? x.options : []).slice(0, 8).map((o: any) => String(o).slice(0, 80));

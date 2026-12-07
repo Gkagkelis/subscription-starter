@@ -2,13 +2,15 @@
 // ΟΛΑ πίσω από flags, ΚΛΕΙΣΤΑ από προεπιλογή. Με κλειστά flags η παραγωγή συμπεριφέρεται ακριβώς όπως σήμερα (credits.ts).
 //   HYPERADAR_LEDGER=1   → χρεώσεις μέσω λογιστηρίου (δέσμευση → χρέωση/αποδέσμευση) + αποθήκευση ερευνών στο Studio
 //   HYPERADAR_COSTLOG=1  → μόνιμη καταγραφή κόστους AI ανά κλήση (P-02: ενεργοποίηση στην παραγωγή ΜΟΝΟ με «ναι» ιδιοκτήτη)
+//   HYPERADAR_INTEL=1    → Φάση 3: /api/hyperadar/intel (Insights · Advisor · Strategic) — χρειάζεται LEDGER=1 και migration 004
 // Προϋπόθεση και για τα δύο: η migration 002 εφαρμοσμένη στη βάση (σήμερα: ΟΧΙ).
 
 import type { Db } from './ledger';
 
 export const flags = {
   ledger: () => process.env.HYPERADAR_LEDGER === '1',
-  costlog: () => process.env.HYPERADAR_COSTLOG === '1'
+  costlog: () => process.env.HYPERADAR_COSTLOG === '1',
+  intel: () => process.env.HYPERADAR_INTEL === '1'      // Φάση 3: Insights / Advisor / Strategic (χρειάζεται και LEDGER + migration 004)
 };
 
 // Supabase (service role) μέσω REST /rpc — μόνο στον server. Τα κλειδιά μένουν στις μεταβλητές του Vercel.

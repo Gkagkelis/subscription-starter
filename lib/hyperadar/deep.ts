@@ -21,6 +21,9 @@ import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issu
 import { evidenceMap, applyEvidence, numericFromBuckets, runQC, type Ev } from './qc';
 
 export const DEEP_MAX_Q = 50;
+// HYPERADAR 2027: Strategic Research έως 100 ερωτήσεις — ΜΟΝΟ με τον νέο μηχανισμό (flag) και μόνο όπου το πακέτο το επιτρέπει (Business/Enterprise· ελέγχει το Credit Engine)
+export const STRATEGIC_MAX_Q = 100;
+export const maxDeepQ = (engine2027: boolean) => (engine2027 ? STRATEGIC_MAX_Q : DEEP_MAX_Q);
 export const DEEP_CREDITS = 3;
 export const SIMPLE_MAX_Q = 10;     // έτοιμο ερωτηματολόγιο έως 10 ερωτήσεις = κανονική έρευνα (1 πίστωση, όλα τα πακέτα)
 const BASIC: QType[] = ['likert', 'single', 'binary'];

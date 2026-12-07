@@ -10,7 +10,7 @@ import { buildMicrodata } from '@/lib/hyperadar/microdata';
 import { groundSegments, type OptProf } from '@/lib/hyperadar/segground';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
 import { withMeter, meterRows } from '@/lib/hyperadar/meter';
-import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q } from '@/lib/hyperadar/deep';
+import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q, maxDeepQ } from '@/lib/hyperadar/deep';
 import type { Rule } from '@/lib/hyperadar/importer';
 import { normalizeYesNo } from '@/lib/hyperadar/scale';
 import { saveQC } from '@/lib/hyperadar/qc';
@@ -19,7 +19,7 @@ import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
 import { authorizeRun, authorizeAB, mainPlan, release as releaseHold } from '@/lib/hyperadar/ledger';
 import { startStudy, completeStudy, failStudy } from '@/lib/hyperadar/studio';
 import { persistCosts } from '@/lib/hyperadar/costlog';
-import { countQuestions, searchBudget, limitsOf, type PlanDef, type ResearchType } from '@/lib/hyperadar/plans2027';
+import { countQuestions, searchBudget, limitsOf, RESEARCH_TYPES, type PlanDef, type ResearchType } from '@/lib/hyperadar/plans2027';
 // δείγμα: «Ποιοι απαντούν» για όλους· «σαν τότε» (as_of) και «τυφλό» (web_exclude) ΜΟΝΟ για admin (δοκιμές ακρίβειας)
 function cleanAudience(sample: any, caller: any) {
   const a = String(sample?.audience ?? '').trim().slice(0, 120);
@@ -243,7 +243,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (anonymous) return LOGIN(SIGNUP_MSG);
       const all = (Array.isArray(body.questions) ? body.questions : []).map(cleanQ).filter(Boolean).filter((q: any) => !q.screener) as SurveyQ[];
       // όχι σιωπηλό κόψιμο: πάνω από το όριο → καθαρό μήνυμα
-      if (all.length > DEEP_MAX_Q) return NextResponse.json({ error: 'too_many', message: `Το ερωτηματολόγιο έχει ${all.length} ερωτήσεις — τρέχουν έως ${DEEP_MAX_Q}. Σβήσε όσες δεν χρειάζεσαι.` }, { status: 400 });
+      const maxQ = maxDeepQ(use2027(caller, anonymous)); // 2027: έως 100 (Strategic) — το αν επιτρέπεται στο πακέτο το κρίνει το authorize2027
+      if (all.length > maxQ) return NextResponse.json({ error: 'too_many', message: `Το ερωτηματολόγιο έχει ${all.length} ερωτήσεις — τρέχουν έως ${maxQ}. Σβήσε όσες δεν χρειάζεσαι.` }, { status: 400 });
       const big = all.length > SIMPLE_MAX_Q;
       if (big && !deepAllowed(caller) && !trialProActive(caller, 'run')) return PAYWALL(DEEP_PAYWALL);
       const qs = all;
@@ -282,7 +283,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (anonymous) return LOGIN(SIGNUP_MSG);
       const job = await loadJob(body.job, caller.user_id!);
       if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
-      const results = Array.isArray(body.results) ? body.results.slice(0, DEEP_MAX_Q) : [];
+      const results = Array.isArray(body.results) ? body.results.slice(0, job.led_study && flags.ledger() ? maxDeepQ(true) : DEEP_MAX_Q) : [];
       const ic = body.import_check && typeof body.import_check === 'object' ? { expected: Number(body.import_check.expected) || 0, got: Number(body.import_check.got) || 0, missing: Array.isArray(body.import_check.missing) ? body.import_check.missing.slice(0, 50) : [], issues: Array.isArray(body.import_check.issues) ? body.import_check.issues.slice(0, 60).map((x: any) => ({ num: x?.num ?? null, kind: String(x?.kind ?? ''), note: String(x?.note ?? '').slice(0, 160) })) : [] } : null;
       const fin: any = await deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length, { brief: job.brief, n: job.sample?.n ?? null, sample: job.sample_block ?? job.sample, import_check: ic, budgetMs: 42000 });
       // σετ δοκιμών (admin): η αναφορά επιστρέφει στη σελίδα διαχείρισης, δεν μπαίνει στη λίστα των πραγματικών ερευνών
@@ -299,7 +300,9 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (!brief.trim()) return NextResponse.json({ error: 'empty_brief' }, { status: 400 });
       if (anonymous) return LOGIN(SIGNUP_MSG);
       if (!anonymous && caller.plan !== 'admin' && caller.credits < 1) return PAYWALL(caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
-      const d = await designSurvey(brief, body.region ? String(body.region).slice(0, 80) : undefined);
+      // 2027 (flag): Quick Research = έως 5 ερωτήσεις· χωρίς flag ακριβώς όπως σήμερα
+      const qMax = use2027(caller, anonymous) && body.research_type === 'quick' ? RESEARCH_TYPES.quick.max_q : undefined;
+      const d = await designSurvey(brief, body.region ? String(body.region).slice(0, 80) : undefined, { max_q: qMax });
       if (!d) return NextResponse.json(dbg({ error: 'design_failed', message: 'Ο σχεδιαστής δεν απάντησε — δοκίμασε ξανά σε λίγο.' }), { status: 502 });
       return NextResponse.json(dbg({ ok: true, ...d, me }));
     }
