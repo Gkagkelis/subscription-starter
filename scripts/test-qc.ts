@@ -2,7 +2,7 @@
 // σχέσεις συνέπειας (ψεύτικο AI — καμία χρεώσιμη κλήση), τεκμηρίωση.
 // Τρέξιμο: npx esbuild scripts/test-qc.ts --bundle --platform=node --outfile=/tmp/tq.js && node /tmp/tq.js
 import { sourceOf, isInstructionOption, checkBlock, codeBlocks } from '../lib/hyperadar/importer';
-import { numericFromBuckets, codeFixAndCheck, harmonizeGroups, consistencyCheck, applyEvidence, evidenceMap } from '../lib/hyperadar/qc';
+import { numericFromBuckets, codeFixAndCheck, harmonizeGroups, consistencyCheck, applyEvidence, evidenceMap, confidenceOf } from '../lib/hyperadar/qc';
 let fails = 0; const ok = (c: any, m: string) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
 // 1) εισαγωγή: οδηγία μετά τις επιλογές
 const txt = `Q24. Ποιος είναι ο σημαντικότερος λόγος;
@@ -65,6 +65,18 @@ const P: any[] = [mk('p1', 'Θα αγοράζατε στα 99€ τον μήνα
   ok(Math.abs(t2(P[0]) - 42) < 0.01, '99€ ΔΕΝ πειράζεται (μέσα στο ανθρώπινο όριο)');
   ok(ch.some((c) => c.verdict === 'human' || c.verdict === 'ok'), 'σχέση μέσα στο όριο → όχι διόρθωση');
   ok(Math.abs(P[2].distribution.reduce((a: number, d: any) => a + d.pct, 0) - 100) < 0.3, 'μετά τη διόρθωση άθροισμα 100');
+  // 4β) ΟΧΙ ψευδής «ίδια προσφορά σε άλλη τιμή» (δοκιμή 100 ερωτήσεων 7/12): άλλη ερώτηση, άλλη εκδοχή, δεκαδικές τιμές
+  const X: any[] = [mk('x1', 'Πόσο πιστευτή σου φαίνεται η υπόσχεση «specialty καφές στα 2,20€»;', [10, 15, 25, 30, 20]), mk('x2', 'Πόσο σε ενδιαφέρει μια έκδοση με 1,90€ αλλά χωρίς εφαρμογή και πόντους;', [20, 25, 30, 15, 10])];
+  const cx = await consistencyCheck(X, 'x', 'm', 30000, async () => ({ relations: [] }));
+  ok(!cx.some((c) => c.fix) && Math.abs(X[0].distribution[3].pct - 30) < 0.01, 'διαφορετικές ερωτήσεις με τιμές (2,20€ / 1,90€) ΔΕΝ «διορθώνονται» ως κλίμακα τιμών');
+  const Y: any[] = [mk('y1', 'Θα αγόραζες τον καφέ στα 2,20€;', [20, 20, 20, 25, 15]), mk('y2', 'Θα αγόραζες τον καφέ στα 2,80€;', [15, 15, 20, 30, 20])];
+  await consistencyCheck(Y, 'x', 'm', 30000, async () => ({ relations: [] }));
+  const ty = (r: any) => r.distribution[3].pct + r.distribution[4].pct;
+  ok(ty(Y[1]) <= ty(Y[0]) + 0.6, `ίδια προσφορά με δεκαδικές τιμές: 2,80€ (${ty(Y[1]).toFixed(1)}) ≤ 2,20€ (${ty(Y[0]).toFixed(1)})`);
+  // 4γ) συνολική τεκμηρίωση από την πραγματική τεκμηρίωση ανά ερώτηση (όχι από τη «σιγουριά» του μοντέλου)
+  const many = (n: number, ev: string) => Array.from({ length: n }, () => ({ kind: 'estimate', confidence: 'μέτρια', evidence: ev }));
+  ok(confidenceOf([...many(93, 'none'), ...many(3, 'direct'), ...many(4, 'indirect')], 3).label === 'Κατευθυντική', '93/100 μόνο-μοντέλο → «Κατευθυντική» (όχι «Ισχυρή»)');
+  ok(confidenceOf(Array.from({ length: 10 }, () => ({ kind: 'measured' })), 2).label === 'Ισχυρή' && confidenceOf([...many(5, 'direct'), ...many(5, 'none')], 1).label === 'Καλή', 'μετρημένα → «Ισχυρή» · μισά άμεσα → «Καλή»');
   // 5) τεκμηρίωση
   const res: any[] = [{ id: 'a', kind: 'estimate', confidence: 'μέτρια', rationale: 'βάσει δημοσιευμένων στοιχείων' }, { id: 'b', kind: 'estimate' }, { id: 'c', kind: 'estimate', evidence: 'direct' }];
   applyEvidence(res, evidenceMap([{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }], { covered: ['b'] }, { internal: [] }));

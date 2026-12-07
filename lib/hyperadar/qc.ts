@@ -62,6 +62,19 @@ const EXCL = /^(κανεν|κανεισ|καμια|τιποτα|δεν\s+(θα|�
 const isExclusive = (o: string) => EXCL.test(deacc(o).trim());
 
 // Διάμεσος και τεταρτημόρια ΑΠΟ την κατανομή (μία πηγή αλήθειας)
+// Συνολικό επίπεδο τεκμηρίωσης (ετικέτα «Ισχυρή / Καλή / Κατευθυντική») από την ΠΡΑΓΜΑΤΙΚΗ τεκμηρίωση κάθε ερώτησης —
+// όχι από τη «σιγουριά» που δηλώνει το ίδιο το μοντέλο (δοκιμή 100 ερωτήσεων 7/12: 93/100 μόνο-μοντέλο έβγαζαν «Ισχυρή»).
+export function confidenceOf(results: any[], publishedCount = 0): { score: number; label: 'Ισχυρή' | 'Καλή' | 'Κατευθυντική' } {
+  let sum = 0, cnt = 0;
+  for (const r of results) {
+    if (!r) continue;
+    cnt++;
+    sum += r.kind === 'measured' ? 7 : r.kind === 'estimate' ? (r.evidence === 'direct' ? 5 : r.evidence === 'indirect' ? 3.5 : 1.5) : 0;
+  }
+  const score = Math.min(95, Math.round(30 + (cnt ? (sum / cnt) * 10 : 0) + Math.min(6, 2 * publishedCount)));
+  return { score, label: score >= 75 ? 'Ισχυρή' : score >= 55 ? 'Καλή' : 'Κατευθυντική' };
+}
+
 export function numericFromBuckets(buckets: { label: string; pct: number }[]): { p25: number; median: number; p75: number } | null {
   if (!Array.isArray(buckets) || buckets.length < 2) return null;
   const { ranges } = bucketRanges(buckets.map((b) => b.label));
@@ -253,7 +266,11 @@ function lowerTo(r: any, set0: number[], target: number): { from: number; to: nu
 }
 
 // Κώδικας (χωρίς AI): ίδια κλίμακα πρόθεσης για ακριβότερη εκδοχή της ίδιας προσφοράς → όχι μεγαλύτερη πρόθεση από τη φθηνότερη
-const moneyIn = (t: string) => { const m = String(t).match(/(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,]\d+)?\s*(?:€|ευρ)/i); return m ? Number(m[1].replace(/\./g, '')) : null; };
+// τιμή στο κείμενο (π.χ. «1.000€», «2,20€», «99 ευρώ») — με τα δεκαδικά (πριν: 1,90€ → 1 και 2,20€ → 2)
+const moneyIn = (t: string) => { const m = String(t).match(/(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,](\d{1,2}))?\s*(?:€|ευρ)/i); return m ? Number(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2] : '')) : null; };
+// «ίδια προσφορά σε άλλη τιμή» = σχεδόν ίδια διατύπωση αν αφαιρεθεί η τιμή (όχι απλώς ίδια κλίμακα απαντήσεων)
+const offerWords = (t: string) => new Set(String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\d+([.,]\d+)?\s*(€|ευρ\S*)?/g, ' ').split(/[^a-zα-ωςa-z0-9]+/i).filter((w) => w.length > 2));
+const sameOffer = (a: string, b: string) => { const A = offerWords(a), B = offerWords(b); const inter = Array.from(A).filter((w) => B.has(w)).length; const uni = new Set(Array.from(A).concat(Array.from(B))).size || 1; return inter / uni >= 0.7; };
 function priceLadder(results: any[]): Check[] {
   const out: Check[] = [];
   const cand = results.map((r, i) => ({ r, i, p: r && r.type === 'likert' && Array.isArray(r.distribution) ? moneyIn(r.text) : null })).filter((x) => x.p != null);
@@ -266,6 +283,7 @@ function priceLadder(results: any[]): Check[] {
     for (let j = 1; j < g.length; j++) {
       const lo = g[j - 1], hi = g[j];
       if (hi.p === lo.p) continue;
+      if (!sameOffer(hi.r.text, lo.r.text)) continue;   // π.χ. «πόσο πιστευτό στα 2,20€» ≠ «έκδοση 1,90€ χωρίς εφαρμογή» (δοκιμή 100 ερωτήσεων, 7/12)
       const a = sumOf(hi.r, top(hi)), b = sumOf(lo.r, top(lo));
       if (a <= b + 0.5) continue;
       const fix = lowerTo(hi.r, top(hi), b * 0.9);

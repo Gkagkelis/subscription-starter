@@ -46,6 +46,9 @@ async function handle(body: any) {
   if (caller.plan !== 'admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   const ids: number[] = (Array.isArray(body?.ids) ? body.ids : []).slice(0, 10).map(Number);
   const studies = (await Promise.all(ids.map(example))).filter(Boolean) as any[];
+  // admin: και έρευνα που μόλις έτρεξε στην προεπισκόπηση (π.χ. Strategic 100×5.000) — περνά ως αντικείμενο, δεν αποθηκεύεται
+  for (const s of (Array.isArray(body?.study_objects) ? body.study_objects : []).slice(0, 3))
+    if (s && s.results && Array.isArray(s.results.results)) studies.push({ id: 'run', title: String(s.title ?? 'Δοκιμή').slice(0, 80), brief: String(s.brief ?? ''), goal: s.goal ?? null, research_type: s.research_type ?? 'strategic', engine_version: '2027-preview', created_at: new Date().toISOString(), status: 'completed', results: s.results, qc: s.qc ?? null });
   if (!studies.length) return NextResponse.json({ error: 'no_examples' }, { status: 400 });
   const kase = String(body?.case ?? '');
   const t0 = Date.now();

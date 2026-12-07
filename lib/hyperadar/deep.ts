@@ -18,7 +18,7 @@ import {
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
 import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
-import { evidenceMap, applyEvidence, numericFromBuckets, runQC, type Ev } from './qc';
+import { evidenceMap, applyEvidence, numericFromBuckets, runQC, confidenceOf, type Ev } from './qc';
 
 export const DEEP_MAX_Q = 50;
 // HYPERADAR 2027: Strategic Research έως 100 ερωτήσεις — ΜΟΝΟ με τον νέο μηχανισμό (flag) και μόνο όπου το πακέτο το επιτρέπει (Business/Enterprise· ελέγχει το Credit Engine)
@@ -565,13 +565,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
 export async function deepFinalize(results: any[], groupLabels: string[], publishedCount: number, o: { brief: string; n?: number | null; sample?: any; import_check?: any; budgetMs?: number }) {
   // Έλεγχος ποιότητας σε ΟΛΗ την έρευνα (μαθηματικά + συνέπεια ανάμεσα σε ερωτήσεις) — διορθώνει τα αποτελέσματα πριν τα γραφήματα
   const qc = await runQC(results, { kind: 'deep', brief: o.brief, n: o.n ?? null, sample: o.sample, import_check: o.import_check, model: STRONG, budgetMs: o.budgetMs ?? 40000 }).catch(() => null);
-  let sum = 0, cnt = 0;
-  for (const r of results) {
-    cnt++;
-    if (r.kind === 'measured') sum += 7;
-    else if (r.kind === 'estimate') sum += r.confidence === 'μέτρια' ? 4 : 2;
-  }
-  const confidence = Math.min(95, Math.round(30 + (cnt ? (sum / cnt) * 10 : 0) + 4 * publishedCount));
+  const confidence = confidenceOf(results, publishedCount).score; // από την ΠΡΑΓΜΑΤΙΚΗ τεκμηρίωση ανά ερώτηση (qc.ts)
   const STAGES: [string, string][] = [['awareness', 'Γνώση / χρήση'], ['interest', 'Ενδιαφέρον'], ['intent', 'Πρόθεση'], ['purchase', 'Αγορά / σύσταση']];
   const funnel = STAGES.map(([st, label]) => {
     const qf = results.find((r) => r.funnel_stage === st && r.distribution && (r.type === 'likert' || r.type === 'binary'));

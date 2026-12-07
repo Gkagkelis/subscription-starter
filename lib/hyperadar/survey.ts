@@ -21,7 +21,7 @@ import { officialAnchors } from './official';
 import { marketContext } from './context';
 import { libraryContext, snapLibrary, logSnaps, type SnapLog } from './library';
 import { ladderFor, marketFacts, type MarketFacts } from './ladder';
-import { markDirect, evidenceMap, applyEvidence, runQC } from './qc';
+import { markDirect, evidenceMap, applyEvidence, runQC, confidenceOf } from './qc';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -853,14 +853,7 @@ export async function runSurvey(input: {
     model: STRONG, budgetMs: 52000 - (Date.now() - t0)
   }).catch(() => null);
 
-  let conf = 30;
-  for (const r of results) {
-    if (!r) continue;
-    if (r.kind === 'measured') conf += 7;
-    else if (r.kind === 'estimate') conf += r.confidence === 'μέτρια' ? 4 : 2;
-  }
-  if (published.length) conf += 4 * published.length;
-  const confidence = Math.min(95, conf);
+  const confidence = confidenceOf(results, published.length).score; // από την ΠΡΑΓΜΑΤΙΚΗ τεκμηρίωση ανά ερώτηση (qc.ts)
 
   const final = results.filter(Boolean);
 
