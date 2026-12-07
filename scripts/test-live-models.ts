@@ -10,7 +10,7 @@ process.env.HYPERADAR_LIVE_MODELS_2027 = '1';
 const a = JSON.parse(liveAdapt(chat, b0)!);
 ok('L2 gpt-4.1 → gpt-6.2-sol, effort low, χωρίς temperature, +1500 tokens, json κρατιέται', a.model === 'gpt-6.2-sol' && a.reasoning_effort === 'low' && !('temperature' in a) && a.max_completion_tokens === 4700 && a.response_format.type === 'json_object');
 const e = JSON.parse(liveAdapt(chat, B({ model: 'gpt-4.1-mini', temperature: 0.1, max_completion_tokens: 7200, messages: [] }))!);
-ok('L3 gpt-4.1-mini (εκτιμήσεις ×3) → gpt-6-luna, effort none, temperature 0.1 κρατιέται', e.model === 'gpt-6-luna' && e.reasoning_effort === 'none' && e.temperature === 0.1 && e.max_completion_tokens === 7200);
+ok('L3 gpt-4.1-mini (εκτιμήσεις ×3) → gpt-6-luna, effort low (χωρίς temperature), +1500 tokens', e.model === 'gpt-6-luna' && e.reasoning_effort === 'low' && !('temperature' in e) && e.max_completion_tokens === 8700);
 const m = JSON.parse(liveAdapt(chat, B({ model: 'gpt-4o-mini', temperature: 0.8, max_tokens: 500, messages: [] }))!);
 ok('L4 gpt-4o-mini (Personas) → luna, max_tokens → max_completion_tokens, temperature 0.8', m.model === 'gpt-6-luna' && m.max_completion_tokens === 500 && !('max_tokens' in m) && m.temperature === 0.8);
 const w = JSON.parse(liveAdapt(resp, B({ model: 'gpt-4o-mini', tools: [{ type: 'web_search' }], input: 'x' }))!);

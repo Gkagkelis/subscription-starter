@@ -8,7 +8,7 @@
 type Effort = 'none' | 'low' | 'medium';
 export const LIVE_MAP: Record<string, { to: string; effort: Effort }> = {
   'gpt-4o-mini': { to: 'gpt-6-luna', effort: 'none' },
-  'gpt-4.1-mini': { to: 'gpt-6-luna', effort: 'none' },
+  'gpt-4.1-mini': { to: 'gpt-6-luna', effort: 'low' },     // εκτιμήσεις: 3 σετ αναφοράς πάνελ — luna low 7,2 μον. vs σήμερα 15,6
   'gpt-4.1': { to: 'gpt-6.2-sol', effort: 'low' },
   'gpt-4o': { to: 'gpt-6.2-sol', effort: 'low' }
 };
