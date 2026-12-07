@@ -1364,7 +1364,7 @@ export default function Simulator() {
                         <span className="order-last ml-8 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold sm:order-none sm:ml-0"
                           style={{ background: s.bg, color: s.fg }}>
                           <Bars level={q.link_var ? 4 : q.web ? 2 : 1} color={s.fg} />
-                          {q.link_var ? 'Μετριέται στο πάνελ' : q.web ? 'Μοντέλο + δημοσιευμένα στοιχεία' : 'Μοντέλο Hyperadar'}
+                          {q.link_var ? 'Μετριέται στο πάνελ' : 'Synthetic · Hyperadar'}
                         </span>
                       );
                     })()}
