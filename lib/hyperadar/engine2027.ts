@@ -42,7 +42,7 @@ export function serviceDb(): Db {
 // Δικαιώματα λογαριασμού (ανάγνωση με service role — ποτέ από τον browser)
 export async function entitlementsOf(account: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '', key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-  const r = await fetch(`${url}/rest/v1/hyperadar_entitlements?select=id,plan_id,plan_version,family,status,starts_at,ends_at,meta&account_id=eq.${encodeURIComponent(account)}`,
+  const r = await fetch(`${url}/rest/v1/hyperadar_entitlements?select=id,account_id,plan_id,plan_version,family,status,source,source_ref,starts_at,ends_at,period_start,period_end,cancel_at_period_end,meta&account_id=eq.${encodeURIComponent(account)}`,
     { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
   return r.ok ? r.json() : [];
 }

@@ -20,3 +20,7 @@ node /tmp/test-phase3.js | tail -3
 echo "──────── test-phase4 (τοπική Postgres)"
 npx -y esbuild@0.20.2 scripts/pg/test-phase4.ts --bundle --platform=node --external:pg-native --outfile=/tmp/test-phase4.js --log-level=error
 node /tmp/test-phase4.js | tail -3
+# Φάση 5: Billing (webhooks Polar → Credit Engine) + Model Management (008) στη βάση — καμία πληρωμή, καμία κλήση AI
+echo "──────── test-phase5 (τοπική Postgres)"
+npx -y esbuild@0.20.2 scripts/pg/test-phase5.ts --bundle --platform=node --external:pg-native --outfile=/tmp/test-phase5.js --log-level=error
+node /tmp/test-phase5.js | tail -3
