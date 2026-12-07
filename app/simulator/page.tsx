@@ -37,10 +37,10 @@ const SRC_STYLE: Record<string, { bg: string; fg: string; bar: string }> = {
 function evidenceOf(r: any): { level: 0 | 1 | 2 | 3 | 4; label: string; tip: string } {
   if (r.kind === 'measured') return { level: 4, label: `Μετρημένο στο πάνελ${r.n ? ` · n=${Number(r.n).toLocaleString('el-GR')}` : ''}`, tip: 'Απευθείας από τις απαντήσεις πραγματικών ερωτώμενων του πάνελ, στο δείγμα που όρισες.' };
   if (r.kind === 'estimate' || r.kind === 'web') {
-    const ev = r.evidence ?? (r.kind === 'web' || r.confidence === 'μέτρια' ? 'indirect' : 'none'); // παλιές αποθηκευμένες έρευνες: χωρίς πεδίο evidence
-    if (ev === 'direct') return { level: 3, label: 'Μοντέλο Hyperadar · τεκμηριωμένο', tip: 'Στηρίζεται σε δημοσιευμένη μέτρηση ή επίσημο στατιστικό για την ίδια ερώτηση στην Ελλάδα.' };
-    if (ev === 'indirect') return { level: 2, label: 'Μοντέλο Hyperadar · έμμεσο', tip: 'Στηρίζεται σε συναφή στοιχεία (παρόμοια ερώτηση, άλλο κοινό ή χώρες με παρόμοιο προφίλ) — όχι σε μέτρηση της ίδιας ερώτησης.' };
-    return { level: 1, label: 'Μοντέλο Hyperadar · κατευθυντικό', tip: 'Νέο ερώτημα χωρίς προηγούμενη μέτρηση — δείχνει την κατεύθυνση και τις σχετικές διαφορές· ιδανικό για να επιλέξεις τι θα μετρήσεις στο πεδίο.' };
+    const ev = r.evidence ?? (r.lib_snap ? 'direct' : r.kind === 'web' || r.confidence === 'μέτρια' ? 'indirect' : 'none'); // παλιές αποθηκευμένες έρευνες: χωρίς πεδίο evidence
+    if (ev === 'direct') return { level: 3, label: 'Simulated · Hyperadar', tip: 'Πατάει σε πραγματική, δημοσιευμένη μέτρηση για την ίδια ερώτηση στην Ελλάδα.' };
+    if (ev === 'indirect') return { level: 2, label: 'Synthetic · Hyperadar', tip: 'Εκτίμηση του μοντέλου με συναφή στοιχεία (παρόμοια ερώτηση, άλλο κοινό ή χώρες με παρόμοιο προφίλ) — όχι μέτρηση της ίδιας ερώτησης.' };
+    return { level: 1, label: 'Synthetic · Hyperadar', tip: 'Εκτίμηση του μοντέλου για νέο ερώτημα χωρίς προηγούμενη μέτρηση — δείχνει την κατεύθυνση και τις σχετικές διαφορές.' };
   }
   return { level: 0, label: 'Προτείνεται μέτρηση πεδίου', tip: 'Εδώ δεν δίνουμε νούμερο χωρίς βάση — η ερώτηση σημειώνεται για μέτρηση με πραγματικούς ερωτώμενους.' };
 }
@@ -294,7 +294,7 @@ function buildCsv(run: any, brief: string): string {
   row('Α/Α', 'Ερώτηση', 'Γραμμή', 'Απάντηση', 'Σύνολο %', ...groups.map((g) => `${g} %`), ...sexes.map((g) => `${g} %`), 'Προέλευση');
   const blank = () => [...groups.map(() => ''), ...sexes.map(() => '')];
   (run.results ?? []).forEach((r: any, i: number) => {
-    const src = r.kind === 'measured' ? 'Μετρημένο στο πάνελ' : r.kind === 'estimate' ? 'Μοντέλο Hyperadar' : 'Προτείνεται μέτρηση πεδίου';
+    const src = evidenceOf(r).label; // ίδια ετικέτα με την οθόνη/PDF (Simulated · Hyperadar / Synthetic · Hyperadar)
     const id = `Q${i + 1}`;
     if (r.kind === 'hypothesis') { row(id, r.text, '', '—', '', ...blank(), src); return; }
     if (r.type === 'grid' && Array.isArray(r.grid)) {
@@ -563,6 +563,7 @@ export default function Simulator() {
   };
   const proLike = (m: any) => m?.plan === 'pro' || m?.plan === 'custom' || m?.plan === 'admin' || Boolean(m?.trial_next);
   const [importInfo, setImportInfo] = useState<any>(null);
+  const [readInfo, setReadInfo] = useState<{ n: number | null; nCap: number | null; sex: number[]; bands: string[]; region: string; qualifier: string | null } | null>(null);
   const [qualifier, setQualifier] = useState<string | null>(null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [shared, setShared] = useState(false); // ανοίχτηκε από σύνδεσμο κοινοποίησης
@@ -683,7 +684,7 @@ export default function Simulator() {
     if (me && !me.logged_in) { exGate(); return; }
     // έτοιμο ερωτηματολόγιο στο κουτί της περιγραφής → ΔΕΝ το ξαναγράφουμε· προτείνουμε αυτούσια εισαγωγή
     if (!force) { const det = detectInput(brief); if (det.kind !== 'brief') { setImportOffer({ kind: det.kind, count: det.count, adds: det.adds }); return; } }
-    setImportOffer(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null);
+    setImportOffer(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null); setReadInfo(null);
     setDeep(false); setImportInfo(null); setQualifier(null);
     setBusy('design'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({});
     try {
@@ -737,7 +738,7 @@ export default function Simulator() {
   const importGo = async (textArg?: string) => {
     if (me && !me.logged_in) { exGate(); return; }
     const text = typeof textArg === 'string' ? textArg : importText;
-    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null); setReview(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null);
+    setBusy('import'); setErr(''); setGate(null); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]); setPhotos({}); setPSurveys({}); setImportCheck(null); setImportOffer(null); setReview(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null); setReadInfo(null);
     try {
       let d = await api({ action: 'import', text }).catch(() => ({ ok: false }));
       if (!d.ok && d.error !== 'login' && d.error !== 'paywall' && d.error !== 'too_short') d = await api({ action: 'import', text }).catch(() => ({ ok: false, message: 'Πρόβλημα σύνδεσης — δοκίμασε ξανά.' }));
@@ -793,7 +794,12 @@ export default function Simulator() {
         setSex(d.sample?.sex ?? []); setBands(d.sample?.bands ?? []);
         const reg = d.sample?.region || 'Πανελλαδικά';
         if (REGIONS.includes(reg)) setRegion(reg); else { setRegion('__free'); setRegionFree(reg); }
-        if (d.sample?.n) setN(Math.max(100, Math.round(Number(d.sample.n)) || 100));
+        // στοιχεία δείγματος γραμμένα μέσα στο ερωτηματολόγιο → μπαίνουν αυτόματα (με όριο πακέτου) + φαίνονται στην κάρτα «Διάβασα από το κείμενό σου»
+        const nAsk = d.sample?.n ? Math.max(100, Math.round(Number(d.sample.n)) || 100) : null;
+        if (nAsk) setN(Math.min(nAsk, maxN));
+        const qual = d.sample?.qualifier ? String(d.sample.qualifier) : null;
+        if (qual) { setAudMode('sub'); setAudText(qual.slice(0, 120)); setAudTouched(true); audShareFor(qual.slice(0, 120)); }
+        setReadInfo({ n: nAsk, nCap: nAsk && nAsk > maxN ? maxN : null, sex: d.sample?.sex ?? [], bands: d.sample?.bands ?? [], region: reg, qualifier: qual });
         setStep(1);
       } else if (d.error !== 'login' && d.error !== 'paywall') setErr(d.message ?? 'Δεν μπόρεσα να διαβάσω το ερωτηματολόγιο.');
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
@@ -913,7 +919,7 @@ export default function Simulator() {
   const resetAll = () => {
     if (example || shared) { window.location.href = '/simulator'; return; }
     setStep(0); setBrief(''); setDesign(null); setQs([]); setRun(null); setAdvise(null); setPersona(null); setChat([]); setCands([]);
-    setPhotos({}); setPSurveys({}); setVariants([]); setDeep(false); setImportInfo(null); setImportText(''); setQualifier(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null); setImportCheck(null); setReview(null);
+    setPhotos({}); setPSurveys({}); setVariants([]); setDeep(false); setImportInfo(null); setReadInfo(null); setImportText(''); setQualifier(null); setAudSug(null); setAudTouched(false); setAudMode('all'); setAudText(''); setAudShare(null); setImportCheck(null); setReview(null);
     setShareId(''); setShareMsg(''); setShareOpen(false); setErr(''); setGate(null); setMode('ai'); setByAgeOpen({}); setNewOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -1262,6 +1268,17 @@ export default function Simulator() {
                       ? `⚠ Βρέθηκαν ${importCheck.got} από τις ${importCheck.expected} ερωτήσεις του κειμένου σου — λείπουν: ${importCheck.missing.map((m) => 'Ε' + m).join(', ')}. Δοκίμασε ξανά «Άλλαξε το ερωτηματολόγιο → Διάβασε».`
                       : `✓ Εισαγωγή αυτούσια: ${importCheck.got}/${importCheck.expected} ερωτήσεις, με την ίδια σειρά, διατύπωση και επιλογές.`}
                     {importCheck.added > 0 && <span style={{ color: INK }}> + {importCheck.added} νέες που ζήτησες (σημειώνονται «Νέα · AI»).</span>}
+                  </p>
+                )}
+                {readInfo && (
+                  <p className="mt-1.5 rounded-lg px-3 py-2 text-[13px]" style={{ background: '#F7FBE0', color: INK }}>
+                    📋 <b>Διάβασα από το κείμενό σου:</b>{' '}
+                    {[readInfo.n ? `Δείγμα ${readInfo.n.toLocaleString('el-GR')}` : null, readInfo.region,
+                      readInfo.sex.length === 1 ? (readInfo.sex[0] === 1 ? 'Μόνο άνδρες' : 'Μόνο γυναίκες') : 'Όλα τα φύλα',
+                      readInfo.bands.length ? `Ηλικίες ${readInfo.bands.map((b) => b.replace('65plus', '65+').replace('-', '–')).join(', ')}` : null,
+                      readInfo.qualifier ? `Κοινό: ${readInfo.qualifier}` : null].filter(Boolean).join(' · ')}
+                    {' '}— τα έβαλα στο βήμα «Δείγμα». Άλλαξέ τα αν θέλεις.
+                    {readInfo.nCap && <span className="block text-[12px]" style={{ color: '#9A6700' }}>Το πακέτο σου φτάνει τα {readInfo.nCap.toLocaleString('el-GR')} προφίλ — μπήκαν {readInfo.nCap.toLocaleString('el-GR')}.</span>}
                   </p>
                 )}
                 {importCheck && importCheck.issues.length > 0 && (
@@ -1642,6 +1659,12 @@ export default function Simulator() {
               : micro ? <Analysis micro={micro} brief={brief} onGround={groundGo} grounded={grounded} evidence={Object.fromEntries((run.results ?? []).map((r: any) => [r.id, evidenceOf(r).label]))} /> : null)}
 
             {view === 'results' && (<>
+            {/* υπόμνημα ετικετών (και στο PDF) */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-xl px-4 py-2.5 text-[11px]" style={{ background: '#FAF7F2', color: MUT }}>
+              <span className="inline-flex items-center gap-1.5"><Bars level={3} color={INK} /><b style={{ color: INK }}>Simulated · Hyperadar</b> πατάει σε πραγματική μέτρηση για την ίδια ερώτηση</span>
+              <span className="inline-flex items-center gap-1.5"><Bars level={2} color={INK} /><b style={{ color: INK }}>Synthetic · Hyperadar</b> εκτίμηση με συναφή στοιχεία</span>
+              <span className="inline-flex items-center gap-1.5"><Bars level={1} color={INK} /><b style={{ color: INK }}>Synthetic · Hyperadar</b> εκτίμηση για νέο ερώτημα — δείχνει κατεύθυνση</span>
+            </div>
             <div className="mt-5 flex flex-col gap-4">
               {run.results.map((r: any, i: number) => {
                 const st = SRC_STYLE[r.kind] ?? SRC_STYLE.hypothesis;

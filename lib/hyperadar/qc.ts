@@ -17,10 +17,12 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 const deacc = (s: string) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 // ---------- 1) Τεκμηρίωση ----------
+// Ετικέτες προς τον πελάτη (απόφαση ιδιοκτήτη 7/12): «Simulated» = πατάει σε πραγματική μέτρηση της ίδιας ερώτησης·
+// «Synthetic» = εκτίμηση του μοντέλου. Τα 3 επίπεδα μένουν στις μπάρες (direct 3 · indirect 2 · none 1) και στο πεδίο evidence.
 export const EV_LABEL: Record<Ev, string> = {
-  direct: 'Μοντέλο Hyperadar · τεκμηριωμένο',
-  indirect: 'Μοντέλο Hyperadar · έμμεσο',
-  none: 'Μοντέλο Hyperadar · κατευθυντικό'
+  direct: 'Simulated · Hyperadar',
+  indirect: 'Synthetic · Hyperadar',
+  none: 'Synthetic · Hyperadar'
 };
 const NONE_WHY = 'Νέο ερώτημα χωρίς προηγούμενη μέτρηση: εκτίμηση του μοντέλου από το προφίλ του κοινού και το γενικό πλαίσιο της αγοράς.';
 const CLAIMS = /δημοσιευμ|επισημ|στατιστικ|μετρημ|μετρησ|ερευν(α|ες|ων)\s+(της|για|στην|σε)/;
