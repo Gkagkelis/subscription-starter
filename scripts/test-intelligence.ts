@@ -192,6 +192,10 @@ async function main() {
   const bc = checkClaims([{ text: 'Η τιμή που σκέφτεσαι είναι κρίσιμη.', refs: [brief.id], type: 'interpretation' }], factIndex(p1.facts));
   ok('F4 το αρχικό αίτημα είναι τεκμήριο (οι αριθμοί του επιτρέπονται μόνο με παραπομπή σε αυτό)', bc.kept.length === 1 && /Αρχικό αίτημα/.test(brief.text));
 
+  const strMock2: Llm = async (sys, user) => { const fs = facts(user); const q3 = find(fs, /^Q3 .*θετικές απαντήσεις/); return { answer: `Στην Q3 το ${num(q3)}% δείχνει ενδιαφέρον (${q3.id}).`, findings: [`Q3: ${num(q3)}% [${q3.id}]`, 'Χωρίς τεκμήριο 44%.'], interpretation: [], conclusions: [] }; };
+  const st2 = await generateInsights({ study, level: 'intro', llm: strMock2, repair: false });
+  ok('F5 σκέτο κείμενο με κωδικούς μέσα («(F30)», «[F30]») → γίνονται παραπομπές και σβήνονται από το κείμενο του πελάτη', st2.ok && (st2 as any).content.sections.answer[0].refs.length === 1 && !Object.values((st2 as any).content.sections).flat().some((c: any) => /F\d/.test(c.text)) && (st2 as any).content.sections.findings.length === 1, JSON.stringify((st2 as any).content?.sections));
+
   // ═══ 6. Δικαιώματα ανά πακέτο ═══
   const R = (id: string, t?: any) => intelRights((CATALOG as any)[id], t);
   ok('R1 One: εισαγωγικά Insights, χωρίς Advisor/σύγκριση/Strategic', R('one').insights === 'intro' && !R('one', 'quick').advisor_report && !R('one').advisor_chat && !R('one').comparison && !R('one').strategic);
