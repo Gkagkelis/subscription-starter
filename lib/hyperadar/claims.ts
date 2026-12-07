@@ -12,7 +12,7 @@ import type { Fact } from './evidence';
 export type ClaimType = 'finding' | 'interpretation' | 'combo' | 'segment' | 'trend' | 'contradiction' | 'opportunity' | 'risk' | 'alternative'
   | 'recommendation' | 'action' | 'question' | 'assumption' | 'scenario' | 'answer';
 export type Claim = { text: string; refs: string[]; type?: ClaimType; priority?: number; horizon?: 30 | 60 | 90 | null };
-export type Issue = 'unknown_ref' | 'no_refs' | 'number' | 'q_mismatch' | 'certainty' | 'stats' | 'nps' | 'people' | 'named_source' | 'empty' | 'too_long';
+export type Issue = 'unknown_ref' | 'no_refs' | 'number' | 'q_mismatch' | 'certainty' | 'stats' | 'nps' | 'people' | 'named_source' | 'superlative' | 'empty' | 'too_long';
 export type Checked = { kept: Claim[]; dropped: { claim: Claim; issues: Issue[]; detail?: string }[] };
 
 // τύποι που ΠΡΕΠΕΙ να στηρίζονται σε τεκμήρια (SPEC §20: «κάθε σημαντικό συμπέρασμα να συνδέεται με …»)
@@ -38,13 +38,17 @@ const BAN: [Issue, RegExp][] = [
 ];
 const SOURCES = new RegExp(String.raw`\b(Nielsen|Statista|Kantar|Ipsos|GfK|McKinsey|Gartner|Euromonitor|Eurostat|Pew|Gallup|Deloitte|PwC|KPMG|Forrester|IDC|Focus\s+Bari|MRB|Metron\s+Analysis|Pulse\s+RC|Marc|Alco|Opinion\s+Poll|Prorata|GPO|Interview)\b|ΕΛΣΤΑΤ|ΙΟΒΕ|ΙΕΛΚΑ|ΚΕΠΕ|σύμφωνα\s+με\s+(μελέτη|έρευνα|στοιχεία|έκθεση)\s+(της|του|των)\s+[A-ZΑ-Ω]`, 'u');
 
+const PEOPLE_PCT = new RegExp(String.raw`%\s*(των|από τους|από τις)\s+(νοικοκυρι|καταναλωτ|Ελλήν|ελλήν|ανθρώπ|πολιτ|ερωτηθ|ερωτώμεν|πελατ|ατόμ)`, 'iu');
+const SUP_HI = new RegExp(String.raw`(υψηλότερ|μεγαλύτερ|περισσότερ|πιο\s+(θερμ|δεκτικ|πρόθυμ|ενδιαφερ)|κορυφαί|πρώτ\p{L}*\s+θέση)`, 'iu');
+const SUP_LO = new RegExp(String.raw`(χαμηλότερ|μικρότερ|λιγότερ|πιο\s+(ψυχρ|αδιάφορ|επιφυλακτικ|διστακτικ))`, 'iu');
+
 export function factIndex(facts: Fact[]) { return new Map(facts.map((f) => [f.id, f])); }
 
 function allowedNumbers(refs: Fact[]): number[] {
   const out: number[] = [];
   for (const f of refs) {
     if (f.value != null) out.push(f.value);
-    out.push(...numbersIn(f.text), ...numbersIn(f.group ?? ''), ...numbersIn(f.label));
+    out.push(...numbersIn(f.text), ...numbersIn(f.group ?? ''), ...numbersIn(f.label), ...numbersIn(f.qtext ?? ''));
   }
   return out;
 }
@@ -82,6 +86,16 @@ export function checkClaims(claims: Claim[], seen: Map<string, Fact>, o: { maxLe
       if (!okQ) { issues.push('q_mismatch'); detail += `${st ? st + '.' : ''}${q} χωρίς τεκμήριο `; break; }
     }
     for (const [issue, re] of BAN) if (re.test(c.text)) issues.push(issue);
+    // «το Χ% των νοικοκυριών/καταναλωτών/Ελλήνων» = σύγχυση προσομοίωσης με πραγματικό πληθυσμό
+    if (PEOPLE_PCT.test(c.text) && !issues.includes('people')) issues.push('people');
+    // «υψηλότερο/μεγαλύτερο … στην ομάδα Χ»: κάθε τεκμήριο ομάδας που παραθέτει πρέπει να είναι πράγματι το υψηλότερο (ή χαμηλότερο) της ερώτησης
+    const gr = refs.filter((f) => f.kind === 'group' && f.rank);
+    if (gr.length) {
+      const sets = Array.from(new Set(gr.map((f) => f.set!)));
+      const lacks = (r: 'max' | 'min') => sets.some((st) => !gr.some((f) => f.set === st && f.rank === r));
+      if (SUP_HI.test(c.text) && !SUP_LO.test(c.text) && lacks('max')) { issues.push('superlative'); detail += 'το «υψηλότερο» δεν είναι το υψηλότερο '; }
+      if (SUP_LO.test(c.text) && !SUP_HI.test(c.text) && lacks('min')) { issues.push('superlative'); detail += 'το «χαμηλότερο» δεν είναι το χαμηλότερο '; }
+    }
     const src = c.text.match(SOURCES);
     if (src && !refs.some((f) => f.text.includes(src[0]))) issues.push('named_source');
     if (issues.length) dropped.push({ claim: c, issues, detail: detail.trim() || undefined });

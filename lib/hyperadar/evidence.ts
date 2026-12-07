@@ -20,6 +20,9 @@ export type Fact = {
   text: string;          // αναγνώσιμη μορφή για το prompt και για «Πού βασίζεται αυτό;»
   weight: number;        // προτεραιότητα στο prompt (όχι στον ελεγκτή — αυτός βλέπει ΟΛΑ)
   study?: string;
+  qtext?: string;        // διατύπωση της ερώτησης (για «Πού βασίζεται αυτό;» και αριθμούς της διατύπωσης, π.χ. «στα 450€»)
+  set?: string;          // ομάδες της ίδιας ερώτησης/διάστασης (ηλικία ή φύλο) → έλεγχος «υψηλότερο/χαμηλότερο»
+  rank?: 'max' | 'min' | 'mid';
 };
 export type Candidate = { kind: 'funnel_inversion' | 'interest_intent_gap' | 'qc_warning' | 'low_evidence'; q?: string[]; refs: string[]; text: string };
 export type Pack = {
@@ -79,7 +82,8 @@ export function buildPack(study: { id?: string | null; title?: string | null; br
   const facts: Fact[] = [];
   const P = o.prefix ? `${o.prefix}.` : '';
   let k = 0;
-  const add = (f: Omit<Fact, 'id'>) => { const x = { ...f, id: `${P}F${++k}`, value: f.value == null ? undefined : r1(f.value) } as Fact; facts.push(x); return x; };
+  let curQText: string | undefined;
+  const add = (f: Omit<Fact, 'id'>) => { const x = { ...f, id: `${P}F${++k}`, value: f.value == null ? undefined : r1(f.value), qtext: f.q ? curQText : undefined } as Fact; facts.push(x); return x; };
   const questions: Pack['questions'] = [];
   const groupTop: { q: string; group: string; ref: string }[] = [];
   const has = { groups: false, sex: false, trend: false, funnel: false, ab: false, grid: false, open: false, numeric: false };
@@ -89,6 +93,10 @@ export function buildPack(study: { id?: string | null; title?: string | null; br
   const n = Number(sample.n) || null;
   if (n) add({ kind: 'meta', label: 'συνθετικά προφίλ', value: n, unit: 'n', basis: 'meta', weight: 9, text: `Πλήθος συνθετικών προφίλ: ${n} (δεν είναι πραγματικοί ερωτώμενοι)` });
   add({ kind: 'meta', label: 'ερωτήσεις', value: list.length, unit: 'n', basis: 'meta', weight: 9, text: `Ερωτήσεις με αποτέλεσμα: ${list.length}` });
+  // το αρχικό αίτημα ως τεκμήριο: οι αριθμοί του (π.χ. «στα 450€») επιτρέπονται ΜΟΝΟ με παραπομπή σε αυτό
+  const brief0 = String(study.brief ?? res.brief ?? '').trim();
+  if (brief0) add({ kind: 'meta', label: 'αρχικό αίτημα', basis: 'meta', weight: 9, text: `Αρχικό αίτημα του πελάτη: «${brief0.slice(0, 500)}»` });
+  if (study.goal) add({ kind: 'meta', label: 'στόχος', basis: 'meta', weight: 8, text: `Στόχος της έρευνας: «${String(study.goal).slice(0, 300)}»` });
 
   list.forEach((r, i) => {
     const q = `Q${i + 1}`;
@@ -96,7 +104,8 @@ export function buildPack(study: { id?: string | null; title?: string | null; br
     questions.push({ q, id: r.id, text: String(r.text ?? '').slice(0, 300), type: String(r.type ?? ''), options: Array.isArray(r.options) ? r.options.slice(0, 20) : undefined, basis: b, section: r.section ?? null });
     if (b === 'none') return; // υπόθεση χωρίς αριθμούς → κανένα τεκμήριο
     const basis = b as Basis;
-    const qt = `${q} «${String(r.text ?? '').slice(0, 90)}»`;
+    curQText = String(r.text ?? '').slice(0, 300);
+    const qt = q;   // η διατύπωση δίνεται ΜΙΑ φορά στη λίστα ερωτήσεων του prompt (λιγότερα tokens) — εδώ μόνο ο κωδικός
     const dist: { label: string; pct: number }[] | null = Array.isArray(r.distribution) ? r.distribution : null;
     if (dist && r.type !== 'numeric') {
       for (const d of dist.slice(0, 15)) add({ q, kind: 'option', label: d.label, value: d.pct, unit: '%', basis, weight: 5, text: `${qt} — «${d.label}»: ${fmt(d.pct)}%` });
@@ -120,6 +129,7 @@ export function buildPack(study: { id?: string | null; title?: string | null; br
       if (vals.length >= 2) {
         if (field === 'by_age') has.groups = true; else has.sex = true;
         const hi = vals.reduce((a, x) => (x.m.value > a.m.value ? x : a)), lo = vals.reduce((a, x) => (x.m.value < a.m.value ? x : a));
+        for (const v of vals) { v.f.set = `${q}:${field}`; v.f.rank = v.m.value >= hi.m.value ? 'max' : v.m.value <= lo.m.value ? 'min' : 'mid'; }
         const d = r1(hi.m.value - lo.m.value);
         if (d >= 5) {
           const f = add({ q, kind: 'gap', label: `διαφορά ${kind}`, group: `${hi.group} έναντι ${lo.group}`, value: d, unit: 'μ.', basis: 'derived', weight: 7,
@@ -130,7 +140,9 @@ export function buildPack(study: { id?: string | null; title?: string | null; br
     }
     if (Array.isArray(r.trend) && r.trend.length >= 2) {
       has.trend = true;
-      for (const t of r.trend) add({ q, kind: 'trend', label: 'χρονική σειρά', group: t.period, value: t.pct, unit: '%', basis: 'measured', weight: 5, text: `${qt} — περίοδος ${t.period}: ${fmt(t.pct)}% (μετρημένο)` });
+      // ο δείκτης της χρονοσειράς = η ίδια τιμή με το «value» της μετρημένης ερώτησης → ονομάζουμε την επιλογή
+      const tl = dist && r.value != null ? dist.find((d) => Math.abs(d.pct - Number(r.value)) < 0.06)?.label : null;
+      for (const t of r.trend) add({ q, kind: 'trend', label: tl ? `«${tl}»` : 'χρονική σειρά', group: t.period, value: t.pct, unit: '%', basis: 'measured', weight: 5, text: `${qt} — ${tl ? `«${tl}» ` : ''}περίοδος ${t.period}: ${fmt(t.pct)}% (μετρημένο)` });
     }
     if (Array.isArray(r.grid)) {
       has.grid = true;

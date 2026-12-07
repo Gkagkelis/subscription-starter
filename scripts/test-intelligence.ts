@@ -170,8 +170,27 @@ async function main() {
   const too = await generateStrategic({ mode: 'comparison', studies: [sA, sB, sC, coffeeStudy()], llm: strMock, maxStudies: 3 });
   ok('S9 σύγκριση Pro: >3 έρευνες απορρίπτεται πριν από κλήση AI', !too.ok && (too as any).error === 'too_many_studies');
   const callsBefore = calls.length;
-  const cmpOnly = await generateStrategic({ mode: 'comparison', studies: [sA, sB], corporate: corpDocs, llm: strMock, maxStudies: 3 });
+  const cmpOnly = await generateStrategic({ mode: 'comparison', studies: [sA, sB], corporate: corpDocs, llm: strMock, maxStudies: 3, repair: false });
   ok('S10 σύγκριση (Pro): χωρίς σενάρια/πλάνο/εταιρικά δεδομένα', cmpOnly.ok && !(cmpOnly as any).content.scenarios && !(cmpOnly as any).content.plan && !(cmpOnly as any).content.corporate && calls.length === callsBefore + 1);
+
+  // ═══ 5β. Μία προσπάθεια διόρθωσης (ό,τι απέρριψε ο ελεγκτής) ═══
+  let repCalls = 0;
+  const repMock: Llm = async (sys, user, o) => {
+    if (o.op.endsWith('_repair')) { repCalls++; const u = JSON.parse(user); const f = u.facts.find((x: any) => /^Q4 .*θετικές απαντήσεις/.test(x.t)); const n = [...f.t.matchAll(/(\d+(?:,\d+)?)%/g)].pop()![1];
+      return { items: [{ i: 0, t: `Στην Q4 το ${n}% των συνθετικών προφίλ δηλώνει πρόθεση.`, r: [f.id], k: 'answer' }, { i: 1, t: 'Το 77% θα αγοράσει.', r: [f.id] }] }; }
+    const fs = facts(user); const q4 = find(fs, /^Q4 .*θετικές απαντήσεις/);
+    return { answer: C(`Περίπου 1 στους 4 δηλώνει πρόθεση (Q4).`, [q4.id], 'answer'), findings: [C(`Στην Q4 το ${num(q4)}%.`, [q4.id]), C('Το 66% προτιμά συνδρομή.', [q4.id])], interpretation: [], conclusions: [] };
+  };
+  const rp = await generateInsights({ study, level: 'intro', llm: repMock });
+  ok('F1 «1 στους 4» στην απάντηση → ΜΙΑ κλήση διόρθωσης → η απάντηση επανέρχεται τεκμηριωμένη', rp.ok && repCalls === 1 && (rp as any).content.sections.answer?.length === 1 && /Q4 το/.test((rp as any).content.sections.answer[0].text), JSON.stringify((rp as any).qc?.repair));
+  ok('F2 διόρθωση που ξαναεπινοεί αριθμό («77%») → πετιέται οριστικά (κανένας δεύτερος γύρος)', rp.ok && (rp as any).content.sections.findings.length === 1 && (rp as any).qc.repair.fixed === 1 && repCalls === 1);
+  const sup = checkClaims([{ text: 'Η ομάδα 25–39 έχει την υψηλότερη πρόθεση (Q4).', refs: [p1.facts.find((f) => f.q === 'Q4' && f.kind === 'group' && f.rank === 'mid')!.id], type: 'segment' },
+    { text: 'Η ομάδα <25 έχει την υψηλότερη πρόθεση (Q4).', refs: [p1.facts.find((f) => f.q === 'Q4' && f.kind === 'group' && f.rank === 'max')!.id], type: 'segment' },
+    { text: `Το ${p1.facts.find((f) => f.q === 'Q4' && f.kind === 'kpi')!.value}% των νοικοκυριών θα γραφτεί.`.replace('.', ','), refs: [p1.facts.find((f) => f.q === 'Q4' && f.kind === 'kpi')!.id], type: 'finding' }], factIndex(p1.facts));
+  ok('F3 «υψηλότερο» για ομάδα που ΔΕΝ είναι η υψηλότερη → απορρίπτεται · για τη σωστή → δεκτό · «% των νοικοκυριών» → απορρίπτεται', sup.kept.length === 1 && sup.dropped.map((d) => d.issues[0]).sort().join() === 'people,superlative', JSON.stringify(sup.dropped.map((d) => d.issues)));
+  const brief = p1.facts.find((f) => f.label === 'αρχικό αίτημα')!;
+  const bc = checkClaims([{ text: 'Η τιμή που σκέφτεσαι είναι κρίσιμη.', refs: [brief.id], type: 'interpretation' }], factIndex(p1.facts));
+  ok('F4 το αρχικό αίτημα είναι τεκμήριο (οι αριθμοί του επιτρέπονται μόνο με παραπομπή σε αυτό)', bc.kept.length === 1 && /Αρχικό αίτημα/.test(brief.text));
 
   // ═══ 6. Δικαιώματα ανά πακέτο ═══
   const R = (id: string, t?: any) => intelRights((CATALOG as any)[id], t);

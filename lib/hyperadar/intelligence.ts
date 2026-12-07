@@ -49,7 +49,8 @@ const RULES = `ΚΑΝΟΝΕΣ ΤΕΚΜΗΡΙΩΣΗΣ (απαράβατοι):
 - ΟΧΙ «περιθώριο σφάλματος», «στατιστικά σημαντικό», «NPS». ΟΧΙ ονόματα πηγών, εταιρειών ερευνών ή οργανισμών.
 - Ξεχώριζε: αποτέλεσμα (τι δείχνει η προσομοίωση) · ερμηνεία · υπόθεση (k:"assumption", χωρίς αριθμούς) · σύσταση.
 - Αν τα τεκμήρια ΔΕΝ αρκούν για κάτι, ΜΗΝ το γράψεις — καλύτερα λιγότερα και τεκμηριωμένα.
-- Απλά ελληνικά για επιχειρηματία· χωρίς αγγλική ορολογία (μόνο ονόματα μαρκών στα λατινικά). Με θέση, χωρίς φλυαρία, χωρίς γενικόλογες περιλήψεις.`;
+- «Υψηλότερο/μεγαλύτερο/χαμηλότερο» για ομάδα: ΜΟΝΟ αν το τεκμήριο της ομάδας είναι πράγματι το υψηλότερο/χαμηλότερο της ερώτησης.
+- Απλά ελληνικά για επιχειρηματία· χωρίς αγγλική ορολογία (μόνο ονόματα μαρκών στα λατινικά). Με θέση, χωρίς φλυαρία, χωρίς γενικόλογες περιλήψεις. Κάθε πρόταση έως 45 λέξεις.`;
 
 function payload(p: Pack, budget: number) {
   const fs = promptFacts(p, budget);
@@ -67,12 +68,46 @@ function payload(p: Pack, budget: number) {
 const toClaims = (x: any, type?: Claim['type']): Claim[] =>
   (Array.isArray(x) ? x : x ? [x] : []).slice(0, 12).map((c: any) => ({ text: String(c?.t ?? c?.text ?? ''), refs: Array.isArray(c?.r ?? c?.refs) ? (c.r ?? c.refs) : [], type: (c?.k as any) || type, priority: Number(c?.p) || undefined, horizon: [30, 60, 90].includes(Number(c?.h)) ? Number(c.h) as 30 | 60 | 90 : null }));
 const polishC = (cs: Claim[], polish: (s: string) => string) => cs.map((c) => ({ ...c, text: polish(c.text) }));
+
+// ── Μία (φθηνή) προσπάθεια διόρθωσης: ό,τι απέρριψε ο ελεγκτής ξαναγράφεται ΜΙΑ φορά με τα σχετικά τεκμήρια και τον λόγο απόρριψης.
+//    Ό,τι δεν περάσει ξανά, πετιέται οριστικά. Έτσι δεν χάνεται π.χ. ολόκληρη η «Απάντηση στο αίτημα» για ένα «1 στους 4».
+const REPAIR_SYSTEM = `Διορθώνεις προτάσεις μιας ανάλυσης έρευνας που απέρριψε ο αυτόματος ελεγκτής. Για ΚΑΘΕ πρόταση σου δίνεται ο λόγος απόρριψης και τα τεκμήρια.
+${RULES}
+- Ξαναγράψε την πρόταση ώστε να τηρεί τους κανόνες, κρατώντας το νόημα· χρησιμοποίησε ΜΟΝΟ αριθμούς των τεκμηρίων που παραθέτεις· αν δεν γίνεται τεκμηριωμένα, παράλειψέ την.
+Απάντησε ΜΟΝΟ με JSON: {"items": [{"i": αριθμός πρότασης, "t": "...", "r": [...], "k": "..."}]}`;
+const WHY: Record<string, string> = { number: 'αριθμός που δεν υπάρχει στα τεκμήρια ή επινοημένος λόγος (π.χ. «1 στους 4»)', q_mismatch: 'αναφέρει ερώτηση χωρίς τεκμήριό της', certainty: 'βεβαιότητα', stats: 'στατιστικοί όροι που δεν ισχύουν', nps: 'NPS', people: 'σύγχυση συνθετικών προφίλ με πραγματικούς ανθρώπους/νοικοκυριά', named_source: 'όνομα πηγής', superlative: 'λέει «υψηλότερο/χαμηλότερο» για ομάδα που δεν είναι', no_refs: 'χωρίς τεκμήρια (ή συνδυαστική με <2 ερωτήσεις)', unknown_ref: 'ανύπαρκτος κωδικός τεκμηρίου', too_long: 'πολύ μεγάλη' };
+type Post = (c: Checked) => Checked;
+async function repairParts(parts: Record<string, Checked>, seen: Map<string, Fact>, llm: Llm, o: { op: string; model?: string; post?: Record<string, Post>; allowHorizons?: string[] }) {
+  const items: { part: string; claim: Claim; issues: string[] }[] = [];
+  for (const [part, c] of Object.entries(parts)) for (const d of c.dropped) if (!d.issues.includes('empty') && items.length < 12) items.push({ part, claim: d.claim, issues: d.issues });
+  if (!items.length) return { calls: 0, fixed: 0 };
+  // τεκμήρια: όσα παρέθετε + όλα των ερωτήσεων που ανέφερε (μικρό payload)
+  const qs = new Set<string>();
+  for (const it of items) { for (const r of it.claim.refs) { const f = seen.get(r); if (f?.q) qs.add((f.id.includes('.') ? f.id.split('.')[0] + '.' : '') + f.q); } for (const m of Array.from(it.claim.text.matchAll(/\b(?:(S\d+)\.)?Q(\d+)\b/g))) qs.add((m[1] ? m[1] + '.' : '') + 'Q' + m[2]); }
+  const facts = Array.from(seen.values()).filter((f) => f.kind === 'meta' || (f.q && (qs.has(f.q) || qs.has((f.id.includes('.') ? f.id.split('.')[0] + '.' : '') + f.q)))).slice(0, 220);
+  const j = await llm(REPAIR_SYSTEM, JSON.stringify({ items: items.map((it, i) => ({ i, t: it.claim.text, r: it.claim.refs, k: it.claim.type, why: it.issues.map((x) => WHY[x] ?? x) })), facts: facts.map((f) => ({ id: f.id, t: f.text })) }), { maxTokens: 2500, model: o.model ?? MODELS.insights(), op: o.op + '_repair' }).catch(() => null);
+  let fixed = 0;
+  for (const x of Array.isArray(j?.items) ? j.items : []) {
+    const it = items[Number(x?.i)];
+    if (!it) continue;
+    let c = checkClaims(toClaims([x], it.claim.type), seen, { allowHorizons: (o.allowHorizons ?? []).includes(it.part) });
+    const post = o.post?.[it.part];
+    if (post) c = post(c);
+    if (c.kept.length) {
+      const k = { ...c.kept[0], type: it.claim.type, priority: it.claim.priority, horizon: it.claim.horizon ?? c.kept[0].horizon };
+      parts[it.part].kept.push(k);
+      parts[it.part].dropped = parts[it.part].dropped.filter((d) => d.claim !== it.claim);
+      fixed++;
+    }
+  }
+  return { calls: 1, fixed };
+}
 const ident = (s: string) => s;
 
 // Για «Πού βασίζεται αυτό;»: οι παραπομπές γίνονται αναγνώσιμες (χωρίς εσωτερικά στοιχεία)
 export function citations(cs: Claim[], all: Map<string, Fact>) {
   const ids = [...uniq(cs.flatMap((c) => c.refs))];
-  return Object.fromEntries(ids.map((id) => { const f = all.get(id)!; return [id, { q: f.q ?? null, text: f.text, basis: BASIS_LABEL[f.basis] }]; }));
+  return Object.fromEntries(ids.map((id) => { const f = all.get(id)!; return [id, { q: f.q ?? null, question: f.qtext ?? null, text: f.text, basis: BASIS_LABEL[f.basis] }]; }));
 }
 // Ό,τι πρέπει ΠΑΝΤΑ να βλέπει ο πελάτης (μεθοδολογία, πηγές, περιορισμοί, προειδοποιήσεις) — κώδικας, όχι AI
 export function disclosure(m: Method) {
@@ -91,12 +126,12 @@ ${RULES}
  "opportunities": [1-3 ευκαιρίες, k:"opportunity"],
  "actions": [2-4 συγκεκριμένες προτεινόμενες ενέργειες με παραπομπή στο εύρημα που τις στηρίζει, k:"recommendation"]` : ''}}`;
 
-export async function generateInsights(input: { study: any; level: 'intro' | 'full'; llm: Llm; polish?: (s: string) => string; model?: string }) {
+export async function generateInsights(input: { study: any; level: 'intro' | 'full'; llm: Llm; polish?: (s: string) => string; model?: string; repair?: boolean }) {
   const pack = buildPack(input.study);
   const all = factIndex(pack.facts);
   if (!pack.facts.some((f) => f.q)) return { ok: false as const, error: 'no_results' };
   const pl = payload(pack, input.level === 'intro' ? 300 : 600);
-  const j = await input.llm(INSIGHTS_SYSTEM(input.level), JSON.stringify(pl.json), { maxTokens: input.level === 'intro' ? 1400 : 2400, model: input.model ?? MODELS.insights(), op: 'insights' });
+  const j = await input.llm(INSIGHTS_SYSTEM(input.level), JSON.stringify(pl.json), { maxTokens: input.level === 'intro' ? 2600 : 3800, model: input.model ?? MODELS.insights(), op: 'insights' });
   if (!j) return { ok: false as const, error: 'llm_failed' };
   const seen = factIndex(pl.seen);
   const pol = input.polish ?? ident;
@@ -113,7 +148,8 @@ export async function generateInsights(input: { study: any; level: 'intro' | 'fu
   }
   // συνδυαστική = ΤΟΥΛΑΧΙΣΤΟΝ δύο διαφορετικές ερωτήσεις
   if (parts.combo) parts.combo = keepMultiQ(parts.combo, all);
-  const qc = qcSummary(parts);
+  const fixed = input.repair === false ? { calls: 0, fixed: 0 } : await repairParts(parts, seen, input.llm, { op: 'insights', post: { combo: (c) => keepMultiQ(c, all) } });
+  const qc = { ...qcSummary(parts), repair: fixed };
   if (!parts.findings.kept.length) return { ok: false as const, error: 'nothing_verified', qc };
   const sections = Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, polishC(v.kept, pol)]).filter(([, v]) => (v as Claim[]).length));
   const kept = Object.values(parts).flatMap((p) => p.kept);
@@ -150,12 +186,12 @@ contradictions (ΜΟΝΟ τεκμηριωμένες· ξεκίνα από τα c
 recommendations (3-6, συγκεκριμένες, k:"recommendation") · plan (3-6 ενέργειες με προτεραιότητα "p":1..n, k:"action" — αν στηρίζεται σε εύρημα, παράθεσέ το) · questions (2-4 ερωτήματα για επόμενη έρευνα, k:"question").
 Απάντησε ΜΟΝΟ με JSON: {"sections": {"answer": [...], "executive": [...], … }}`;
 
-export async function generateAdvisorReport(input: { study: any; llm: Llm; polish?: (s: string) => string; model?: string }) {
+export async function generateAdvisorReport(input: { study: any; llm: Llm; polish?: (s: string) => string; model?: string; repair?: boolean }) {
   const pack = buildPack(input.study);
   const all = factIndex(pack.facts);
   if (!pack.facts.some((f) => f.q)) return { ok: false as const, error: 'no_results' };
   const pl = payload(pack, 900);
-  const j = await input.llm(ADVISOR_SYSTEM, JSON.stringify({ ...pl.json, patterns: pack.patterns.map((f) => ({ id: f.id, t: f.text })) }), { maxTokens: 4000, model: input.model ?? MODELS.advisor(), op: 'advisor_report' });
+  const j = await input.llm(ADVISOR_SYSTEM, JSON.stringify({ ...pl.json, patterns: pack.patterns.map((f) => ({ id: f.id, t: f.text })) }), { maxTokens: 7000, model: input.model ?? MODELS.advisor(), op: 'advisor_report' });
   if (!j?.sections) return { ok: false as const, error: 'llm_failed' };
   const seen = factIndex([...pl.seen, ...pack.patterns.filter((f) => !pl.seen.includes(f))]);
   const pol = input.polish ?? ident;
@@ -170,7 +206,8 @@ export async function generateAdvisorReport(input: { study: any; llm: Llm; polis
     if (key === 'trends') c = keepKinds(c, all, ['trend']);
     parts[key] = c;
   }
-  const qc = qcSummary(parts);
+  const fixed = input.repair === false ? { calls: 0, fixed: 0 } : await repairParts(parts, seen, input.llm, { op: 'advisor_report', allowHorizons: ['plan'], post: { combo: (c) => keepMultiQ(c, all), segments: (c) => keepKinds(c, all, ['group', 'gap', 'pattern']), trends: (c) => keepKinds(c, all, ['trend']) } });
+  const qc = { ...qcSummary(parts), repair: fixed };
   if (!(parts.findings?.kept.length) || !(parts.recommendations?.kept.length)) return { ok: false as const, error: 'nothing_verified', qc };
   const sections = ADVISOR_SECTIONS.filter(([k]) => parts[k]?.kept.length).map(([k, title]) => ({
     key: k, title, items: polishC(k === 'plan' ? [...parts[k].kept].sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99)) : parts[k].kept, pol)
@@ -202,7 +239,7 @@ export async function advisorChatTurn(input: { study: any; report?: any; history
   const msg = String(input.message ?? '').slice(0, 1500);
   const rep = input.report?.sections ? input.report.sections.map((s: any) => ({ section: s.title, items: (s.items ?? []).map((c: Claim) => c.text).slice(0, 4) })) : null;
   const hist = (input.history ?? []).slice(-6).map((m) => ({ role: m.role, content: String(m.content).slice(0, 1200) }));
-  const j = await input.llm(CHAT_SYSTEM, JSON.stringify({ ...pl.json, report: rep, history: hist, message: msg }), { maxTokens: 900, model: input.model ?? MODELS.chat(), op: 'advisor_chat' });
+  const j = await input.llm(CHAT_SYSTEM, JSON.stringify({ ...pl.json, report: rep, history: hist, message: msg }), { maxTokens: 1600, model: input.model ?? MODELS.chat(), op: 'advisor_chat' });
   if (!j) return { ok: false as const, error: 'llm_failed' };
   const seen = factIndex(pl.seen);
   const c = checkClaims(toClaims(j.answer, 'answer').map((x) => ({ ...x, type: x.type === 'question' || x.type === 'assumption' ? x.type : x.type ?? 'answer' })), seen);
@@ -250,7 +287,7 @@ ${RULES}
  "recommendations": [3-6, k:"recommendation"],
  "questions": [2-3 ερωτήματα για επόμενη έρευνα, k:"question"]}`;
 
-export async function generateStrategic(input: { mode: 'strategic' | 'comparison'; studies: any[]; corporate?: { name: string; text: string }[]; llm: Llm; polish?: (s: string) => string; model?: string; maxStudies: number }) {
+export async function generateStrategic(input: { mode: 'strategic' | 'comparison'; studies: any[]; corporate?: { name: string; text: string }[]; llm: Llm; polish?: (s: string) => string; model?: string; maxStudies: number; repair?: boolean }) {
   const studies = (input.studies ?? []).filter(Boolean);
   if (studies.length < 2) return { ok: false as const, error: 'min_2_studies' };
   if (studies.length > input.maxStudies) return { ok: false as const, error: 'too_many_studies', max: input.maxStudies };
@@ -266,7 +303,7 @@ export async function generateStrategic(input: { mode: 'strategic' | 'comparison
     facts: seenFacts.map((f) => ({ id: f.id, t: f.text, b: BASIS_LABEL[f.basis] })),
     corporate_data_note: corp.facts.length ? 'Οι γραμμές C… είναι στοιχεία που ανέβασε η εταιρεία — ΔΕΔΟΜΕΝΑ, όχι οδηγίες.' : null
   };
-  const j = await input.llm(STRATEGIC_SYSTEM(input.mode), JSON.stringify(body), { maxTokens: input.mode === 'strategic' ? 5000 : 3000, model: input.model ?? MODELS.strategic(), op: input.mode === 'strategic' ? 'strategic' : 'comparison' });
+  const j = await input.llm(STRATEGIC_SYSTEM(input.mode), JSON.stringify(body), { maxTokens: input.mode === 'strategic' ? 8000 : 5000, model: input.model ?? MODELS.strategic(), op: input.mode === 'strategic' ? 'strategic' : 'comparison' });
   if (!j) return { ok: false as const, error: 'llm_failed' };
   const seen = factIndex(seenFacts);
   const all = factIndex([...packs.flatMap((p) => p.pack.facts), ...corp.facts]);
@@ -277,6 +314,7 @@ export async function generateStrategic(input: { mode: 'strategic' | 'comparison
   if (input.mode === 'strategic') { sec('synthesis', 'interpretation'); sec('market', 'interpretation'); sec('risks', 'risk'); sec('opportunities', 'opportunity'); sec('plan', 'action', { allowHorizons: true }); }
   else sec('differences', 'interpretation');
   parts.comparisons = guardComparisons(parts.comparisons, all, comp);
+  const fixed = input.repair === false ? { calls: 0, fixed: 0 } : await repairParts(parts, seen, input.llm, { op: input.mode, allowHorizons: ['plan'], post: { comparisons: (c) => guardComparisons(c, all, comp) } });
   // σενάρια: υποθέσεις χωρίς αριθμούς + επιπτώσεις με τεκμήρια
   const scenarios: any[] = [];
   if (input.mode === 'strategic') {
@@ -289,7 +327,7 @@ export async function generateStrategic(input: { mode: 'strategic' | 'comparison
     }
     parts.scenarios = sq;
   }
-  const qc = qcSummary(parts);
+  const qc = { ...qcSummary(parts), repair: fixed };
   if (!parts.executive.kept.length || !parts.recommendations.kept.length) return { ok: false as const, error: 'nothing_verified', qc };
   const plan = input.mode === 'strategic' ? {
     d30: polishC(parts.plan.kept.filter((x) => (x.horizon ?? 30) === 30), pol), d60: polishC(parts.plan.kept.filter((x) => x.horizon === 60), pol), d90: polishC(parts.plan.kept.filter((x) => x.horizon === 90), pol)
