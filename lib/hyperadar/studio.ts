@@ -42,6 +42,6 @@ export async function onSubscriptionReactivated(db: Db, account: string) {
   return db.fn<number>('hyperadar_studies_set_retention', { p_account: account, p_until: null });
 }
 // Καθημερινή εργασία: ειδοποίηση 30 ημέρες πριν, μετά soft delete (οριστική διαγραφή αρχείων ξεχωριστά)
-export async function retentionSweep(db: Db, now?: string, noticeDays = 30) {
-  return db.fn<{ notices: any[]; deleted: any[] }>('hyperadar_retention_sweep', { p_now: now ?? new Date().toISOString(), p_notice_days: noticeDays });
+export async function retentionSweep(db: Db, now?: string, noticeDays = 30, minWarningDays = 7) {
+  return db.fn<{ notices: any[]; deleted: any[] }>('hyperadar_retention_sweep', { p_now: now ?? new Date().toISOString(), p_notice_days: noticeDays, p_min_warning_days: minWarningDays });
 }

@@ -562,7 +562,11 @@ export async function POST(req: NextRequest) {
   if (flags.costlog()) {
     try {
       const rows = await meterRows(m.bucket);
-      if (rows.length) { const who = await getCaller(); await persistCosts(serviceDb(), rows, { op: String(body?.action ?? 'unknown').slice(0, 40), user_id: who.user_id, study_id: null }); }
+      if (rows.length) {
+        const who = await getCaller();
+        let study: string | null = null; try { const j = await res.clone().json(); study = typeof j?.study_id === 'string' ? j.study_id : null; } catch { /* */ }
+        await persistCosts(serviceDb(), rows, { op: String(body?.action ?? 'unknown').slice(0, 40), user_id: who.user_id, plan_id: who.tester ? 'tester' : who.plan, study_id: study, request_ok: res.ok });
+      }
     } catch { /* η καταγραφή κόστους δεν ρίχνει ποτέ το αίτημα */ }
   }
   if (!body?.meter) return res;

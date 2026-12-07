@@ -1,12 +1,13 @@
 -- HYPERADAR 2027 — αναίρεση του 002 (σβήνει ΜΟΝΟ ό,τι δημιούργησε το 002· κανένας υπάρχων πίνακας/δεδομένο δεν επηρεάζεται).
 -- ΠΡΟΣΟΧΗ: αν το 002 έχει χρησιμοποιηθεί live, η αναίρεση σβήνει και το λογιστήριο/Studio → πρώτα export.
+drop view if exists hyperadar_ai_cost_summary;
 drop function if exists hyperadar_ai_cost_log(jsonb);
 drop function if exists hyperadar_studies_set_retention(uuid,timestamptz);
-drop function if exists hyperadar_retention_sweep(timestamptz,integer);
+drop function if exists hyperadar_retention_sweep(timestamptz,integer,integer);
 drop function if exists hyperadar_study_fail(uuid,text,timestamptz);
 drop function if exists hyperadar_study_complete(uuid,jsonb,timestamptz,timestamptz);
 drop function if exists hyperadar_study_create(jsonb);
-drop function if exists hyperadar_release_stale(interval,timestamptz);
+drop function if exists hyperadar_release_stale(interval,interval,timestamptz);
 drop function if exists hyperadar_expire_lots(timestamptz);
 drop function if exists hyperadar_adjust(uuid,text,integer,text,uuid,text,timestamptz,timestamptz);
 drop function if exists hyperadar_refund(uuid,uuid,text,timestamptz);

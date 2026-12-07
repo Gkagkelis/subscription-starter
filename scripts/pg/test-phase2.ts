@@ -35,16 +35,17 @@ async function main() {
   const root = new pg.Client({ ...CFG, database: 'postgres' }); await root.connect();
   await root.query(`drop database if exists ${DBN} with (force)`); await root.query(`create database ${DBN}`); await root.end();
   const c = new pg.Client({ ...CFG, database: DBN }); await c.connect();
-  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql'])
+  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql', 'supabase/drafts_2027/003_hyperadar_cron.sql'])
     await c.query(fs.readFileSync(path.join(ROOT, f), 'utf8'));
   const db = pgDb(c);
   ok('D0 migration 002 εφαρμόζεται σε καθαρή βάση με τις υπάρχουσες πίνακες του Hyperadar', true);
+  await c.query(fs.readFileSync(path.join(ROOT, 'supabase/drafts_2027/003_rollback.sql'), 'utf8'));
   await c.query(fs.readFileSync(path.join(ROOT, 'supabase/drafts_2027/002_rollback.sql'), 'utf8'));
   const left = (await c.query("select string_agg(relname, ',' order by relname) s from pg_class where relname like 'hyperadar_%' and relkind='r'")).rows[0].s;
   ok('D1 rollback σβήνει ΜΟΝΟ τα νέα (μένουν hyperadar_credits, hyperadar_usage)', left === 'hyperadar_credits,hyperadar_usage', left);
-  await c.query(fs.readFileSync(path.join(ROOT, 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql'), 'utf8'));
-  await c.query(fs.readFileSync(path.join(ROOT, 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql'), 'utf8'));
-  ok('D2 ξαναεφαρμογή (2 φορές) χωρίς σφάλμα — idempotent', true);
+  for (let i = 0; i < 2; i++) for (const f of ['supabase/drafts_2027/002_hyperadar_2027_phase2.sql', 'supabase/drafts_2027/003_hyperadar_cron.sql'])
+    await c.query(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  ok('D2 ξαναεφαρμογή 002 + 003 (2 φορές) χωρίς σφάλμα — idempotent · χωρίς pg_cron παραλείπεται μόνο ο χρονοπρογραμματισμός', true);
 
   // βοηθός: λογαριασμός συνδρομής με περίοδο
   async function subscriber(planId: PlanId, start = T0) {
@@ -140,8 +141,10 @@ async function main() {
   {
     const { a } = await subscriber('pro');
     const r = await run(a, 8, 400, 'stale', at(1));
-    const n = await db.fn<number>('hyperadar_release_stale', { p_older_than: '45 minutes', p_now: at(1.1) });
-    ok('L11 «ξεχασμένη» δέσμευση (ο server έπεσε) → αυτόματη αποδέσμευση μετά από 45′', r.ok && n >= 1 && (await bal(a, at(1.1))).credits_month === 100);
+    const n0 = await db.fn<number>('hyperadar_release_stale', { p_run_after: '4 hours', p_other_after: '30 minutes', p_now: at(1.1) });
+    const still = (await bal(a, at(1.1))).credits_month;
+    const n = await db.fn<number>('hyperadar_release_stale', { p_run_after: '4 hours', p_other_after: '30 minutes', p_now: at(1.3) });
+    ok('L11 δέσμευση έρευνας που «ξεχάστηκε» (ο server έπεσε): στις 2,4 ώρες ΑΚΟΜΑ δεσμευμένη (ασφάλεια) · μετά τις 4 ώρες αποδεσμεύεται', r.ok && still === 99 && n >= 1 && (await bal(a, at(1.3))).credits_month === 100, `still=${still} n0=${n0}`);
   }
   {
     const { a } = await subscriber('pro'); const admin = uid();
@@ -252,9 +255,11 @@ async function main() {
     ok('S4 συνδρομή: διατήρηση όσο διαρκεί (κενό) → λήξη + 12 μήνες → επανενεργοποίηση ξανά αόριστα', r0 === null && new Date(r1).toISOString().slice(0, 7) === '2028-04' && r2 === null);
     // διαγραφή μόνο ΜΕΤΑ από ειδοποίηση
     await S.onSubscriptionEnded(db, a, at(60));
-    const s1 = await S.retentionSweep(db, at(60 + 365 - 20)); const s2 = await S.retentionSweep(db, at(60 + 366));
+    const s1 = await S.retentionSweep(db, at(60 + 365 - 1));   // η εργασία «έχασε» μέρες → η ειδοποίηση φεύγει μόλις 1 ημέρα πριν
+    const early = await S.retentionSweep(db, at(60 + 366));    // η διατήρηση έληξε αλλά η ειδοποίηση είναι 2 ημερών → ΟΧΙ διαγραφή ακόμα
+    const s2 = await S.retentionSweep(db, at(60 + 366 + 7));
     const del = (await c.query('select deleted_at from hyperadar_studies where id=$1', [study])).rows[0].deleted_at;
-    ok('S5 διατήρηση: ειδοποίηση ~30 ημέρες πριν, soft delete μετά τη λήξη', s1.notices.length >= 1 && s2.deleted.some((d: any) => d.id === study) && del !== null);
+    ok('S5 διατήρηση: ειδοποίηση ~30 ημέρες πριν · ΟΧΙ πρόωρη διαγραφή (≥7 ημέρες μετά την ειδοποίηση) · soft delete μετά', s1.notices.length >= 1 && !early.deleted.some((d: any) => d.id === study) && s2.deleted.some((d: any) => d.id === study) && del !== null);
   }
   {
     // RLS — ο χρήστης βλέπει ΜΟΝΟ τα δικά του · μέλη workspace βλέπουν τα του workspace · κανείς δεν καλεί χρέωση από τον browser
@@ -338,6 +343,70 @@ async function main() {
     ok('M3b legacy δωρεάν: 500 προφίλ δεν επιτρέπονται (όριο 100, όπως σήμερα) — ούτε κόβονται σιωπηλά', !over.ok);
   }
 
+
+  // ═════════ ΑΥΤΟΜΑΤΕΣ ΕΡΓΑΣΙΕΣ (Supabase Cron) ═════════
+  {
+    const ledgerCount = async () => (await c.query('select count(*)::int n from hyperadar_ledger')).rows[0].n;
+    // (α) έρευνα ΣΕ ΕΞΕΛΙΞΗ δεν αποδεσμεύεται πριν τις 4 ώρες · μετά ναι (το job ζει ≤3 ώρες) · ολοκληρωμένη ποτέ
+    const { a } = await subscriber('pro');
+    const H = (h: number) => new Date(new Date(at(2)).getTime() + h * 3600e3).toISOString();
+    const r = await run(a, 30, 1500, 'cron-running', H(0));
+    const st = await S.startStudy(db, { account: a, user: a, plan: CATALOG.pro, research_type: 'deep', hold_id: (r as any).hold_id, brief: 'τρέχει', sample: {}, questionnaire: [] });
+    const r2 = await run(a, 30, 1500, 'cron-done', H(0));
+    const st2 = await S.startStudy(db, { account: a, user: a, plan: CATALOG.pro, research_type: 'deep', hold_id: (r2 as any).hold_id, brief: 'ολοκληρώθηκε', sample: {}, questionnaire: [] });
+    await S.completeStudy(db, { study: st2, plan: CATALOG.pro, results: {}, now: H(0.5) });
+    const n2h = await db.fn<number>('hyperadar_release_stale', { p_run_after: '4 hours', p_other_after: '30 minutes', p_now: H(2) });
+    const bal2h = (await bal(a, H(2))).credits_month;
+    const n5h = await db.fn<number>('hyperadar_release_stale', { p_run_after: '4 hours', p_other_after: '30 minutes', p_now: H(5) });
+    const stRow = (await c.query('select status from hyperadar_studies where id=$1', [st])).rows[0].status;
+    const capd = (await c.query('select status from hyperadar_holds where id=$1', [(r2 as any).hold_id])).rows[0].status;
+    ok('CR1 «ξεχασμένες» δεσμεύσεις: έρευνα σε εξέλιξη ΔΕΝ αποδεσμεύεται στις 2 ώρες · στις 5 ώρες (job νεκρό) ναι + σημειώνεται failed · ολοκληρωμένη δεν αγγίζεται',
+      bal2h === 84 && n5h >= 1 && (await bal(a, H(5))).credits_month === 92 && stRow === 'failed' && capd === 'captured', `bal2h=${bal2h} n2h=${n2h} n5h=${n5h} st=${stRow} cap=${capd}`);
+    // (β) λήξεις: Early Access extra (χωρίς λήξη) ΔΕΝ αγγίζονται ποτέ · διπλό τρέξιμο = καμία νέα γραμμή
+    const ea = uid();
+    await db.fn('hyperadar_grant', { p_account: ea, p_bucket: 'extra', p_amount: 25, p_expires: null, p_key: 'ea-extra-' + ea, p_entitlement: null, p_scope_study: null, p_note: 'Early Access', p_kind: 'user', p_actor: null });
+    await L.grantPurchase(db, { account: ea, plan: CATALOG.explore, at: T0, orderRef: 'ea-ex-' + ea });
+    await db.fn('hyperadar_expire_lots', { p_now: at(3650) }); const l1 = await ledgerCount();
+    await db.fn('hyperadar_expire_lots', { p_now: at(3650) }); const l2 = await ledgerCount();
+    const eaLeft = (await L.lots(db, ea, at(3650))).filter((l) => l.bucket === 'extra').reduce((x, l) => x + l.remaining, 0);
+    ok('CR2 λήξεις: τα extra Early Access (χωρίς λήξη) μένουν 25 ακόμα και σε 10 χρόνια · ληγμένα Explore καταγράφονται · 2ο τρέξιμο = 0 νέες γραμμές', eaLeft === 25 && l1 === l2);
+    // (γ) ειδοποιήσεις: 7 & 1 ημέρα πριν, ΜΙΑ φορά, ακύρωση αν χρησιμοποιήθηκαν
+    const u = uid(); const g = await L.grantPurchase(db, { account: u, plan: CATALOG.explore, at: T0, orderRef: 'nt-' + u });
+    const q0 = await db.fn<number>('hyperadar_queue_notifications', { p_now: at(10) });
+    const q7 = await db.fn<number>('hyperadar_queue_notifications', { p_now: at(24) });
+    const q7b = await db.fn<number>('hyperadar_queue_notifications', { p_now: at(24.5) });
+    const q1 = await db.fn<number>('hyperadar_queue_notifications', { p_now: at(29.3) });
+    const kinds = (await c.query('select kind, status from hyperadar_notifications where account_id=$1 order by kind', [u])).rows;
+    const u2 = uid(); await L.grantPurchase(db, { account: u2, plan: CATALOG.explore, at: T0, orderRef: 'nt2-' + u2 });
+    await db.fn('hyperadar_queue_notifications', { p_now: at(24) });
+    for (let i = 0; i < 4; i++) { const rr = await run(u2, 5, 300, 'use-' + i, at(25)); await L.capture(db, (rr as any).hold_id, at(25)); }
+    await db.fn('hyperadar_queue_notifications', { p_now: at(26) });
+    const k2 = (await c.query('select kind, status from hyperadar_notifications where account_id=$1', [u2])).rows;
+    ok('CR3 ειδοποιήσεις λήξης: καμία στη μέρα 10 · «7 ημέρες» μία φορά · «1 ημέρα» μία φορά · αν τα δικαιώματα χρησιμοποιηθούν, η εκκρεμής ειδοποίηση ακυρώνεται',
+      q7 >= 1 && q7b === 0 && q1 >= 1 && kinds.length === 2 && kinds.every((k: any) => k.status === 'pending') && k2.length === 1 && k2[0].status === 'cancelled' && Boolean(g.entitlement_id),
+      JSON.stringify({ q0, q7, q7b, q1, kinds, k2 }));
+    // (δ) διατήρηση ερευνών → ουρά email μία φορά
+    const { a: sa } = await subscriber('starter'); const rr = await run(sa, 5, 300, 'ret');
+    const sid = await S.startStudy(db, { account: sa, user: sa, plan: CATALOG.starter, research_type: 'basic', hold_id: (rr as any).hold_id, brief: 'διατήρηση', sample: {}, questionnaire: [] });
+    await S.completeStudy(db, { study: sid, plan: CATALOG.starter, results: {}, now: at(1) }); await S.onSubscriptionEnded(db, sa, at(40));
+    await S.retentionSweep(db, at(40 + 365 - 10)); await db.fn('hyperadar_queue_notifications', { p_now: at(40 + 365 - 10) }); await db.fn('hyperadar_queue_notifications', { p_now: at(40 + 365 - 9) });
+    const rn = (await c.query("select count(*)::int n from hyperadar_notifications where kind='retention_30d' and ref=$1", [sid])).rows[0].n;
+    ok('CR4 ειδοποίηση διαγραφής έρευνας μπαίνει στην ουρά ΜΙΑ φορά', rn === 1);
+    // (ε) καθάρισμα logs: ΜΟΝΟ των δικών μας εργασιών (με ψεύτικους πίνακες cron — τοπικά δεν υπάρχει pg_cron)
+    await c.query(`create schema if not exists cron; create table if not exists cron.job(jobid bigint primary key, jobname text);
+      create table if not exists cron.job_run_details(runid bigserial primary key, jobid bigint, end_time timestamptz);
+      insert into cron.job values (1,'hyperadar_expire_lots'),(2,'noraya_something') on conflict do nothing;
+      insert into cron.job_run_details(jobid, end_time) values (1, '2027-01-01T12:00:00Z'),(1, '2027-03-09T12:00:00Z'),(2, '2027-01-01T12:00:00Z');`);
+    const cl = await db.fn<any>('hyperadar_cron_cleanup', { p_now: '2027-03-10T00:00:00Z', p_keep_logs: '7 days' });
+    const leftLogs = (await c.query('select jobid, end_time from cron.job_run_details order by jobid, end_time')).rows.map((x: any) => x.jobid + ':' + new Date(x.end_time).toISOString().slice(0, 10));
+    ok('CR5 καθάρισμα logs: σβήνει ΜΟΝΟ παλιά logs εργασιών hyperadar_* (άλλες εργασίες ανέγγιχτες)', cl.logs_deleted === 1 && JSON.stringify(leftLogs) === JSON.stringify(['1:2027-03-09', '2:2027-01-01']), JSON.stringify({ cl, leftLogs }));
+    // (στ) ΟΛΕΣ οι εργασίες δύο φορές στη σειρά → η δεύτερη δεν αλλάζει κανένα υπόλοιπο
+    const T = at(400); const snap = async () => (await c.query('select coalesce(sum(delta),0)::int s, count(*)::int n from hyperadar_ledger')).rows[0];
+    const runAll = async () => { await db.fn('hyperadar_release_stale', { p_run_after: '4 hours', p_other_after: '30 minutes', p_now: T }); await db.fn('hyperadar_expire_lots', { p_now: T }); await db.fn('hyperadar_queue_notifications', { p_now: T }); await S.retentionSweep(db, T); await db.fn('hyperadar_cron_cleanup', { p_now: T, p_keep_logs: '7 days' }); };
+    await runAll(); const s1 = await snap(); await runAll(); const s2 = await snap();
+    ok('CR6 όλες οι εργασίες δύο φορές → η 2η δεν κάνει καμία συναλλαγή (καμία διπλή/λάθος κίνηση)', s1.s === s2.s && s1.n === s2.n, JSON.stringify({ s1, s2 }));
+  }
+
   // ═════════ ΚΟΣΤΟΣ AI ═════════
   {
     const p = priceFor('gpt-4.1-mini-2025-04-14');
@@ -354,6 +423,21 @@ async function main() {
     const st = (await c.query('select cost_usd from hyperadar_studies where id=$1', [study])).rows[0].cost_usd;
     const unk = (await c.query("select count(*)::int n from hyperadar_ai_costs where study_id=$1 and price_ref like '%unknown%'", [study])).rows[0].n;
     ok('C2 καταγραφή: 4 γραμμές αποθηκεύονται με tokens αυτούσια · το κόστος της έρευνας ενημερώνεται · άγνωστο μοντέλο σημαδεύεται (όχι σιωπηλό 0)', n === 4 && Math.abs(Number(st) - totalUsd(rows)) < 1e-6 && unk === 1, `n=${n} st=${st} total=${totalUsd(rows)}`);
+    // επίσημες τιμές 7/12: αναζήτηση $0.010/κλήση (preview $0.025) · εικόνα gpt-image-1 medium $0.042 · κατηγορίες · αποτυχίες · σύνοψη ανά πακέτο/πελάτη
+    const w = rowUsd({ kind: 'responses', model: 'gpt-4.1-mini', in: 8000, cached: 0, out: 0, web: 1, ms: 1 });
+    const wp = rowUsd({ kind: 'responses', model: 'gpt-4o-mini', in: 0, cached: 0, out: 0, web: 1, ms: 1, web_preview: true } as any);
+    const im = rowUsd({ kind: 'images/generations', model: 'gpt-image-1', in: 0, cached: 0, out: 0, images: 1, ms: 1 });
+    const acc2 = uid();
+    await persistCosts(db, [{ kind: 'chat/completions', model: 'gpt-4.1', in: 1000, cached: 0, out: 500, ms: 5 }], { op: 'advise', user_id: acc2, plan_id: 'pro', request_ok: true });
+    await persistCosts(db, [{ kind: 'chat/completions', model: 'gpt-4.1-mini', in: 3000, cached: 0, out: 800, ms: 5 }], { op: 'deep_chunk', user_id: acc2, plan_id: 'pro', request_ok: false });
+    await persistCosts(db, [{ kind: 'images/generations', model: 'gpt-image-1', in: 0, cached: 0, out: 0, images: 2, ms: 5 }], { op: 'persona_photo', user_id: acc2, plan_id: 'pro', request_ok: true });
+    const sum = (await c.query("select category, request_ok, basis, calls::int, usd::float, usd_images::float from hyperadar_ai_cost_summary where account_id=$1 order by category", [acc2])).rows;
+    ok('C4 επίσημες τιμές: αναζήτηση 8.000 tokens + τέλος = 0,0132$ · preview 0,025$ · εικόνα 0,042$ · σύνοψη ανά πακέτο/πελάτη/λειτουργία με αποτυχημένα χωριστά',
+      Math.abs(w.usd - 0.0132) < 1e-9 && Math.abs(wp.usd - 0.025) < 1e-9 && Math.abs(im.usd - 0.042) < 1e-9
+      && sum.length === 3 && sum.find((x: any) => x.category === 'advisor')?.usd === 0.006 && sum.find((x: any) => x.category === 'research')?.request_ok === false
+      && sum.find((x: any) => x.category === 'personas')?.usd_images === 0.084, JSON.stringify({ w, wp, im, sum }));
+    let hidden = false; await c.query('begin'); try { await c.query('set local role authenticated'); await c.query('select * from hyperadar_ai_cost_summary'); } catch { hidden = true; } finally { await c.query('rollback'); }
+    ok('C5 ο πελάτης δεν έχει πρόσβαση στη σύνοψη κόστους', hidden);
     const broken: L.Db = { fn: async () => { throw new Error('db down'); }, rows: async () => [] };
     ok('C3 αν η βάση δεν απαντά, η καταγραφή κόστους ΔΕΝ ρίχνει την έρευνα του πελάτη', (await persistCosts(broken, rows, { op: 'run' })) === 0);
   }

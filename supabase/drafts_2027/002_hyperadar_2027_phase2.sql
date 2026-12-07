@@ -199,12 +199,18 @@ create table if not exists hyperadar_messages (
 -- ─────────────── 6. Κόστος AI (από τον υπάρχοντα μετρητή meter.ts — καμία νέα κλήση) ───────────────
 create table if not exists hyperadar_ai_costs (
   id bigserial primary key,
-  study_id uuid, account_id uuid, user_id uuid,
-  op text not null,                             -- design / run / deep_start / deep_chunk / deep_finalize / persona / …
+  study_id uuid, account_id uuid, user_id uuid, plan_id text,   -- πακέτο τη στιγμή της κλήσης → κόστος ανά πακέτο/πελάτη
+  provider text not null default 'openai',
+  op text not null,                             -- ενέργεια του server: run / deep_start / deep_chunk / advise / persona_* / insights / strategic …
+  category text not null default 'other' check (category in ('research','design','import','insights','advisor','personas','strategic','other')),
   kind text, model text,
   tok_in integer not null default 0, tok_cached integer not null default 0, tok_out integer not null default 0,
   web integer not null default 0, images integer not null default 0,
-  usd numeric(10,6) not null default 0,         -- υπολογισμένο με τον τιμοκατάλογο της στιγμής (price_ref)
+  usd numeric(10,6) not null default 0,         -- = ΜΕΤΡΗΜΕΝΗ χρήση (από την απάντηση του παρόχου) × επίσημος τιμοκατάλογος (price_ref)
+  usd_web numeric(10,6) not null default 0,     -- μέρος του usd που αφορά αναζητήσεις (τέλος ανά κλήση)
+  usd_images numeric(10,6) not null default 0,  -- μέρος του usd που αφορά εικόνες
+  basis text not null default 'measured_usage' check (basis in ('measured_usage','estimated')),  -- estimated = άγνωστο μοντέλο/λείπει η χρήση
+  request_ok boolean not null default true,     -- false = το αίτημα του πελάτη απέτυχε (κόστος αποτυχημένων εκτελέσεων)
   price_ref text, ms integer, created_at timestamptz not null default now()
 );
 create index if not exists hyperadar_ai_costs_when on hyperadar_ai_costs(created_at);
@@ -482,13 +488,25 @@ begin
   return n;
 end $$;
 
--- Δεσμεύσεις που «ξεχάστηκαν» (π.χ. ο server έπεσε στη μέση) → αυτόματη αποδέσμευση.
-create or replace function hyperadar_release_stale(p_older_than interval default interval '45 minutes', p_now timestamptz default now())
+-- Δεσμεύσεις που «ξεχάστηκαν» (π.χ. ο server έπεσε) → αυτόματη αποδέσμευση. ΠΟΤΕ έρευνα σε εξέλιξη:
+--  • δέσμευση συνδεδεμένη με έρευνα που τρέχει: μόνο μετά από p_run_after (4 ώρες > τη μέγιστη ζωή του job βαθιάς έρευνας = 3 ώρες,
+--    άρα η έρευνα δεν μπορεί πια να ολοκληρωθεί)· ολοκληρωμένη έρευνα δεν αγγίζεται ποτέ
+--  • δέσμευση χωρίς έρευνα (π.χ. μήνυμα Advisor — ολοκληρώνεται μέσα σε ένα αίτημα ≤60″): μετά από p_other_after (30′)
+create or replace function hyperadar_release_stale(p_run_after interval default interval '4 hours', p_other_after interval default interval '30 minutes', p_now timestamptz default now())
 returns integer language plpgsql security definer set search_path = public as $$
 declare r record; n integer := 0;
 begin
-  for r in select id from hyperadar_holds where status = 'held' and created_at < p_now - p_older_than loop
+  for r in
+    select h.id from hyperadar_holds h
+    left join lateral (select s.status from hyperadar_studies s where s.hold_id = h.id or s.id = h.study_id limit 1) s on true
+    where h.status = 'held'
+      and coalesce(s.status, '') <> 'completed'
+      and h.created_at < p_now - case when s.status is not null or h.study_id is not null or h.purpose in ('run','ab') then p_run_after else p_other_after end
+    order by h.created_at limit 500
+  loop
     perform hyperadar_release(r.id, 'stale_auto_release', p_now); n := n + 1;
+    update hyperadar_studies set status = 'failed', qc = coalesce(qc, '{}') || jsonb_build_object('fail_reason', 'stale_auto_release')
+    where hold_id = r.id and status = 'running';
   end loop;
   return n;
 end $$;
@@ -504,6 +522,8 @@ begin
     coalesce(nullif(p->>'title',''), 'Έρευνα χωρίς τίτλο'), 'running', p->>'research_type', p->>'plan_id', p->>'plan_version',
     p->>'engine_version', p->>'brief', p->>'goal', p->'sample', p->'questionnaire', nullif(p->>'hold_id','')::uuid)
   returning id into v;
+  -- η δέσμευση «ξέρει» την έρευνά της (για να μην αποδεσμευτεί ποτέ όσο η έρευνα τρέχει)
+  update hyperadar_holds set study_id = v where id = nullif(p->>'hold_id','')::uuid and study_id is null;
   return v;
 end $$;
 
@@ -535,20 +555,22 @@ begin
   return jsonb_build_object('ok', true, 'release', rel);
 end $$;
 
--- Διατήρηση: (α) ειδοποίηση X ημέρες πριν (μία φορά) · (β) soft delete μετά τη λήξη. Επιστρέφει τι έκανε.
-create or replace function hyperadar_retention_sweep(p_now timestamptz default now(), p_notice_days integer default 30)
+-- Διατήρηση: (α) ειδοποίηση p_notice_days πριν (μία φορά) · (β) soft delete μετά τη λήξη ΜΟΝΟ αν η ειδοποίηση στάλθηκε
+-- τουλάχιστον p_min_warning_days πριν (ποτέ πρόωρη διαγραφή, ακόμα κι αν η εργασία δεν έτρεξε για μέρες) · όριο 1.000/τρέξιμο.
+create or replace function hyperadar_retention_sweep(p_now timestamptz default now(), p_notice_days integer default 30, p_min_warning_days integer default 7)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare notices jsonb; deleted jsonb;
 begin
   with n as (
     update hyperadar_studies set delete_notice_sent_at = p_now
-    where deleted_at is null and retention_until is not null and delete_notice_sent_at is null
-      and retention_until <= p_now + make_interval(days => p_notice_days) and retention_until > p_now
+    where id in (select id from hyperadar_studies where deleted_at is null and status = 'completed' and retention_until is not null
+      and delete_notice_sent_at is null and retention_until <= p_now + make_interval(days => p_notice_days) limit 1000)
     returning id, account_id, created_by, retention_until)
   select coalesce(jsonb_agg(to_jsonb(n)), '[]') into notices from n;
   with d as (
     update hyperadar_studies set deleted_at = p_now
-    where deleted_at is null and retention_until is not null and retention_until <= p_now and delete_notice_sent_at is not null
+    where id in (select id from hyperadar_studies where deleted_at is null and retention_until is not null and retention_until <= p_now
+      and delete_notice_sent_at is not null and delete_notice_sent_at <= p_now - make_interval(days => p_min_warning_days) limit 1000)
     returning id, account_id)
   select coalesce(jsonb_agg(to_jsonb(d)), '[]') into deleted from d;
   return jsonb_build_object('notices', notices, 'deleted', deleted);
@@ -571,15 +593,31 @@ create or replace function hyperadar_ai_cost_log(p_rows jsonb) returns integer
 language plpgsql security definer set search_path = public as $$
 declare n integer;
 begin
-  insert into hyperadar_ai_costs(study_id, account_id, user_id, op, kind, model, tok_in, tok_cached, tok_out, web, images, usd, price_ref, ms)
-  select nullif(x->>'study_id','')::uuid, nullif(x->>'account_id','')::uuid, nullif(x->>'user_id','')::uuid, coalesce(x->>'op','?'),
-         x->>'kind', x->>'model', coalesce((x->>'tok_in')::int,0), coalesce((x->>'tok_cached')::int,0), coalesce((x->>'tok_out')::int,0),
-         coalesce((x->>'web')::int,0), coalesce((x->>'images')::int,0), coalesce((x->>'usd')::numeric,0), x->>'price_ref', (x->>'ms')::int
+  insert into hyperadar_ai_costs(study_id, account_id, user_id, plan_id, provider, op, category, kind, model, tok_in, tok_cached, tok_out, web, images,
+    usd, usd_web, usd_images, basis, request_ok, price_ref, ms)
+  select nullif(x->>'study_id','')::uuid, nullif(x->>'account_id','')::uuid, nullif(x->>'user_id','')::uuid, x->>'plan_id', coalesce(x->>'provider','openai'),
+         coalesce(x->>'op','?'), coalesce(x->>'category','other'), x->>'kind', x->>'model',
+         coalesce((x->>'tok_in')::int,0), coalesce((x->>'tok_cached')::int,0), coalesce((x->>'tok_out')::int,0),
+         coalesce((x->>'web')::int,0), coalesce((x->>'images')::int,0), coalesce((x->>'usd')::numeric,0),
+         coalesce((x->>'usd_web')::numeric,0), coalesce((x->>'usd_images')::numeric,0), coalesce(x->>'basis','measured_usage'),
+         coalesce((x->>'request_ok')::boolean, true), x->>'price_ref', (x->>'ms')::int
   from jsonb_array_elements(p_rows) x;
   get diagnostics n = row_count;
   update hyperadar_studies s set cost_usd = (select sum(usd) from hyperadar_ai_costs c where c.study_id = s.id)
   where s.id in (select distinct nullif(x->>'study_id','')::uuid from jsonb_array_elements(p_rows) x where nullif(x->>'study_id','') is not null);
   return n;
+end $$;
+
+-- Σύνοψη κόστους (ΜΟΝΟ για admin/service role): ανά μήνα · πακέτο · πελάτη · λειτουργία · επιτυχία/αποτυχία · μετρημένο/εκτίμηση
+create or replace view hyperadar_ai_cost_summary with (security_invoker = true) as
+select date_trunc('month', created_at) as month, coalesce(plan_id, '?') as plan_id, account_id, category, request_ok, basis,
+       count(*) as calls, sum(tok_in) as tok_in, sum(tok_cached) as tok_cached, sum(tok_out) as tok_out, sum(web) as web_searches, sum(images) as images,
+       round(sum(usd), 4) as usd, round(sum(usd_web), 4) as usd_web, round(sum(usd_images), 4) as usd_images, count(distinct study_id) as studies
+from hyperadar_ai_costs group by 1, 2, 3, 4, 5, 6;
+revoke all on hyperadar_ai_cost_summary from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on hyperadar_ai_cost_summary from anon'; end if;
+  if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on hyperadar_ai_cost_summary from authenticated'; end if;
 end $$;
 
 -- ════════════════════════════════════ ΔΙΚΑΙΩΜΑΤΑ ΕΚΤΕΛΕΣΗΣ ════════════════════════════════════
@@ -599,11 +637,11 @@ begin
     'hyperadar_refund(uuid,uuid,text,timestamptz)',
     'hyperadar_adjust(uuid,text,integer,text,uuid,text,timestamptz,timestamptz)',
     'hyperadar_expire_lots(timestamptz)',
-    'hyperadar_release_stale(interval,timestamptz)',
+    'hyperadar_release_stale(interval,interval,timestamptz)',
     'hyperadar_study_create(jsonb)',
     'hyperadar_study_complete(uuid,jsonb,timestamptz,timestamptz)',
     'hyperadar_study_fail(uuid,text,timestamptz)',
-    'hyperadar_retention_sweep(timestamptz,integer)',
+    'hyperadar_retention_sweep(timestamptz,integer,integer)',
     'hyperadar_studies_set_retention(uuid,timestamptz)',
     'hyperadar_ai_cost_log(jsonb)'
   ] loop

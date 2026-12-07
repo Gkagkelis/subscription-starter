@@ -2,7 +2,7 @@
 // Ξεχωριστός «κουβάς» ανά αίτημα (AsyncLocalStorage) — ταυτόχρονες κλήσεις δεν μπλέκονται.
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-export type MeterRow = { kind: string; model: string; in: number; cached: number; out: number; web?: number; images?: number; ms: number };
+export type MeterRow = { kind: string; model: string; in: number; cached: number; out: number; web?: number; images?: number; ms: number; web_preview?: boolean };
 type Bucket = { rows: MeterRow[]; pending: Promise<void>[] };
 const als = new AsyncLocalStorage<Bucket>();
 
@@ -16,8 +16,8 @@ export async function oaFetch(url: string, init: RequestInit): Promise<Response>
   const r = await fetch(url, init);
   const b = als.getStore();
   if (r.ok && b) {
-    let model = '';
-    try { model = JSON.parse(String(init.body ?? '{}')).model ?? ''; } catch { /* */ }
+    let model = ''; let webPreview = false;
+    try { const bj = JSON.parse(String(init.body ?? '{}')); model = bj.model ?? ''; webPreview = Array.isArray(bj.tools) && bj.tools.some((t: any) => t?.type === 'web_search_preview'); } catch { /* */ }
     const kind = url.split('/v1/')[1] ?? url;
     b.pending.push(r.clone().json().then((j: any) => {
       const u = j?.usage ?? {};
@@ -28,7 +28,8 @@ export async function oaFetch(url: string, init: RequestInit): Promise<Response>
         out: Number(u.completion_tokens ?? u.output_tokens ?? 0),
         web: Array.isArray(j?.output) ? j.output.filter((o: any) => o?.type === 'web_search_call').length : undefined,
         images: Array.isArray(j?.data) ? j.data.length : undefined,
-        ms: Date.now() - t0
+        ms: Date.now() - t0,
+        web_preview: webPreview || undefined
       });
     }).catch(() => {}));
   }
