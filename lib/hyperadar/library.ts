@@ -249,7 +249,7 @@ export async function snapLibrary(items: any[], ctx: { audience?: string | null;
       }
       const changes: SnapLog['changes'] = [];
       for (let i = 0; i < target.length; i++) if (Math.abs(target[i] - old[i]) >= 0.5) changes.push({ option: r.distribution[i].label, from: Math.round(old[i] * 10) / 10, to: Math.round(target[i] * 10) / 10 });
-      if (!changes.length) continue;
+      if (!changes.length) { r.evidence = 'direct'; r.confidence = 'μέτρια'; r.source_label = 'Μοντέλο Hyperadar · τεκμηριωμένο'; continue; } // ήδη ίδιο με τη μέτρηση
       // εφαρμογή + αναλογική μετακίνηση ανά ηλικία/φύλο
       const ratio = target.map((t: number, i: number) => Math.min(3, Math.max(0.33, t / Math.max(0.5, old[i]))));
       r.distribution = r.distribution.map((d: any, i: number) => ({ ...d, pct: Math.round(target[i] * 10) / 10 }));
@@ -265,6 +265,7 @@ export async function snapLibrary(items: any[], ctx: { audience?: string | null;
       });
       r.confidence = 'μέτρια';
       r.source_label = 'Μοντέλο Hyperadar · τεκμηριωμένο';
+      r.evidence = 'direct';
       r.lib_snap = true;
       logs.push({ qid: String(r.id), question: String(r.text).slice(0, 200), study: f.study, src: f.src, date: f.date, changes });
     }

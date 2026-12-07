@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { StackedBars, Heatmap, Funnel, TrendLine, BubbleMap, Radar, Face } from './charts';
 import HeroVideo from '../hyperadar/HeroVideo';
-import Analysis, { type MicroData, personaRow } from './analysis';
+import Analysis, { type MicroData, personaRow, keyDimension } from './analysis';
 import { detectInput, checkBlock, type Issue } from '@/lib/hyperadar/importer';
 
 // Hyperadar Studio — ροή συνθετικής έρευνας σε 4 βήματα:
@@ -33,24 +33,24 @@ const SRC_STYLE: Record<string, { bg: string; fg: string; bar: string }> = {
   hypothesis: { bg: '#F3F1EC', fg: '#6B675F', bar: '#B9B4AA' }
 };
 
-// Τεκμηρίωση (αντί για «βεβαιότητα»): 3 μπάρες τύπου σήματος — διαφάνεια χωρίς να φαίνεται αδυναμία
-function evidenceOf(r: any): { level: 1 | 2 | 3; label: string; tip: string } {
-  if (r.kind === 'measured') return { level: 3, label: `Μετρημένο στο πάνελ${r.n ? ` · n=${Number(r.n).toLocaleString('el-GR')}` : ''}`, tip: 'Απευθείας από τις απαντήσεις πραγματικών ερωτώμενων του πάνελ, στο δείγμα που όρισες.' };
+// Τεκμηρίωση: 4 μπάρες τύπου σήματος — από το ΠΡΑΓΜΑΤΙΚΟ στήριγμα κάθε ερώτησης (όχι από την αυτοαξιολόγηση του μοντέλου)
+function evidenceOf(r: any): { level: 0 | 1 | 2 | 3 | 4; label: string; tip: string } {
+  if (r.kind === 'measured') return { level: 4, label: `Μετρημένο στο πάνελ${r.n ? ` · n=${Number(r.n).toLocaleString('el-GR')}` : ''}`, tip: 'Απευθείας από τις απαντήσεις πραγματικών ερωτώμενων του πάνελ, στο δείγμα που όρισες.' };
   if (r.kind === 'estimate' || r.kind === 'web') {
-    const strong = r.confidence === 'μέτρια' || r.kind === 'web';
-    return strong
-      ? { level: 2, label: 'Μοντέλο Hyperadar · τεκμηριωμένο', tip: 'Εκτίμηση του μοντέλου που στηρίζεται σε σχετικές μετρήσεις του πάνελ ή σε δημοσιευμένα στοιχεία.' }
-      : { level: 1, label: 'Μοντέλο Hyperadar · κατευθυντικό', tip: 'Εκτίμηση του μοντέλου για νέο θέμα — δείχνει την κατεύθυνση και τις σχετικές διαφορές· ιδανική για να επιλέξεις τι θα μετρήσεις στο πεδίο.' };
+    const ev = r.evidence ?? (r.kind === 'web' || r.confidence === 'μέτρια' ? 'indirect' : 'none'); // παλιές αποθηκευμένες έρευνες: χωρίς πεδίο evidence
+    if (ev === 'direct') return { level: 3, label: 'Μοντέλο Hyperadar · τεκμηριωμένο', tip: 'Στηρίζεται σε δημοσιευμένη μέτρηση ή επίσημο στατιστικό για την ίδια ερώτηση στην Ελλάδα.' };
+    if (ev === 'indirect') return { level: 2, label: 'Μοντέλο Hyperadar · έμμεσο', tip: 'Στηρίζεται σε συναφή στοιχεία (παρόμοια ερώτηση, άλλο κοινό ή χώρες με παρόμοιο προφίλ) — όχι σε μέτρηση της ίδιας ερώτησης.' };
+    return { level: 1, label: 'Μοντέλο Hyperadar · κατευθυντικό', tip: 'Νέο ερώτημα χωρίς προηγούμενη μέτρηση — δείχνει την κατεύθυνση και τις σχετικές διαφορές· ιδανικό για να επιλέξεις τι θα μετρήσεις στο πεδίο.' };
   }
-  return { level: 1, label: 'Προτείνεται μέτρηση πεδίου', tip: 'Εδώ δεν δίνουμε νούμερο χωρίς βάση — η ερώτηση σημειώνεται για μέτρηση με πραγματικούς ερωτώμενους.' };
+  return { level: 0, label: 'Προτείνεται μέτρηση πεδίου', tip: 'Εδώ δεν δίνουμε νούμερο χωρίς βάση — η ερώτηση σημειώνεται για μέτρηση με πραγματικούς ερωτώμενους.' };
 }
 
 function Bars({ level, color }: { level: number; color: string }) {
   return (
     <span className="inline-flex items-end gap-[2px]" aria-hidden>
-      {[1, 2, 3].map((k) => (
+      {[1, 2, 3, 4].map((k) => (
         <span key={k} className="inline-block w-[3px] rounded-sm"
-          style={{ height: 4 + k * 3, background: color, opacity: k <= level ? 1 : 0.22 }} />
+          style={{ height: 3 + k * 2.5, background: color, opacity: k <= level ? 1 : 0.22 }} />
       ))}
     </span>
   );
@@ -830,8 +830,11 @@ export default function Simulator() {
         }));
       }
       const results = runnable.map((q) => byId[q.id] ?? { ...q, kind: 'hypothesis', source_label: 'Προτείνεται μέτρηση πεδίου', note: 'Αυτό το κομμάτι δεν ολοκληρώθηκε — τρέξε ξανά την έρευνα.' });
-      const fin = await api({ action: 'deep_finalize', job: st.job, results });
-      setRun({ ok: true, deep: true, title: design?.title, sample: st.sample, market_ctx: st.market_ctx ?? null, results, age_groups: st.age_groups, ...(fin.ok ? fin : {}) });
+      // ολοκλήρωση: έλεγχος ποιότητας σε όλη την έρευνα (μαθηματικά + συνέπεια) → τα διορθωμένα αποτελέσματα
+      let fin: any = {};
+      for (let attempt = 0; attempt < 2 && !fin.ok; attempt++) { try { fin = await api({ action: 'deep_finalize', job: st.job, results, import_check: importCheck }); } catch { fin = {}; } }
+      const finalResults = fin.ok && Array.isArray(fin.results) && fin.results.length === results.length ? fin.results : results;
+      setRun({ ok: true, deep: true, title: design?.title, sample: st.sample, market_ctx: st.market_ctx ?? null, age_groups: st.age_groups, ...(fin.ok ? fin : {}), results: finalResults });
       setStep(3);
     } catch { setErr('Πρόβλημα σύνδεσης — δοκίμασε ξανά.'); }
     setBusy(''); setProgress(null);
@@ -1343,7 +1346,7 @@ export default function Simulator() {
                       return (
                         <span className="order-last ml-8 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold sm:order-none sm:ml-0"
                           style={{ background: s.bg, color: s.fg }}>
-                          <Bars level={q.link_var ? 3 : q.web ? 2 : 1} color={s.fg} />
+                          <Bars level={q.link_var ? 4 : q.web ? 2 : 1} color={s.fg} />
                           {q.link_var ? 'Μετριέται στο πάνελ' : q.web ? 'Μοντέλο + δημοσιευμένα στοιχεία' : 'Μοντέλο Hyperadar'}
                         </span>
                       );
@@ -1627,7 +1630,9 @@ export default function Simulator() {
               {view === 'results' && (
                 <button onClick={analysisGo} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-left text-sm"
                   style={{ borderColor: '#141413', background: '#F7FBE0' }}>
-                  <span><b>Ανάλυση:</b> ομάδες πελατών (π.χ. οδηγοί Toyota / Nissan / Mazda) · διασταυρώσεις «Δείξε __ ανά __» · CSV ανά ερωτώμενο για SPSS</span>
+                  {(() => { const kd = keyDimension(run.results ?? []); return kd
+                    ? <span><b>Ανάλυση:</b> δες όλη την έρευνα ξεχωριστά ανά «{kd.text.slice(0, 80)}» · διασταυρώσεις «Δείξε __ ανά __» · CSV ανά ερωτώμενο για SPSS</span>
+                    : <span><b>Ανάλυση:</b> ομάδες πελατών (π.χ. οδηγοί Toyota / Nissan / Mazda) · διασταυρώσεις «Δείξε __ ανά __» · CSV ανά ερωτώμενο για SPSS</span>; })()}
                   <span className="font-bold underline">Άνοιξε την Ανάλυση →</span>
                 </button>
               )}

@@ -14,10 +14,11 @@ import { libraryContext, snapLibrary, logSnaps } from './library';
 import { ladderFor } from './ladder';
 import {
   runSurvey, realism, metricOf, scaleOrder, top2Of, honestWhy, dominantIndex, resolveRegionFull, bandsToGroups, marginOfError,
-  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble, realFunnel
+  AGE_BAND_LABELS, AGE_GROUP_LABELS, STRONG, CALIBRATION, snapOfficial, llmJsonEnsemble, realFunnel, normRegion
 } from './survey';
 import type { SurveyQ, QType, Sample, AgeBand } from './survey';
 import { codeBlocks, detectInput, extractRules, checkBlock, type Rule, type Issue } from './importer';
+import { evidenceMap, applyEvidence, numericFromBuckets, runQC, type Ev } from './qc';
 
 export const DEEP_MAX_Q = 50;
 export const DEEP_CREDITS = 3;
@@ -63,6 +64,7 @@ const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματο
 
 - Αν οι επιλογές μιας ερώτησης ΠΑΡΑΠΕΜΠΟΥΝ σε προηγούμενη ερώτηση (π.χ. «εμφανίζονται οι επιλογές της Ε7»), βάλε options: [] και "options_from_previous": true.
 - ΜΗΝ εφευρίσκεις ερωτήσεις· μόνο ό,τι υπάρχει στα blocks.
+- Οδηγίες προς ερευνητή/προγραμματιστή, φίλτρα («Ρωτήστε μόνο όσους…»), στοιχεία δείγματος («Δείγμα: 700», «Γεωγραφική κάλυψη: Ελλάδα», «Κοινό-στόχος: …») και σχόλια ΔΕΝ είναι επιλογές απάντησης — ΠΟΤΕ στα options· φίλτρο → "base".
 - Για συντομία: ΠΑΡΑΛΕΙΨΕ τα πεδία που είναι null ή κενά.`;
 
 const deaccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -95,7 +97,7 @@ export async function outlineQuestionnaire(raw: string) {
     if (bd.length >= okB.length) bd = [];
     return {
       title: String(outline?.title ?? '').slice(0, 140), brief: String(outline?.brief ?? '').slice(0, 800), goal: String(outline?.goal ?? '').slice(0, 300),
-      sample: { sex: sx.length === 1 ? sx : [], bands: bd, region: String(S.region ?? 'Πανελλαδικά').slice(0, 80) || 'Πανελλαδικά',
+      sample: { sex: sx.length === 1 ? sx : [], bands: bd, region: normRegion(String(S.region ?? 'Πανελλαδικά').slice(0, 80)),
         n: Number(S.n) > 0 ? Math.min(5000, Math.round(Number(S.n))) : null, qualifier: S.qualifier ? String(S.qualifier).slice(0, 200) : null },
       blocks, found, kind: det.kind, numbered: Boolean(cb), rules, adds: (cb?.instructions ?? []).filter((l) => det.adds.indexOf(l) >= 0).concat(det.adds).filter((v, k, a) => a.indexOf(v) === k).slice(0, 5)
     };
@@ -353,7 +355,9 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     band_note: (sample.bands ?? []).length ? 'Οι έρευνες μετρούν τις ομάδες <25 / 25–39 / 40–54 / 55+. Οι ζώνες που διάλεξες πατούν στις κοντινότερες ομάδες.' : null,
     qualifier: input.qualifier ?? null, audience: sample.audience ?? input.qualifier ?? null, audience_share: sample.audience_share ?? null, as_of: sample.as_of ?? null
   };
-  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used, ladder: { internal: lad.internal, trace: lad.trace } };
+  // τεκμηρίωση ανά ερώτηση (πραγματικό στήριγμα, όχι αυτοαξιολόγηση): κρατιέται στο job για όλα τα κομμάτια
+  const evidence: Record<string, Ev> = evidenceMap(qsAll, lib, lad);
+  return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used, evidence, ladder: { internal: lad.internal, trace: lad.trace } };
 }
 
 // ---------- 3) Ένα κομμάτι ερωτήσεων ----------
@@ -385,7 +389,7 @@ function rowsOf(e: any, q: SurveyQ): (number[] | null)[] {
 const deJargon = (t: string) => t.replace(/\bmeasured\b/gi, 'μετρημένα δεδομένα').replace(/\banchors?\b/gi, 'στοιχεία αναφοράς').replace(/\bpublished\b/gi, 'δημοσιευμένα στοιχεία').replace(/population[_ ]profile/gi, 'χαρακτηριστικά του κοινού').replace(/sample[_ ]profile/gi, 'προφίλ δείγματος');
 const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
-export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[]; exclude?: string[]; lib_used?: string[]; no_library?: boolean }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
+export async function deepChunk(job: { brief: string; goal?: string; sample: Sample; published: string[]; facts: string[]; context: string[]; exclude?: string[]; lib_used?: string[]; no_library?: boolean; evidence?: Record<string, Ev> }, questions: SurveyQ[], opt: { est_model?: string } = {}) {
   const basic = questions.filter((q) => BASIC.includes(q.type));
   const ext = questions.filter((q) => !BASIC.includes(q.type));
   const salt = (Date.now() % 100000).toString();
@@ -525,12 +529,17 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
       let buckets = (Array.isArray(e.buckets) ? e.buckets : []).slice(0, 7).map((b: any) => ({ label: String(b?.label ?? '').slice(0, 40), pct: Math.max(0, Number(b?.pct) || 0) })).filter((b: any) => b.label);
       const bs = buckets.reduce((a: number, b: any) => a + b.pct, 0);
       if (bs > 0) { const v = realism(buckets.map((b: any) => (b.pct / bs) * 100), q.id + salt, used); buckets = buckets.map((b: any, k: number) => ({ ...b, pct: v[k] })); }
+      // μία πηγή αλήθειας: διάμεσος και μεσαίο 50% ΥΠΟΛΟΓΙΖΟΝΤΑΙ από την κατανομή (όχι χωριστή εκτίμηση του AI)
+      const fromB = buckets.length >= 2 ? numericFromBuckets(buckets) : null;
+      if (fromB) { p25 = fromB.p25; med = fromB.median; p75 = fromB.p75; }
       const unit = q.unit || '';
       byId.set(q.id, { ...common, numeric: { median: rd(med), p25: rd(p25), p75: rd(p75), unit }, distribution: buckets.length >= 2 ? buckets : null,
         kpi: { label: 'Διάμεση τιμή', value: rd(med), unit, note: `μεσαίο 50%: ${rd(p25)}–${rd(p75)} ${unit}` },
         summary: `αριθμητική: διάμεσος ${rd(med)} ${unit}, μεσαίο 50% ${rd(p25)}–${rd(p75)} ${unit}` });
     } else byId.set(q.id, hyp);
   }
+  // τεκμηρίωση: από το job (ίδια για όλα τα κομμάτια)· ό,τι κουμπώσει παρακάτω σε επίσημο/βιβλιοθήκη γίνεται τεκμηριωμένο
+  applyEvidence(Array.from(byId.values()), job.evidence ?? {});
   // κούμπωμα σε επίσημα στατιστικά — μόνο για γενικό πληθυσμό (τα επίσημα δεν αφορούν υποομάδες)
   if (!job.sample.audience) await snapOfficial(Array.from(byId.values()), job.published ?? [], opt.est_model).catch(() => 0);
   // κούμπωμα σε δημοσιευμένη μέτρηση ΜΟΝΟ στο ακριβώς ίδιο (ερώτηση + κοινό) — καταγράφεται
@@ -550,7 +559,9 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
 
 // ---------- 4) Ολοκλήρωση ----------
 
-export function deepFinalize(results: any[], groupLabels: string[], publishedCount: number) {
+export async function deepFinalize(results: any[], groupLabels: string[], publishedCount: number, o: { brief: string; n?: number | null; sample?: any; import_check?: any; budgetMs?: number }) {
+  // Έλεγχος ποιότητας σε ΟΛΗ την έρευνα (μαθηματικά + συνέπεια ανάμεσα σε ερωτήσεις) — διορθώνει τα αποτελέσματα πριν τα γραφήματα
+  const qc = await runQC(results, { kind: 'deep', brief: o.brief, n: o.n ?? null, sample: o.sample, import_check: o.import_check, model: STRONG, budgetMs: o.budgetMs ?? 40000 }).catch(() => null);
   let sum = 0, cnt = 0;
   for (const r of results) {
     cnt++;
@@ -568,6 +579,8 @@ export function deepFinalize(results: any[], groupLabels: string[], publishedCou
     return { question: r.text, kind: r.kind, cells: groupLabels.map((gl) => ({ group: gl, pct: r.by_age[gl] ? metricOf(r.type, r.by_age[gl], ref) : null })) };
   });
   return {
+    results,
+    qc_internal: qc,
     confidence,
     confidence_label: confidence >= 75 ? 'Ισχυρή' : confidence >= 55 ? 'Καλή' : 'Κατευθυντική',
     funnel: realFunnel(funnel as any[]),

@@ -16,7 +16,8 @@ import { loadOfficial, type OfficialSeries } from './official';
 import { libraryGetNote, libraryPutNote, TRUST_SRC, type Finding } from './library';
 
 export type LadderQ = { id: string; text: string; options?: string[]; type: string };
-export type LadderOut = { lines: string[]; internal: { q: string; level: string; country: string; url: string; how: string }[]; trace: string[] };
+// strong = ελληνικό δημοσιευμένο νούμερο (ποσοστό ατόμων) με αυτούσιο απόσπασμα → «τεκμηριωμένο»· όλα τα άλλα → «έμμεσο»
+export type LadderOut = { lines: string[]; internal: { id?: string; q: string; level: string; country: string; url: string; how: string; strong?: boolean }[]; trace: string[] };
 
 const LGT = (p: number) => { const q = Math.min(0.995, Math.max(0.005, p)); return Math.log(q / (1 - q)); };
 const SIG = (z: number) => 1 / (1 + Math.exp(-z));
@@ -159,7 +160,7 @@ export async function ladderFor(input: { brief: string; questions: LadderQ[]; co
       const dead = m && (m.level === 'none' || m.status === 'rejected');
       const fresh = m && (!dead || Date.now() - new Date(m.at ?? 0).getTime() < 30 * 864e5);
       if (m && fresh) {
-        if (m.ln && !dead) { out.lines.push(m.ln); out.internal.push({ q: q.text, level: String(m.level), country: m.country ?? '', url: m.url ?? '', how: 'μνήμη' }); }
+        if (m.ln && !dead) { out.lines.push(m.ln); out.internal.push({ id: q.id, q: q.text, level: String(m.level), country: m.country ?? '', url: m.url ?? '', how: 'μνήμη', strong: String(m.level) === 'gr' && /^\[ΔΗΜΟΣΙΕΥΜΕΝΟ ΣΤΟΙΧΕΙΟ ΕΛΛΑΔΑΣ/.test(String(m.ln)) && !/χωρίς επιβεβαιωμένο νούμερο|μετρά: (μερίδιο σε ΧΡΗΜΑΤΑ|άλλο μέτρο)/.test(String(m.ln)) }); }
         out.trace.push(`${q.id}:μνήμη:${m.level}`);
         return;
       }
@@ -175,7 +176,7 @@ export async function ladderFor(input: { brief: string; questions: LadderQ[]; co
     // 2) προσαρμογή στην Ελλάδα
     const a = await adapt(raw, q);
     out.lines.push(a.ln);
-    out.internal.push({ q: q.text, level: raw.level, country: raw.country, url: raw.url, how: a.how });
+    out.internal.push({ id: q.id, q: q.text, level: raw.level, country: raw.country, url: raw.url, how: a.how, strong: raw.level === 'gr' && a.val != null && (raw.measure === 'people' || raw.measure === 'market_share') });
     out.trace.push(`${q.id}:${raw.level}:${raw.country}:${a.how}`);
     // 3) μνήμη στη βιβλιοθήκη
     if (!testMode) await libraryPutNote(noteOf(key, q, raw, a.ln, a.val)).catch(() => {});

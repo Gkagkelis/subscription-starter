@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   designSurvey, runSurvey, adviseSurvey, personaStart, suggestAudience, personaChat, personaCandidates, personaCustom, personaPhoto, personaSurvey,
-  brainErrors, webErrors, marginOfError
+  brainErrors, webErrors, marginOfError, normRegion
 } from '@/lib/hyperadar/survey';
 import type { SurveyQ } from '@/lib/hyperadar/survey';
 import { getCaller, spendCredit, publicCaller, trialProActive, PLANS, TESTER_VIEW_COOKIE } from '@/lib/hyperadar/credits';
@@ -13,6 +13,7 @@ import { withMeter, meterRows } from '@/lib/hyperadar/meter';
 import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestionnaire, deepStart, deepChunk, deepFinalize, DEEP_MAX_Q, DEEP_CREDITS, SIMPLE_MAX_Q } from '@/lib/hyperadar/deep';
 import type { Rule } from '@/lib/hyperadar/importer';
 import { normalizeYesNo } from '@/lib/hyperadar/scale';
+import { saveQC } from '@/lib/hyperadar/qc';
 // δείγμα: «Ποιοι απαντούν» για όλους· «σαν τότε» (as_of) και «τυφλό» (web_exclude) ΜΟΝΟ για admin (δοκιμές ακρίβειας)
 function cleanAudience(sample: any, caller: any) {
   const a = String(sample?.audience ?? '').trim().slice(0, 120);
@@ -20,6 +21,7 @@ function cleanAudience(sample: any, caller: any) {
   const sh = Number(sample?.audience_share);
   sample.audience_share = sample.audience && sh > 0 && sh < 100 ? Math.round(sh) : null;
   sample.as_of = caller?.plan === 'admin' && sample?.as_of ? String(sample.as_of).slice(0, 40) : null;
+  if (sample.region != null) sample.region = normRegion(String(sample.region).slice(0, 80));
   return sample;
 }
 // η Persona ανήκει στο κοινό «Ποιοι απαντούν»
@@ -216,7 +218,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
       const brief = String(body.brief ?? '').slice(0, 800);
       const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller), no_library: caller.plan === 'admin' && Boolean(body.no_library) });
-      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed, no_library: caller.plan === 'admin' && Boolean(body.no_library) };
+      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed, no_library: caller.plan === 'admin' && Boolean(body.no_library), evidence: st.evidence, sample_block: st.sampleBlock };
       const id = await saveJob(caller.user_id!, job);
       if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
       return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, market_ctx: st.marketCard ?? null, ...(caller.plan === 'admin' && body.debug ? { anchors_internal: { published: st.published, facts: st.facts, ladder: st.ladder } } : {}), me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
@@ -241,8 +243,13 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const job = await loadJob(body.job, caller.user_id!);
       if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
       const results = Array.isArray(body.results) ? body.results.slice(0, DEEP_MAX_Q) : [];
-      const fin: any = deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length);
-      if (!caller.features.analytics && !trialProActive(caller, 'after')) { fin.funnel = null; fin.heatmap = null; fin.analytics_locked = true; }
+      const ic = body.import_check && typeof body.import_check === 'object' ? { expected: Number(body.import_check.expected) || 0, got: Number(body.import_check.got) || 0, missing: Array.isArray(body.import_check.missing) ? body.import_check.missing.slice(0, 50) : [], issues: Array.isArray(body.import_check.issues) ? body.import_check.issues.slice(0, 60).map((x: any) => ({ num: x?.num ?? null, kind: String(x?.kind ?? ''), note: String(x?.note ?? '').slice(0, 160) })) : [] } : null;
+      const fin: any = await deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length, { brief: job.brief, n: job.sample?.n ?? null, sample: job.sample_block ?? job.sample, import_check: ic, budgetMs: 42000 });
+      // σετ δοκιμών (admin): η αναφορά επιστρέφει στη σελίδα διαχείρισης, δεν μπαίνει στη λίστα των πραγματικών ερευνών
+      const suite = caller.plan === 'admin' && Boolean(body.suite);
+      if (fin.qc_internal && !suite) { fin.qc_internal.user = caller.email ?? null; await saveQC(caller.user_id ?? null, fin.qc_internal); }
+      if (!caller.features.analytics && !trialProActive(caller, 'after')) { fin.funnel = null; fin.heatmap = null; fin.analytics_locked = true; for (const r of fin.results ?? []) { r.by_age = null; r.by_sex = null; } }
+      if (caller.plan !== 'admin') delete fin.qc_internal; // ο έλεγχος ποιότητας είναι εσωτερικός
       return NextResponse.json({ ok: true, ...fin });
     }
 
@@ -297,7 +304,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         for (const r of out.results) { r.by_age = null; r.by_sex = null; }
       }
       if (proTrial) out.trial_pro = true;
-      if (caller.plan !== 'admin') delete out.published_internal; // οι πηγές μένουν εσωτερικές
+      if (out.qc_internal) { out.qc_internal.user = caller.email ?? null; await saveQC(caller.user_id ?? null, out.qc_internal); }
+      if (caller.plan !== 'admin') { delete out.published_internal; delete out.qc_internal; } // πηγές και έλεγχος ποιότητας μένουν εσωτερικά
       const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : creditsLeft, trial_pro: proTrial, trial_next: false } }));
       if (anonymous) res.cookies.set(TRIAL_COOKIE, '1', { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
       return res;

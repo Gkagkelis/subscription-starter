@@ -7,6 +7,7 @@ import { polarConfigured, polarMode, ensurePackages, activatePrepaid } from '@/l
 import { refreshOfficial, saveOfficial, loadOfficial, fuseSeries, officialAnchors } from '@/lib/hyperadar/official';
 import { refreshContext, saveContext, loadContext, marketContext } from '@/lib/hyperadar/context';
 import { libraryAdmin, librarySetStatus } from '@/lib/hyperadar/library';
+import { listQC } from '@/lib/hyperadar/qc';
 
 async function findUserIdByEmail(email: string): Promise<string | null> {
   const ad = createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.SUPABASE_SERVICE_ROLE_KEY || '', { auth: { persistSession: false } });
@@ -101,6 +102,11 @@ export async function GET(req: NextRequest) {
   const supaRef = refFromSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const pgRef = refFromPgUrl(pgUrl);
 
+  // Έλεγχος ποιότητας: κάθε έρευνα (πραγματικοί χρήστες) + ιστορικό του σετ δοκιμών
+  if (action === 'qc') {
+    const [runs, suite] = await Promise.all([listQC('qc', 60), listQC('qc_suite', 15)]);
+    return NextResponse.json({ ok: true, runs, suite });
+  }
   // Βιβλιοθήκη ευρημάτων: τι έχει, τι περιμένει έλεγχο, διαφωνίες, τελευταία κουμπώματα
   if (action === 'library') return NextResponse.json({ ok: true, ...(await libraryAdmin()) });
   if (action === 'library_set') {
@@ -269,4 +275,20 @@ export async function GET(req: NextRequest) {
   }
 
   return NextResponse.json({ error: 'unknown_action' }, { status: 400 });
+}
+
+// Σετ δοκιμών: αποθήκευση αποτελέσματος (η σελίδα διαχείρισης τρέχει τις δοκιμές και στέλνει τη σύνοψη)
+export async function POST(req: NextRequest) {
+  const caller = await getCaller();
+  if (caller.plan !== 'admin') return NextResponse.json({ error: 'not_found' }, { status: 404 });
+  const body = await req.json().catch(() => ({}));
+  if (body?.action !== 'qc_suite_save' || !body.summary) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return NextResponse.json({ ok: false });
+  const sm = body.summary;
+  const r = await fetch(`${url}/rest/v1/hyperadar_usage`, {
+    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ user_id: caller.user_id, var: `${Number(sm.passed) || 0}/${Number(sm.total) || 0}`, result_type: 'qc_suite', question: JSON.stringify(sm).slice(0, 60000), model: 'suite' })
+  });
+  return NextResponse.json({ ok: r.ok });
 }

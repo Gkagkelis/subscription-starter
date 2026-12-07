@@ -21,6 +21,7 @@ import { officialAnchors } from './official';
 import { marketContext } from './context';
 import { libraryContext, snapLibrary, logSnaps, type SnapLog } from './library';
 import { ladderFor, marketFacts, type MarketFacts } from './ladder';
+import { markDirect, evidenceMap, applyEvidence, runQC } from './qc';
 
 // ---------- Κοινό: δείγμα ----------
 
@@ -80,8 +81,11 @@ const CITY_BY_URBAN: Record<number, string[]> = {
   3: ['ένα χωριό στη Μεσσηνία', 'ένα χωριό στην Ημαθία', 'ένα χωριό στην Κρήτη', 'ένα χωριό στην Αιτωλοακαρνανία', 'ένα χωριό στη Θεσσαλία', 'ένα χωριό στην Εύβοια', 'ένα νησί των Κυκλάδων']
 };
 
+// «Ελλάδα», «Όλη η Ελλάδα», «Greece», «Πανελλαδικό» = πανελλαδικό δείγμα (όχι «ελεύθερη περιοχή»)
+export const isWholeCountry = (region?: string | null) => /^\s*(ολη\s+(η\s+)?|σε\s+ολη\s+την\s+)?(ελλαδα|ελληνικη\s+επικρατεια|επικρατεια|greece|πανελλαδικ\S*|πανελλην\S*|nationwide|ολη\s+τη\s+χωρα)\s*[.!]?\s*$/i.test(String(region ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+export const normRegion = (region?: string | null) => (!region || isWholeCountry(region) ? 'Πανελλαδικά' : String(region).trim());
 export function resolveRegion(region?: string): { urban?: number[]; note: string } {
-  if (!region || !region.trim()) return { note: 'αντιπροσωπευτικό όλης της χώρας' };
+  if (!region || !region.trim() || isWholeCountry(region)) return { note: 'αντιπροσωπευτικό όλης της χώρας' };
   return REGION_PRESETS[region.trim()] ?? { note: 'ελεύθερη περιοχή — λύνεται στο σχεδιασμό' };
 }
 
@@ -230,6 +234,7 @@ export async function snapOfficial(items: any[], published: string[], model?: st
     if (!txt.includes(vs) && !txt.includes(vs.replace('.', ','))) continue;
     const old = Number(r.distribution[k].pct) || 0;
     if (m.match !== 'same') continue;
+    markDirect(r); // επίσημο στατιστικό για την ΙΔΙΑ ερώτηση → τεκμηριωμένο (κι αν η εκτίμηση ήταν ήδη κοντά)
     const target = val;
     if (Math.abs(target - old) < 3) continue;
     const isMulti = r.type === 'multi';
@@ -602,6 +607,7 @@ export async function runSurvey(input: {
   variants?: Variant[];
   web_exclude?: string[];   // ΜΟΝΟ δοκιμές admin («τυφλό»)
 }) {
+  const t0 = Date.now();
   const seed = (Date.now() % 2147483647) >>> 0;
   const webOpt = { exclude: input.web_exclude ?? [], until: input.sample.as_of ?? null };
   const years: [number, number] = input.sample.years ?? [2015, 2025];
@@ -824,6 +830,8 @@ export async function runSurvey(input: {
     }
   }
 
+  // τεκμηρίωση ανά ερώτηση: ΜΟΝΟ πραγματικό στήριγμα (βιβλιοθήκη / ελληνικό δημοσιευμένο νούμερο / επίσημο) — όχι αυτοαξιολόγηση του μοντέλου
+  if (!input.published_override) applyEvidence(results, evidenceMap(input.questions, lib, lad));
   // κούμπωμα σε επίσημα στατιστικά (μόνο γενικός πληθυσμός· στη βαθιά έρευνα γίνεται στο deepChunk)
   if (!input.published_override && !subgroup) await snapOfficial(results, published).catch(() => 0);
   // κούμπωμα σε δημοσιευμένη μέτρηση ΜΟΝΟ όταν η ερώτηση και το κοινό είναι ακριβώς ίδια (καταγράφεται)
@@ -834,6 +842,12 @@ export async function runSurvey(input: {
   }
 
   const ab = await abP;
+
+  // Έλεγχος ποιότητας (όχι στα κομμάτια της βαθιάς έρευνας — εκεί τρέχει στο τέλος, σε όλη την έρευνα)
+  const qc = input.published_override ? null : await runQC(results.filter(Boolean), {
+    kind: 'basic', brief: input.brief, n, sample: { region: input.sample.region, region_note: rr.note, audience: input.sample.audience ?? null },
+    model: STRONG, budgetMs: 52000 - (Date.now() - t0)
+  }).catch(() => null);
 
   let conf = 30;
   for (const r of results) {
@@ -889,6 +903,7 @@ export async function runSurvey(input: {
     bubbles: bubbles.length >= 3 ? { category_label: input.category_label || prettyCat(input.category ?? null), points: bubbles } : null,
     radar,
     ab,
+    qc_internal: qc,
     market_ctx: ctx.card,
     published_internal: libSnaps.length ? [...publishedInternal, { lib_snaps: libSnaps }] : publishedInternal, // ΜΟΝΟ για εσωτερικό έλεγχο — δεν εμφανίζεται
     confidence,

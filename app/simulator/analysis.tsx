@@ -42,6 +42,24 @@ function demoVars(pack: Pack): Var[] {
   return DEMO.map((d) => { const codes = Object.keys(d.codes).map(Number); return { key: d.key, label: d.label, short: d.label, options: codes.map((c) => d.codes[c]), multi: false, get: (i: number) => { const v = pack.prof[i][d.col]; const k = codes.indexOf(v); return k >= 0 ? k + 1 : 0; } }; });
 }
 
+// Ποια ερώτηση «χωρίζει» καλύτερα το κοινό σε αυτή την έρευνα (π.χ. επαγγελματική ιδιότητα, μέγεθος επιχείρησης, μάρκα που χρησιμοποιεί)
+// — κώδικας, χωρίς AI: ερώτηση μίας επιλογής με κατηγορίες (όχι κλίμακα), κατά προτίμηση «ποιος είσαι» και νωρίς στο ερωτηματολόγιο
+const KEY_RE = /ιδι[οό]τητ|επ[αά]γγελμ|επαγγελματικ|ρ[οό]λο|θ[εέ]ση\s+σας|κλ[αά]δο|μ[εέ]γεθο[ςσ]\s+(της\s+)?(επιχε[ιί]ρ|εταιρ)|τ[υύ]πο[ςσ]\s+(επιχε[ιί]ρ|εταιρ|νοικοκυρ)|απασχ[οό]λ|εργ[αά]ζεσ|ιδιοκτ[ηή]τ|εισ[οό]δημ|οικογενειακ|παιδι[αά]|μ[αά]ρκα|εταιρ[ιί]α\s+(που|σας)|πελ[αά]τη|χρ[ηή]στη|πο[ιί]ο\s+(κιν[ηή]το|αυτοκ[ιί]νητο|δ[ιί]κτυο)|τι\s+(οδηγε[ιί]τε|χρησιμοποιε[ιί]τε)/i;
+const SCALE_LIKE = /καθ[οό]λου|λ[ιί]γο|π[οο]λ[υύ]|μ[εέ]τρια|πιθαν|απ[ιί]θαν|συμφων|διαφων|ικανοποι|σημαντικ|καθημεριν|εβδομαδια|μηνια|π[οό]τε/i;
+export function keyDimension(qs: { id: string; text: string; type: string; options?: string[] }[]): { id: string; text: string } | null {
+  let best: { id: string; text: string; s: number } | null = null;
+  qs.forEach((q, i) => {
+    const o = q.options ?? [];
+    if (q.type !== 'single' || o.length < 3 || o.length > 12) return;
+    if (o.filter((x) => SCALE_LIKE.test(x)).length >= Math.ceil(o.length / 2)) return; // κλίμακα/συχνότητα — όχι ομάδες
+    let s = KEY_RE.test(q.text) ? 10 : 0;
+    s += i < 3 ? 4 : i < 6 ? 2 : 0;
+    s += o.length >= 4 && o.length <= 9 ? 1 : 0;
+    if (s >= 10 && (!best || s > best.s)) best = { id: q.id, text: q.text, s };
+  });
+  return best ? { id: (best as any).id, text: (best as any).text } : null;
+}
+
 // Πίνακας: γραμμές = επιλογές της Β, στήλες = ομάδες (επιλογές της Α), ποσοστό στήλης
 function table(N: number, B: Var, groups: { label: string; test: (i: number) => boolean }[]) {
   return groups.map((g) => {
@@ -161,8 +179,16 @@ export default function Analysis({ micro, brief, evidence, onGround, grounded }:
   const dv = useMemo(() => demoVars(P), [micro]);
   const all = [...qv, ...dv];
   const segCandidates = all.filter((v) => v.options.length >= 2 && v.options.length <= 12);
-  const [segKey, setSegKey] = useState('');
-  const [segSel, setSegSel] = useState<number[]>([]);
+  // προεπιλογή: η ερώτηση-κλειδί της έρευνας (π.χ. επαγγελματική ιδιότητα) με τις 5 μεγαλύτερες ομάδες της
+  const keyQ = useMemo(() => keyDimension(micro.meta.map((q) => ({ id: q.id, text: q.text, type: q.multi ? 'multi' : q.rows ? 'grid' : q.type, options: q.options }))), [micro]);
+  const keyVar = keyQ ? qv.find((v) => v.key === keyQ.id) : undefined;
+  const keyTop = useMemo(() => {
+    if (!keyVar) return [] as number[];
+    const sh = keyVar.options.map((o, j) => { let c = 0, b = 0; for (let i = 0; i < N; i++) { const v = keyVar.get(i); if (v > 0) { b++; if (v === j + 1) c++; } } return { j, o, p: b ? c / b : 0 }; });
+    return sh.filter((x) => !/^(άλλο|αλλο|κανέν|δεν\s)/i.test(x.o)).sort((a, b) => b.p - a.p).slice(0, 5).map((x) => x.j).sort((a, b) => a - b);
+  }, [keyVar]);
+  const [segKey, setSegKey] = useState(keyVar ? keyVar.key : '');
+  const [segSel, setSegSel] = useState<number[]>(keyTop);
   const [rowKey, setRowKey] = useState(qv[0]?.key ?? '');
   const [colKey, setColKey] = useState('_sex');
   const seg = all.find((v) => v.key === segKey);
@@ -193,6 +219,7 @@ export default function Analysis({ micro, brief, evidence, onGround, grounded }:
       <div className="rounded-2xl border bg-white p-5" style={{ borderColor: LINE }}>
         <h3 className="text-lg font-semibold" style={{ fontFamily: SERIF }}>Ομάδες κοινού</h3>
         <p className="text-[12px]" style={{ color: MUT }}>Διάλεξε μια ερώτηση και τις απαντήσεις που σε ενδιαφέρουν (π.χ. «Τι αυτοκίνητο οδηγείς» → Nissan, Toyota, Mazda). Όλη η έρευνα βγαίνει ξεχωριστά για κάθε ομάδα.</p>
+        {keyVar && segKey === keyVar.key && <p className="mt-2 rounded-lg px-3 py-2 text-[12px]" style={{ background: '#F7FBE0', color: INK }}><b>Προτεινόμενη ανάλυση για αυτή την έρευνα:</b> ανά «{keyVar.label.replace(/^Q\d+\.\s*/, '').slice(0, 90)}» — οι μεγαλύτερες ομάδες είναι ήδη επιλεγμένες. Άλλαξέ το όποτε θέλεις.</p>}
         <select value={segKey} onChange={(e) => { setSegKey(e.target.value); setSegSel([]); }} className="mt-3 w-full rounded-lg border px-3 py-2 text-sm" style={{ borderColor: LINE, background: '#fff' }}>
           <option value="">Διάλεξε ερώτηση ή δημογραφικό…</option>
           <optgroup label="Ερωτήσεις">{segCandidates.filter((v) => !v.key.startsWith('_')).map((v) => <option key={v.key} value={v.key}>{v.label.slice(0, 110)}</option>)}</optgroup>

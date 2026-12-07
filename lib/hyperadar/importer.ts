@@ -153,6 +153,11 @@ export function detectInput(text: string): { kind: 'brief' | 'ready' | 'partial'
   return { kind: !ready ? 'brief' : adds.length ? 'partial' : 'ready', count, numbered: Boolean(cb), adds, rules };
 }
 
+// ---------- οδηγίες / στοιχεία δείγματος που ΔΕΝ είναι επιλογές απάντησης ----------
+// π.χ. «Γεωγραφική κάλυψη: Ελλάδα», «Δείγμα: 700», «Οδηγία: …», «Σημείωση προς ερευνητή: …», «ΤΕΛΟΣ ΕΡΩΤΗΜΑΤΟΛΟΓΙΟΥ»
+const META_RE = /^\s*[\[(]?\s*(γεωγραφικ\S*\s+καλυψ|καλυψη|δειγμα|μεγεθος\s+δειγματ|πληθυσμ\S*\s+(αναφορ|στοχ)|κοινο(\s+στοχ\S*)?|στοχευ\S*|ηλικι\S*\s+(ερωτωμεν|δειγματ)|φιλτρ|οδηγι|σημειωσ|σημ\.|σχολι|προς\s+(τον\s+)?(ερευνητ|συνεντευκτ|προγραμματιστ)|προγραμματισμ|routing|skip|note|instruction|sample|target|filter|μεθοδολογ|μεθοδος|διαρκει|ημερομηνι|περιοδος\s+(ερευν|πεδιου)|ποσοστωσ|quota|τελος\s+ερωτηματολογ|ευχαριστ)\S*(?:\s+[^\s:：]+){0,4}\s*[:：]/;
+export const isInstructionOption = (o: string) => { const s = deacc(String(o ?? '')).toLowerCase(); return META_RE.test(s) || /^\s*[\[(]?\s*(τελος(\s+ερωτηματολογιου)?|end(\s+of\s+survey)?|ευχαριστουμε[^\n]{0,60})\s*[\])]?\s*[.!]?\s*$/.test(s); };
+
 // ---------- η ερώτηση όπως γράφτηκε ----------
 const HINT_RE = /\(\s*(?:[^()]*?(?:απαντ|επιλογ|επιλ[εέ]ξ|ανοιχτ|σημει[ωώ]σ|κυκλ[ωώ]σ|πολλ[εέ]|μ[ιί]α\b|μ[οό]νο|ισχ[υύ]ουν|σε\s*€|€|ευρ[ωώ]|αριθμ|κλ[ιί]μακα|\d\s*=|select|choose|open|multiple|single|scale|answer)[^()]*)\)\s*$/i;
 export function sourceOf(blockText: string): { question: string; hint: string; options: string[]; inline: string[] } {
@@ -171,11 +176,13 @@ export function sourceOf(blockText: string): { question: string; hint: string; o
     if (/[?;;:]\s*(?:\([^()]*\))?\s*[*_]*$/.test(qParts[qParts.length - 1])) break;
     qParts.push(l.replace(/^[*_]+|[*_]+$/g, ''));
   }
+  // μετά τις επιλογές: οδηγίες/στοιχεία δείγματος δεν είναι επιλογές· γραμμή χωρίς σήμανση μετά από κενή γραμμή = άλλο κείμενο (όχι επιλογή)
+  let gap = false, marked = 0;
   for (; k < lines.length; k++) {
-    const l = lines[k].trim(); if (!l) continue;
+    const l = lines[k].trim(); if (!l) { if (options.length) gap = true; continue; }
     const o = optOf(l);
-    if (o) options.push(o);
-    else if (options.length && !/^[(\[]/.test(l) && l.length < 120 && !isRuleLine(l) && !isAddLine(l)) options.push(l.replace(/^[*_]+|[*_]+$/g, ''));
+    if (o) { if (!isInstructionOption(o)) { options.push(o); marked++; } }
+    else if (options.length && !gap && !isInstructionOption(l) && !/^[(\[]/.test(l) && l.length < 120 && !isRuleLine(l) && !isAddLine(l) && !(marked >= 2 && /:\s*\S/.test(l))) options.push(l.replace(/^[*_]+|[*_]+$/g, ''));
   }
   let question = qParts.join(' ').replace(/\*{1,3}|_{2,3}/g, '').replace(/\s+/g, ' ').trim();
   let hint = '';
@@ -250,6 +257,9 @@ export function checkBlock(block: Block, parsed: any[], rules: Rule[]): { questi
       const lost = sw.filter((w) => !sset.has(w)).length / Math.max(1, sw.length);
       if (extra > 0.08 || lost > 0.15) { push('text', 'Η διατύπωση επανήλθε στην αρχική'); q.text = src.question; }
     }
+    // 2β) οδηγίες/στοιχεία δείγματος που το AI πέρασε ως επιλογές → έξω
+    const instr = q.options.filter((o: string) => isInstructionOption(o));
+    if (instr.length) { q.options = q.options.filter((o: string) => !isInstructionOption(o)); push('options', `Οδηγία, όχι επιλογή απάντησης: «${instr[0].slice(0, 60)}» — αφαιρέθηκε`); }
     // 3) επιλογές: ίδιες, με την ίδια σειρά, όπως γράφτηκαν
     const so = src.options.length >= 2 ? src.options : src.inline;
     if (q.type !== 'grid' && q.type !== 'sum' && q.type !== 'open' && q.type !== 'numeric') {

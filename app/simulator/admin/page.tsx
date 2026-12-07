@@ -2,6 +2,30 @@
 
 import { useEffect, useState } from 'react';
 import { ROLE, PURPOSE, SOURCE, lbl } from '@/lib/hyperadar/labels';
+import { SUITE, IMPORT_CASE, type Expect } from '@/lib/hyperadar/qcsuite';
+import { codeBlocks, checkBlock } from '@/lib/hyperadar/importer';
+
+// Σετ δοκιμών: ίδια ροή με τον πελάτη (έναρξη → κομμάτια → ολοκλήρωση με έλεγχο ποιότητας)
+async function sapi(body: any) { const r = await fetch('/api/hyperadar/survey', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); return r.json(); }
+async function runCase(c: (typeof SUITE)[number]) {
+  const st = await sapi({ action: 'deep_start', brief: c.brief, questions: c.questions, sample: c.sample });
+  if (!st.ok) throw new Error(st.message || st.error || 'deep_start');
+  const chunks: any[][] = []; for (let i = 0; i < c.questions.length; i += 5) chunks.push(c.questions.slice(i, i + 5));
+  const by: Record<string, any> = {};
+  await Promise.all(chunks.map(async (ch) => { for (let a = 0; a < 2; a++) { const d = await sapi({ action: 'deep_chunk', job: st.job, questions: ch }).catch(() => ({})); if (d.ok) { d.results.forEach((r: any) => { by[r.id] = r; }); break; } } }));
+  const results = c.questions.map((q) => by[q.id] ?? { ...q, kind: 'hypothesis' });
+  const fin = await sapi({ action: 'deep_finalize', job: st.job, results, suite: true });
+  const res = fin.ok && Array.isArray(fin.results) ? fin.results : results;
+  return { res, qc: fin.qc_internal ?? null };
+}
+function importExpects(): Expect[] {
+  const cb = codeBlocks(IMPORT_CASE.text);
+  if (!cb) return [{ name: 'Εισαγωγή: βρέθηκαν οι ερωτήσεις', ok: false, detail: 'καμία αρίθμηση' }];
+  const qs = cb.blocks.map((b) => checkBlock(b, [], []).questions[0]);
+  const out: Expect[] = [{ name: 'Εισαγωγή: 3 ερωτήσεις, με τη σειρά', ok: qs.length === 3, detail: `${qs.length}` }];
+  IMPORT_CASE.expect.forEach((want, k) => { const got: string[] = qs[k]?.options ?? []; out.push({ name: `Εισαγωγή Q${k + 1}: επιλογές χωρίς οδηγίες/στοιχεία δείγματος`, ok: got.length === want.length && want.every((o, j) => o === got[j]), detail: got.join(' | ').slice(0, 200) }); });
+  return out;
+}
 
 // Hyperadar — σελίδα διαχειριστή (μόνο για admin emails): στήσιμο πινάκων πιστώσεων + προϊόντων Stripe
 const NEON = '#D9F21C';
@@ -17,6 +41,23 @@ export default function HyperadarAdmin() {
   const [testerEmail, setTesterEmail] = useState('');
   const [leads, setLeads] = useState<any[] | null>(null);
   const [lib, setLib] = useState<any>(null);
+  const [qc, setQc] = useState<any>(null);
+  const [suiteRun, setSuiteRun] = useState<{ busy: boolean; step: string; cases: { name: string; expects: Expect[]; score?: any; evidence?: any; checks?: any[] }[] } | null>(null);
+  const loadQc = async () => { try { const r = await fetch('/api/hyperadar/admin?action=qc', { cache: 'no-store' }); const d = await r.json(); if (d.ok) setQc(d); } catch { /* */ } };
+  const runSuite = async () => {
+    const cases: { name: string; expects: Expect[]; score?: any; evidence?: any; checks?: any[] }[] = [{ name: 'Εισαγωγή ερωτηματολογίου (κώδικας)', expects: importExpects() }];
+    setSuiteRun({ busy: true, step: 'εισαγωγή', cases: [...cases] });
+    for (const c of SUITE) {
+      setSuiteRun({ busy: true, step: c.name, cases: [...cases] });
+      try { const { res, qc: q } = await runCase(c); cases.push({ name: c.name, expects: c.check(res, q), score: q?.score, evidence: q?.evidence, checks: q?.checks }); }
+      catch (e: any) { cases.push({ name: c.name, expects: [{ name: 'Η έρευνα έτρεξε', ok: false, detail: String(e?.message ?? e) }] }); }
+    }
+    const all = cases.flatMap((c) => c.expects);
+    const summary = { at: new Date().toISOString(), passed: all.filter((x) => x.ok).length, total: all.length, cases };
+    setSuiteRun({ busy: false, step: '', cases });
+    await fetch('/api/hyperadar/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'qc_suite_save', summary }) }).catch(() => {});
+    loadQc();
+  };
   const loadLib = async (extra = '') => {
     try { const r = await fetch(`/api/hyperadar/admin?action=${extra ? 'library_set' + extra : 'library'}`, { cache: 'no-store' }); const d = await r.json(); if (d.ok) setLib(d); } catch { /* */ }
   };
@@ -48,7 +89,7 @@ export default function HyperadarAdmin() {
     setBusy('');
   };
 
-  useEffect(() => { call('diag'); loadLeads(); loadLib(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { call('diag'); loadLeads(); loadLib(); loadQc(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const notAdmin = diag && diag.error === 'not_found';
@@ -180,6 +221,61 @@ export default function HyperadarAdmin() {
             </div>
           </div>
         )}
+
+        {!notAdmin && qc && (() => {
+          const week = Date.now() - 7 * 864e5;
+          const recent = qc.runs.filter((r: any) => new Date(r.at).getTime() > week);
+          const d = (x: string) => new Date(x).toLocaleString('el-GR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const sevC: Record<string, string> = { error: '#B3261E', warn: '#9A6700', info: MUT };
+          return (
+            <div className="mt-8 rounded-2xl border bg-white p-5 text-sm" style={{ borderColor: LINE }}>
+              <div className="flex flex-wrap items-baseline gap-3">
+                <h2 className="text-lg font-semibold" style={{ fontFamily: 'Literata, Georgia, serif' }}>Έλεγχος ποιότητας</h2>
+                <span className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: NEON }}>{recent.length} έρευνες σε 7 μέρες</span>
+                <span className="text-xs" style={{ color: MUT }}>με αδιόρθωτο σφάλμα {recent.filter((r: any) => r.score?.errors > 0).length} · υπερβολές μοντέλου {recent.reduce((a: number, r: any) => a + (r.score?.model_gaps ?? 0), 0)} (διορθώθηκαν ήπια) · ανθρώπινες ασυνέπειες {recent.reduce((a: number, r: any) => a + (r.score?.human_gaps ?? 0), 0)} (έμειναν)</span>
+                <button onClick={loadQc} className="ml-auto text-xs underline" style={{ color: MUT }}>↻ Ανανέωση</button>
+              </div>
+              <p className="mt-1 text-xs" style={{ color: MUT }}>Τρέχει αυτόματα σε ΚΑΘΕ έρευνα: μαθηματικά (αθροίσματα, διάμεσοι, ομάδες ↔ σύνολο, «Κανένα», όριο επιλογών), εισαγωγή ερωτηματολογίου, συνέπεια ανάμεσα σε ερωτήσεις, τεκμηρίωση. Ο πελάτης βλέπει μόνο τα διορθωμένα αποτελέσματα.</p>
+
+              <div className="mt-4 rounded-xl p-4" style={{ background: '#FAF7F2' }}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <b>Σετ δοκιμών</b>
+                  <span className="text-xs" style={{ color: MUT }}>{SUITE.length} σταθερές έρευνες + εισαγωγή · τρέξε το μετά από κάθε αλλαγή (≈2–3 λεπτά, λίγα λεπτά του ευρώ)</span>
+                  <button disabled={suiteRun?.busy} onClick={runSuite} className="ml-auto rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-60" style={{ background: '#141413', color: NEON }}>{suiteRun?.busy ? `Τρέχει: ${suiteRun.step.slice(0, 40)}…` : 'Τρέξε το σετ δοκιμών'}</button>
+                </div>
+                {suiteRun && suiteRun.cases.map((c) => (
+                  <div key={c.name} className="mt-3">
+                    <p className="text-xs font-bold">{c.name}{c.evidence ? <span className="font-normal" style={{ color: MUT }}> · τεκμηρίωση: τεκμηριωμένο {c.evidence.direct} · έμμεσο {c.evidence.indirect} · κατευθυντικό {c.evidence.none}</span> : null}</p>
+                    <ul className="mt-1 space-y-0.5 text-xs">{c.expects.map((x, i) => <li key={i} style={{ color: x.ok ? '#2E7D32' : '#B3261E' }}>{x.ok ? '✓' : '✗'} {x.name} <span style={{ color: MUT }}>— {x.detail}</span></li>)}</ul>
+                    {c.checks && c.checks.length > 0 && <details className="mt-1"><summary className="cursor-pointer text-[11px]" style={{ color: MUT }}>Έλεγχοι συνέπειας ({c.checks.length})</summary><ul className="mt-1 space-y-0.5 text-[11px]">{c.checks.map((k: any, i: number) => <li key={i}><b>{k.verdict === 'model' ? 'υπερβολή μοντέλου' : k.verdict === 'human' ? 'ανθρώπινη' : 'εντάξει'}</b> {k.a}↔{k.b}: {k.note}{k.fix ? ` → ${k.fix.id} ${k.fix.from}%→${k.fix.to}%` : ''}</li>)}</ul></details>}
+                  </div>
+                ))}
+                {qc.suite?.length > 0 && <p className="mt-3 text-[11px]" style={{ color: MUT }}>Ιστορικό: {qc.suite.slice(0, 8).map((x: any) => `${d(x.at)} ${x.passed}/${x.total}`).join(' · ')}</p>}
+              </div>
+
+              <ul className="mt-4 space-y-2">
+                {qc.runs.slice(0, 40).map((r: any) => (
+                  <li key={r.id} className="rounded-xl border p-3 text-xs" style={{ borderColor: r.score?.errors ? '#E9B8B3' : LINE }}>
+                    <details>
+                      <summary className="cursor-pointer">
+                        <span style={{ color: MUT }}>{d(r.at)} · {r.user ?? '—'} · {r.kind === 'deep' ? 'έτοιμο ερωτηματολόγιο' : 'σχεδιασμός'} · {r.questions} ερωτ. · n={r.n ?? '—'}</span>
+                        {' '}<b>{String(r.brief ?? '').slice(0, 90)}</b>
+                        {' '}<span style={{ color: r.score?.errors ? '#B3261E' : '#2E7D32' }}>{r.score?.errors ? `✗ ${r.score.errors} σφάλμα` : '✓'}</span>
+                        <span style={{ color: MUT }}> · διορθώθηκαν {r.score?.fixed ?? 0} · προσοχή {r.score?.warns ?? 0} · τεκμ/έμμ/κατ {r.evidence?.direct ?? 0}/{r.evidence?.indirect ?? 0}/{r.evidence?.none ?? 0}{r.evidence?.measured ? ` · μετρημένα ${r.evidence.measured}` : ''}</span>
+                      </summary>
+                      <ul className="mt-2 space-y-0.5">
+                        {(r.items ?? []).map((x: any, i: number) => <li key={i} style={{ color: sevC[x.sev] }}>{x.fixed ? '🔧' : x.sev === 'error' ? '✗' : x.sev === 'warn' ? '!' : '·'} {x.q ? <b>{x.q} </b> : null}{x.msg}</li>)}
+                        {!(r.items ?? []).length && <li style={{ color: '#2E7D32' }}>Κανένα εύρημα.</li>}
+                      </ul>
+                      {(r.checks ?? []).length > 0 && <ul className="mt-2 space-y-0.5" style={{ color: MUT }}>{r.checks.map((k: any, i: number) => <li key={i}><b>{k.verdict === 'model' ? 'υπερβολή μοντέλου' : k.verdict === 'human' ? 'ανθρώπινη ασυνέπεια' : 'συνεπές'}</b> {k.a}↔{k.b}: {k.note}{k.fix ? ` → ${k.fix.id}: ${k.fix.from}% → ${k.fix.to}%` : ''}</li>)}</ul>}
+                    </details>
+                  </li>
+                ))}
+                {!qc.runs.length && <li className="text-xs" style={{ color: MUT }}>Δεν υπάρχουν ακόμα αναφορές — εμφανίζονται μετά την επόμενη έρευνα.</li>}
+              </ul>
+            </div>
+          );
+        })()}
 
         {!notAdmin && lib && (
           <div className="mt-6 rounded-2xl border bg-white p-5 text-sm" style={{ borderColor: LINE }}>
