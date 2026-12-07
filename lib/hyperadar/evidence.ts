@@ -253,7 +253,7 @@ export type Comparability = {
   verdict: 'comparable' | 'partly' | 'not_comparable';
   notes: string[];
 };
-const norm = (t: string) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+const norm = (t: string) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(new RegExp(String.raw`[^\p{L}\p{N} ]`, 'gu'), ' ').replace(/\s+/g, ' ').trim();
 export function comparability(a: { ref: string; pack: Pack; sample?: any }, b: { ref: string; pack: Pack; sample?: any }): Comparability {
   const sa = a.sample ?? {}, sb = b.sample ?? {};
   const same: Comparability['same_wording'] = [];

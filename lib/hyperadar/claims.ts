@@ -18,7 +18,7 @@ export type Checked = { kept: Claim[]; dropped: { claim: Claim; issues: Issue[];
 // τύποι που ΠΡΕΠΕΙ να στηρίζονται σε τεκμήρια (SPEC §20: «κάθε σημαντικό συμπέρασμα να συνδέεται με …»)
 const NEEDS_REFS: ClaimType[] = ['finding', 'interpretation', 'combo', 'segment', 'trend', 'contradiction', 'opportunity', 'risk', 'recommendation', 'answer'];
 
-const NUM_RE = /(?<![\p{L}\d_.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+)|\.(\d{1,2})(?!\d))?/gu;
+const NUM_RE = new RegExp(String.raw`(?<![\p{L}\d_.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+)|\.(\d{1,2})(?!\d))?`, 'gu');
 export function numbersIn(t: string): number[] {
   const out: number[] = [];
   const s = String(t ?? '').replace(/\b[QFSC]\d+(\.[FQ]\d+)?\b/g, ' '); // κωδικοί ερωτήσεων/τεκμηρίων δεν είναι αριθμοί
@@ -31,12 +31,12 @@ export function numbersIn(t: string): number[] {
 }
 
 const BAN: [Issue, RegExp][] = [
-  ['certainty', /σίγουρα\s+θα|εγγυημ[εέ]ν|αναμφίβολα|αναμφισβήτητα|100\s*%\s*βέβαι|θα\s+(αγοράσ|πετύχ)\p{L}*\s+σίγουρα|αποδεικν[υύ]\p{L}*\s+(ότι|πως)\s+η\s+αγορά|με\s+βεβαιότητα/iu],
-  ['stats', /περιθώρι\p{L}*\s+σφάλματος|στατιστικ\p{L}*\s+σημαντικ|διάστημα\s+εμπιστοσύνης|επίπεδο\s+εμπιστοσύνης\s+95|\bp\s*[<=]\s*0[.,]\d/iu],
-  ['nps', /\bNPS\b|net\s*promoter|δείκτη\p{L}*\s+καθαρής\s+σύστασης/iu],
-  ['people', /\d[\d.,]*\s*(άτομα|ατόμων|ανθρώπ\p{L}*|ερωτηθέντ\p{L}*|ερωτώμεν\p{L}*|καταναλωτ\p{L}*|πολίτ\p{L}*|συμμετέχοντ\p{L}*)|ρωτήσαμε|ρωτήθηκαν\s+\d|πραγματικοί\s+ερωτώμενοι/iu]
+  ['certainty', new RegExp(String.raw`σίγουρα\s+θα|εγγυημ[εέ]ν|αναμφίβολα|αναμφισβήτητα|100\s*%\s*βέβαι|θα\s+(αγοράσ|πετύχ)\p{L}*\s+σίγουρα|αποδεικν[υύ]\p{L}*\s+(ότι|πως)\s+η\s+αγορά|με\s+βεβαιότητα`, 'iu')],
+  ['stats', new RegExp(String.raw`περιθώρι\p{L}*\s+σφάλματος|στατιστικ\p{L}*\s+σημαντικ|διάστημα\s+εμπιστοσύνης|επίπεδο\s+εμπιστοσύνης\s+95|\bp\s*[<=]\s*0[.,]\d`, 'iu')],
+  ['nps', new RegExp(String.raw`\bNPS\b|net\s*promoter|δείκτη\p{L}*\s+καθαρής\s+σύστασης`, 'iu')],
+  ['people', new RegExp(String.raw`\d[\d.,]*\s*(άτομα|ατόμων|ανθρώπ\p{L}*|ερωτηθέντ\p{L}*|ερωτώμεν\p{L}*|καταναλωτ\p{L}*|πολίτ\p{L}*|συμμετέχοντ\p{L}*)|ρωτήσαμε|ρωτήθηκαν\s+\d|πραγματικοί\s+ερωτώμενοι`, 'iu')]
 ];
-const SOURCES = /\b(Nielsen|Statista|Kantar|Ipsos|GfK|McKinsey|Gartner|Euromonitor|Eurostat|Pew|Gallup|Deloitte|PwC|KPMG|Forrester|IDC|Focus\s+Bari|MRB|Metron\s+Analysis|Pulse\s+RC|Marc|Alco|Opinion\s+Poll|Prorata|GPO|Interview)\b|ΕΛΣΤΑΤ|ΙΟΒΕ|ΙΕΛΚΑ|ΚΕΠΕ|σύμφωνα\s+με\s+(μελέτη|έρευνα|στοιχεία|έκθεση)\s+(της|του|των)\s+[A-ZΑ-Ω]/u;
+const SOURCES = new RegExp(String.raw`\b(Nielsen|Statista|Kantar|Ipsos|GfK|McKinsey|Gartner|Euromonitor|Eurostat|Pew|Gallup|Deloitte|PwC|KPMG|Forrester|IDC|Focus\s+Bari|MRB|Metron\s+Analysis|Pulse\s+RC|Marc|Alco|Opinion\s+Poll|Prorata|GPO|Interview)\b|ΕΛΣΤΑΤ|ΙΟΒΕ|ΙΕΛΚΑ|ΚΕΠΕ|σύμφωνα\s+με\s+(μελέτη|έρευνα|στοιχεία|έκθεση)\s+(της|του|των)\s+[A-ZΑ-Ω]`, 'u');
 
 export function factIndex(facts: Fact[]) { return new Map(facts.map((f) => [f.id, f])); }
 
@@ -66,7 +66,7 @@ export function checkClaims(claims: Claim[], seen: Map<string, Fact>, o: { maxLe
     const allowed = [...allowedNumbers(refs), ...(o.extraAllowed ?? [])];
     const horizons = o.allowHorizons ? [30, 60, 90] : [];
     // επινοημένοι λόγοι («ένας στους 3», «2 στις 5») — ποτέ: τα ποσοστά υπάρχουν ήδη ως τεκμήρια
-    if (/(^|[^\p{L}])(ένας|μία|μια|ένα|\d+)\s+(στους|στις|στα)\s+\d+/iu.test(c.text)) { issues.push('number'); detail += 'επινοημένος λόγος '; }
+    if (new RegExp(String.raw`(^|[^\p{L}])(ένας|μία|μια|ένα|\d+)\s+(στους|στις|στα)\s+\d+`, 'iu').test(c.text)) { issues.push('number'); detail += 'επινοημένος λόγος '; }
     for (const v of issues.includes('number') ? [] : numbersIn(c.text)) {
       if (allowed.some((a) => close(v, a))) continue;
       if (horizons.includes(v)) continue;
