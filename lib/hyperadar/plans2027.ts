@@ -2,8 +2,8 @@
 // ΜΙΑ πηγή αλήθειας για: πακέτα, εκδόσεις, τιμές (τελικές, με ΦΠΑ), τύπους έρευνας, κόστος σε credits,
 // δικαιώματα, όρια AI, εξαγωγές, χρήστες, Studio, διατήρηση, προσφορές.
 // Καθαρός κώδικας (χωρίς βάση/δίκτυο) → τρέχει ίδιος σε server, browser και τεστ.
-// ΣΗΜΑΝΤΙΚΟ: δεν συνδέεται ακόμα με τα live routes (εκεί ισχύει το credits.ts). Η σύνδεση γίνεται στη Φάση 2
-// μαζί με το Credit Engine, πίσω από feature flag. Βλ. project: hyperadar2027/IMPLEMENTATION_PLAN.md
+// Σύνδεση με τα live routes: ΜΟΝΟ μέσω lib/hyperadar/engine2027.ts πίσω από τα flags HYPERADAR_LEDGER / HYPERADAR_COSTLOG
+// (κλειστά από προεπιλογή — στην παραγωγή ισχύει ακόμα το credits.ts). Βλ. project: hyperadar2027/IMPLEMENTATION_STATUS.md
 //
 // Κανόνες που εφαρμόζει (από HYPERADAR_2027_MASTER_SPEC + συμπληρωματικές αποφάσεις 7/12/2026):
 // - Τα credits και τα δικαιώματα πρόσβασης είναι ΔΥΟ διαφορετικά πράγματα: έχεις credits ≠ μπορείς Deep.
@@ -17,19 +17,28 @@ export const LEGACY_VERSION = '2026.1';
 // ---------- Τύποι έρευνας ----------
 export type ResearchType = 'quick' | 'basic' | 'plus' | 'deep' | 'strategic';
 export const TYPE_ORDER: ResearchType[] = ['quick', 'basic', 'plus', 'deep', 'strategic'];
-export type TypeDef = { label: string; max_q: number; max_n: number; credits: number | null };
+// web_searches = όριο ΝΕΩΝ διαδικτυακών αναζητήσεων ανά έρευνα (απόφαση D-015, ρυθμιζόμενο — ο admin μπορεί να το αλλάξει
+// μέσω hyperadar_settings 'search_caps'). Μνήμη αναζητήσεων, βιβλιοθήκη ευρημάτων και επίσημα στατιστικά ΔΕΝ μετράνε.
+// Όταν εξαντληθεί: η έρευνα συνεχίζει με μνήμη/βιβλιοθήκη/επίσημα στοιχεία — ποτέ κόψιμο ερωτήσεων — και η τεκμηρίωση
+// σημειώνεται τίμια (ό,τι δεν στηρίχτηκε σε στοιχείο → «Synthetic · Hyperadar»).
+export type TypeDef = { label: string; max_q: number; max_n: number; credits: number | null; web_searches: number };
 export const RESEARCH_TYPES: Record<ResearchType, TypeDef> = {
-  quick:     { label: 'Quick Research',     max_q: 5,   max_n: 300,  credits: null }, // μόνο ως δικαίωμα του One
-  basic:     { label: 'Basic Research',     max_q: 10,  max_n: 500,  credits: 1 },
-  plus:      { label: 'Plus Research',      max_q: 20,  max_n: 1000, credits: 3 },
-  deep:      { label: 'Deep Research',      max_q: 50,  max_n: 2000, credits: 8 },
-  strategic: { label: 'Strategic Research', max_q: 100, max_n: 5000, credits: 20 }
+  quick:     { label: 'Quick Research',     max_q: 5,   max_n: 300,  credits: null, web_searches: 2 }, // μόνο ως δικαίωμα του One
+  basic:     { label: 'Basic Research',     max_q: 10,  max_n: 500,  credits: 1,    web_searches: 2 },
+  plus:      { label: 'Plus Research',      max_q: 20,  max_n: 1000, credits: 3,    web_searches: 4 },
+  deep:      { label: 'Deep Research',      max_q: 50,  max_n: 2000, credits: 8,    web_searches: 8 },
+  strategic: { label: 'Strategic Research', max_q: 100, max_n: 5000, credits: 20,   web_searches: 12 }
 };
+// Όριο νέων αναζητήσεων για έναν τύπο (με προαιρετική υπέρβαση από ρυθμίσεις admin· ποτέ αρνητικό/μη ακέραιο)
+export function searchBudget(t: ResearchType, overrides?: Partial<Record<ResearchType, number>> | null): number {
+  const o = overrides?.[t];
+  return typeof o === 'number' && Number.isFinite(o) && o >= 0 ? Math.floor(o) : RESEARCH_TYPES[t].web_searches;
+}
 
 // ---------- Καταμέτρηση ερωτήσεων (ενιαία & διαφανής) ----------
 // Κάθε ερώτηση = 1. Πίνακας/matrix: 1 ανά 5 γραμμές (≤5 γραμμές = 1, 6–10 = 2, …). «Μοίρασε 100%»: όπως ο πίνακας.
 // Ερωτήσεις-φίλτρα (screener) μετράνε κανονικά. Εκδοχές A/B: ΔΕΝ μετράνε ως ερωτήσεις — κάθε εκδοχή = χωριστή εκτέλεση.
-// (Προτεινόμενος κανόνας — εκκρεμεί επιβεβαίωση ιδιοκτήτη: DECISION_LOG P-07)
+// (Εγκρίθηκε από τον ιδιοκτήτη 7/12/2026 — DECISION_LOG D-019)
 export type QLike = { type?: string; rows?: unknown[] | null };
 export function countQuestions(qs: QLike[]): number {
   let n = 0;

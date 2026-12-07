@@ -142,7 +142,9 @@ async function adapt(raw: Raw, q: LadderQ): Promise<{ ln: string; how: string; v
 }
 
 // ---------- κύρια ----------
-export async function ladderFor(input: { brief: string; questions: LadderQ[]; covered: string[]; exclude?: string[]; as_of?: string | null; max: number; budgetMs: number }): Promise<LadderOut> {
+// newSearches (HYPERADAR 2027, D-015): προαιρετικό όριο ΝΕΩΝ διαδικτυακών αναζητήσεων ανά έρευνα. Η μνήμη δεν μετράει.
+// Χωρίς αυτό → συμπεριφορά ακριβώς όπως πριν. Όταν εξαντληθεί: η ερώτηση μένει χωρίς νέο στοιχείο (καμία κοπή ερωτήσεων).
+export async function ladderFor(input: { brief: string; questions: LadderQ[]; covered: string[]; exclude?: string[]; as_of?: string | null; max: number; budgetMs: number; newSearches?: number }): Promise<LadderOut> {
   const t0 = Date.now();
   const out: LadderOut = { lines: [], internal: [], trace: [] };
   const exclude = input.exclude ?? [];
@@ -151,6 +153,8 @@ export async function ladderFor(input: { brief: string; questions: LadderQ[]; co
   const todo = input.questions.filter((q) => ['single', 'multi', 'binary', 'likert'].indexOf(q.type) >= 0 && input.covered.indexOf(q.id) < 0).slice(0, input.max);
   out.trace.push(`καλύπτονται ${input.covered.length} · ψάχνονται ${todo.length}`);
   const left = () => input.budgetMs - (Date.now() - t0);
+  let spent = 0;
+  const canSearch = () => typeof input.newSearches !== 'number' || spent < input.newSearches;
   await Promise.all(todo.map(async (q) => {
     const key = keyOf(q);
     // 0) μνήμη
@@ -165,9 +169,11 @@ export async function ladderFor(input: { brief: string; questions: LadderQ[]; co
         return;
       }
     }
-    // 1) αναζήτηση (έως 2 προσπάθειες)
+    // 1) αναζήτηση (έως 2 προσπάθειες) — μέσα στο όριο νέων αναζητήσεων, αν υπάρχει
+    if (!canSearch()) { out.trace.push(`${q.id}:όριο αναζητήσεων`); return; }
+    spent++;
     let raw = validate(await webJson(prompt(q, input.brief, false, { exclude, until }), process.env.HYPERADAR_LADDER_MODEL || 'gpt-4.1-mini', Math.min(24000, left())), { exclude, until });
-    if (!raw && left() > 9000) raw = validate(await webJson(prompt(q, input.brief, true, { exclude, until }), 'gpt-4.1-mini', Math.min(20000, left())), { exclude, until });
+    if (!raw && left() > 9000 && canSearch() && ++spent) raw = validate(await webJson(prompt(q, input.brief, true, { exclude, until }), 'gpt-4.1-mini', Math.min(20000, left())), { exclude, until });
     if (!raw) {
       out.trace.push(`${q.id}:τίποτα`);
       if (!testMode) await libraryPutNote(noteOf(key, q, null, '', null)).catch(() => {});

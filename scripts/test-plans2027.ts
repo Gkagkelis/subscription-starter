@@ -3,7 +3,7 @@
 // Αντιστοιχούν στις ενότητες «Έλεγχος πακέτων / credits / λήξης / AI» του §31 της προδιαγραφής (ό,τι είναι καθαρή λογική).
 import {
   CATALOG, RESEARCH_TYPES, checkRun, can, abCost, advisorAllowance, oneAvailable, grantsForPurchase, retentionUntil,
-  catalogIssues, countQuestions, smallestTypeFor, creditCost, legacyPlanFor, type Balances
+  catalogIssues, countQuestions, smallestTypeFor, creditCost, legacyPlanFor, searchBudget, type Balances
 } from '../lib/hyperadar/plans2027';
 
 let pass = 0, fail = 0;
@@ -104,6 +104,9 @@ T('S5', 'Χρήστες: Pro 3 · Business 10', pro.users === 3 && business.user
 // ——— Καταμέτρηση ερωτήσεων ———
 T('Q1', 'Πίνακας 12 γραμμών = 3 ερωτήσεις · απλή = 1', countQuestions([{ type: 'grid', rows: new Array(12).fill('x') }, { type: 'single' }]) === 4);
 T('Q2', 'smallestTypeFor: 5/300 Quick · 11/500 Plus · 50/2001 Strategic', smallestTypeFor(5, 300) === 'quick' && smallestTypeFor(11, 500) === 'plus' && smallestTypeFor(50, 2001) === 'strategic');
+T('W1', 'Όρια νέων αναζητήσεων (D-015): Quick 2 · Basic 2 · Plus 4 · Deep 8 · Strategic 12 · ρυθμιζόμενα από admin · άκυρη ρύθμιση αγνοείται',
+  searchBudget('quick') === 2 && searchBudget('basic') === 2 && searchBudget('plus') === 4 && searchBudget('deep') === 8 && searchBudget('strategic') === 12
+  && searchBudget('plus', { plus: 6 }) === 6 && searchBudget('plus', { plus: -1 }) === 4 && searchBudget('deep', { deep: NaN }) === 8);
 
 console.log(`\n${pass}/${pass + fail} ΠΕΡΑΣΑΝ${fail ? ` — ${fail} ΑΠΕΤΥΧΑΝ` : ''}`);
 if (fail) process.exit(1);

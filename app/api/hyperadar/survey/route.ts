@@ -14,6 +14,12 @@ import { outlineQuestionnaire, parseBlocks, completeQuestionnaire, reviewQuestio
 import type { Rule } from '@/lib/hyperadar/importer';
 import { normalizeYesNo } from '@/lib/hyperadar/scale';
 import { saveQC } from '@/lib/hyperadar/qc';
+// HYPERADAR 2027 (Φάση 2) — ΟΛΑ πίσω από flags κλειστά από προεπιλογή (βλ. lib/hyperadar/engine2027.ts)
+import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
+import { authorizeRun, authorizeAB, mainPlan, release as releaseHold } from '@/lib/hyperadar/ledger';
+import { startStudy, completeStudy, failStudy } from '@/lib/hyperadar/studio';
+import { persistCosts } from '@/lib/hyperadar/costlog';
+import { countQuestions, searchBudget, limitsOf, type PlanDef, type ResearchType } from '@/lib/hyperadar/plans2027';
 // δείγμα: «Ποιοι απαντούν» για όλους· «σαν τότε» (as_of) και «τυφλό» (web_exclude) ΜΟΝΟ για admin (δοκιμές ακρίβειας)
 function cleanAudience(sample: any, caller: any) {
   const a = String(sample?.audience ?? '').trim().slice(0, 120);
@@ -88,6 +94,38 @@ const TRIAL_COOKIE = 'hr_trial';
 const SIGNUP_MSG = 'Κάνε εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.';
 const LOGIN = (msg: string) => NextResponse.json({ error: 'login', message: msg, login: '/simulator/signin?mode=up&next=/simulator' }, { status: 401 });
 const PAYWALL = (msg: string) => NextResponse.json({ error: 'paywall', message: msg, upgrade: '/simulator/pricing' }, { status: 402 });
+
+// ───── HYPERADAR 2027: χρέωση μέσω λογιστηρίου (HYPERADAR_LEDGER=1) ─────
+// Δέσμευση ΠΡΙΝ την έρευνα → οριστική χρέωση ΜΟΝΟ μετά την επιτυχή ολοκλήρωση (μαζί με την αποθήκευση στο Studio)
+// → αποτυχία = αποδέσμευση. Admin/λογαριασμοί δοκιμών μένουν όπως σήμερα. Με κλειστό flag: τίποτα από αυτά δεν τρέχει.
+type Led = { ok: true; hold: string; study: string; plan: PlanDef; type: ResearchType | null } | { ok: false; msg: string };
+const use2027 = (caller: any, anonymous: boolean) => flags.ledger() && !anonymous && Boolean(caller.user_id) && caller.plan !== 'admin' && !caller.tester;
+async function authorize2027(caller: any, body: any, qs: any[], n: number, variants = 0): Promise<Led> {
+  const db = serviceDb();
+  const ents = await entitlementsOf(caller.user_id);
+  const key = typeof body?.idempotency_key === 'string' && body.idempotency_key.length >= 8 ? `run:${caller.user_id}:${body.idempotency_key.slice(0, 80)}` : `run:${caller.user_id}:${crypto.randomUUID()}`;
+  let a: { ok: true; hold_id: string; plan: PlanDef; check: { type: ResearchType | null } } | { ok: false; msg: string };
+  if (variants >= 2) {
+    // A/B: κάθε εκδοχή = χωριστή εκτέλεση (SPEC §21) — η δέσμευση A/B ΑΝΤΙΚΑΘΙΣΤΑ τη δέσμευση της απλής έρευνας
+    const plan = mainPlan(ents);
+    const type = plan?.types.find((t) => { const l = limitsOf(plan, t); return countQuestions(qs) <= l.max_q && n <= l.max_n; }) ?? null;
+    if (!plan || !type) a = { ok: false, msg: 'Το πακέτο σου δεν καλύπτει αυτή τη σύγκριση εκδοχών.' };
+    else { const ab = await authorizeAB(db, { account: caller.user_id, plan, variants, type, key: 'ab:' + key }); a = ab.ok ? { ok: true, hold_id: ab.hold_id, plan, check: { type } } : { ok: false, msg: ab.message ?? 'Δεν φτάνει το υπόλοιπο για τη σύγκριση.' }; }
+  } else {
+    const r = await authorizeRun(db, { account: caller.user_id, ents, questions: countQuestions(qs), n, key });
+    a = r.ok ? { ok: true, hold_id: r.hold_id, plan: r.plan, check: { type: r.check.type } } : { ok: false, msg: r.check.message ?? 'Το πακέτο σου δεν καλύπτει αυτή την έρευνα.' };
+  }
+  if (!a.ok) return { ok: false, msg: a.msg };
+  try {
+    const study = await startStudy(db, { account: caller.user_id, user: caller.user_id, plan: a.plan, research_type: a.check.type, hold_id: a.hold_id, title: body?.title ?? null, brief: String(body?.brief ?? '').slice(0, 4000), goal: body?.goal ? String(body.goal).slice(0, 1000) : null, sample: body?.sample ?? null, questionnaire: qs, project_id: body?.project_id ?? null, folder_id: body?.folder_id ?? null });
+    return { ok: true, hold: a.hold_id, study, plan: a.plan, type: a.check.type };
+  } catch (e) { await releaseHold(db, a.hold_id, 'study_create_failed').catch(() => {}); throw e; }
+}
+// Στο Studio αποθηκεύεται ό,τι είδε ο πελάτης — ΧΩΡΙΣ πηγές και εσωτερικό έλεγχο ποιότητας (αυτά πάνε σε στήλη που ο πελάτης δεν βλέπει)
+const clientView = (out: any) => { const { published_internal, qc_internal, ...rest } = out ?? {}; return rest; };
+async function guard2027<T>(led: Led | null, fn: () => Promise<T>): Promise<T> {
+  try { return await fn(); } catch (e) { if (led?.ok) await failStudy(serviceDb(), led.study, 'engine_error').catch(() => {}); throw e; }
+}
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -213,14 +251,16 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const sample = cleanAudience({ ...(body.sample ?? { n: 1000 }) }, caller);
       sample.n = Math.min(Number(sample.n) || 1000, caller.features.max_n);
       const cost = big ? DEEP_CREDITS : 1;
-      if (caller.plan !== 'admin' && !caller.tester && caller.credits < cost) return PAYWALL(big ? `Η Βαθιά έρευνα χρειάζεται ${DEEP_CREDITS} πιστώσεις — σου έχουν μείνει ${caller.credits}.` : (caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.'));
-      const left = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, cost);
-      if (left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
+      const led2027 = use2027(caller, anonymous) ? await authorize2027(caller, body, qs, sample.n) : null;
+      if (led2027 && !led2027.ok) return PAYWALL(led2027.msg);
+      if (!led2027 && caller.plan !== 'admin' && !caller.tester && caller.credits < cost) return PAYWALL(big ? `Η Βαθιά έρευνα χρειάζεται ${DEEP_CREDITS} πιστώσεις — σου έχουν μείνει ${caller.credits}.` : (caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.'));
+      const left = led2027 ? null : await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n }, cost);
+      if (!led2027 && left === null) return PAYWALL('Οι πιστώσεις σου δεν φτάνουν για αυτή την έρευνα.');
       const brief = String(body.brief ?? '').slice(0, 800);
-      const st = await deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller), no_library: caller.plan === 'admin' && Boolean(body.no_library) });
-      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed, no_library: caller.plan === 'admin' && Boolean(body.no_library), evidence: st.evidence, sample_block: st.sampleBlock };
+      const st = await guard2027(led2027, () => deepStart({ brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, questions: qs, sample, qualifier: sample.audience ?? (body.qualifier ? String(body.qualifier).slice(0, 200) : null), web_exclude: webExclude(body, caller), no_library: caller.plan === 'admin' && Boolean(body.no_library), search_budget: led2027?.ok && led2027.type ? searchBudget(led2027.type) : undefined }));
+      const job = { brief, goal: body.goal ? String(body.goal).slice(0, 300) : undefined, sample, published: st.published, facts: st.facts, context: qs.map((q) => q.text), groupLabels: st.ageGroups, exclude: webExclude(body, caller), lib_used: st.libUsed, no_library: caller.plan === 'admin' && Boolean(body.no_library), evidence: st.evidence, sample_block: st.sampleBlock, ...(led2027?.ok ? { led_study: led2027.study, led_plan: led2027.plan.id } : {}) };
       const id = await saveJob(caller.user_id!, job);
-      if (!id) return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 });
+      if (!id) { if (led2027?.ok) await failStudy(serviceDb(), led2027.study, 'job_store_failed').catch(() => {}); return NextResponse.json({ error: 'store_failed', message: 'Κάτι πήγε στραβά — δοκίμασε ξανά.' }, { status: 500 }); }
       return NextResponse.json(dbg({ ok: true, job: id, sample: st.sampleBlock, age_groups: st.ageGroups, market_ctx: st.marketCard ?? null, ...(caller.plan === 'admin' && body.debug ? { anchors_internal: { published: st.published, facts: st.facts, ladder: st.ladder } } : {}), me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : left } }));
     }
 
@@ -249,6 +289,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const suite = caller.plan === 'admin' && Boolean(body.suite);
       if (fin.qc_internal && !suite) { fin.qc_internal.user = caller.email ?? null; await saveQC(caller.user_id ?? null, fin.qc_internal); }
       if (!caller.features.analytics && !trialProActive(caller, 'after')) { fin.funnel = null; fin.heatmap = null; fin.analytics_locked = true; for (const r of fin.results ?? []) { r.by_age = null; r.by_sex = null; } }
+      if (job.led_study && flags.ledger()) { const { CATALOG } = await import('@/lib/hyperadar/plans2027'); const plan = (CATALOG as any)[job.led_plan]; if (plan) { const cs = await completeStudy(serviceDb(), { study: job.led_study, plan, results: clientView(fin), qc: fin.qc_internal ?? null }); fin.study_id = job.led_study; if (!cs?.ok) console.error('hyperadar2027 complete', cs); } }
       if (caller.plan !== 'admin') delete fin.qc_internal; // ο έλεγχος ποιότητας είναι εσωτερικός
       return NextResponse.json({ ok: true, ...fin });
     }
@@ -280,11 +321,16 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         return PAYWALL('Η σύγκριση εκδοχών (A/B) περιλαμβάνεται στο Pro — το ίδιο δείγμα αξιολογεί 2 έως 4 εκδοχές σου.');
       // Χρέωση ΠΡΙΝ το τρέξιμο (1 πίστωση)
       let creditsLeft: number | null = caller.credits;
-      if (!anonymous) {
+      let led: Led | null = null;
+      if (use2027(caller, anonymous)) {
+        led = await authorize2027(caller, body, questions, sample.n, variants.length);
+        if (!led.ok) return PAYWALL(led.msg);
+        creditsLeft = null; // το νέο υπόλοιπο το δείχνει το Studio (Φάση 6)
+      } else if (!anonymous) {
         creditsLeft = await spendCredit(caller, { brief: String(body.brief ?? ''), n: sample.n });
         if (creditsLeft === null) return PAYWALL(caller.features.extras ? 'Οι έρευνες του μήνα τελείωσαν. Πάρε έξτρα έρευνες χωρίς να αλλάξεις πακέτο — ή αναβάθμισε.' : 'Οι πιστώσεις σου τελείωσαν. Αναβάθμισε το πακέτο σου για να συνεχίσεις.');
       }
-      const out: any = await runSurvey({
+      const out: any = await guard2027(led, () => runSurvey({
         brief: String(body.brief ?? '').slice(0, 800),
         goal: body.goal ? String(body.goal) : undefined,
         questions,
@@ -294,8 +340,9 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         competitors: Array.isArray(body.competitors) ? body.competitors.slice(0, 5).map(String) : [],
         attributes: Array.isArray(body.attributes) ? body.attributes.slice(0, 5).map(String) : [],
         variants: variants.length >= 2 ? variants : undefined,
-        web_exclude: webExclude(body, caller)
-      });
+        web_exclude: webExclude(body, caller),
+        search_budget: led?.ok && led.type ? searchBudget(led.type) : undefined
+      }));
       // Αναλυτικά διαγράμματα: μόνο όπου το πακέτο τα περιλαμβάνει (ή 1η δωρεάν έρευνα = Pro)
       const proTrial = trialProActive(caller, 'run');
       if (!caller.features.analytics && !proTrial) {
@@ -305,6 +352,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       }
       if (proTrial) out.trial_pro = true;
       if (out.qc_internal) { out.qc_internal.user = caller.email ?? null; await saveQC(caller.user_id ?? null, out.qc_internal); }
+      if (led?.ok) { const cs = await completeStudy(serviceDb(), { study: led.study, plan: led.plan, results: clientView(out), qc: out.qc_internal ?? null }); out.study_id = led.study; if (!cs?.ok) console.error('hyperadar2027 complete', cs); }
       if (caller.plan !== 'admin') { delete out.published_internal; delete out.qc_internal; } // πηγές και έλεγχος ποιότητας μένουν εσωτερικά
       const res = NextResponse.json(dbg({ ok: true, ...out, me: { ...me, credits: caller.plan === 'admin' || caller.tester ? null : creditsLeft, trial_pro: proTrial, trial_next: false } }));
       if (anonymous) res.cookies.set(TRIAL_COOKIE, '1', { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365, path: '/' });
@@ -511,6 +559,12 @@ export async function POST(req: NextRequest) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'invalid_json' }, { status: 400 }); }
   const m = withMeter(() => handle(req, body));
   const res = await m.result;
+  if (flags.costlog()) {
+    try {
+      const rows = await meterRows(m.bucket);
+      if (rows.length) { const who = await getCaller(); await persistCosts(serviceDb(), rows, { op: String(body?.action ?? 'unknown').slice(0, 40), user_id: who.user_id, study_id: null }); }
+    } catch { /* η καταγραφή κόστους δεν ρίχνει ποτέ το αίτημα */ }
+  }
   if (!body?.meter) return res;
   const caller = await getCaller();
   if (caller.plan !== 'admin') return res;

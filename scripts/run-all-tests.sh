@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Όλα τα τεστ κώδικα του Hyperadar (χωρίς καμία κλήση AI / χρέωση). Τρέξιμο: bash scripts/run-all-tests.sh
+# Όλα τα τεστ κώδικα του Hyperadar (χωρίς καμία κλήση AI / χρέωση / σύνδεση με τη live βάση). Τρέξιμο: bash scripts/run-all-tests.sh
 set -e
 cd "$(dirname "$0")/.."
-for t in test-importer test-qc test-plans2027 test-engine-scale; do
+for t in test-importer test-qc test-plans2027 test-engine-scale test-ladder-budget; do
   echo "──────── $t"
   npx -y esbuild@0.20.2 "scripts/$t.ts" --bundle --platform=node --outfile="/tmp/$t.js" --log-level=error
   node "/tmp/$t.js" | tail -4
 done
+# Φάση 2: Credit Engine / Studio / μεταφορά δικαιωμάτων / κόστος AI — σε ΑΠΟΜΟΝΩΜΕΝΗ τοπική Postgres 17.6
+echo "──────── test-phase2 (τοπική Postgres)"
+bash scripts/pg/start-local-pg.sh
+npx -y esbuild@0.20.2 scripts/pg/test-phase2.ts --bundle --platform=node --external:pg-native --outfile=/tmp/test-phase2.js --log-level=error
+node /tmp/test-phase2.js | tail -3

@@ -1,0 +1,39 @@
+// HYPERADAR 2027 — Σύνδεση του νέου Credit Engine / Studio / κόστους AI με τον server (Φάση 2)
+// ΟΛΑ πίσω από flags, ΚΛΕΙΣΤΑ από προεπιλογή. Με κλειστά flags η παραγωγή συμπεριφέρεται ακριβώς όπως σήμερα (credits.ts).
+//   HYPERADAR_LEDGER=1   → χρεώσεις μέσω λογιστηρίου (δέσμευση → χρέωση/αποδέσμευση) + αποθήκευση ερευνών στο Studio
+//   HYPERADAR_COSTLOG=1  → μόνιμη καταγραφή κόστους AI ανά κλήση (P-02: ενεργοποίηση στην παραγωγή ΜΟΝΟ με «ναι» ιδιοκτήτη)
+// Προϋπόθεση και για τα δύο: η migration 002 εφαρμοσμένη στη βάση (σήμερα: ΟΧΙ).
+
+import type { Db } from './ledger';
+
+export const flags = {
+  ledger: () => process.env.HYPERADAR_LEDGER === '1',
+  costlog: () => process.env.HYPERADAR_COSTLOG === '1'
+};
+
+// Supabase (service role) μέσω REST /rpc — μόνο στον server. Τα κλειδιά μένουν στις μεταβλητές του Vercel.
+export function serviceDb(): Db {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '', key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const call = async (name: string, args: Record<string, unknown>) => {
+    const r = await fetch(`${url}/rest/v1/rpc/${name}`, {
+      method: 'POST', cache: 'no-store',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify(args)
+    });
+    if (!r.ok) throw new Error(`hyperadar rpc ${name}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  };
+  return {
+    fn: async (name, args) => call(name, args),
+    rows: async (name, args) => { const v = await call(name, args); return Array.isArray(v) ? v : v == null ? [] : [v]; }
+  };
+}
+
+// Δικαιώματα λογαριασμού (ανάγνωση με service role — ποτέ από τον browser)
+export async function entitlementsOf(account: string) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '', key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const r = await fetch(`${url}/rest/v1/hyperadar_entitlements?select=id,plan_id,plan_version,family,status,starts_at,ends_at,meta&account_id=eq.${encodeURIComponent(account)}`,
+    { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' });
+  return r.ok ? r.json() : [];
+}

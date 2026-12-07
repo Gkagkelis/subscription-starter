@@ -606,6 +606,7 @@ export async function runSurvey(input: {
   est_model?: string; // μόνο admin δοκιμές
   variants?: Variant[];
   web_exclude?: string[];   // ΜΟΝΟ δοκιμές admin («τυφλό»)
+  search_budget?: number;   // HYPERADAR 2027 (D-015): όριο νέων αναζητήσεων — μόνο από τον νέο μηχανισμό (flag)
 }) {
   const t0 = Date.now();
   const seed = (Date.now() % 2147483647) >>> 0;
@@ -685,7 +686,7 @@ export async function runSurvey(input: {
     if (input.published_override || !estIdx.length) return { lib: none, lad: { lines: [] as string[], internal: [] as any[], trace: [] as string[] } };
     const lib = await libraryContext({ brief: input.brief, questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, options: input.questions[i].options })), exclude: webOpt.exclude, as_of: input.sample.as_of ?? null });
     const lad = await ladderFor({ brief: input.brief, questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, options: input.questions[i].options, type: input.questions[i].type })),
-      covered: lib.covered, exclude: webOpt.exclude, as_of: input.sample.as_of ?? null, max: 6, budgetMs: 18000 }).catch(() => ({ lines: [] as string[], internal: [] as any[], trace: [] as string[] }));
+      covered: lib.covered, exclude: webOpt.exclude, as_of: input.sample.as_of ?? null, max: 6, budgetMs: 18000, newSearches: input.search_budget }).catch(() => ({ lines: [] as string[], internal: [] as any[], trace: [] as string[] }));
     return { lib, lad };
   })();
   const [webRes, off, ctx] = await Promise.all([

@@ -306,7 +306,7 @@ function mergeGrids(qs: any[], blocks: { i: number; text: string }[]) {
 
 const PROFILE_SYSTEM = `Είσαι αναλυτής αγοράς για την Ελλάδα. Για το κοινό-στόχο και το θέμα της έρευνας, γράψε 8-12 σύντομα ΠΟΣΟΤΙΚΑ χαρακτηριστικά του κοινού (ρεαλιστικές εκτιμήσεις με δεκαδικά), που θα κρατήσουν ΣΥΝΕΠΕΙΑ ανάμεσα σε πολλές ερωτήσεις. Π.χ. «Περίπου 41.3% έχει βαμμένα μαλλιά», «Το 62.8% αγοράζει κυρίως από σούπερ μάρκετ». Λάβε υπόψη τα measured (πραγματικά δεδομένα του δείγματος) και το δημογραφικό προφίλ. ΜΟΝΟ JSON: {"facts": ["...", "..."]}`;
 
-export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null; web_exclude?: string[]; no_library?: boolean }) {
+export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null; web_exclude?: string[]; no_library?: boolean; search_budget?: number }) {
   const sample = input.sample;
   const years: [number, number] = sample.years ?? [2015, 2025];
   const ageGroups = bandsToGroups(sample.bands);
@@ -325,7 +325,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     const lib = input.no_library ? { lines: [] as string[], used: [] as string[], covered: [] as string[] }
       : await libraryContext({ brief: input.brief, questions: qsAll.map((q) => ({ id: q.id, text: q.text, options: q.options })), exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null });
     const lad = await ladderFor({ brief: input.brief, questions: qsAll.map((q) => ({ id: q.id, text: q.text, options: q.options, type: q.type })), covered: lib.covered,
-      exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null, max: 10, budgetMs: 36000 }).catch(() => ({ lines: [] as string[], internal: [], trace: ['σφάλμα'] }));
+      exclude: input.web_exclude ?? [], as_of: sample.as_of ?? null, max: 10, budgetMs: 36000, newSearches: input.search_budget }).catch(() => ({ lines: [] as string[], internal: [], trace: ['σφάλμα'] }));
     return { lib, lad };
   })();
   const [libLadR, prof, off, ctx] = await Promise.all([
