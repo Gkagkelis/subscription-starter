@@ -7,6 +7,7 @@ import { CATALOG, type PlanId } from '../../lib/hyperadar/plans2027';
 import * as L from '../../lib/hyperadar/ledger';
 import { productSpecs, agreementIssues, polarCreateBody, checkoutCheck, processEvent, subscriptionRefill, sliceAt, type ProductMeta, type BillingDeps } from '../../lib/hyperadar/billing';
 import { verifyWebhook } from '../../lib/hyperadar/polar';
+import { authorizePersona, PERSONA_SURVEY_MAX_Q } from '../../lib/hyperadar/personas';
 
 const CFG = { host: '127.0.0.1', port: Number(process.env.HPG_PORT || 54329), user: 'postgres' };
 const DBN = 'hyperadar_phase5_test';
@@ -57,13 +58,13 @@ async function main() {
   const pool = new pg.Pool({ ...CFG, database: DBN, max: 8 });
   const c = await pool.connect();
   const run = async (f: string) => c.query(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql', 'supabase/drafts_2027/003_hyperadar_cron.sql', 'supabase/drafts_2027/004_hyperadar_intelligence.sql', 'supabase/drafts_2027/005_hyperadar_queue.sql', 'supabase/drafts_2027/006_hyperadar_workspaces.sql', 'supabase/drafts_2027/007_hyperadar_corporate.sql', 'supabase/drafts_2027/008_hyperadar_models.sql', 'supabase/drafts_2027/009_hyperadar_billing.sql']) await run(f);
-  await run('supabase/drafts_2027/009_rollback.sql'); await run('supabase/drafts_2027/008_rollback.sql');
+  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', 'supabase/drafts_2027/002_hyperadar_2027_phase2.sql', 'supabase/drafts_2027/003_hyperadar_cron.sql', 'supabase/drafts_2027/004_hyperadar_intelligence.sql', 'supabase/drafts_2027/005_hyperadar_queue.sql', 'supabase/drafts_2027/006_hyperadar_workspaces.sql', 'supabase/drafts_2027/007_hyperadar_corporate.sql', 'supabase/drafts_2027/008_hyperadar_models.sql', 'supabase/drafts_2027/009_hyperadar_billing.sql', 'supabase/drafts_2027/010_hyperadar_decisions.sql']) await run(f);
+  await run('supabase/drafts_2027/010_rollback.sql'); await run('supabase/drafts_2027/009_rollback.sql'); await run('supabase/drafts_2027/008_rollback.sql');
   const gone = (await c.query("select count(*)::int n from pg_class where relname in ('hyperadar_billing_events','hyperadar_model_config','hyperadar_billing_alerts')")).rows[0].n;
   const kept = (await c.query("select count(*)::int n from pg_class where relname in ('hyperadar_ledger','hyperadar_entitlements','hyperadar_ai_costs','hyperadar_jobs')")).rows[0].n;
   const fnCol = (await c.query("select count(*)::int n from information_schema.columns where table_name='hyperadar_ai_costs' and column_name='fn'")).rows[0].n;
   ok('D0 008+009 εφαρμόζονται · rollback σβήνει ΜΟΝΟ τα νέα (μένουν λογιστήριο/δικαιώματα/κόστη/ουρά)', gone === 0 && kept === 4 && fnCol === 0);
-  for (const f of ['008_hyperadar_models.sql', '008_hyperadar_models.sql', '009_hyperadar_billing.sql', '009_hyperadar_billing.sql']) await run('supabase/drafts_2027/' + f);
+  for (const f of ['008_hyperadar_models.sql', '008_hyperadar_models.sql', '009_hyperadar_billing.sql', '009_hyperadar_billing.sql', '010_hyperadar_decisions.sql', '010_hyperadar_decisions.sql']) await run('supabase/drafts_2027/' + f);
   ok('D1 ξαναεφαρμογή 008/009 δύο φορές χωρίς σφάλμα', true);
   const db = pgDb(pool);
 
@@ -200,6 +201,27 @@ async function main() {
   const s5 = await sum(u5);
   ok('C1 8 ταυτόχρονα webhooks (ίδια παραγγελία) → ΜΙΑ πίστωση (6 Basic + 3 Plus)', s5.basic === 6 && s5.plus === 3, JSON.stringify(s5));
   ok('C2 κανένα υπόλοιπο κάτω από το μηδέν σε όλη τη βάση', (await c.query('select coalesce(min(s),0)::int m from (select sum(delta) s from hyperadar_ledger group by lot_id) x')).rows[0].m >= 0);
+
+  // ── 010 αποφάσεις: Personas · εταιρικά αρχεία · ουρά ──
+  const u6 = await user();
+  await evt('wh_40', 'order.paid', { id: 'ord_40', billing_reason: 'subscription_create', created_at: NOW, product: prod('pro-month'), subscription: { id: 'sub_6', status: 'active', current_period_start: NOW, current_period_end: '2027-04-16T00:00:00.000Z' }, customer: { external_id: u6 } });
+  const pro = CATALOG.pro;
+  const tries = await Promise.all(Array.from({ length: 25 }, (_, i) => authorizePersona(db, { account: u6, plan: pro, action: 'create', key: `pc:${u6}:${i}`, period_start: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString() })));
+  ok('A1 Pro: 25 ταυτόχρονες νέες Personas → ακριβώς 20 επιτρέπονται (δωρεάν), 5 απορρίπτονται με μήνυμα', tries.filter((t) => t.ok).length === 20 && tries.filter((t) => !t.ok).every((t: any) => /20 νέων Personas/.test(t.message)), JSON.stringify(tries.filter((t) => !t.ok).slice(0, 2)) + tries.filter((t) => t.ok).length);
+  const again = await authorizePersona(db, { account: u6, plan: pro, action: 'create', key: `pc:${u6}:3`, period_start: new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString() });
+  ok('A2 επανάληψη ίδιου αιτήματος δημιουργίας → ίδια θέση (όχι διπλομέτρημα)', again.ok === true);
+  const adv0 = (await sum(u6)).advisor_msgs;
+  const ph = await authorizePersona(db, { account: u6, plan: pro, action: 'photo', key: `ph:${u6}` });
+  const sv = await authorizePersona(db, { account: u6, plan: pro, action: 'survey', key: `sv:${u6}`, questions: 30 });
+  const sv2 = await authorizePersona(db, { account: u6, plan: pro, action: 'survey', key: `sv2:${u6}`, questions: PERSONA_SURVEY_MAX_Q + 1 });
+  if (ph.ok && ph.hold_id) await L.capture(db, ph.hold_id, NOW); if (sv.ok && sv.hold_id) await L.capture(db, sv.hold_id, NOW);
+  ok('A3 φωτογραφία 3 + ερωτηματολόγιο 2 μονάδες από το κοινό υπόλοιπο 100 · πάνω από 30 ερωτήσεις → άρνηση', ph.ok && sv.ok && !sv2.ok && adv0 === 100 && (await sum(u6)).advisor_msgs === 95, `${adv0} → ${(await sum(u6)).advisor_msgs}`);
+  const starter = await authorizePersona(db, { account: u6, plan: CATALOG.starter, action: 'message', key: 'x' });
+  ok('A4 Starter: χωρίς Personas (όπως ο κατάλογος)', !starter.ok);
+  const ws = uid(); await c.query("insert into hyperadar_workspaces(id, name, owner_user_id, kind) values ($1, 'Ε', $2, 'company')", [ws, u6]);
+  const pdfOk = await c.query("insert into hyperadar_corporate_docs(workspace_id, name, kind, bytes, sha256, uploaded_by) values ($1, 'a.pdf', 'pdf', 10, 'h', $2) returning id", [ws, u6]).then(() => true, () => false);
+  ok('A5 εταιρικά αρχεία: δεκτός τύπος PDF/Word/Excel στη βάση · όρια 4/50/100 εγκεκριμένα', pdfOk && (await c.query("select value->>'status' s from hyperadar_settings where key='corporate_limits'")).rows[0].s === 'approved');
+  ok('A6 ουρά: 8 ταυτόχρονες (εγκεκριμένη αρχική ρύθμιση)', Number((await c.query("select value->>'global_max_running' v from hyperadar_settings where key='queue'")).rows[0].v) === 8);
 
   c.release(); await pool.end();
   console.log(`\n${pass}/${pass + fail} πέρασαν`);

@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCaller } from '@/lib/hyperadar/credits';
 import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
 import { resolveCtx, permits } from '@/lib/hyperadar/workspaces';
-import { addDocument, memoryFor, CORP_ERR } from '@/lib/hyperadar/corporate';
+import { addDocument, addFile, memoryFor, CORP_ERR } from '@/lib/hyperadar/corporate';
 
 export const runtime = 'nodejs';
 const bad = (error: string, status = 400, extra: any = {}) => NextResponse.json({ error, message: CORP_ERR[error] ?? 'Κάτι πήγε στραβά.', ...extra }, { status });
@@ -25,6 +25,12 @@ async function handle(body: any) {
   }
   if (action === 'upload') {
     if (!permits(ctx.role, 'corporate_data', ctx)) return bad('forbidden', 403);
+    // PDF/Word/Excel: base64 (έλεγχος μεγέθους πριν την αποκωδικοποίηση· το Vercel δέχεται έως ~4,5 MB ανά αίτημα)
+    if (typeof body?.file_b64 === 'string') {
+      if (body.file_b64.length > 6_000_000) return bad('file_too_large', 400);
+      const r = await addFile(db, { ws: ctx.workspace, by: caller.user_id, name: String(body?.name ?? 'αρχείο'), buf: Buffer.from(body.file_b64, 'base64'), mime: body?.mime ?? null, limits: await limits(db) });
+      return r?.ok ? NextResponse.json(r) : bad(r?.error ?? 'error', 400, r);
+    }
     const text = String(body?.text ?? '');
     const r = await addDocument(db, { ws: ctx.workspace, by: caller.user_id, name: String(body?.name ?? 'αρχείο.txt'), text, bytes: Buffer.byteLength(text, 'utf8'), mime: body?.mime ?? null, limits: await limits(db) });
     return r?.ok ? NextResponse.json(r) : bad(r?.error ?? 'error', 400, r);

@@ -107,12 +107,12 @@ async function guard2027<T>(led: Led | null, fn: () => Promise<T>): Promise<T> {
 }
 
 // 2027 (flag): Personas χρεώνουν το ΚΟΙΝΟ μηνιαίο υπόλοιπο Advisor/Personas — δέσμευση → επιτυχία = χρέωση · αποτυχία = επιστροφή
-async function persona2027(caller: any, anonymous: boolean, body: any, action: PersonaAction): Promise<{ ok: true; hold: string | null } | { ok: false; msg: string } | null> {
+async function persona2027(caller: any, anonymous: boolean, body: any, action: PersonaAction, questions?: number): Promise<{ ok: true; hold: string | null } | { ok: false; msg: string } | null> {
   if (!use2027(caller, anonymous)) return null;
   const plan = mainPlan(await entitlementsOf(caller.user_id));
   if (!plan) return { ok: false, msg: 'Δεν υπάρχει ενεργό πακέτο.' };
   const idem = typeof body?.client_id === 'string' && body.client_id.length >= 8 ? body.client_id.slice(0, 80) : crypto.randomUUID();
-  const a = await authorizePersona(serviceDb(), { account: caller.user_id, plan, action, key: `persona:${caller.user_id}:${action}:${idem}` });
+  const a = await authorizePersona(serviceDb(), { account: caller.user_id, user: caller.user_id, plan, action, key: `persona:${caller.user_id}:${action}:${idem}`, questions });
   return a.ok ? { ok: true, hold: a.hold_id } : { ok: false, msg: a.message };
 }
 const settlePersona = async (h: { ok: true; hold: string | null } | null, success: boolean) => {
@@ -366,6 +366,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
     if (action === 'persona_start') {
       if (anonymous) return LOGIN('Ο συνθετικός ερωτώμενος είναι διαθέσιμος σε συνδεδεμένους χρήστες — συνδέσου και πάρε 4 δωρεάν έρευνες.');
       if (!caller.features.persona) return PAYWALL('Ο συνθετικός ερωτώμενος περιλαμβάνεται από το Starter και πάνω.');
+      const pc = await persona2027(caller, anonymous, body, 'create');          // 2027: δωρεάν, με μηνιαίο όριο νέων Personas
+      if (pc && !pc.ok) return PAYWALL(pc.msg);
       const p = await personaStart({ brief: briefAud(body), sample: body.sample ?? { n: 1000 } });
       if (!p) return NextResponse.json(dbg({ error: 'persona_failed', message: 'Δεν βρέθηκε ερωτώμενος για αυτά τα φίλτρα.' }), { status: 404 });
       return NextResponse.json(dbg({ ok: true, ...p, persona_msgs: caller.features.persona_msgs }));
@@ -387,6 +389,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       const pro = caller.plan === 'pro' || caller.plan === 'custom' || caller.plan === 'admin' || trialProActive(caller, 'after');
       if (!pro) return PAYWALL('Στο Pro διαλέγεις ακριβώς με ποιον θα μιλήσεις: φύλο, ηλικία, πόλη, στάση.');
       const f = body.filters ?? {};
+      const pc = await persona2027(caller, anonymous, body, 'create');
+      if (pc && !pc.ok) return PAYWALL(pc.msg);
       const c = await personaCustom({ brief: briefAud(body), sample: body.sample ?? { n: 1000 },
         sex: [1, 2].includes(Number(f.sex)) ? Number(f.sex) : undefined, age: Number(f.age) || undefined,
         city: f.city ? String(f.city).slice(0, 60) : undefined, stance: f.stance });
@@ -404,9 +408,12 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         const total = Number((r.headers.get('content-range') ?? '').split('/')[1] ?? 0);
         if (total >= 60) return NextResponse.json({ ok: false, error: 'photo_limit' }, { status: 429 });
       }
+      const pp = await persona2027(caller, anonymous, body, 'photo');           // 2027: 3 μονάδες, χρέωση μόνο αν βγει η φωτογραφία
+      if (pp && !pp.ok) return PAYWALL(pp.msg);
       const f = body.photo ?? {};
       const img = await personaPhoto({ sex: Number(f.sex), age: Number(f.age), origin: f.origin ?? null, city: f.city, occupation: f.occupation, look: f.look });
       if (url && key) fetch(`${url}/rest/v1/hyperadar_usage`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ user_id: caller.user_id, var: 'persona', result_type: 'photo', model: 'image' }) }).catch(() => {});
+      await settlePersona(pp && pp.ok ? pp : null, Boolean(img));
       if (!img) return NextResponse.json(dbg({ ok: false, error: 'photo_failed' }), { status: 502 });
       return NextResponse.json({ ok: true, image: img });
     }
@@ -481,6 +488,8 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         max_choices: Number(q?.max_choices) || null
       })).filter((q: any) => q.text);
       if (qs.length < 1) return NextResponse.json({ error: 'need_questions' }, { status: 400 });
+      const ps = await persona2027(caller, anonymous, body, 'survey', qs.length);   // 2027: 2 μονάδες · έως 30 ερωτήσεις
+      if (ps && !ps.ok) return PAYWALL(ps.msg);
       const st = ['positive', 'neutral', 'negative'].includes(body.stance) ? body.stance : 'neutral';
       const out = await personaSurvey({
         brief: String(body.brief ?? '').slice(0, 800), identity: body.identity ?? {},
@@ -488,6 +497,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
         stance: st, ageGroup: String(body.age_group ?? ''), seed: Number(body.seed) || 1, questions: qs,
         fixed: body.fixed && typeof body.fixed === 'object' ? Object.fromEntries(Object.entries(body.fixed).slice(0, 60).map(([k, v]) => [String(k).slice(0, 16), String(v).slice(0, 300)])) : undefined
       });
+      await settlePersona(ps && ps.ok ? ps : null, Boolean(out));
       return NextResponse.json(dbg({ ok: true, ...out }));
     }
 
