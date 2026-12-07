@@ -236,8 +236,8 @@ export async function reconcileUser(userId: string, knownOrders: string[] = []) 
 }
 
 // ——— Webhook (Standard Webhooks, όπως το Polar SDK) ———
-export function verifyWebhook(body: string, headers: Headers): boolean {
-  const secret = process.env.POLAR_WEBHOOK_SECRET;
+export function verifyWebhook(body: string, headers: Headers, secretOverride?: string): boolean {
+  const secret = secretOverride ?? process.env.POLAR_WEBHOOK_SECRET;
   if (!secret) return false;
   const id = headers.get('webhook-id'), ts = headers.get('webhook-timestamp'), sigs = headers.get('webhook-signature');
   if (!id || !ts || !sigs) return false;
