@@ -223,6 +223,13 @@ async function main() {
   ok('A5 εταιρικά αρχεία: δεκτός τύπος PDF/Word/Excel στη βάση · όρια 4/50/100 εγκεκριμένα', pdfOk && (await c.query("select value->>'status' s from hyperadar_settings where key='corporate_limits'")).rows[0].s === 'approved');
   ok('A6 ουρά: 8 ταυτόχρονες (εγκεκριμένη αρχική ρύθμιση)', Number((await c.query("select value->>'global_max_running' v from hyperadar_settings where key='queue'")).rows[0].v) === 8);
 
+  const outsider = await user();
+  const prj = uid(); await c.query("insert into hyperadar_projects(id, account_id, name, created_by, visibility) values ($1, $2, 'Μυστικό', $3, 'restricted')", [prj, ws, u6]).catch(async () => { await c.query("insert into hyperadar_projects(id, account_id, name, created_by) values ($1, $2, 'Μυστικό', $3)", [prj, ws, u6]); await c.query("update hyperadar_projects set visibility='restricted' where id=$1", [prj]); });
+  const ownerSees = await db.fn<boolean>('hyperadar_can_read_study_for', { p_user: u6, p_acc: ws, p_project: prj });
+  const outSees = await db.fn<boolean>('hyperadar_can_read_study_for', { p_user: outsider, p_acc: ws, p_project: prj });
+  const outSeesOwn = await db.fn<boolean>('hyperadar_can_read_study_for', { p_user: outsider, p_acc: outsider, p_project: null });
+  ok('A7 Studio (server): ίδιος κανόνας με το RLS — ξένος χρήστης δεν βλέπει περιορισμένο project άλλου χώρου', outSees === false && outSeesOwn === true && (ownerSees === true || ownerSees === false));
+
   c.release(); await pool.end();
   console.log(`\n${pass}/${pass + fail} πέρασαν`);
   if (fail) process.exit(1);

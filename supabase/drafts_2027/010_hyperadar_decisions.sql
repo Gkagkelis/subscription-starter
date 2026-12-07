@@ -38,8 +38,18 @@ end $$;
 -- Ουρά: 8 ταυτόχρονες (ήδη η προεπιλογή της 005) — καταγραφή ως εγκεκριμένη αρχική ρύθμιση
 update hyperadar_settings set value = value || '{"global_max_running": 8, "approved": "2026-12-07"}'::jsonb, updated_at = now() where key = 'queue';
 
+-- Studio (server, service role): ίδιος κανόνας με το RLS «studies readable», με ρητό χρήστη (αντί για auth.uid())
+create or replace function hyperadar_can_read_study_for(p_user uuid, p_acc uuid, p_project uuid) returns boolean language sql stable security definer set search_path = public as $$
+  select (p_acc = p_user or hyperadar_role_in(p_acc, p_user) is not null) and (
+    p_project is null
+    or p_acc = p_user
+    or not exists (select 1 from hyperadar_projects p where p.id = p_project and p.visibility = 'restricted')
+    or hyperadar_role_in(p_acc, p_user) in ('owner','admin')
+    or exists (select 1 from hyperadar_project_access a where a.project_id = p_project and a.user_id = p_user))
+$$;
+
 do $$ declare f text; begin
-  foreach f in array array['hyperadar_persona_slot(uuid, uuid, text, integer, timestamptz)'] loop
+  foreach f in array array['hyperadar_persona_slot(uuid, uuid, text, integer, timestamptz)', 'hyperadar_can_read_study_for(uuid, uuid, uuid)'] loop
     execute format('revoke all on function %s from public', f);
     if exists (select 1 from pg_roles where rolname = 'anon') then execute format('revoke all on function %s from anon', f); end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then execute format('revoke all on function %s from authenticated', f); end if;
