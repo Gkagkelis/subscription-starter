@@ -7,6 +7,7 @@ import { oaFetch } from './meter';
 import { llmJson } from './brain';
 import { webErrors } from './web';
 import { hashStr, NONUSER_RE } from './microcore';
+import { fx, parseFx, TAG_HEADER } from './models';
 
 export type Level = 'gr' | 'similar' | 'eu' | 'intl' | 'proxy' | 'model';
 export type OptProf = { age: number[] | null; skew: 'younger' | 'older' | 'average' | null; male: number | null; level: Level; where: string;
@@ -43,8 +44,8 @@ async function webJson(prompt: string, model: string, ms: number): Promise<any |
   const key = process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY;
   if (!key) return null;
   const call = (tool: string) => Promise.race([
-    oaFetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model, tools: [{ type: tool }], input: prompt }) }),
+    oaFetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...(parseFx(model) ? { [TAG_HEADER]: model } : {}) },
+      body: JSON.stringify({ model: parseFx(model)?.legacy ?? model, tools: [{ type: tool }], input: prompt }) }),
     new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))
   ]) as Promise<Response>;
   try {
@@ -134,8 +135,8 @@ export async function groundSegments(question: string, options: string[], topic:
   let calls = 0;
   const trace: string[] = [];
   const why = (x: any) => (!x ? 'null' : !/^https?:\/\//.test(String(x.source_url ?? '')) ? 'nourl' : 'noprof');
-  const M1 = process.env.HYPERADAR_SEG_MODEL || 'gpt-4.1';
-  const M2 = process.env.HYPERADAR_SEG_MODEL2 || 'gpt-4.1-mini';
+  const M1 = fx('segments', process.env.HYPERADAR_SEG_MODEL || 'gpt-4.1');
+  const M2 = fx('segments_aux', process.env.HYPERADAR_SEG_MODEL2 || 'gpt-4.1-mini');
 
   const onePrompt = (o: string) => `Είσαι ερευνητής αγοράς. Ψάξε στο διαδίκτυο ΔΗΜΟΣΙΕΥΜΕΝΑ στοιχεία για το ΠΡΟΦΙΛ (ηλικία, φύλο) των ανθρώπων που ανήκουν στην ομάδα «${o}»
 (από την ερώτηση έρευνας «${question}», θέμα: ${topic} — π.χ. οδηγοί/αγοραστές/χρήστες αυτής της επιλογής).
@@ -145,7 +146,7 @@ ${LADDER}
   // Δίχτυ ασφαλείας (τρέχει παράλληλα, φθηνό, χωρίς ίντερνετ): γενικά γνωστή κατεύθυνση της κατηγορίας — μόνο όπου το ίντερνετ δεν δώσει τίποτα
   const KNOW = `Είσαι ερευνητής αγοράς. Για κάθε ομάδα δώσε τη ΓΕΝΙΚΑ ΓΝΩΣΤΗ κατεύθυνση του προφίλ της (ή της πιο κοντινής κατηγορίας) σε ευρωπαϊκές αγορές: ηλικία (younger/older/average) και % ανδρών. Μέτρια, συντηρητικά νούμερα· αν δεν υπάρχει λόγος για διαφορά, "average" και 50.
 Απάντησε ΜΟΝΟ με JSON: {"options": {"<ομάδα>": {"age_skew": "...", "male_share": αριθμός}}}`;
-  const knowP = llmJson(KNOW, JSON.stringify({ question, topic, groups: eligible }), 600, 25000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+  const knowP = llmJson(KNOW, JSON.stringify({ question, topic, groups: eligible }), 600, 25000, 0, fx('segments_aux', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')).catch(() => null);
 
   // Γύρος 1: κάθε επιλογή χωριστά, παράλληλα (η κοινή αναζήτηση «όλες μαζί» στις δοκιμές δεν έδινε ποτέ κάτι παραπάνω)
   const per = eligible.slice(0, 6);

@@ -10,6 +10,7 @@
 
 import { llmJson } from './brain';
 import { panelDemo } from './engine';
+import { fx } from './models';
 
 const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
 type Dim = 'age' | 'sex' | 'edu' | 'urban';
@@ -348,7 +349,7 @@ export async function officialAnchors(brief: string, questions: { text: string }
   const data = await loadOfficial();
   if (!data?.series?.length) return { lines: [], used: [] };
   const catalog = data.series.map((s) => `${s.id} | ${s.topic.replace(/\s*\(.*?\)\s*/g, ' ').trim()}: ${s.label}`).join('\n');
-  const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}${opt.audience ? `\nΚΟΙΝΟ ΕΡΕΥΝΑΣ: ${opt.audience}` : ''}\n\nΕΡΩΤΗΣΕΙΣ:\n${questions.slice(0, 50).map((q, i) => `${i + 1}. ${q.text}`).join('\n')}\n\nΚΑΤΑΛΟΓΟΣ:\n${catalog}`, 300, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini');
+  const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}${opt.audience ? `\nΚΟΙΝΟ ΕΡΕΥΝΑΣ: ${opt.audience}` : ''}\n\nΕΡΩΤΗΣΕΙΣ:\n${questions.slice(0, 50).map((q, i) => `${i + 1}. ${q.text}`).join('\n')}\n\nΚΑΤΑΛΟΓΟΣ:\n${catalog}`, 300, 20000, 0, fx('estimate', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'));
   const ids: string[] = Array.isArray(j?.ids) ? j.ids.map(String).slice(0, 8) : [];
   const byId = new Map(data.series.map((s) => [s.id, s]));
   const lines: string[] = []; const used: string[] = [];

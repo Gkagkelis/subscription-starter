@@ -10,6 +10,7 @@
 
 import { llmJson } from './brain';
 import { fetchTable, cells, lab } from './official';
+import { fx } from './models';
 
 const EU = 'EU27_2020';
 const NUTS2: Record<string, string> = {
@@ -235,7 +236,7 @@ export async function marketContext(brief: string, region?: string | null): Prom
   if (!d) return { card: null, lines: [] };
   const cat = (o: Record<string, { l: string }>) => Object.entries(o).map(([k, v]) => `${k} | ${v.l}`).join('\n');
   const j = await llmJson(PICK_SYSTEM, `ΘΕΜΑ: ${brief}\n\nA) market:\n${cat(d.market.items)}\n\nB) prices:\n${cat(d.prices.items)}\n\nC) retail:\n${cat(d.retail.items)}`,
-    500, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+    500, 20000, 0, fx('estimate', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')).catch(() => null);
   const L = (code: string, fallback: string) => String(j?.labels?.[code] ?? fallback).slice(0, 60);
   const card: MarketCard = {};
   const lines: string[] = [];

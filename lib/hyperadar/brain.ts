@@ -5,6 +5,7 @@
 // (μετρημένα) ή όσα βρεθούν με πηγή (web.ts).
 
 import { oaFetch } from './meter';
+import { fx, parseFx, TAG_HEADER, anthropicEnabled } from './models';
 import { VARS } from './engine';
 
 const SYSTEM = `Είσαι ο ερευνητικός σύμβουλος του Hyperadar, πλατφόρμας συνθετικών ερευνών για την ελληνική αγορά.
@@ -89,7 +90,7 @@ export async function brain(payload: object): Promise<BrainOut | null> {
         withTimeout(
           oaFetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
-            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
+            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json', [TAG_HEADER]: fx('ask', process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini') },
             body: JSON.stringify({
               model: process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
               temperature: 0,
@@ -120,8 +121,8 @@ export async function brain(payload: object): Promise<BrainOut | null> {
     } catch (e: any) { brainErrors.push('openai_err_' + String(e?.message ?? e)); }
   }
 
-  // 2η επιλογή: Anthropic
-  const ak = process.env.ANTHROPIC_API_KEY;
+  // 2η επιλογή: Anthropic — ΜΟΝΟ αν ενεργοποιηθεί ρητά (D-038: χωρίς εγκεκριμένο υπόλοιπο δεν είναι λειτουργικό fallback)
+  const ak = anthropicEnabled() ? process.env.ANTHROPIC_API_KEY : undefined;
   if (ak) {
     try {
       const r = await withTimeout(
@@ -164,11 +165,14 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
   if (ok) {
     try {
       const fast = process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini';
+      // D-038: ετικέτα λειτουργίας → η επιλογή/εφεδρεία/παράμετροι γίνονται κεντρικά στο oaFetch
+      const tag = parseFx(model);
+      if (tag) model = tag.legacy;
       const mk = async (tokenParam: 'max_completion_tokens' | 'max_tokens', modelName: string) =>
         withTimeout(
           oaFetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
-            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
+            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json', ...(tag ? { [TAG_HEADER]: fx(tag.fn, modelName) } : {}) },
             body: JSON.stringify({
               model: modelName,
               temperature,
@@ -187,7 +191,7 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
       if (!r.ok) {
         const t = await r.text();
         if (t.includes('max_completion_tokens')) r = await mk('max_tokens', useModel);
-        else if (useModel !== fast && (r.status === 404 || /model/i.test(t))) {
+        else if (!tag && useModel !== fast && (r.status === 404 || /model/i.test(t))) {
           // Το ισχυρό μοντέλο δεν είναι διαθέσιμο → πέσε στο γρήγορο
           brainErrors.push('strong_model_unavailable_' + useModel);
           useModel = fast;
@@ -206,7 +210,7 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
       }
     } catch (e: any) { brainErrors.push('llm_err_' + String(e?.message ?? e)); }
   }
-  const ak = process.env.ANTHROPIC_API_KEY;
+  const ak = anthropicEnabled() ? process.env.ANTHROPIC_API_KEY : undefined;   // D-038: κλειστό χωρίς ρητή ενεργοποίηση
   if (ak) {
     try {
       const r = await withTimeout(
@@ -236,7 +240,8 @@ export async function llmJson(system: string, user: string, maxTokens = 2000, ti
 }
 
 // Ελεύθερο κείμενο (όχι JSON) — για τη συνομιλία με τον συνθετικό ερωτώμενο.
-export async function llmText(system: string, messages: { role: 'user' | 'assistant'; content: string }[], maxTokens = 700, timeoutMs = 22000): Promise<string | null> {
+export async function llmText(system: string, messages: { role: 'user' | 'assistant'; content: string }[], maxTokens = 700, timeoutMs = 22000, fnTag?: string): Promise<string | null> {
+  const tag = parseFx(fnTag ?? fx('persona_chat', process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini'));
   const ok = (process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY);
   if (ok) {
     try {
@@ -244,9 +249,9 @@ export async function llmText(system: string, messages: { role: 'user' | 'assist
         withTimeout(
           oaFetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
-            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json' },
+            headers: { Authorization: `Bearer ${ok}`, 'content-type': 'application/json', ...(tag ? { [TAG_HEADER]: fx(tag.fn, tag.legacy) } : {}) },
             body: JSON.stringify({
-              model: process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
+              model: tag?.legacy || process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini',
               temperature: 0.8,
               [tokenParam]: maxTokens,
               messages: [{ role: 'system', content: system }, ...messages]

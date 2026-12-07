@@ -9,6 +9,7 @@ import { CATALOG, retentionUntil } from './plans2027';
 import type { Db } from './ledger';
 import type { MeterFail, MeterRow } from './meter';
 import { clientSources } from './sources';
+import { summarizeUses, type ModelUse } from './models';
 
 export type EngineDeps = {
   deepStart: (i: any) => Promise<any>;
@@ -20,7 +21,7 @@ export type EngineDeps = {
   fromMicrodata: (results: any[], m: any) => { results: any[]; report: any };
   officialMeta?: (ids: string[]) => Promise<import('./sources').OfficialMeta[]>;   // τίτλος/έτος των σειρών Eurostat που χρησιμοποιήθηκαν
   // μετρητής κόστους (ο ίδιος της παραγωγής) — στα τεστ ψεύτικος
-  meter: <T>(fn: () => Promise<T>) => { result: Promise<T>; rows: () => Promise<MeterRow[]>; fails: () => MeterFail[] };
+  meter: <T>(fn: () => Promise<T>) => { result: Promise<T>; rows: () => Promise<MeterRow[]>; fails: () => MeterFail[]; uses?: () => ModelUse[] };
   usd: (rows: MeterRow[]) => number;
   persist?: (rows: MeterRow[], ctx: { op: string; account_id: string; user_id: string; study_id: string; plan_id: string | null; request_ok: boolean }) => Promise<unknown>;
   now?: () => Date;
@@ -96,7 +97,9 @@ function assemble(job: any, parts: Record<string, any>, d: EngineDeps) {
   delete out.official_meta;
   if (!I.features?.analytics) lockAnalytics(out);
   out.single_source = single ? { from: 'microdata', n: single.n, weighting: single.weighting, recomputed: single.recomputed } : { from: 'aggregates', weighting: 'none' };
-  const qcAll = { ...(qc ?? {}), single_source: single, queue: { version: I.v, stages: I.stages } };
+  // D-038: ποιο μοντέλο χρησιμοποιήθηκε ΠΡΑΓΜΑΤΙΚΑ σε κάθε λειτουργία της έρευνας (εσωτερικό — admin)
+  const uses: ModelUse[] = Object.values(parts).flatMap((p: any) => (p && Array.isArray(p.__models) ? p.__models : []));
+  const qcAll = { ...(qc ?? {}), single_source: single, queue: { version: I.v, stages: I.stages }, models: summarizeUses(uses) };
   return { results: clientView(out), qc: qcAll, microdata: micro ? { export: micro.export, analysis: micro.analysis ?? null, meta: micro.meta ?? null, non_user_share: micro.non_user_share ?? null } : null };
 }
 
@@ -128,6 +131,8 @@ export async function tick(db: Db, d: EngineDeps, o: { worker: string; budgetMs?
       let out: any = null; let err: unknown = null;
       try { out = await m.result; } catch (e) { err = e; }
       const rows = await m.rows(); const fails = m.fails(); const usd = d.usd(rows);
+      const used = m.uses ? m.uses() : [];
+      if (out && typeof out === 'object' && !Array.isArray(out) && used.length) out = { ...out, __models: used };
       if (d.persist && rows.length) await d.persist(rows, { op: 'queue_' + stage.split(':')[0], account_id: job.account_id, user_id: job.user_id, study_id: job.study_id, plan_id: job.plan_id, request_ok: !err }).catch(() => {});
       const cls = classify(err, fails, job.attempts ?? 0, Date.now());
       if (cls.pause_ai) await db.fn('hyperadar_queue_ai_pause', { p_seconds: cls.pause_ai, p_reason: 'ai_429', p_now: iso(now()) }).catch(() => {});
@@ -153,7 +158,7 @@ export async function realDeps(persist?: EngineDeps['persist']): Promise<EngineD
   return {
     deepStart: deep.deepStart, deepChunk: deep.deepChunk, deepQC: deep.deepQC, assembleFinal: deep.assembleFinal, runSurvey: survey.runSurvey as any,
     buildMicrodata: micro.buildMicrodata as any, fromMicrodata: single.fromMicrodata,
-    meter: (fn) => { const w = meter.withMeter(fn); return { result: w.result, rows: () => meter.meterRows(w.bucket), fails: () => meter.meterFails(w.bucket) }; },
+    meter: (fn) => { const w = meter.withMeter(fn); return { result: w.result, rows: () => meter.meterRows(w.bucket), fails: () => meter.meterFails(w.bucket), uses: () => meter.meterUses(w.bucket) }; },
     usd: cost.totalUsd, persist,
     officialMeta: async (ids) => {
       const off = await import('./official'); const data = await off.loadOfficial();

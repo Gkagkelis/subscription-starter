@@ -27,11 +27,12 @@ export const maxDeepQ = (engine2027: boolean) => (engine2027 ? STRATEGIC_MAX_Q :
 export const DEEP_CREDITS = 3;
 export const SIMPLE_MAX_Q = 10;     // έτοιμο ερωτηματολόγιο έως 10 ερωτήσεις = κανονική έρευνα (1 πίστωση, όλα τα πακέτα)
 const BASIC: QType[] = ['likert', 'single', 'binary'];
+import { fx } from './models';
 const MINI = process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini';
 
 // ---------- 1) Εισαγωγή ερωτηματολογίου ----------
 
-const OUTLINE_SYSTEM = `Διαβάζεις ερωτηματολόγιο ποσοτικής έρευνας (οποιοδήποτε θέμα). Επέστρεψε ΜΟΝΟ JSON:
+export const OUTLINE_SYSTEM = `Διαβάζεις ερωτηματολόγιο ποσοτικής έρευνας (οποιοδήποτε θέμα). Επέστρεψε ΜΟΝΟ JSON:
 {"title": "σύντομος τίτλος έρευνας",
  "brief": "2-3 προτάσεις: τι αφορά η έρευνα, για ποιο προϊόν/υπηρεσία/θέμα, ποιο κοινό και τι θέλει να αποφασίσει ο πελάτης",
  "goal": "μία πρόταση: το βασικό ερευνητικό ερώτημα",
@@ -39,7 +40,7 @@ const OUTLINE_SYSTEM = `Διαβάζεις ερωτηματολόγιο ποσο
  "items": [ΚΑΘΕ ερώτηση με τη σειρά: {"start": "οι πρώτες 6-8 λέξεις του κειμένου της ερώτησης ΑΚΡΙΒΩΣ όπως γράφονται (χωρίς τον αριθμό της)", "section": "τίτλος ενότητας ή null"}]}
 Μην βάλεις στα items εισαγωγικά κείμενα, οδηγίες προγραμματισμού ή σχόλια — μόνο τις ερωτήσεις.`;
 
-const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματολογίου σε δομημένες ερωτήσεις για πλατφόρμα συνθετικών ερευνών. Για ΚΑΘΕ block δώσε μία ή περισσότερες ερωτήσεις. Επέστρεψε ΜΟΝΟ JSON:
+export const PARSE_SYSTEM = `Μετατρέπεις κομμάτια ερωτηματολογίου σε δομημένες ερωτήσεις για πλατφόρμα συνθετικών ερευνών. Για ΚΑΘΕ block δώσε μία ή περισσότερες ερωτήσεις. Επέστρεψε ΜΟΝΟ JSON:
 {"questions": [{"block": αριθμός block, "text": "η ερώτηση ΑΥΤΟΥΣΙΑ, λέξη προς λέξη όπως γράφτηκε (χωρίς τον αριθμό της και χωρίς οδηγίες σε παρένθεση) — ΠΟΤΕ αναδιατύπωση",
   "type": "single" | "multi" | "likert" | "binary" | "grid" | "open" | "numeric" | "sum",
   "options": [...], "rows": [...], "unit": "€"/"ml"/… ή null, "max_choices": αριθμός ή null,
@@ -87,7 +88,7 @@ function normStr(s: string) { return normWithMap(s).norm.trim(); }
 export async function outlineQuestionnaire(raw: string) {
   const text = String(raw ?? '').replace(/\r/g, '').slice(0, 60000);
   if (text.trim().length < 80) return { error: 'too_short' as const };
-  const outline = await llmJson(OUTLINE_SYSTEM, text, 4000, 45000, 0, MINI);
+  const outline = await llmJson(OUTLINE_SYSTEM, text, 4000, 45000, 0, fx('import', MINI));
   const det = detectInput(text);
   const rules = extractRules(text);
   // αριθμημένο ερωτηματολόγιο → ο ΚΩΔΙΚΑΣ χωρίζει τις ερωτήσεις (ακριβής αριθμός & σειρά)· αλλιώς το AI βρίσκει πού ξεκινά καθεμία
@@ -136,7 +137,7 @@ const COMPLETE_SYSTEM = `Είσαι σχεδιαστής ερωτηματολο�
 likert = 5 διαβαθμίσεις από αρνητικό σε θετικό· binary = ["Ναι","Όχι"]· single/multi = 3-7 συγκεκριμένες επιλογές.`;
 export async function completeQuestionnaire(brief: string, existing: { text: string; type: string; options?: string[] }[], adds: string[]) {
   const j = await llmJson(COMPLETE_SYSTEM, JSON.stringify({ topic: brief.slice(0, 800), instruction: adds.join(' · ').slice(0, 600), existing: existing.slice(0, 50).map((q, k) => ({ n: k + 1, text: q.text, type: q.type, options: (q.options ?? []).slice(0, 12) })) }),
-    2500, 40000, 0.3, MINI).catch(() => null);
+    2500, 40000, 0.3, fx('import', MINI)).catch(() => null);
   const TYPES = ['single', 'multi', 'likert', 'binary', 'open', 'numeric'];
   return (Array.isArray(j?.questions) ? j.questions : []).slice(0, 10).filter((q: any) => q?.text && TYPES.includes(q.type)).map((q: any) => {
     const type = q.type as QType;
@@ -147,7 +148,7 @@ export async function completeQuestionnaire(brief: string, existing: { text: str
 }
 
 // Βήμα 1δ (Pro, προαιρετικό): «Βελτίωσε με AI» — ΠΡΟΤΑΣΕΙΣ ειδικού· τίποτα δεν αλλάζει χωρίς «Εφάρμοσε» από τον χρήστη
-const REVIEW_SYSTEM = `Είσαι έμπειρος ερευνητής αγοράς και ελέγχεις ερωτηματολόγιο ΠΡΙΝ βγει στο πεδίο.
+export const REVIEW_SYSTEM = `Είσαι έμπειρος ερευνητής αγοράς και ελέγχεις ερωτηματολόγιο ΠΡΙΝ βγει στο πεδίο.
 Πρότεινε έως 8 ΣΥΓΚΕΚΡΙΜΕΝΕΣ βελτιώσεις, ΜΟΝΟ όπου υπάρχει πραγματικό μεθοδολογικό πρόβλημα:
 - διπλή ερώτηση (ρωτά δύο πράγματα μαζί) → "split"
 - καθοδηγητική / φορτισμένη / ασαφής διατύπωση, ασαφής χρονική περίοδος → "reword"
@@ -163,7 +164,7 @@ const REVIEW_SYSTEM = `Είσαι έμπειρος ερευνητής αγορά
  "options": [ΟΛΕΣ οι επιλογές όπως θα είναι μετά την αλλαγή] , "second": {"text": "...", "type": "...", "options": [...]} (ΜΟΝΟ για split)}]}`;
 export async function reviewQuestionnaire(brief: string, questions: { text: string; type: string; options?: string[]; rows?: string[] }[]) {
   const j = await llmJson(REVIEW_SYSTEM, JSON.stringify({ goal: brief.slice(0, 800), questions: questions.slice(0, 50).map((q, k) => ({ n: k + 1, text: q.text, type: q.type, options: (q.options ?? []).slice(0, 20), rows: q.rows?.slice(0, 20) })) }),
-    3500, 50000, 0.2, STRONG).catch(() => null);
+    3500, 50000, 0.2, fx('review', STRONG)).catch(() => null);
   const TYPES = ['single', 'multi', 'likert', 'binary', 'open', 'numeric'];
   const KINDS = ['reword', 'options', 'type', 'split', 'add'];
   const opts = (x: any, type?: string) => (type === 'binary' ? ['Ναι', 'Όχι'] : type === 'open' || type === 'numeric' ? [] : (Array.isArray(x) ? x : []).map((o: any) => String(o).slice(0, 160)).filter(Boolean).slice(0, 20));
@@ -193,7 +194,7 @@ export async function reviewQuestionnaire(brief: string, questions: { text: stri
 
 // Βήμα 1β: ανάλυση λίγων blocks (καλείται παράλληλα από τη σελίδα)
 export async function parseBlocks(blocks: { i: number; num?: number | null; section: string | null; text: string }[], rules: Rule[] = []) {
-  const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ rules: rules.map((r) => r.raw), blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, MINI);
+  const j = await llmJson(PARSE_SYSTEM, JSON.stringify({ rules: rules.map((r) => r.raw), blocks: blocks.map((b) => ({ block: b.i, text: b.text })) }), 7000, 50000, 0, fx('import', MINI));
   const TYPES: QType[] = ['single', 'multi', 'likert', 'binary', 'grid', 'open', 'numeric', 'sum'];
   const sec = new Map(blocks.map((b) => [b.i, b.section]));
   const out: any[] = [];
@@ -307,7 +308,7 @@ function mergeGrids(qs: any[], blocks: { i: number; text: string }[]) {
 
 // ---------- 2) Έναρξη: κοινά anchors για όλη την έρευνα ----------
 
-const PROFILE_SYSTEM = `Είσαι αναλυτής αγοράς για την Ελλάδα. Για το κοινό-στόχο και το θέμα της έρευνας, γράψε 8-12 σύντομα ΠΟΣΟΤΙΚΑ χαρακτηριστικά του κοινού (ρεαλιστικές εκτιμήσεις με δεκαδικά), που θα κρατήσουν ΣΥΝΕΠΕΙΑ ανάμεσα σε πολλές ερωτήσεις. Π.χ. «Περίπου 41.3% έχει βαμμένα μαλλιά», «Το 62.8% αγοράζει κυρίως από σούπερ μάρκετ». Λάβε υπόψη τα measured (πραγματικά δεδομένα του δείγματος) και το δημογραφικό προφίλ. ΜΟΝΟ JSON: {"facts": ["...", "..."]}`;
+export const PROFILE_SYSTEM = `Είσαι αναλυτής αγοράς για την Ελλάδα. Για το κοινό-στόχο και το θέμα της έρευνας, γράψε 8-12 σύντομα ΠΟΣΟΤΙΚΑ χαρακτηριστικά του κοινού (ρεαλιστικές εκτιμήσεις με δεκαδικά), που θα κρατήσουν ΣΥΝΕΠΕΙΑ ανάμεσα σε πολλές ερωτήσεις. Π.χ. «Περίπου 41.3% έχει βαμμένα μαλλιά», «Το 62.8% αγοράζει κυρίως από σούπερ μάρκετ». Λάβε υπόψη τα measured (πραγματικά δεδομένα του δείγματος) και το δημογραφικό προφίλ. ΜΟΝΟ JSON: {"facts": ["...", "..."]}`;
 
 export async function deepStart(input: { brief: string; goal?: string; questions: SurveyQ[]; sample: Sample; qualifier?: string | null; web_exclude?: string[]; no_library?: boolean; search_budget?: number }) {
   const sample = input.sample;
@@ -336,7 +337,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     llmJson(PROFILE_SYSTEM, JSON.stringify({
       brief: input.brief, goal: input.goal ?? null, qualifier: input.qualifier ?? null, measured,
       sample: { ages: sample.bands?.length ? sample.bands.map((b) => AGE_BAND_LABELS[b as AgeBand]) : 'όλες', sex: sample.sex?.length === 1 ? (sample.sex[0] === 1 ? 'άνδρες' : 'γυναίκες') : 'όλα', region: sample.region ?? 'Πανελλαδικά', region_note: rr.note }
-    }), 1200, 20000, 0, MINI), // θερμοκρασία 0: ίδιο brief → ίδιο προφίλ κοινού (λιγότερος θόρυβος)
+    }), 1200, 20000, 0, fx('profile', MINI)), // θερμοκρασία 0: ίδιο brief → ίδιο προφίλ κοινού (λιγότερος θόρυβος)
     // Σύντηξη: επίσημα ελληνικά στατιστικά, προσαρμοσμένα στο δείγμα
     officialAnchors(input.brief, input.questions.filter((q) => !q.screener), { age: ageGroups, sex: sample.sex, urban: rr.urban, years }, { audience: sample.audience ?? input.qualifier ?? null }).catch(() => ({ lines: [] as string[], used: [] as string[] })),
     // Πλαίσιο αγοράς: τιμές, δαπάνη, εισόδημα, λιανική (επίσημα νούμερα)
@@ -365,7 +366,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
 
 // ---------- 3) Ένα κομμάτι ερωτήσεων ----------
 
-const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ για ερωτήσεις έρευνας στην Ελλάδα, δεμένες στα anchors (measured = πραγματικά δεδομένα του δείγματος, published, population_profile = χαρακτηριστικά του κοινού που ΤΗΡΕΙΣ με συνέπεια, sample_profile). Το whole_questionnaire δείχνει όλη την έρευνα — οι απαντήσεις σου πρέπει να δένουν με τις υπόλοιπες.
+export const EXT_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ για ερωτήσεις έρευνας στην Ελλάδα, δεμένες στα anchors (measured = πραγματικά δεδομένα του δείγματος, published, population_profile = χαρακτηριστικά του κοινού που ΤΗΡΕΙΣ με συνέπεια, sample_profile). Το whole_questionnaire δείχνει όλη την έρευνα — οι απαντήσεις σου πρέπει να δένουν με τις υπόλοιπες.
 ΜΟΝΟ JSON: {"estimates": [για ΚΑΘΕ ερώτηση με τη σειρά:
  {"id": "...",
   ΑΝ type=multi: "pct": [ποσοστό ερωτώμενων που επιλέγει ΚΑΘΕ επιλογή, 0-100 ανεξάρτητα — ΔΕΝ αθροίζουν 100· αποκλειστικές επιλογές όπως «Κανένα» μικρές· αν max_choices, ο μέσος αριθμός επιλογών ≤ max_choices],
@@ -405,7 +406,7 @@ export async function deepChunk(job: { brief: string; goal?: string; sample: Sam
     questions: list.map((q) => ({ id: q.id, type: q.type, text: q.text, options: q.options, rows: q.rows, unit: q.unit, max_choices: q.max_choices, base: q.base, concept: q.stimulus }))
   });
   const callExt = async (list: SurveyQ[]) => {
-    const j = await llmJsonEnsemble(EXT_SYSTEM + '\n' + CALIBRATION, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, opt.est_model || MINI); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
+    const j = await llmJsonEnsemble(EXT_SYSTEM + '\n' + CALIBRATION, extPayload(list), list.some((q) => q.type === 'grid') ? 7000 : 5000, 50000, 0.1, fx('estimate', opt.est_model || MINI)); // χαμηλή «τυχαιότητα»: ίδιο ερωτηματολόγιο → σχεδόν ίδια αποτελέσματα
     return Array.isArray(j?.estimates) ? j.estimates : [];
   };
   // Μεγάλοι πίνακες: σπάνε σε κομμάτια έως 8 γραμμών που απαντιούνται παράλληλα και ενώνονται
@@ -570,7 +571,7 @@ export async function deepFinalize(results: any[], groupLabels: string[], publis
 // Φάση 4 (ουρά): ο έλεγχος ποιότητας και η «συναρμολόγηση» είναι χωριστά βήματα, ώστε ανάμεσά τους τα αποτελέσματα να
 // ξαναϋπολογιστούν από τα αποθηκευμένα δεδομένα ανά προφίλ (μία πηγή αλήθειας — D-035 Γ). Η deepFinalize μένει ίδια.
 export async function deepQC(results: any[], o: { brief: string; n?: number | null; sample?: any; import_check?: any; budgetMs?: number }) {
-  return runQC(results, { kind: 'deep', brief: o.brief, n: o.n ?? null, sample: o.sample, import_check: o.import_check, model: STRONG, budgetMs: o.budgetMs ?? 40000 }).catch(() => null);
+  return runQC(results, { kind: 'deep', brief: o.brief, n: o.n ?? null, sample: o.sample, import_check: o.import_check, model: fx('qc', STRONG), budgetMs: o.budgetMs ?? 40000 }).catch(() => null);
 }
 export function assembleFinal(results: any[], groupLabels: string[], publishedCount: number) {
   const confidence = confidenceOf(results, publishedCount).score; // από την ΠΡΑΓΜΑΤΙΚΗ τεκμηρίωση ανά ερώτηση (qc.ts)

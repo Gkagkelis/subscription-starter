@@ -12,7 +12,12 @@ export const flags = {
   costlog: () => process.env.HYPERADAR_COSTLOG === '1',
   intel: () => process.env.HYPERADAR_INTEL === '1',     // Φάση 3: Insights / Advisor / Strategic (χρειάζεται και LEDGER + migration 004)
   queue: () => process.env.HYPERADAR_QUEUE === '1',     // Φάση 4: ουρά ερευνών + εργάτης στο παρασκήνιο (χρειάζεται LEDGER + migration 005)
-  workspaces: () => process.env.HYPERADAR_WORKSPACES === '1' // Φάση 4: εταιρικοί χώροι, μέλη, ρόλοι (χρειάζεται LEDGER + migration 006)
+  workspaces: () => process.env.HYPERADAR_WORKSPACES === '1', // Φάση 4: εταιρικοί χώροι, μέλη, ρόλοι (χρειάζεται LEDGER + migration 006)
+  modelsV2: () => process.env.HYPERADAR_MODELS_V2 === '1',     // D-038: μοντέλα ανά λειτουργία (GPT-6) αντί για τα σημερινά
+  modelsDb: () => process.env.HYPERADAR_MODELS_DB === '1',     // D-038: ρυθμίσεις μοντέλων από τον admin (migration 008)
+  billing: () => process.env.HYPERADAR_BILLING_2027 === '1',   // Φάση 5: συνδρομές/πακέτα 2027 μέσω Polar (ΜΟΝΟ sandbox μέχρι ρητό «ναι»)
+  pricing: () => process.env.HYPERADAR_PRICING_2027 === '1',   // Φάση 6: νέα σελίδα τιμών & dashboard
+  admin2027: () => process.env.HYPERADAR_ADMIN_2027 === '1'    // Φάση 7: νέο admin (κατάλογος, μοντέλα, ουρά, κόστος, flags, audit)
 };
 
 // Supabase (service role) μέσω REST /rpc — μόνο στον server. Τα κλειδιά μένουν στις μεταβλητές του Vercel.

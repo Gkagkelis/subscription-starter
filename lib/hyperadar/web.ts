@@ -1,5 +1,6 @@
 import { oaFetch } from './meter';
 import { libraryAddWeb } from './library';
+import { fx, TAG_HEADER } from './models';
 // Hyperadar ζωντανό ψάξιμο: πραγματικές δημοσιευμένες έρευνες/στατιστικά
 // την ώρα της ερώτησης, μέσω του web search της OpenAI.
 // ΚΑΝΟΝΑΣ: νούμερο από εδώ εμφανίζεται ΜΟΝΟ με πηγή (τίτλος + link).
@@ -106,7 +107,7 @@ async function webStatLive(question: string, topic: string, key: string, opt?: {
     withTimeout(
       oaFetch('https://api.openai.com/v1/responses', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+        headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', [TAG_HEADER]: fx('web', process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini') },
         body: JSON.stringify({
           model: process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini',
           tools: [{ type: toolType }],
@@ -165,7 +166,7 @@ export async function segmentProfile(question: string, options: string[], topic:
  "options": {"<ομάδα, όπως δόθηκε>": {"age": {"<25": %, "25–39": %, "40–54": %, "55+": %} ή null, "age_skew": "younger" | "older" | "average" | null, "male_share": % ανδρών ή null}}}
 Βάλε ΜΟΝΟ ό,τι στηρίζεται σε πηγή· όπου δεν βρίσκεις, null. Αν δεν βρεις τίποτα αξιόπιστο, found:false. ΜΗΝ εφεύρεις νούμερα.`;
   const call = (toolType: string) => withTimeout(oaFetch('https://api.openai.com/v1/responses', {
-    method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', [TAG_HEADER]: fx('web', process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini') },
     body: JSON.stringify({ model: process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini', tools: [{ type: toolType }], input: prompt })
   }), 40000);
   try {

@@ -16,6 +16,8 @@ import { ask, VARS, VALUE_LABELS, drawRespondent } from './engine';
 import { findCategory, prettyCat } from './concept';
 import { stats } from './market';
 import { llmJson, llmText, brainErrors } from './brain';
+import { fx, resolve, v2Enabled, TAG_HEADER } from './models';
+const FAST = () => process.env.HYPERADAR_OPENAI_MODEL || 'gpt-4o-mini';
 import { webStat, webErrors } from './web';
 import { officialAnchors } from './official';
 import { marketContext } from './context';
@@ -94,7 +96,7 @@ export async function resolveRegionFull(sample: Sample): Promise<{ urban?: numbe
   if (rr.note.startsWith('ελεύθερη')) {
     const j = await llmJson(
       'Δίνεται όνομα ελληνικής περιοχής/πόλης. Απάντησε ΜΟΝΟ JSON: {"urban":[1 και/ή 2 και/ή 3],"note":"σύντομο προφίλ"} όπου 1=μεγάλη πόλη >100χιλ, 2=μεσαία/μικρή πόλη 10-100χιλ, 3=αγροτική/χωριό <10χιλ. Για νησί/νομό δώσε το μείγμα του (π.χ. [2,3]).',
-      String(sample.region), 200, 10000
+      String(sample.region), 200, 10000, 0, fx('design_aux', FAST())
     );
     const u = Array.isArray(j?.urban) ? j.urban.map(Number).filter((x: number) => x >= 1 && x <= 3) : [];
     rr = u.length
@@ -127,7 +129,7 @@ export type SurveyQ = {
 };
 export const STRONG = process.env.HYPERADAR_STRONG_MODEL || 'gpt-4.1';
 
-const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγοράς στο Hyperadar (συνθετικές έρευνες για την ελληνική αγορά). Σχεδιάζεις ερωτηματολόγιο επιπέδου ινστιτούτου, ΟΧΙ γενικόλογες ερωτήσεις.
+export const DESIGN_SYSTEM = `Είσαι senior data analyst / ερευνητής αγοράς στο Hyperadar (συνθετικές έρευνες για την ελληνική αγορά). Σχεδιάζεις ερωτηματολόγιο επιπέδου ινστιτούτου, ΟΧΙ γενικόλογες ερωτήσεις.
 
 Σου δίνεται: το brief του πελάτη (τι θέλει να μάθει, στόχος, κοινό), στοιχεία αγοράς αν υπάρχουν (διάμεση τιμή, εύρος τιμών) και οι ΔΙΑΘΕΣΙΜΕΣ μετρήσιμες μεταβλητές μας (allowed_vars).
 
@@ -223,7 +225,7 @@ export async function snapOfficial(items: any[], published: string[], model?: st
   const j = await llmJson(SNAP_SYSTEM, JSON.stringify({
     lines: lines.map((l, i) => `${i}: ${l.slice(0, 420)}`),
     questions: qs.map((r) => ({ id: r.id, text: r.text, type: r.type, options: r.distribution.map((d: any) => d.label) }))
-  }), 1200, 20000, 0, model || 'gpt-4.1-mini').catch(() => null);
+  }), 1200, 20000, 0, fx('estimate', model || 'gpt-4.1-mini')).catch(() => null);
   let n = 0;
   for (const m of (Array.isArray(j?.matches) ? j.matches : [])) {
     const r = qs.find((x) => String(x.id) === String(m?.id));
@@ -296,7 +298,7 @@ async function verifiedCategory(brief: string, query: string): Promise<{ slug: s
   if (!cands.length) return null;
   const v = await llmJson(
     'Είσαι αυστηρός ελεγκτής. Σου δίνεται ένα brief και υποψήφιες κατηγορίες προϊόντων ενός e-shop. Διάλεξε κατηγορία ΜΟΝΟ αν πουλάει ΤΟ ΙΔΙΟ ΕΙΔΟΣ προϊόντος με αυτό του brief (όχι αξεσουάρ, όχι συγγενικό, όχι κάτι με κοινή λέξη). Υπηρεσίες (ξενοδοχεία, τράπεζες, κάρτες, συνδρομές, leasing, εστίαση, εκπαίδευση, καμπάνιες) → null. Γενικό brief που αφορά πολλές κατηγορίες ή γενική συμπεριφορά → null. JSON: {"pick": αριθμός θέσης (0..n-1) ή null}',
-    JSON.stringify({ brief, candidates: cands.map((c, i) => ({ i, category: prettyCat(c) })) }), 40, 8000
+    JSON.stringify({ brief, candidates: cands.map((c, i) => ({ i, category: prettyCat(c) })) }), 40, 8000, 0, fx('design_aux', FAST())
   );
   const k = v?.pick;
   if (typeof k !== 'number' || !cands[k]) return null;
@@ -314,7 +316,7 @@ async function completeOptions(brief: string, j: any, facts: MarketFacts | null)
   const idx = qs.map((x: any, i: number) => (x && (x.type === 'single' || x.type === 'multi') && Array.isArray(x.options) && x.options.length >= 2 ? i : -1)).filter((i: number) => i >= 0);
   if (!idx.length) return;
   const r = await llmJson(COMPLETE_SYSTEM, JSON.stringify({ brief: brief.slice(0, 400), market_facts: facts,
-    questions: idx.map((i: number) => ({ i, text: String(qs[i].text ?? ''), options: qs[i].options })) }), 900, 15000, 0, 'gpt-4.1-mini').catch(() => null);
+    questions: idx.map((i: number) => ({ i, text: String(qs[i].text ?? ''), options: qs[i].options })) }), 900, 15000, 0, fx('options', 'gpt-4.1-mini')).catch(() => null);
   const TAIL = /^(άλλ|αλλ|δεν\s|δε\s|κανέν|κανεν|καμία|καμια|τίποτα|τιποτα|δ\/γ)/i;
   for (const f of (Array.isArray(r?.fix) ? r.fix : [])) {
     const q = qs[Number(f?.i)]; if (!q || idx.indexOf(Number(f?.i)) < 0) continue;
@@ -379,7 +381,7 @@ export async function designSurvey(brief: string, region?: string, opts: { max_q
   const factsP: Promise<MarketFacts | null> = marketFacts(brief, region).catch(() => null);
   const pre = await llmJson(
     'Από το brief, δώσε ΜΟΝΟ JSON {"market_query": "2-4 ελληνικές λέξεις ως τίτλος κατηγορίας e-shop ή null"}. Αν το brief αφορά ΥΠΗΡΕΣΙΑ (ξενοδοχείο, τράπεζα/κάρτα, συνδρομή, leasing, εστίαση, εκπαίδευση, δημόσια καμπάνια) ή κάτι που δεν πουλιέται ως προϊόν σε e-shop, βάλε null. Αν το brief είναι ΓΕΝΙΚΟ και δεν αφορά ΕΝΑ συγκεκριμένο είδος προϊόντος (π.χ. «προϊόντα που αγοράζουν συχνά», «αλλαγή μάρκας γενικά», «καταναλωτικές συνήθειες»), βάλε null.',
-    brief, 120, 8000
+    brief, 120, 8000, 0, fx('design_aux', FAST())
   );
   let category: string | null = null;
   let categoryLabel: string | null = null;
@@ -399,7 +401,7 @@ export async function designSurvey(brief: string, region?: string, opts: { max_q
       brief, region: region ?? null, market: marketHint, market_facts: facts && (facts.players.length || facts.channels.length) ? facts : null,
       allowed_vars: Object.fromEntries(Object.entries(VARS).map(([k, v]) => [k, v.label]))
     }),
-    3200, 40000, 0, STRONG
+    3200, 40000, 0, fx('design', STRONG)
   );
   if (!j) return null;
   await completeOptions(brief, j, facts).catch(() => {});
@@ -487,7 +489,7 @@ export function dominantIndex(dist: { label: string; pct: number }[]): number {
   return dist.reduce((bi, d, k, arr) => (d.pct > arr[bi].pct ? k : bi), 0);
 }
 
-const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ κατανομών απάντησης για ερωτήσεις έρευνας στην Ελλάδα, ΔΕΜΕΝΕΣ στα anchors που σου δίνονται:
+export const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Παράγεις ΣΥΝΘΕΤΙΚΕΣ ΕΚΤΙΜΗΣΕΙΣ κατανομών απάντησης για ερωτήσεις έρευνας στην Ελλάδα, ΔΕΜΕΝΕΣ στα anchors που σου δίνονται:
 - measured: ΜΕΤΡΗΜΕΝΑ ποσοστά του ίδιου δείγματος (74.503 πραγματικοί ερωτώμενοι)
 - market: στοιχεία αγοράς (τιμές, πλήθος προϊόντων)
 - published: δημοσιευμένα ευρήματα που βρέθηκαν ζωντανά — ΧΡΗΣΙΜΟΠΟΙΗΣΕ τα ως βάση όπου σχετίζονται. Όσα ξεκινούν με [ΕΠΙΣΗΜΟ ΣΤΑΤΙΣΤΙΚΟ ΕΛΛΑΔΑΣ] είναι πραγματικά επίσημα ποσοστά για την Ελλάδα, ΗΔΗ προσαρμοσμένα στο δείγμα αυτής της έρευνας (και ανά ηλικία): όταν μια ερώτηση μετράει την ΙΔΙΑ συμπεριφορά, η εκτίμηση ΠΡΕΠΕΙ να συμφωνεί μαζί τους (π.χ. όσοι αγόρασαν online τον τελευταίο χρόνο ≈ το προσαρμοσμένο ποσοστό· τα by_age ≈ τα ποσοστά ανά ηλικία)· όταν η ερώτηση είναι συγγενική, να είναι λογικά συνεπής. Στο rationale γράψε «επίσημα στατιστικά για την Ελλάδα», ΧΩΡΙΣ όνομα πηγής. Όσα ξεκινούν με [ΕΚΤΙΜΗΣΗ ΓΙΑ ΤΗΝ ΕΛΛΑΔΑ] βγαίνουν από χώρες με παρόμοιο προφίλ (η Ελλάδα δεν μετρήθηκε): χρησιμοποίησέ τα ως βάση με λίγο μεγαλύτερη ελευθερία· στο rationale γράψε «ευρωπαϊκά στατιστικά». Όσα ξεκινούν με [ΠΛΑΙΣΙΟ ΑΓΟΡΑΣ] είναι επίσημα νούμερα για τιμές, δαπάνη νοικοκυριών, εισόδημα και λιανική: σέβασέ τα (π.χ. μεγάλη άνοδος τιμών στην κατηγορία → περισσότερη ευαισθησία στην τιμή· χαμηλότερο εισόδημα στην περιοχή → φθηνότερες επιλογές)· στο rationale γράψε «στοιχεία της αγοράς».
@@ -514,7 +516,7 @@ const ESTIMATE_SYSTEM = `Είσαι το στατιστικό μοντέλο ε�
 export type Variant = { name: string; text: string };
 export const AB_SCALE_APPEAL = ['Καθόλου', 'Λίγο', 'Μέτρια', 'Αρκετά', 'Πολύ'];
 export const AB_SCALE_INTENT = ['Σίγουρα όχι', 'Μάλλον όχι', 'Ίσως', 'Μάλλον ναι', 'Σίγουρα ναι'];
-const AB_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Το ΙΔΙΟ δείγμα καταναλωτών αξιολογεί 2-4 ΕΚΔΟΧΕΣ (π.χ. ονόματα, τιμές, συσκευασίες, μηνύματα, concepts) του ίδιου προϊόντος/ιδέας. Κάθε ερωτώμενος βλέπει όλες τις εκδοχές με τυχαία σειρά.
+export const AB_SYSTEM = `Είσαι το στατιστικό μοντέλο εκτίμησης του Hyperadar. Το ΙΔΙΟ δείγμα καταναλωτών αξιολογεί 2-4 ΕΚΔΟΧΕΣ (π.χ. ονόματα, τιμές, συσκευασίες, μηνύματα, concepts) του ίδιου προϊόντος/ιδέας. Κάθε ερωτώμενος βλέπει όλες τις εκδοχές με τυχαία σειρά.
 Δίνονται: brief, anchors (measured = μετρημένα στο πάνελ, published = δημοσιευμένα/επίσημα στοιχεία, market = στοιχεία αγοράς), το προφίλ του δείγματος, οι ηλικιακές ομάδες (αν δίνονται) και οι εκδοχές.
 Για ΚΑΘΕ εκδοχή, με τη σειρά που δόθηκαν:
 {"appeal": [5 ποσοστά για «Πόσο σου αρέσει;» — Καθόλου, Λίγο, Μέτρια, Αρκετά, Πολύ — άθροισμα 100],
@@ -536,7 +538,7 @@ export async function abCompare(o: {
 }) {
   const vs = o.variants;
   const j = await llmJson(AB_SYSTEM, JSON.stringify({ brief: o.brief, anchors: o.anchors, age_groups: o.groupLabels, variants: vs.map((v, i) => ({ id: String.fromCharCode(65 + i), name: v.name, description: v.text })) }),
-    2600, 40000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini'); // θερμοκρασία 0: ίδιες εκδοχές → ίδια ετυμηγορία
+    2600, 40000, 0, fx('estimate', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')); // θερμοκρασία 0: ίδιες εκδοχές → ίδια ετυμηγορία
   if (!j || !Array.isArray(j.variants) || j.variants.length !== vs.length) return null;
   const used = new Set<string>();
   const dist5 = (a: any, salt: string) => {
@@ -765,7 +767,7 @@ export async function runSurvey(input: {
         attributes: radarComp && input.attributes?.length ? input.attributes : null,
         questions: estIdx.map((i) => ({ id: input.questions[i].id, text: input.questions[i].text, type: input.questions[i].type, options: input.questions[i].options, base: input.questions[i].base ?? undefined, concept: input.questions[i].stimulus ?? undefined }))
       }),
-      (wantAge ? 5000 : 3000) + (wantSex ? 2200 : 0), 45000, 0.1, input.est_model || process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini' // χαμηλή «τυχαιότητα» → σταθερά αποτελέσματα
+      (wantAge ? 5000 : 3000) + (wantSex ? 2200 : 0), 45000, 0.1, fx('estimate', input.est_model || process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini') // χαμηλή «τυχαιότητα» → σταθερά αποτελέσματα
     );
     const byId = new Map<string, any>();
     for (const e of j?.estimates ?? []) if (e?.id) byId.set(String(e.id), e);
@@ -850,7 +852,7 @@ export async function runSurvey(input: {
   // Έλεγχος ποιότητας (όχι στα κομμάτια της βαθιάς έρευνας — εκεί τρέχει στο τέλος, σε όλη την έρευνα)
   const qc = input.published_override ? null : await runQC(results.filter(Boolean), {
     kind: 'basic', brief: input.brief, n, sample: { region: input.sample.region, region_note: rr.note, audience: input.sample.audience ?? null },
-    model: STRONG, budgetMs: 52000 - (Date.now() - t0)
+    model: fx('qc', STRONG), budgetMs: 52000 - (Date.now() - t0)
   }).catch(() => null);
 
   const confidence = confidenceOf(results, published.length).score; // από την ΠΡΑΓΜΑΤΙΚΗ τεκμηρίωση ανά ερώτηση (qc.ts)
@@ -919,7 +921,7 @@ label: σύντομη φράση που ξεκινά με «όσοι/όσες» 
 share_pct: ρεαλιστική εκτίμηση του % των ενηλίκων στην Ελλάδα που ανήκουν στην ομάδα (ακέραιος) ή null αν all.
 ΜΟΝΟ JSON: {"scope": "all" | "sub", "label": "..." ή null, "share_pct": αριθμός ή null, "why": "μία σύντομη πρόταση"}`;
 export async function suggestAudience(brief: string, questions?: { text: string }[]) {
-  const j = await llmJson(AUDIENCE_SYSTEM, JSON.stringify({ brief: brief.slice(0, 1200), questions: (questions ?? []).slice(0, 15).map((q) => q.text) }), 300, 15000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+  const j = await llmJson(AUDIENCE_SYSTEM, JSON.stringify({ brief: brief.slice(0, 1200), questions: (questions ?? []).slice(0, 15).map((q) => q.text) }), 300, 15000, 0, fx('options', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')).catch(() => null);
   if (!j) return null;
   const sub = j.scope === 'sub' && j.label;
   const share = Number(j.share_pct);
@@ -965,7 +967,7 @@ export async function adviseSurvey(brief: string, runResult: any) {
       summary: r.summary ?? undefined, crosstab: r.crosstab ?? null, confidence: r.confidence ?? null
     }))
   };
-  const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null, variants_comparison: runResult.ab ? { verdict: runResult.ab.verdict_label, margin_points: runResult.ab.margin, variants: (runResult.ab.variants ?? []).map((v: any) => ({ key: v.key, name: v.name, preference: v.preference, appeal_t2b: v.appeal_t2b, intent_t2b: v.intent_t2b, unique: v.unique, believable: v.believable, value: v.value })), by_age: runResult.ab.by_age ?? null } : null }), 2800, 40000, 0, STRONG);
+  const j = await llmJson(ADVISE_SYSTEM, JSON.stringify({ ...slim, funnel: runResult.funnel ?? null, heatmap: runResult.heatmap ?? null, radar: runResult.radar ?? null, variants_comparison: runResult.ab ? { verdict: runResult.ab.verdict_label, margin_points: runResult.ab.margin, variants: (runResult.ab.variants ?? []).map((v: any) => ({ key: v.key, name: v.name, preference: v.preference, appeal_t2b: v.appeal_t2b, intent_t2b: v.intent_t2b, unique: v.unique, believable: v.believable, value: v.value })), by_age: runResult.ab.by_age ?? null } : null }), 2800, 40000, 0, fx('advise_legacy', STRONG));
   if (!j) return null;
   const arr = (x: any, max: number) => (Array.isArray(x) ? x.slice(0, max).map((v: any) => greekify(String(v))) : []);
   return {
@@ -1003,7 +1005,7 @@ function profileFacts(p: any, city: string): string[] {
   return facts.slice(0, 12);
 }
 
-const PERSONA_SYSTEM = `Δημιουργείς την ταυτότητα ενός ΣΥΝΘΕΤΙΚΟΥ ΕΡΩΤΩΜΕΝΟΥ για πλατφόρμα ερευνών αγοράς. Είναι ένας ΑΠΛΟΣ ΚΑΤΑΝΑΛΩΤΗΣ / πολίτης, μέλος του κοινού-στόχου — ΠΟΤΕ εργαζόμενος, στέλεχος ή συνεργάτης της εταιρείας/μάρκας/υπηρεσίας που αναφέρει το brief. Το brief είναι ο σκοπός του ΠΕΛΑΤΗ που θα τον ρωτήσει· ο ερωτώμενος μπορεί να την ξέρει, να τη χρησιμοποιεί, να την αγνοεί ή να την απορρίπτει.
+export const PERSONA_SYSTEM = `Δημιουργείς την ταυτότητα ενός ΣΥΝΘΕΤΙΚΟΥ ΕΡΩΤΩΜΕΝΟΥ για πλατφόρμα ερευνών αγοράς. Είναι ένας ΑΠΛΟΣ ΚΑΤΑΝΑΛΩΤΗΣ / πολίτης, μέλος του κοινού-στόχου — ΠΟΤΕ εργαζόμενος, στέλεχος ή συνεργάτης της εταιρείας/μάρκας/υπηρεσίας που αναφέρει το brief. Το brief είναι ο σκοπός του ΠΕΛΑΤΗ που θα τον ρωτήσει· ο ερωτώμενος μπορεί να την ξέρει, να τη χρησιμοποιεί, να την αγνοεί ή να την απορρίπτει.
 Σου δίνονται ΠΡΑΓΜΑΤΙΚΑ χαρακτηριστικά του (από ανώνυμο ερωτώμενο έρευνας) και το εύρος ηλικίας. ΜΕΙΝΕ ΑΠΟΛΥΤΑ ΣΥΝΕΠΗΣ με αυτά (φύλο, ηλικία, πόλη, μόρφωση, εργασία, νοικοκυριό, οικονομική κατάσταση).
 Απάντησε ΜΟΝΟ με JSON:
 {"name": "ελληνικό μικρό όνομα + αρχικό επωνύμου, σωστού φύλου και εποχής για την ηλικία (π.χ. «Ελένη Π.», «Νίκος Α.»)",
@@ -1028,7 +1030,7 @@ export async function personaStart(opts: { brief: string; sample: Sample }) {
 
   const facts = profileFacts(p, city);
   const range = AGE_RANGE[p.age_group as number] ?? [25, 60];
-  const j = await llmJson(PERSONA_SYSTEM, JSON.stringify({ topic: opts.brief, facts, age_range: range }), 900, 22000, 0.9);
+  const j = await llmJson(PERSONA_SYSTEM, JSON.stringify({ topic: opts.brief, facts, age_range: range }), 900, 22000, 0.9, fx('persona_create', FAST()));
   const age = j?.age && Number(j.age) >= range[0] && Number(j.age) <= range[1]
     ? Number(j.age)
     : range[0] + (seed % (range[1] - range[0] + 1));
@@ -1150,7 +1152,7 @@ function looksFor(cands: Cand[], ages: number[]): string[] {
 
 async function identities(brief: string, cands: Cand[]) {
   const input = cands.map((c) => ({ facts: profileFacts(c.p, c.city), age_range: c.range, stance: STANCE_L[c.stance], origin: c.origin?.el ?? null }));
-  const j = await llmJson(PERSONAS_SYSTEM, JSON.stringify({ topic: brief, personas: input }), 2600, 40000, 0.8, STRONG);
+  const j = await llmJson(PERSONAS_SYSTEM, JSON.stringify({ topic: brief, personas: input }), 2600, 40000, 0.8, fx('persona_create', STRONG));
   const arr: any[] = Array.isArray(j?.personas) ? j.personas : [];
   const ages = cands.map((c, i) => {
     const x = arr[i] ?? {};
@@ -1223,7 +1225,8 @@ export async function personaPhoto(f: { sex: number; age: number; origin?: strin
   const who = `${age}-year-old ${Number(f.sex) === 2 ? 'woman' : 'man'}`;
   const origin = f.origin ? `originally from ${clean(f.origin, 30)}, who has lived in Greece for many years` : 'Greek, born and raised in Greece';
   const prompt = `Realistic candid photograph of one specific, ordinary ${who}, ${origin}. Distinct individual appearance: ${clean(f.look, 420)} ${f.occupation ? `Works as: ${clean(f.occupation, 80)}.` : ''} Lives in ${clean(f.city, 60) || 'Greece'}. Real-life person with unique facial features and natural imperfections, everyday clothes, natural light, documentary photography style. Not a model, not a stock photo, not glamorous. Avoid generic look-alike faces. No text, no logos, no watermark.`;
-  const models = (process.env.HYPERADAR_IMAGE_MODEL || 'gpt-image-2.6-flare,gpt-image-2.5-flare,gpt-image-1').split(',').map((m) => m.trim()).filter(Boolean);
+  const models = v2Enabled() ? resolve({ fn: 'image', legacy: 'gpt-image-2.6-flare' }).chain   // D-038: μόνο ενεργά, χωρίς υποβάθμιση
+    : (process.env.HYPERADAR_IMAGE_MODEL || 'gpt-image-2.6-flare,gpt-image-2.5-flare,gpt-image-1').split(',').map((m) => m.trim()).filter(Boolean);
   for (const model of models) {
     try {
       const ctl = new AbortController();
@@ -1280,7 +1283,7 @@ export async function personaChat(opts: {
 Είσαι ΑΠΛΟΣ ΚΑΤΑΝΑΛΩΤΗΣ που συμμετέχει σε ποιοτική συνέντευξη. Ο συνομιλητής σου είναι ερευνητής που δουλεύει για: «${opts.brief}». ΔΕΝ εργάζεσαι εκεί, δεν είσαι «μέσα» — απαντάς ως πελάτης/πολίτης με τη δική σου ζωή και τα δικά σου λεφτά.
 Μιλάς ΠΑΝΤΑ σε πρώτο πρόσωπο, φυσικά, καθημερινά ελληνικά. Μένεις ΣΥΝΕΠΗΣ με τα χαρακτηριστικά σου (αν δυσκολεύεσαι οικονομικά, αυτό φαίνεται· αν ζεις σε χωριό, αυτό φαίνεται). Απαντάς με προσωπική εμπειρία, συνήθειες, γνώμη και συναίσθημα — ΠΟΤΕ στατιστικά, ποσοστά ή «οι Έλληνες πιστεύουν». Αν κάτι δεν το ξέρεις ή δεν σε αφορά, το λες ειλικρινά. 2-5 προτάσεις τη φορά.
 ${PERSONA_LIMITS}${memory}`;
-  const reply = await llmText(sys, opts.history.slice(-12), 500, 22000);
+  const reply = await llmText(sys, opts.history.slice(-12), 500, 22000, fx('persona_chat', FAST()));
   if (!reply) return null;
   return personaGuard(reply, opts.history.length).reply;
 }
@@ -1411,7 +1414,7 @@ export async function personaSurvey(opts: { brief: string; identity: any; facts:
       person: { age: opts.identity?.age, occupation: opts.identity?.occupation, bio: opts.identity?.bio, facts: opts.facts },
       answers_so_far: soFar,
       questions: cat.map((q) => ({ id: q.id, text: q.text, options: ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution || []).map((d) => d.label) }))
-    }), 1500, 20000, 0).catch(() => null);
+    }), 1500, 20000, 0, fx('persona_survey', FAST())).catch(() => null);
     for (const q of cat) {
       const w = fj?.fit?.[q.id];
       const n = ((q.by_age && q.by_age[opts.ageGroup]) || q.distribution || []).length;
@@ -1428,7 +1431,7 @@ export async function personaSurvey(opts: { brief: string; identity: any; facts:
       const options = p.type === 'single' || p.type === 'multi' ? ((q?.by_age && q.by_age[opts.ageGroup]) || q?.distribution || []).map((d) => d.label) : undefined;
       return { id: p.id, question: p.q, type: p.type, answer: p.a || null, theme: p.theme ?? undefined, options };
     })
-  }), 4000, 40000, 0.6);
+  }), 4000, 40000, 0.6, fx('persona_survey', FAST()));
   const byId: Record<string, any> = {};
   for (const it of j?.items ?? []) if (it?.id) byId[String(it.id)] = it;
   const answers = picked.map((p: any) => {

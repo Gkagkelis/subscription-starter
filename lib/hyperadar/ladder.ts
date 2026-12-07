@@ -14,6 +14,7 @@ import { oaFetch } from './meter';
 import { llmJson } from './brain';
 import { loadOfficial, type OfficialSeries } from './official';
 import { libraryGetNote, libraryPutNote, TRUST_SRC, type Finding } from './library';
+import { fx, parseFx, TAG_HEADER } from './models';
 
 export type LadderQ = { id: string; text: string; options?: string[]; type: string };
 // strong = ελληνικό δημοσιευμένο νούμερο (ποσοστό ατόμων) με αυτούσιο απόσπασμα → «τεκμηριωμένο»· όλα τα άλλα → «έμμεσο»
@@ -49,8 +50,8 @@ async function webJson(prompt: string, model: string, ms: number): Promise<any |
   const key = process.env.HYPERADAR_OPENAI_KEY || process.env.OPENAI_API_KEY;
   if (!key || ms < 3000) return null;
   const call = (tool: string) => Promise.race([
-    oaFetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model, tools: [{ type: tool }], input: prompt }) }),
+    oaFetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'content-type': 'application/json', ...(parseFx(model) ? { [TAG_HEADER]: model } : {}) },
+      body: JSON.stringify({ model: parseFx(model)?.legacy ?? model, tools: [{ type: tool }], input: prompt }) }),
     new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))
   ]) as Promise<Response>;
   try {
@@ -113,7 +114,7 @@ async function bridgeFor(behaviour: string, cc: string): Promise<{ s: OfficialSe
   const off = await loadOfficial().catch(() => null);
   const list = (off?.series ?? []).filter((s) => s.unit === 'pct' && s.total != null && (cc === 'EU' ? s.eu != null : s.nb && s.nb[cc] != null));
   if (!list.length || !behaviour) return null;
-  const j = await llmJson(BRIDGE_SYSTEM, JSON.stringify({ behaviour, indicators: list.slice(0, 220).map((s) => ({ id: s.id, label: `${s.topic}: ${s.label}`.slice(0, 160) })) }), 120, 12000, 0, 'gpt-4.1-mini').catch(() => null);
+  const j = await llmJson(BRIDGE_SYSTEM, JSON.stringify({ behaviour, indicators: list.slice(0, 220).map((s) => ({ id: s.id, label: `${s.topic}: ${s.label}`.slice(0, 160) })) }), 120, 12000, 0, fx('ladder', 'gpt-4.1-mini')).catch(() => null);
   const s = list.find((x) => x.id === String(j?.id ?? ''));
   if (!s) return null;
   const c = cc === 'EU' ? (s.eu as number) : (s.nb as Record<string, number>)[cc];
@@ -172,8 +173,8 @@ export async function ladderFor(input: { brief: string; questions: LadderQ[]; co
     // 1) αναζήτηση (έως 2 προσπάθειες) — μέσα στο όριο νέων αναζητήσεων, αν υπάρχει
     if (!canSearch()) { out.trace.push(`${q.id}:όριο αναζητήσεων`); return; }
     spent++;
-    let raw = validate(await webJson(prompt(q, input.brief, false, { exclude, until }), process.env.HYPERADAR_LADDER_MODEL || 'gpt-4.1-mini', Math.min(24000, left())), { exclude, until });
-    if (!raw && left() > 9000 && canSearch() && ++spent) raw = validate(await webJson(prompt(q, input.brief, true, { exclude, until }), 'gpt-4.1-mini', Math.min(20000, left())), { exclude, until });
+    let raw = validate(await webJson(prompt(q, input.brief, false, { exclude, until }), fx('ladder', process.env.HYPERADAR_LADDER_MODEL || 'gpt-4.1-mini'), Math.min(24000, left())), { exclude, until });
+    if (!raw && left() > 9000 && canSearch() && ++spent) raw = validate(await webJson(prompt(q, input.brief, true, { exclude, until }), fx('ladder', 'gpt-4.1-mini'), Math.min(20000, left())), { exclude, until });
     if (!raw) {
       out.trace.push(`${q.id}:τίποτα`);
       if (!testMode) await libraryPutNote(noteOf(key, q, null, '', null)).catch(() => {});
@@ -224,7 +225,7 @@ export async function marketFacts(brief: string, region?: string | null): Promis
 - ποια είναι τα βασικά κανάλια που χρησιμοποιεί ο κόσμος σε αυτή την αγορά (αγορά, εξυπηρέτηση, ενημέρωση — π.χ. κατάστημα, τηλεφωνικό κέντρο, ιστοσελίδα, εφαρμογή).
 Αν το θέμα δεν αφορά συγκεκριμένη αγορά με εταιρίες, γύρνα κενές λίστες.
 Απάντησε ΜΟΝΟ με JSON: {"market": "η αγορά σε 2-5 λέξεις", "players": ["έως 10 τρέχοντα ονόματα"], "merged": ["παλιό όνομα → νέο όνομα", ...], "channels": ["έως 8 βασικά κανάλια"], "year": "έτος των στοιχείων"}`;
-  const j = await webJson(p, process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini', 14000);
+  const j = await webJson(p, fx('web', process.env.HYPERADAR_WEB_MODEL || 'gpt-4o-mini'), 14000);
   if (!j) return null;
   const clean = (a: any, n: number) => (Array.isArray(a) ? a.map((x: any) => String(x).slice(0, 80)).filter(Boolean).slice(0, n) : []);
   const out: MarketFacts = { market: String(j.market ?? '').slice(0, 80), players: clean(j.players, 10), merged: clean(j.merged, 8), channels: clean(j.channels, 8), year: j.year ? String(j.year).slice(0, 10) : null };

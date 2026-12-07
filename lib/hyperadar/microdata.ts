@@ -4,6 +4,7 @@ import { llmJson } from './brain';
 import { panelDemo } from './engine';
 import { allocate, bucketRanges, hashStr, isPricePerception, rng, type MQ, type QStruct, type QLink } from './microcore';
 import { bandsToGroups, resolveRegionFull, AGE_GROUP_LABELS, type Sample } from './survey';
+import { fx } from './models';
 
 const STRUCT_SYSTEM = `Είσαι στατιστικός ερευνών αγοράς. Σου δίνεται το θέμα και οι ερωτήσεις μιας έρευνας με τις επιλογές τους. Θέλουμε να φτιάξουμε ΣΥΝΕΠΗ συνθετικά δεδομένα ανά ερωτώμενο: κάθε άτομο έχει 4 κρυφά χαρακτηριστικά (τιμές από -∞ έως +∞):
 F0 = θετική στάση / ενδιαφέρον για το θέμα ή το προϊόν της έρευνας
@@ -63,12 +64,12 @@ export async function buildMicrodata(input: { brief: string; results: InQ[]; sam
   for (let i = 0; i < qs.length; i += 10) groups.push(qs.slice(i, i + 10));
   const parts = await Promise.all(groups.map((g) => llmJson(STRUCT_SYSTEM,
     JSON.stringify({ topic: input.brief, questions: g.map((q) => ({ id: q.id, text: q.text, type: q.type, options: q.rows ? q.options.concat(['(γραμμές: ' + q.rows.map((r) => r.row).slice(0, 12).join(' | ') + ')']) : q.options.slice(0, 15) })) }),
-    2600, 32000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null)));
+    2600, 32000, 0, fx('profile', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')).catch(() => null)));
   const j: any = { q: {} };
   for (const p of parts) if (p?.q && typeof p.q === 'object') Object.assign(j.q, p.q);
   // συνδέσεις ανάμεσα σε ερωτήσεις (παράλληλα θα μπορούσε, αλλά είναι μικρή κλήση)
   const lj: any = qs.length >= 2 ? await llmJson(LINKS_SYSTEM, JSON.stringify({ questions: qs.filter((q) => !q.rows).map((q) => ({ id: q.id, text: q.text.slice(0, 160), options: q.options.slice(0, 15).map((o, k) => `${k + 1}. ${o}`) })) }),
-    900, 20000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null) : null;
+    900, 20000, 0, fx('profile', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')).catch(() => null) : null;
   const byId = new Map(qs.map((q) => [q.id, q]));
   const links: QLink[] = (Array.isArray(lj?.links) ? lj.links : []).slice(0, 12).map((l: any) => ({ from: String(l?.from ?? ''), fo: Math.round(Number(l?.opt)), to: String(l?.to ?? ''), to_opt: Math.round(Number(l?.to_opt)) }))
     .filter((l: QLink) => byId.has(l.from) && byId.has(l.to) && l.from !== l.to && l.fo >= 1 && l.fo <= byId.get(l.from)!.options.length && l.to_opt >= 1 && l.to_opt <= byId.get(l.to)!.options.length);

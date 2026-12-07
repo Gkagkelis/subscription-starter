@@ -10,6 +10,7 @@
 // Ο πελάτης δεν βλέπει ποτέ πηγή.
 import { llmJson } from './brain';
 import { SEED } from './library.seed';
+import { fx } from './models';
 
 export type Finding = {
   id: string; study: string; src: string; date: string; sample: 'rep' | 'online';
@@ -164,7 +165,7 @@ export async function libraryContext(input: { brief: string; questions: { id?: s
         brief: input.brief.slice(0, 400),
         questions: input.questions.slice(0, 50).map((q, i) => ({ id: q.id ?? String(i), text: q.text.slice(0, 200) })),
         findings: shortlist.map((id) => ({ id, date: byId[id].date, base: byId[id].base || 'όλοι', from: byId[id].level && byId[id].level !== 'gr' ? `εξωτερικό (${byId[id].country ?? ''})` : 'Ελλάδα', text: byId[id].q.slice(0, 160) }))
-      }), 400, 15000, 0, process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini').catch(() => null);
+      }), 400, 15000, 0, fx('estimate', process.env.HYPERADAR_ESTIMATE_MODEL || 'gpt-4.1-mini')).catch(() => null);
       if (Array.isArray(j?.ids)) {
         ids = j.ids.map(String).filter((id: string) => byId[id]).slice(0, 12);
         // ο κώδικας ελέγχει ότι ερώτηση και εύρημα μοιράζονται πραγματικά λέξεις-κλειδιά (όχι μόνο «ίδιο θέμα»)
@@ -218,7 +219,7 @@ export async function snapLibrary(items: any[], ctx: { audience?: string | null;
       audience: ctx.audience || 'όλοι οι ενήλικες',
       questions: ask.map((r) => ({ id: r.id, text: r.text, base: r.base || null, options: r.distribution.map((d: any) => d.label),
         candidates: cands[r.id].map((f, i) => ({ cand: i, text: f.q, base: f.base || 'όλοι οι ενήλικες', options: f.opts, date: f.date })) }))
-    }), 1500, 25000, 0, model || 'gpt-4.1-mini').catch(() => null);
+    }), 1500, 25000, 0, fx('estimate', model || 'gpt-4.1-mini')).catch(() => null);
     const matches = Array.isArray(j?.matches) ? j.matches : [];
     for (let m = 0; m < matches.length; m++) {
       const mt = matches[m];
