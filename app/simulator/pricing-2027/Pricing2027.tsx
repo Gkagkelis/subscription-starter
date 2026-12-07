@@ -65,6 +65,7 @@ export default function Pricing2027() {
         .h27-table{width:100%;border-collapse:collapse;font-size:14px}
         .h27-table th,.h27-table td{border-bottom:1px solid ${LINE};padding:10px 8px;text-align:left;vertical-align:top}
         .h27-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+        .h27-card ul,.h27-wrap ul{list-style:disc}
         details.h27-faq{border-bottom:1px solid ${LINE};padding:14px 0}
         details.h27-faq summary{cursor:pointer;font-weight:600}
         @media (max-width:640px){.h27-hero{font-size:30px!important}.h27-card{padding:18px}}

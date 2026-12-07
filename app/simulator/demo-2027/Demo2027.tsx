@@ -19,7 +19,7 @@ export default function Demo2027() {
     <main style={{ background: PAPER, color: INK, minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
       <style>{`.d-w{max-width:1100px;margin:0 auto;padding:0 20px}.d-c{background:#fff;border:1px solid ${LINE};border-radius:16px;padding:18px}
       .d-t{border:1px solid ${LINE};background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:${INK}}.d-t[aria-pressed="true"]{background:${INK};color:#fff}
-      .d-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+      .d-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.d-c ul{list-style:disc;padding-left:20px}
       .d-t:focus-visible,select:focus-visible{outline:3px solid ${NEON};outline-offset:2px}`}</style>
       <div className="d-w" style={{ paddingTop: 44 }}>
         <div role="note" style={{ background: `${NEON}66`, borderRadius: 12, padding: '10px 14px', fontSize: 14, marginBottom: 18 }}>
