@@ -243,7 +243,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (anonymous) return LOGIN(SIGNUP_MSG);
       const all = (Array.isArray(body.questions) ? body.questions : []).map(cleanQ).filter(Boolean).filter((q: any) => !q.screener) as SurveyQ[];
       // όχι σιωπηλό κόψιμο: πάνω από το όριο → καθαρό μήνυμα
-      const maxQ = maxDeepQ(use2027(caller, anonymous)); // 2027: έως 100 (Strategic) — το αν επιτρέπεται στο πακέτο το κρίνει το authorize2027
+      const maxQ = maxDeepQ(use2027(caller, anonymous) || caller.plan === 'admin'); // 2027: έως 100 (Strategic) — το αν επιτρέπεται στο πακέτο το κρίνει το authorize2027· admin: δοκιμές
       if (all.length > maxQ) return NextResponse.json({ error: 'too_many', message: `Το ερωτηματολόγιο έχει ${all.length} ερωτήσεις — τρέχουν έως ${maxQ}. Σβήσε όσες δεν χρειάζεσαι.` }, { status: 400 });
       const big = all.length > SIMPLE_MAX_Q;
       if (big && !deepAllowed(caller) && !trialProActive(caller, 'run')) return PAYWALL(DEEP_PAYWALL);
@@ -283,7 +283,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (anonymous) return LOGIN(SIGNUP_MSG);
       const job = await loadJob(body.job, caller.user_id!);
       if (!job) return NextResponse.json({ error: 'job_expired', message: 'Η έρευνα έληξε — ξεκίνα την ξανά.' }, { status: 410 });
-      const results = Array.isArray(body.results) ? body.results.slice(0, job.led_study && flags.ledger() ? maxDeepQ(true) : DEEP_MAX_Q) : [];
+      const results = Array.isArray(body.results) ? body.results.slice(0, (job.led_study && flags.ledger()) || caller.plan === 'admin' ? maxDeepQ(true) : DEEP_MAX_Q) : [];
       const ic = body.import_check && typeof body.import_check === 'object' ? { expected: Number(body.import_check.expected) || 0, got: Number(body.import_check.got) || 0, missing: Array.isArray(body.import_check.missing) ? body.import_check.missing.slice(0, 50) : [], issues: Array.isArray(body.import_check.issues) ? body.import_check.issues.slice(0, 60).map((x: any) => ({ num: x?.num ?? null, kind: String(x?.kind ?? ''), note: String(x?.note ?? '').slice(0, 160) })) : [] } : null;
       const fin: any = await deepFinalize(results, job.groupLabels ?? [], (job.published ?? []).length, { brief: job.brief, n: job.sample?.n ?? null, sample: job.sample_block ?? job.sample, import_check: ic, budgetMs: 42000 });
       // σετ δοκιμών (admin): η αναφορά επιστρέφει στη σελίδα διαχείρισης, δεν μπαίνει στη λίστα των πραγματικών ερευνών
@@ -423,7 +423,7 @@ async function handle(req: NextRequest, body: any): Promise<NextResponse> {
       if (anonymous) return LOGIN('Συνδέσου για να δεις την ανάλυση ανά ερωτώμενο.');
       const pro = caller.features.csv || trialProActive(caller, 'after');
       if (!pro) return PAYWALL('Η ανάλυση ανά ερωτώμενο (ομάδες, διασταυρώσεις, CSV για SPSS) περιλαμβάνεται στο Pro — τη δοκιμάζεις δωρεάν στην πρώτη σου έρευνα.');
-      const results = (Array.isArray(body.results) ? body.results : []).slice(0, 60);
+      const results = (Array.isArray(body.results) ? body.results : []).slice(0, use2027(caller, anonymous) || caller.plan === 'admin' ? maxDeepQ(true) : 60); // Strategic: όλες οι 100
       if (!results.length) return NextResponse.json({ error: 'need_results' }, { status: 400 });
       const sample = { ...(body.sample ?? { n: 1000 }) };
       const n = Math.min(Number(sample.n) || 1000, caller.features.max_n || 1000, 5000);
