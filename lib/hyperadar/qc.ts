@@ -210,7 +210,7 @@ const CONSIST_SYSTEM = `Είσαι ελεγκτής ποιότητας ερευ�
 - k = 3: δηλωμένη πρόθεση αγοράς σε τιμή Χ (θετικές επιλογές) ↔ όσοι έχουν προϋπολογισμό ≥ Χ (οι άνθρωποι υπερδηλώνουν πρόθεση 1,5–3 φορές)
 - k = 1: ακριβότερη εκδοχή της ΙΔΙΑΣ προσφοράς ↔ φθηνότερη (π.χ. πρόθεση για το πακέτο 499€ ≤ πρόθεση για το 290€ ≤ πρόθεση για το 99€)· «καθημερινά» ↔ «έχω χρησιμοποιήσει ποτέ»· υποσύνολο ↔ σύνολο
 - k = 2: «θα το αγόραζα» ↔ «θα το δοκίμαζα»· «θα πλήρωνα Χ» ↔ «το θεωρώ χρήσιμο»
-Ορίζεις ΜΟΝΟ τη σχέση· ΟΧΙ αν παραβιάζεται (το υπολογίζει ο κώδικας). Βάλε στο a την πλευρά που ΠΙΟ ΠΙΘΑΝΑ υπερεκτιμήθηκε (συνήθως η δηλωμένη πρόθεση / η ακριβότερη εκδοχή — όχι ο προϋπολογισμός).
+Ορίζεις ΜΟΝΟ τη σχέση· ΟΧΙ αν παραβιάζεται (το υπολογίζει ο κώδικας). Για προϋπολογισμό: b_opts = ΜΟΝΟ τα διαστήματα που ξεκινούν από την τιμή και πάνω (όσοι πράγματι αντέχουν την τιμή). Σε ερωτήσεις «πολλές απαντήσεις» βάλε ΜΙΑ επιλογή (τα ποσοστά τους δεν προστίθενται). Βάλε στο a την πλευρά που ΠΙΟ ΠΙΘΑΝΑ υπερεκτιμήθηκε (συνήθως η δηλωμένη πρόθεση / η ακριβότερη εκδοχή — όχι ο προϋπολογισμός).
 Για αριθμητικές ερωτήσεις που πρέπει να έχουν σειρά (π.χ. «πολύ φθηνό» < «καλή ευκαιρία» < «ακριβό» < «πολύ ακριβό»): {"num_order": ["Q13","Q14","Q15","Q16"]}.
 Έως 12 σχέσεις, οι πιο σημαντικές για τα συμπεράσματα της έρευνας. "why": μία απλή πρόταση στα ελληνικά.
 ΜΟΝΟ JSON: {"relations": [{"a": "Q21", "a_opts": [3, 4], "b": "Q25", "b_opts": [8, 9], "k": 3, "why": "..."}], "num_order": [["Q13","Q14","Q15","Q16"]]}`;
@@ -283,7 +283,19 @@ export async function consistencyCheck(results: any[], brief: string, model: str
     ai: idx(x?.a), bi: idx(x?.b), ao: (Array.isArray(x?.a_opts) ? x.a_opts : []).map(Number).filter(Number.isFinite), bo: (Array.isArray(x?.b_opts) ? x.b_opts : []).map(Number).filter(Number.isFinite),
     k: Math.min(4, Math.max(1, Number(x?.k) || 1)), why: String(x?.why ?? '').slice(0, 240)
   })).filter((x: any) => x.ai >= 0 && x.bi >= 0 && x.ai !== x.bi && results[x.ai]?.distribution && results[x.bi]?.distribution && x.ao.length && x.bo.length
-    && x.ao.every((k: number) => k >= 0 && k < results[x.ai].distribution.length) && x.bo.every((k: number) => k >= 0 && k < results[x.bi].distribution.length));
+    && x.ao.every((k: number) => k >= 0 && k < results[x.ai].distribution.length) && x.bo.every((k: number) => k >= 0 && k < results[x.bi].distribution.length)
+    // σε «πολλές απαντήσεις» τα ποσοστά δεν προστίθενται (ο ίδιος άνθρωπος μετράει πολλές φορές) → μόνο μία επιλογή
+    && !(results[x.ai].type === 'multi' && x.ao.length > 1) && !(results[x.bi].type === 'multi' && x.bo.length > 1));
+  // πρόθεση σε τιμή P ↔ προϋπολογισμός: ΚΩΔΙΚΑΣ διαλέγει τα διαστήματα που αντέχουν πράγματι το P (αρχή ≥ 0,9·P)
+  for (const x of rels) {
+    const P = moneyIn(results[x.ai].text);
+    const labels: string[] = results[x.bi].distribution.map((d: any) => String(d.label));
+    if (!P || !labels.every((l) => /€|ευρ/i.test(l))) continue;
+    const { ranges } = bucketRanges(labels);
+    if (ranges.some((r) => !r)) continue;
+    const afford = ranges.map((r, k) => ((r as [number, number])[0] >= 0.9 * P ? k : -1)).filter((k) => k >= 0);
+    if (afford.length) x.bo = afford;
+  }
   // δύο περάσματα: οι αλυσίδες (499 ≤ 290 ≤ 99) «κάθονται» σωστά
   const seen: Record<string, Check> = {};
   for (let pass = 0; pass < 2; pass++) for (const x of rels) {
