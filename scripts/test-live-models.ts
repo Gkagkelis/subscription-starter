@@ -1,0 +1,24 @@
+// Δοκιμή μετάβασης μοντέλων live (χωρίς καμία κλήση AI)
+import { liveAdapt } from '../lib/hyperadar/liveModels';
+let pass = 0, fail = 0; const ok = (id: string, c: boolean, d = '') => { if (c) { pass++; console.log('✓ ' + id); } else { fail++; console.log('✗ ' + id + ' ' + d); } };
+const chat = 'https://api.openai.com/v1/chat/completions', resp = 'https://api.openai.com/v1/responses', img = 'https://api.openai.com/v1/images/generations';
+const B = (o: any) => JSON.stringify(o);
+delete process.env.HYPERADAR_LIVE_MODELS_2027;
+const b0 = B({ model: 'gpt-4.1', temperature: 0, max_completion_tokens: 3200, response_format: { type: 'json_object' }, messages: [] });
+ok('L1 κλειστό: ΤΙΠΟΤΑ δεν αλλάζει (ίδιο σώμα byte-προς-byte)', liveAdapt(chat, b0) === b0);
+process.env.HYPERADAR_LIVE_MODELS_2027 = '1';
+const a = JSON.parse(liveAdapt(chat, b0)!);
+ok('L2 gpt-4.1 → gpt-6.2-sol, effort low, χωρίς temperature, +1500 tokens, json κρατιέται', a.model === 'gpt-6.2-sol' && a.reasoning_effort === 'low' && !('temperature' in a) && a.max_completion_tokens === 4700 && a.response_format.type === 'json_object');
+const e = JSON.parse(liveAdapt(chat, B({ model: 'gpt-4.1-mini', temperature: 0.1, max_completion_tokens: 7200, messages: [] }))!);
+ok('L3 gpt-4.1-mini (εκτιμήσεις ×3) → gpt-6-luna, effort none, temperature 0.1 κρατιέται', e.model === 'gpt-6-luna' && e.reasoning_effort === 'none' && e.temperature === 0.1 && e.max_completion_tokens === 7200);
+const m = JSON.parse(liveAdapt(chat, B({ model: 'gpt-4o-mini', temperature: 0.8, max_tokens: 500, messages: [] }))!);
+ok('L4 gpt-4o-mini (Personas) → luna, max_tokens → max_completion_tokens, temperature 0.8', m.model === 'gpt-6-luna' && m.max_completion_tokens === 500 && !('max_tokens' in m) && m.temperature === 0.8);
+const w = JSON.parse(liveAdapt(resp, B({ model: 'gpt-4o-mini', tools: [{ type: 'web_search' }], input: 'x' }))!);
+ok('L5 αναζήτηση (Responses) → luna με reasoning.effort, εργαλείο αμετάβλητο', w.model === 'gpt-6-luna' && w.reasoning?.effort === 'none' && w.tools[0].type === 'web_search');
+const i0 = B({ model: 'gpt-image-2.6-flare', prompt: 'x' });
+ok('L6 εικόνες: δεν αγγίζονται', liveAdapt(img, i0) === i0);
+const u0 = B({ model: 'gpt-6-luna', messages: [] });
+ok('L7 ήδη νέο μοντέλο: αμετάβλητο', liveAdapt(chat, u0) === u0);
+process.env.HYPERADAR_LIVE_MODEL_MAP = JSON.stringify({ 'gpt-4.1': { to: 'gpt-6-luna', effort: 'none' } });
+ok('L8 υπέρβαση πίνακα από μεταβλητή (π.χ. όλα σε luna)', JSON.parse(liveAdapt(chat, b0)!).model === 'gpt-6-luna');
+console.log(`\nLive μετάβαση μοντέλων: ${pass}/${pass + fail}`); if (fail) process.exit(1);
