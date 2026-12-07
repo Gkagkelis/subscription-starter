@@ -27,14 +27,15 @@ const CLAIMS = /δημοσιευμ|επισημ|στατιστικ|μετρημ|
 
 // Ποιες ερωτήσεις έχουν στήριγμα — από τη βιβλιοθήκη (ίδια ερώτηση με άλλη βάση → έμμεσο) και τη σκάλα αναζήτησης
 // (ελληνικό δημοσιευμένο νούμερο με αυτούσιο απόσπασμα → τεκμηριωμένο· άλλες χώρες / μόνο κατεύθυνση → έμμεσο)
-export function evidenceMap(qs: { id: string; text: string }[], lib: { covered?: string[] } | null, lad: { internal?: any[] } | null): Record<string, Ev> {
+// subgroup: σε υποομάδα (π.χ. «επαγγελματίες») ένα νούμερο για τον γενικό πληθυσμό ΔΕΝ είναι ίδια μέτρηση → το πολύ «έμμεσο»
+export function evidenceMap(qs: { id: string; text: string }[], lib: { covered?: string[] } | null, lad: { internal?: any[] } | null, subgroup = false): Record<string, Ev> {
   const out: Record<string, Ev> = {};
   const up = (id: string, ev: Ev) => { if (!id) return; if (out[id] === 'direct') return; if (ev === 'direct' || !out[id]) out[id] = ev; };
   for (const id of lib?.covered ?? []) up(id, 'indirect');
   for (const x of lad?.internal ?? []) {
     const q = qs.find((y) => (x?.id && y.id === x.id) || y.text === x?.q);
     if (!q) continue;
-    up(q.id, x?.strong ? 'direct' : 'indirect');
+    up(q.id, x?.strong && !subgroup ? 'direct' : 'indirect');
   }
   return out;
 }
@@ -203,37 +204,36 @@ export function codeFixAndCheck(results: any[]): QCItem[] {
 }
 
 // ---------- 3) Συνέπεια ανάμεσα σε ερωτήσεις ----------
-const CONSIST_SYSTEM = `Είσαι ελεγκτής ποιότητας ερευνών αγοράς. Σου δίνονται ΟΛΑ τα αποτελέσματα μιας ΣΥΝΘΕΤΙΚΗΣ έρευνας (ποσοστά ανά επιλογή, διάμεσοι για αριθμούς).
-Βρες τα ζεύγη ερωτήσεων που μετρούν ΣΥΝΔΕΔΕΜΕΝΑ πράγματα — π.χ. πρόθεση αγοράς σε μια τιμή ↔ διαθέσιμος προϋπολογισμός· «θα το δοκίμαζα» ↔ «το χρειάζομαι»· «πολύ φθηνό» ↔ «καλή ευκαιρία» ↔ «ακριβό» ↔ «πολύ ακριβό»· χρήση ↔ συχνότητα· γνώση ↔ προτίμηση· πρόθεση για φθηνότερο ↔ ακριβότερο πακέτο.
-Για κάθε ζεύγος κρίνε:
-- "ok": συνεπές.
-- "human": απόκλιση που εμφανίζεται ΚΑΙ σε πραγματικές έρευνες — π.χ. η δηλωμένη πρόθεση αγοράς είναι συνήθως 1,5–3 φορές πάνω από όσους έχουν πράγματι τον προϋπολογισμό ή θα αγοράσουν· οι άνθρωποι λένε ότι κάτι είναι σημαντικό αλλά δεν πληρώνουν γι' αυτό. ΔΕΝ διορθώνεται.
-- "model": απόκλιση πέρα από ό,τι εξηγεί η ανθρώπινη συμπεριφορά — π.χ. πρόθεση 5+ φορές πάνω από όσους έχουν τον προϋπολογισμό· ακριβότερο πακέτο με ίδια ή μεγαλύτερη πρόθεση από φθηνότερο ίδιου είδους· διάμεσος «πολύ φθηνό» ≥ διάμεσος «καλή ευκαιρία»· «καθημερινά» > «το έχω χρησιμοποιήσει». Δώσε ΗΠΙΑ διόρθωση σε ΜΙΑ ερώτηση: ποιες επιλογές της (δείκτες από 0, π.χ. τα δύο θετικά άκρα μιας κλίμακας) και ποιο νέο ΣΥΝΟΛΙΚΟ ποσοστό να έχουν, ώστε η απόσταση να πέσει στα ανθρώπινα όρια (π.χ. ~2–3 φορές) — ΟΧΙ να εξαφανιστεί.
-Κανόνες διόρθωσης: ΠΟΤΕ σε ερώτηση με "locked": true (πραγματική μέτρηση). Διόρθωσε την ερώτηση που είναι πιο πιθανό να υπερεκτιμήθηκε (συνήθως η δηλωμένη πρόθεση, όχι ο προϋπολογισμός). Διορθώσεις ΜΟΝΟ σε ερωτήσεις τύπου single/likert/binary· για multi/numeric βάλε fix null (μόνο σημείωση).
-Έως 10 έλεγχοι, οι πιο σημαντικοί. "note": μία απλή πρόταση στα ελληνικά με τους αριθμούς.
-ΜΟΝΟ JSON: {"checks": [{"a": "Q19", "b": "Q25", "verdict": "ok" | "human" | "model", "note": "...", "fix": {"q": "Q21", "options": [3, 4], "pct": 6.5} ή null}]}`;
+const CONSIST_SYSTEM = `Είσαι ελεγκτής ποιότητας ερευνών αγοράς. Σου δίνονται ΟΛΑ τα αποτελέσματα μιας ΣΥΝΘΕΤΙΚΗΣ έρευνας (ποσοστά ανά επιλογή με δείκτη από 0, διάμεσοι για αριθμούς).
+Βρες τις ΛΟΓΙΚΕΣ ΣΧΕΣΕΙΣ ανάμεσα σε ερωτήσεις, γραμμένες ως ανισότητα: «το άθροισμα των επιλογών a_opts της ερώτησης a ΠΡΕΠΕΙ να είναι ≤ k × (άθροισμα των επιλογών b_opts της ερώτησης b) + 3 μονάδες».
+Το k είναι το ΑΝΘΡΩΠΙΝΑ λογικό όριο — οι πραγματικοί άνθρωποι δεν είναι απόλυτα συνεπείς:
+- k = 3: δηλωμένη πρόθεση αγοράς σε τιμή Χ (θετικές επιλογές) ↔ όσοι έχουν προϋπολογισμό ≥ Χ (οι άνθρωποι υπερδηλώνουν πρόθεση 1,5–3 φορές)
+- k = 1: ακριβότερη εκδοχή της ΙΔΙΑΣ προσφοράς ↔ φθηνότερη (π.χ. πρόθεση για το πακέτο 499€ ≤ πρόθεση για το 290€ ≤ πρόθεση για το 99€)· «καθημερινά» ↔ «έχω χρησιμοποιήσει ποτέ»· υποσύνολο ↔ σύνολο
+- k = 2: «θα το αγόραζα» ↔ «θα το δοκίμαζα»· «θα πλήρωνα Χ» ↔ «το θεωρώ χρήσιμο»
+Ορίζεις ΜΟΝΟ τη σχέση· ΟΧΙ αν παραβιάζεται (το υπολογίζει ο κώδικας). Βάλε στο a την πλευρά που ΠΙΟ ΠΙΘΑΝΑ υπερεκτιμήθηκε (συνήθως η δηλωμένη πρόθεση / η ακριβότερη εκδοχή — όχι ο προϋπολογισμός).
+Για αριθμητικές ερωτήσεις που πρέπει να έχουν σειρά (π.χ. «πολύ φθηνό» < «καλή ευκαιρία» < «ακριβό» < «πολύ ακριβό»): {"num_order": ["Q13","Q14","Q15","Q16"]}.
+Έως 12 σχέσεις, οι πιο σημαντικές για τα συμπεράσματα της έρευνας. "why": μία απλή πρόταση στα ελληνικά.
+ΜΟΝΟ JSON: {"relations": [{"a": "Q21", "a_opts": [3, 4], "b": "Q25", "b_opts": [8, 9], "k": 3, "why": "..."}], "num_order": [["Q13","Q14","Q15","Q16"]]}`;
 
 function summaryLine(r: any, i: number) {
   const Q = `Q${i + 1}`;
-  const base = { q: Q, text: String(r.text ?? '').slice(0, 220), type: r.type, locked: r.kind === 'measured' || r.evidence === 'direct' };
-  if (r.type === 'numeric' && r.numeric) return { ...base, numeric: `διάμεσος ${r.numeric.median} ${r.numeric.unit ?? ''}, μεσαίο 50% ${r.numeric.p25}–${r.numeric.p75}` };
+  const base = { q: Q, text: String(r.text ?? '').slice(0, 220), type: r.type };
+  if (r.type === 'numeric' && r.numeric) return { ...base, numeric: `διάμεσος ${r.numeric.median} ${r.numeric.unit ?? ''}` };
   if (Array.isArray(r.distribution)) return { ...base, options: r.distribution.map((d: any, k: number) => `${k}: ${String(d.label).slice(0, 70)} = ${d.pct}%`) };
   if (Array.isArray(r.grid)) return { ...base, rows: r.grid.slice(0, 12).map((g: any) => `${String(g.row).slice(0, 60)}: top-2 ${g.t2b}%`) };
-  if (Array.isArray(r.shares)) return { ...base, shares: r.shares.map((s: any) => `${String(s.row).slice(0, 60)} ${s.pct}%`) };
   return null;
 }
 
-// Ήπια διόρθωση: οι επιλογές πάνε στο νέο σύνολο (όριο: έως −50% / +50% σχετικά, έως 20 μονάδες), οι υπόλοιπες αναλογικά
-function applyFix(r: any, options: number[], target: number): { from: number; to: number } | null {
-  if (!r || r.kind !== 'estimate' || r.evidence === 'direct' || !['single', 'likert', 'binary'].includes(r.type) || !Array.isArray(r.distribution)) return null;
-  const d = r.distribution; const set = options.filter((k) => k >= 0 && k < d.length);
+const sumOf = (r: any, set: number[]) => set.reduce((a, k) => a + (Number(r?.distribution?.[k]?.pct) || 0), 0);
+const canFix = (r: any) => r && r.kind === 'estimate' && r.evidence !== 'direct' && ['single', 'likert', 'binary'].includes(r.type) && Array.isArray(r.distribution);
+// Μείωση των επιλογών «set» σε «target» (ποτέ κάτω από το 30% της αρχικής τιμής)· οι υπόλοιπες αναλογικά· ομάδες ίδια αναλογία
+function lowerTo(r: any, set0: number[], target: number): { from: number; to: number } | null {
+  if (!canFix(r)) return null;
+  const d = r.distribution; const set = set0.filter((k, i, a) => k >= 0 && k < d.length && a.indexOf(k) === i);
   if (!set.length || set.length >= d.length) return null;
-  const cur = set.reduce((a, k) => a + d[k].pct, 0);
-  if (!(cur > 0)) return null;
-  let t = Math.max(cur * 0.5, Math.min(cur * 1.5, target));
-  t = Math.max(cur - 20, Math.min(cur + 20, t));
-  t = Math.max(0.5, Math.min(99, t));
-  if (Math.abs(t - cur) < 1) return null;
+  const cur = sumOf(r, set);
+  const t = Math.max(cur * 0.3, Math.min(cur, target));
+  if (cur - t < 0.5) return null;
   const scale = (arr: any[], tt: number, cc: number) => {
     const rest = arr.reduce((a: number, x: any, k: number) => a + (set.indexOf(k) >= 0 ? 0 : x.pct), 0) || 1;
     const fIn = cc > 0 ? tt / cc : 1, fOut = (100 - tt) / rest;
@@ -246,25 +246,69 @@ function applyFix(r: any, options: number[], target: number): { from: number; to
     for (const l of Object.keys(g)) { const c = set.reduce((a, k) => a + (g[l][k]?.pct ?? 0), 0); if (c > 0) g[l] = scale(g[l], Math.min(99, c * ratio), c); }
   }
   harmonizeGroups(r);
-  return { from: r1(cur), to: r1(t) };
+  r.qc_adjusted = true;
+  return { from: r1(cur), to: r1(sumOf(r, set)) };
+}
+
+// Κώδικας (χωρίς AI): ίδια κλίμακα πρόθεσης για ακριβότερη εκδοχή της ίδιας προσφοράς → όχι μεγαλύτερη πρόθεση από τη φθηνότερη
+const moneyIn = (t: string) => { const m = String(t).match(/(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,]\d+)?\s*(?:€|ευρ)/i); return m ? Number(m[1].replace(/\./g, '')) : null; };
+function priceLadder(results: any[]): Check[] {
+  const out: Check[] = [];
+  const cand = results.map((r, i) => ({ r, i, p: r && r.type === 'likert' && Array.isArray(r.distribution) ? moneyIn(r.text) : null })).filter((x) => x.p != null);
+  const groups: Record<string, typeof cand> = {};
+  for (const x of cand) { const k = x.r.distribution.map((d: any) => d.label).join('|'); (groups[k] = groups[k] ?? []).push(x); }
+  for (const k of Object.keys(groups)) {
+    const g = groups[k].sort((a, b) => (a.p as number) - (b.p as number));
+    if (g.length < 2) continue;
+    const top = (x: any) => [x.r.distribution.length - 2, x.r.distribution.length - 1];
+    for (let j = 1; j < g.length; j++) {
+      const lo = g[j - 1], hi = g[j];
+      if (hi.p === lo.p) continue;
+      const a = sumOf(hi.r, top(hi)), b = sumOf(lo.r, top(lo));
+      if (a <= b + 0.5) continue;
+      const fix = lowerTo(hi.r, top(hi), b * 0.9);
+      out.push({ a: `Q${hi.i + 1}`, b: `Q${lo.i + 1}`, verdict: 'model', note: `Πρόθεση στα ${hi.p}€ (${r1(a)}%) πάνω από τα ${lo.p}€ (${r1(b)}%) για την ίδια προσφορά`, fix: fix ? { id: `Q${hi.i + 1}`, options: top(hi), ...fix } : null, applied: Boolean(fix) });
+    }
+  }
+  return out;
 }
 
 export async function consistencyCheck(results: any[], brief: string, model: string, timeoutMs = 30000): Promise<Check[]> {
+  const out: Check[] = priceLadder(results);
   const lines = results.map((r, i) => (r ? summaryLine(r, i) : null)).filter(Boolean);
-  if (lines.length < 2) return [];
+  if (lines.length < 2) return out;
   const j = await llmJson(CONSIST_SYSTEM, JSON.stringify({ topic: brief.slice(0, 600), results: lines }), 2500, timeoutMs, 0, model).catch(() => null);
-  const out: Check[] = [];
   const idx = (q: any) => { const m = /^Q(\d{1,3})$/.exec(String(q ?? '').trim()); return m ? Number(m[1]) - 1 : -1; };
-  for (const c of (Array.isArray(j?.checks) ? j.checks : []).slice(0, 10)) {
-    const verdict = ['ok', 'human', 'model'].includes(c?.verdict) ? c.verdict : null;
-    if (!verdict) continue;
-    const item: Check = { a: String(c.a ?? ''), b: String(c.b ?? ''), verdict, note: String(c.note ?? '').slice(0, 300), fix: null };
-    if (verdict === 'model' && c.fix && Array.isArray(c.fix.options)) {
-      const i = idx(c.fix.q); const r = results[i];
-      const res = i >= 0 ? applyFix(r, c.fix.options.map(Number), Number(c.fix.pct)) : null;
-      if (res) { item.fix = { id: `Q${i + 1}`, options: c.fix.options.map(Number), ...res }; item.applied = true; r.qc_adjusted = true; }
+  const rels = (Array.isArray(j?.relations) ? j.relations : []).slice(0, 12).map((x: any) => ({
+    ai: idx(x?.a), bi: idx(x?.b), ao: (Array.isArray(x?.a_opts) ? x.a_opts : []).map(Number).filter(Number.isFinite), bo: (Array.isArray(x?.b_opts) ? x.b_opts : []).map(Number).filter(Number.isFinite),
+    k: Math.min(4, Math.max(1, Number(x?.k) || 1)), why: String(x?.why ?? '').slice(0, 240)
+  })).filter((x: any) => x.ai >= 0 && x.bi >= 0 && x.ai !== x.bi && results[x.ai]?.distribution && results[x.bi]?.distribution && x.ao.length && x.bo.length
+    && x.ao.every((k: number) => k >= 0 && k < results[x.ai].distribution.length) && x.bo.every((k: number) => k >= 0 && k < results[x.bi].distribution.length));
+  // δύο περάσματα: οι αλυσίδες (499 ≤ 290 ≤ 99) «κάθονται» σωστά
+  const seen: Record<string, Check> = {};
+  for (let pass = 0; pass < 2; pass++) for (const x of rels) {
+    const A = sumOf(results[x.ai], x.ao), B = sumOf(results[x.bi], x.bo);
+    const limit = x.k * B + 3;
+    const key = `${x.ai}|${x.bi}|${x.ao.join(',')}`;
+    const prev = seen[key];
+    if (A <= limit) {
+      if (!prev) seen[key] = { a: `Q${x.ai + 1}`, b: `Q${x.bi + 1}`, verdict: A > B + 3 ? 'human' : 'ok', note: `${x.why} (${r1(A)}% ↔ ${r1(B)}%, όριο ${r1(limit)}%)`, fix: null };
+      continue;
     }
-    out.push(item);
+    const fix = lowerTo(results[x.ai], x.ao, limit);
+    const c: Check = prev ?? { a: `Q${x.ai + 1}`, b: `Q${x.bi + 1}`, verdict: 'model', note: `${x.why} (${r1(A)}% ↔ ${r1(B)}%, όριο ${r1(limit)}%)`, fix: null };
+    c.verdict = 'model';
+    if (fix) { c.fix = { id: `Q${x.ai + 1}`, options: x.ao, from: c.fix?.from ?? fix.from, to: fix.to }; c.applied = true; }
+    seen[key] = c;
+  }
+  out.push(...Object.keys(seen).map((k) => seen[k]));
+  // σειρά αριθμητικών (μόνο σημείωση — δεν «διορθώνουμε» αριθμούς χωρίς βάση)
+  for (const ord of (Array.isArray(j?.num_order) ? j.num_order : []).slice(0, 4)) {
+    const ids = (Array.isArray(ord) ? ord : []).map(idx).filter((i: number) => results[i]?.numeric);
+    for (let t = 1; t < ids.length; t++) {
+      const m0 = results[ids[t - 1]].numeric.median, m1 = results[ids[t]].numeric.median;
+      if (!(m0 < m1)) out.push({ a: `Q${ids[t - 1] + 1}`, b: `Q${ids[t] + 1}`, verdict: 'model', note: `Οι διάμεσοι δεν έχουν λογική σειρά: ${m0} → ${m1}`, fix: null });
+    }
   }
   return out;
 }

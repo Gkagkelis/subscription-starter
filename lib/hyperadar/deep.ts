@@ -356,7 +356,7 @@ export async function deepStart(input: { brief: string; goal?: string; questions
     qualifier: input.qualifier ?? null, audience: sample.audience ?? input.qualifier ?? null, audience_share: sample.audience_share ?? null, as_of: sample.as_of ?? null
   };
   // τεκμηρίωση ανά ερώτηση (πραγματικό στήριγμα, όχι αυτοαξιολόγηση): κρατιέται στο job για όλα τα κομμάτια
-  const evidence: Record<string, Ev> = evidenceMap(qsAll, lib, lad);
+  const evidence: Record<string, Ev> = evidenceMap(qsAll, lib, lad, Boolean(sample.audience || input.qualifier));
   return { published, facts, sampleBlock, ageGroups: groups.map((g) => AGE_GROUP_LABELS[g]), marketCard: ctx.card, libUsed: lib.used, evidence, ladder: { internal: lad.internal, trace: lad.trace } };
 }
 

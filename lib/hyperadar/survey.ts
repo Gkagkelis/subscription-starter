@@ -831,7 +831,7 @@ export async function runSurvey(input: {
   }
 
   // τεκμηρίωση ανά ερώτηση: ΜΟΝΟ πραγματικό στήριγμα (βιβλιοθήκη / ελληνικό δημοσιευμένο νούμερο / επίσημο) — όχι αυτοαξιολόγηση του μοντέλου
-  if (!input.published_override) applyEvidence(results, evidenceMap(input.questions, lib, lad));
+  if (!input.published_override) applyEvidence(results, evidenceMap(input.questions, lib, lad, subgroup));
   // κούμπωμα σε επίσημα στατιστικά (μόνο γενικός πληθυσμός· στη βαθιά έρευνα γίνεται στο deepChunk)
   if (!input.published_override && !subgroup) await snapOfficial(results, published).catch(() => 0);
   // κούμπωμα σε δημοσιευμένη μέτρηση ΜΟΝΟ όταν η ερώτηση και το κοινό είναι ακριβώς ίδια (καταγράφεται)
