@@ -74,7 +74,9 @@ const toClaims = (x: any, type?: Claim['type']): Claim[] =>
     const raw = typeof c === 'string' ? c : String(c?.t ?? c?.text ?? '');
     let refs: string[] = Array.isArray(c?.r ?? c?.refs) ? (c.r ?? c.refs).map(String) : [];
     if (!refs.length) refs = Array.from(new Set(raw.match(CODES_IN) ?? []));
-    const text = raw.replace(CODE_GROUP, '').replace(CODES_IN, '').replace(/\(\s*[,;]?\s*\)/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
+    const text = raw.replace(CODE_GROUP, '').replace(CODES_IN, '')
+      .replace(/(\s*[,;]\s*){2,}/g, ', ').replace(/\(\s*[,;]\s*/g, '(').replace(/\s*[,;]\s*\)/g, ')').replace(/\(\s*\)/g, '')
+      .replace(/\s{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
     return { text, refs, type: (c?.k as any) || type, priority: Number(c?.p) || undefined, horizon: [30, 60, 90].includes(Number(c?.h)) ? Number(c.h) as 30 | 60 | 90 : null };
   });
 const polishC = (cs: Claim[], polish: (s: string) => string) => cs.map((c) => ({ ...c, text: polish(c.text) }));

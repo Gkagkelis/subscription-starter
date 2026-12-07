@@ -196,6 +196,11 @@ async function main() {
   const st2 = await generateInsights({ study, level: 'intro', llm: strMock2, repair: false });
   ok('F5 σκέτο κείμενο με κωδικούς μέσα («(F30)», «[F30]») → γίνονται παραπομπές και σβήνονται από το κείμενο του πελάτη', st2.ok && (st2 as any).content.sections.answer[0].refs.length === 1 && !Object.values((st2 as any).content.sections).flat().some((c: any) => /F\d/.test(c.text)) && (st2 as any).content.sections.findings.length === 1, JSON.stringify((st2 as any).content?.sections));
 
+  const infl = bigStudy(20, 1000); (infl.results as any).confidence_label = 'Ισχυρή'; for (const r of infl.results.results as any[]) { r.kind = 'estimate'; r.evidence = 'none'; }
+  ok('F6 έρευνα με ετικέτα «Ισχυρή» αλλά 20/20 μόνο-μοντέλο → το Intelligence δείχνει «Κατευθυντική» + προειδοποίηση', buildPack(infl).method.confidence === 'Κατευθυντική' && buildPack(infl).method.warnings.some((w) => /Κατευθυντικ/.test(w)));
+  const mix = await generateInsights({ study, level: 'intro', llm: async (sys, user) => { const fs = facts(user); const q3 = find(fs, /^Q3 .*θετικές απαντήσεις/); return { answer: { t: `Ενδιαφέρον ${num(q3)}% (Q3, ${q3.id}, ${q3.id}).`, r: [q3.id] }, findings: [{ t: `Q3 ${num(q3)}% (Q3, ${q3.id}).`, r: [q3.id] }] }; }, repair: false });
+  ok('F7 μικτές παρενθέσεις «(Q3, F30, F30)» → «(Q3)» χωρίς υπολείμματα κομμάτων', mix.ok && /\(Q3\)/.test((mix as any).content.sections.answer[0].text) && !/,\s*[,)]/.test((mix as any).content.sections.answer[0].text), (mix as any).content?.sections?.answer?.[0]?.text);
+
   // ═══ 6. Δικαιώματα ανά πακέτο ═══
   const R = (id: string, t?: any) => intelRights((CATALOG as any)[id], t);
   ok('R1 One: εισαγωγικά Insights, χωρίς Advisor/σύγκριση/Strategic', R('one').insights === 'intro' && !R('one', 'quick').advisor_report && !R('one').advisor_chat && !R('one').comparison && !R('one').strategic);

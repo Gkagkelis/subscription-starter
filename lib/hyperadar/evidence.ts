@@ -236,8 +236,14 @@ export function methodOf(res: any, questions: Pack['questions'], study: any): Me
   const warnings: string[] = [];
   if (c.model / total > 0.5) warnings.push(`Πάνω από τις μισές ερωτήσεις (${c.model} από ${total}) στηρίζονται μόνο στο μοντέλο εκτίμησης: τα αποτελέσματα είναι κατευθυντικά.`);
   if (c.none) warnings.push(`${c.none} ερωτήσεις δεν έχουν αξιόπιστη εκτίμηση και δεν χρησιμοποιούνται στην ανάλυση.`);
-  if (res.confidence_label === 'Κατευθυντική') warnings.push('Το συνολικό επίπεδο τεκμηρίωσης της έρευνας είναι «Κατευθυντικό».');
-  return { profiles: Number(s.n) || null, questions: questions.length, period, region: s.region ?? null, audience: s.audience ?? null, counts: c, sources, text, limits, warnings, confidence: res.confidence_label ?? null };
+  // Επίπεδο τεκμηρίωσης: υπολογίζεται ΕΔΩ από την τεκμηρίωση κάθε ερώτησης (ίδιος κανόνας με qc.confidenceOf) — όχι αντιγραφή
+  // της ετικέτας της έρευνας (παλιότερες έρευνες έβγαζαν «Ισχυρή» με 93/100 μόνο-μοντέλο). Κρατάμε το αυστηρότερο από τα δύο.
+  const sc = Math.min(95, Math.round(30 + ((c.measured * 7 + c.direct * 5 + c.indirect * 3.5 + c.model * 1.5) / total) * 10 + Math.min(6, 2 * (Array.isArray(res.published_count) ? 0 : Number(res.published_count) || 0))));
+  const ours = sc >= 75 ? 'Ισχυρή' : sc >= 55 ? 'Καλή' : 'Κατευθυντική';
+  const rank = (l: any) => ['Κατευθυντική', 'Καλή', 'Ισχυρή'].indexOf(l);
+  const level = res.confidence_label && rank(res.confidence_label) >= 0 && rank(res.confidence_label) < rank(ours) ? res.confidence_label : ours;
+  if (level === 'Κατευθυντική') warnings.push('Το συνολικό επίπεδο τεκμηρίωσης της έρευνας είναι «Κατευθυντικό».');
+  return { profiles: Number(s.n) || null, questions: questions.length, period, region: s.region ?? null, audience: s.audience ?? null, counts: c, sources, text, limits, warnings, confidence: level };
 }
 
 // Το prompt δεν χωράει πάντα όλα τα τεκμήρια (100 ερωτήσεις × ομάδες): διαλέγουμε με προτεραιότητα, κρατώντας ΟΛΕΣ τις ερωτήσεις

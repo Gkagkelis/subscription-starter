@@ -9,7 +9,6 @@ import { totalUsd, rowUsd } from '@/lib/hyperadar/costlog';
 import { llmJson } from '@/lib/hyperadar/brain';
 import { greekify } from '@/lib/hyperadar/survey';
 import { generateInsights, generateAdvisorReport, advisorChatTurn, generateStrategic, buildPack, type Llm } from '@/lib/hyperadar/intelligence';
-import { numbersIn } from '@/lib/hyperadar/claims';
 
 export const maxDuration = 60;
 const llm: Llm = (system, user, o) => llmJson(system, user, o.maxTokens, 55000, 0, o.model);
@@ -33,8 +32,9 @@ function auditLegacy(study: any) {
   const a = study.legacy_advise ?? {};
   for (const k of ['findings', 'segments', 'risks', 'recommendations', 'next_steps']) for (const t of a[k] ?? []) texts.push(String(t));
   let nums = 0; const unmatched: { text: string; n: number }[] = [];
-  for (const t of texts) for (const v of numbersIn(t.replace(/^\d+\.\s*/, '').replace(/\(Ερ\.\d+\)|Ερ\.\d+/g, ''))) {
-    if (v <= 10 && Number.isInteger(v)) continue;
+  // μόνο ΠΟΣΟΣΤΑ (αριθμός + %): οι τιμές του αιτήματος (π.χ. 450€) δεν μετράνε εδώ
+  for (const t of texts) for (const m of Array.from(t.matchAll(/(\d+(?:[.,]\d+)?)\s*%/g))) {
+    const v = Number(m[1].replace(',', '.'));
     nums++;
     if (!vals.some((x) => Math.abs(x - v) <= 0.051 || (Number.isInteger(v) && Math.round(x) === v))) unmatched.push({ text: t.slice(0, 160), n: v });
   }
