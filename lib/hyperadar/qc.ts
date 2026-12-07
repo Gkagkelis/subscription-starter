@@ -275,11 +275,12 @@ function priceLadder(results: any[]): Check[] {
   return out;
 }
 
-export async function consistencyCheck(results: any[], brief: string, model: string, timeoutMs = 30000): Promise<Check[]> {
+// llm: για τα τεστ (ψεύτικη απάντηση χωρίς κλήση AI)· στην παραγωγή πάντα το llmJson
+export async function consistencyCheck(results: any[], brief: string, model: string, timeoutMs = 30000, llm: (...a: any[]) => Promise<any> = llmJson): Promise<Check[]> {
   const out: Check[] = priceLadder(results);
   const lines = results.map((r, i) => (r ? summaryLine(r, i) : null)).filter(Boolean);
   if (lines.length < 2) return out;
-  const j = await llmJson(CONSIST_SYSTEM, JSON.stringify({ topic: brief.slice(0, 600), results: lines }), 2500, timeoutMs, 0, model).catch(() => null);
+  const j = await llm(CONSIST_SYSTEM, JSON.stringify({ topic: brief.slice(0, 600), results: lines }), 2500, timeoutMs, 0, model).catch(() => null);
   const idx = (q: any) => { const m = /^Q(\d{1,3})$/.exec(String(q ?? '').trim()); return m ? Number(m[1]) - 1 : -1; };
   const rels = (Array.isArray(j?.relations) ? j.relations : []).slice(0, 12).map((x: any) => ({
     ai: idx(x?.a), bi: idx(x?.b), ao: (Array.isArray(x?.a_opts) ? x.a_opts : []).map(Number).filter(Number.isFinite), bo: (Array.isArray(x?.b_opts) ? x.b_opts : []).map(Number).filter(Number.isFinite),
