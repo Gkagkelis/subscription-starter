@@ -14,7 +14,7 @@ import { fromMicrodata } from '../../lib/hyperadar/single';
 import type { MeterFail } from '../../lib/hyperadar/meter';
 
 const CFG = { host: '127.0.0.1', port: Number(process.env.HPG_PORT || 54329), user: 'postgres' };
-const DBN = 'hyperadar_load_test';
+const DBN = process.env.LOAD_DB ?? 'hyperadar_load_test';
 const ROOT = path.resolve(__dirname.includes('/tmp') ? process.cwd() : path.join(__dirname, '..', '..'));
 const LEVELS = (process.env.LEVELS ?? '10,100,500,1000,5000,10000').split(',').map(Number);
 const POOL = Number(process.env.POOL ?? 40);          // συνδέσεις όπως ένας περιορισμένος pooler (Supabase Free ~60 μέσω pooler)
@@ -46,7 +46,7 @@ async function main() {
   await root.query(`drop database if exists ${DBN} with (force)`); await root.query(`create database ${DBN}`); await root.end();
   const pool = new pg.Pool({ ...CFG, database: DBN, max: POOL });
   const c = await pool.connect();
-  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', ...['002_hyperadar_2027_phase2', '003_hyperadar_cron', '004_hyperadar_intelligence', '005_hyperadar_queue', '006_hyperadar_workspaces', '007_hyperadar_corporate', '008_hyperadar_models', '009_hyperadar_billing', '010_hyperadar_decisions', '011_hyperadar_admin'].map((x) => `supabase/drafts_2027/${x}.sql`)])
+  for (const f of ['scripts/pg/supabase_stub.sql', 'supabase/migrations/20261205000000_hyperadar_credits.sql', 'supabase/migrations/20261205000100_hyperadar_credits_v2.sql', ...['002_hyperadar_2027_phase2', '003_hyperadar_cron', '004_hyperadar_intelligence', '005_hyperadar_queue', '006_hyperadar_workspaces', '007_hyperadar_corporate', '008_hyperadar_models', '009_hyperadar_billing', '010_hyperadar_decisions', '011_hyperadar_admin', ...(process.env.QUEUE_V2 === '0' ? [] : ['012_hyperadar_queue_perf'])].map((x) => `supabase/drafts_2027/${x}.sql`)])
     await c.query(fs.readFileSync(path.join(ROOT, f), 'utf8'));
   // ουρά: όριο ανά λογαριασμό χαλαρό για το τεστ, συνολικό = WORKERS· φρένο κόστους υψηλό (το μετράμε χωριστά στα τεστ λειτουργίας)
   await c.query(`update hyperadar_settings set value = value || jsonb_build_object('global_max_running', ${WORKERS}::int, 'daily_cost_cap_usd', 100000, 'account_daily_cost_cap_usd', 1000) where key = 'queue'`);
@@ -114,7 +114,7 @@ async function main() {
     results.push(row);
     console.log(JSON.stringify(row));
   }
-  fs.writeFileSync('/tmp/load-results.json', JSON.stringify({ at: new Date().toISOString(), pool: POOL, workers: WORKERS, results }, null, 1));
+  fs.writeFileSync(process.env.LOAD_OUT ?? '/tmp/load-results.json', JSON.stringify({ at: new Date().toISOString(), pool: POOL, workers: WORKERS, results }, null, 1));
   const bad = results.filter((r) => r.double_charged_accounts || r.negative_lots || r.orphan_holds || r.failed_not_released || r.captures > r.completed);
   console.log(bad.length ? `\n✗ ΠΡΟΒΛΗΜΑ ΑΚΕΡΑΙΟΤΗΤΑΣ σε ${bad.map((b) => b.N).join(',')}` : `\n✓ ακεραιότητα: 0 διπλές χρεώσεις · 0 αρνητικά · 0 ορφανές δεσμεύσεις σε όλα τα επίπεδα`);
   await pool.end();

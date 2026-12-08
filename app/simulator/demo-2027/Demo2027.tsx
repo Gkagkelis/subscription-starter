@@ -17,10 +17,10 @@ export default function Demo2027() {
   const ages = cur?.by_age ? Object.keys(cur.by_age) : [];
   return (
     <main style={{ background: PAPER, color: INK, minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <style>{`.d-w{max-width:1100px;margin:0 auto;padding:0 20px}.d-c{background:#fff;border:1px solid ${LINE};border-radius:16px;padding:18px}
+      <style dangerouslySetInnerHTML={{ __html: `.d-w{max-width:1100px;margin:0 auto;padding:0 20px}.d-c{background:#fff;border:1px solid ${LINE};border-radius:16px;padding:18px}
       .d-t{border:1px solid ${LINE};background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:${INK}}.d-t[aria-pressed="true"]{background:${INK};color:#fff}
       .d-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.d-c ul{list-style:disc;padding-left:20px}
-      .d-t:focus-visible,select:focus-visible{outline:3px solid ${NEON};outline-offset:2px}`}</style>
+      .d-t:focus-visible,select:focus-visible{outline:3px solid ${NEON};outline-offset:2px}` }} />
       <div className="d-w" style={{ paddingTop: 44 }}>
         <div role="note" style={{ background: `${NEON}66`, borderRadius: 12, padding: '10px 14px', fontSize: 14, marginBottom: 18 }}>
           <b>Επίδειξη.</b> Βλέπεις αποθηκευμένες ενδεικτικές έρευνες του Hyperadar — όχι νέα έρευνα για εσένα. Η επίδειξη δεν χρεώνει και δεν καλεί μοντέλα AI.
@@ -31,7 +31,7 @@ export default function Demo2027() {
 
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', margin: '26px 0 12px' }}>
           <label htmlFor="d-s" style={{ fontWeight: 600 }}>Ενδεικτική έρευνα:</label>
-          <select id="d-s" value={sid} onChange={(e) => setSid(Number(e.target.value))} style={{ padding: '8px 10px', borderRadius: 10, border: `1px solid ${LINE}` }}>
+          <select id="d-s" value={sid} onChange={(e) => setSid(Number(e.target.value))} style={{ padding: '8px 10px', borderRadius: 10, border: `1px solid ${LINE}`, maxWidth: '100%', minWidth: 0 }}>
             {DEMO_STUDIES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select>
         </div>

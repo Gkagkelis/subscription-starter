@@ -79,7 +79,7 @@ async function main() {
   ok('D0 005+006 εφαρμόζονται πάνω σε 002–004 · rollback σβήνει ΜΟΝΟ τα νέα (μένουν έρευνες/λογιστήριο/χώροι/Intelligence)', left === 0 && kept === 6);
   for (const f of ['005_hyperadar_queue.sql', '005_hyperadar_queue.sql', '006_hyperadar_workspaces.sql', '006_hyperadar_workspaces.sql', '007_hyperadar_corporate.sql', '007_hyperadar_corporate.sql']) await run('supabase/drafts_2027/' + f);
   ok('D1 ξαναεφαρμογή 005/006 δύο φορές χωρίς σφάλμα (idempotent)', true);
-  for (const f of ['008_hyperadar_models.sql', '009_hyperadar_billing.sql', '010_hyperadar_decisions.sql']) await run('supabase/drafts_2027/' + f);   // + μεταγενέστερες (συμβατότητα)
+  for (const f of ['008_hyperadar_models.sql', '009_hyperadar_billing.sql', '010_hyperadar_decisions.sql', '012_hyperadar_queue_perf.sql', '012_rollback.sql', '012_hyperadar_queue_perf.sql', '012_hyperadar_queue_perf.sql']) await run('supabase/drafts_2027/' + f);   // + μεταγενέστερες (συμβατότητα)
   const db = pgDb(pool);
   const W = 'test-worker';
   const ent = async (a: string) => (await c.query('select * from hyperadar_entitlements where account_id=$1', [a])).rows.map((e: any) => ({ ...e, starts_at: new Date(e.starts_at).toISOString(), ends_at: e.ends_at ? new Date(e.ends_at).toISOString() : null }));

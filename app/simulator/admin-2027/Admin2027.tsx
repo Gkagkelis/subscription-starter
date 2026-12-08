@@ -22,10 +22,10 @@ export default function Admin2027() {
   const o = d?.overview ?? {};
   return (
     <main style={{ background: PAPER, color: INK, minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <style>{`.a-w{max-width:1200px;margin:0 auto;padding:24px 20px 60px}.a-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+      <style dangerouslySetInnerHTML={{ __html: `.a-w{max-width:1200px;margin:0 auto;padding:24px 20px 60px}.a-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
       .a-t{border:1px solid ${LINE};background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px}.a-t[aria-selected="true"]{background:${INK};color:#fff}
       .a-p{background:#fff;border:1px solid ${LINE};border-radius:14px;padding:16px;margin-top:12px}.a-in{border:1px solid ${LINE};border-radius:8px;padding:8px;font-size:13px}
-      .a-b{background:${INK};color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}.a-t:focus-visible,.a-b:focus-visible,.a-in:focus-visible{outline:3px solid ${NEON}}`}</style>
+      .a-b{background:${INK};color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}.a-t:focus-visible,.a-b:focus-visible,.a-in:focus-visible{outline:3px solid ${NEON}}` }} />
       <div className="a-w">
         <h1 style={{ margin: '0 0 4px' }}>Hyperadar 2027 — Admin</h1>
         <p style={{ color: MUT, margin: '0 0 14px', fontSize: 13 }}>Περιβάλλον: {d?.env?.vercel ?? '…'} · Polar: {d?.env?.polar ?? '…'} · Μοντέλα: {d?.models?.mode ?? '…'} · Βάση 2027: {d ? (d.db_ready ? 'ενεργή' : 'όχι ακόμη (flags κλειστά)') : '…'}</p>

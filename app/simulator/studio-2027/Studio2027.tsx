@@ -20,9 +20,9 @@ export default function Studio2027() {
   if (err === 'login') return <main style={{ padding: 40, fontFamily: 'Inter, sans-serif' }}><a href="/simulator/signin?next=/simulator/studio-2027">Συνδέσου</a> για να δεις το Studio σου.</main>;
   return (
     <main style={{ background: PAPER, color: INK, minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <style>{`.s-w{max-width:1150px;margin:0 auto;padding:0 20px}.s-c{background:#fff;border:1px solid ${LINE};border-radius:16px;padding:16px}
+      <style dangerouslySetInnerHTML={{ __html: `.s-w{max-width:1150px;margin:0 auto;padding:0 20px}.s-c{background:#fff;border:1px solid ${LINE};border-radius:16px;padding:16px}
       .s-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.s-in{border:1px solid ${LINE};border-radius:10px;padding:9px 11px;font-size:14px;background:#fff}
-      .s-in:focus-visible,.s-row:focus-visible{outline:3px solid ${NEON};outline-offset:2px}.s-row{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box}`}</style>
+      .s-in:focus-visible,.s-row:focus-visible{outline:3px solid ${NEON};outline-offset:2px}.s-row{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box}` }} />
       <div className="s-w" style={{ paddingTop: 40 }}>
         <p style={{ margin: 0, color: MUT, fontSize: 13, letterSpacing: '.1em', textTransform: 'uppercase' }}>My Hyperadar Studio</p>
         <h1 style={{ fontFamily: SERIF, fontSize: 34, margin: '6px 0 18px' }}>Ο προσωπικός σου χώρος έρευνας</h1>

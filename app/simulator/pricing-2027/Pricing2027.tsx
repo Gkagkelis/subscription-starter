@@ -50,7 +50,7 @@ export default function Pricing2027() {
 
   return (
     <main style={{ background: PAPER, color: INK, minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .h27-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
         .h27-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
         .h27-card{background:#fff;border:1px solid ${LINE};border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
@@ -69,7 +69,7 @@ export default function Pricing2027() {
         details.h27-faq{border-bottom:1px solid ${LINE};padding:14px 0}
         details.h27-faq summary{cursor:pointer;font-weight:600}
         @media (max-width:640px){.h27-hero{font-size:30px!important}.h27-card{padding:18px}}
-      `}</style>
+      ` }} />
       <div className="h27-wrap" style={{ paddingTop: 56, paddingBottom: 24 }}>
         <p style={{ letterSpacing: '.14em', textTransform: 'uppercase', fontSize: 12, color: MUT, margin: 0 }}>{HERO.tagline}</p>
         <h1 className="h27-hero" style={{ fontFamily: SERIF, fontSize: 44, lineHeight: 1.12, margin: '10px 0 14px', maxWidth: 900 }}>{HERO.title}</h1>
