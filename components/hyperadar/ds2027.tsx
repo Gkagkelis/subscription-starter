@@ -113,7 +113,7 @@ export function Shell({ children, active, cta = true }: PropsWithChildren<{ acti
       <div id="hx-main">{children}</div>
       <footer className="hx-wrap" style={{ marginTop: 72 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, borderTop: `1px solid ${T.line}`, padding: '22px 0 40px', fontSize: 12.5, color: T.mut }}>
-          <span>Research. Understand. Decide. — Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</span>
+          <span>Research. Understand. Decide. — Προσομοιωμένη έρευνα με πραγματικά ιστορικά δεδομένα και τεχνητή νοημοσύνη</span>
           <span className="hx-foot" style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}><a href="mailto:info@viewscope.gr">info@viewscope.gr</a><a href="/simulator/pricing-2027">Τιμές</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
         </div>
       </footer>
@@ -130,7 +130,8 @@ const fmtV = (v: number, unit: string) => (unit === '%' ? pct(v) : `${v.toLocale
 // Οριζόντιες μπάρες: η μεγαλύτερη τιμή τονίζεται, οι υπόλοιπες ουδέτερες· νούμερα με ελληνική υποδιαστολή
 export function Bars({ rows, unit = '%', max, highlight = true, compact }: { rows: [string, number][]; unit?: string; max?: number; highlight?: boolean; compact?: boolean }) {
   const top = Math.max(...rows.map((r) => r[1]));
-  const scale = max ?? Math.max(top, 1);
+  // Ποσοστά: ΠΑΝΤΑ κοινή κλίμακα 0–100%, ώστε το μήκος να αντιστοιχεί στο ποσοστό. Άλλες μονάδες (€, $): σχετική κλίμακα.
+  const scale = max ?? (unit === '%' ? 100 : Math.max(top, 1));
   return (
     <div role="list" style={{ display: 'grid', gap: compact ? 8 : 12 }}>
       {rows.map(([l, v], i) => {
@@ -151,7 +152,8 @@ export function Bars({ rows, unit = '%', max, highlight = true, compact }: { row
   );
 }
 
-// Θερμικός χάρτης με κλίμακα ελιάς (από την παλέτα της αρχικής) — το κείμενο αλλάζει χρώμα για αντίθεση
+// Θερμικός χάρτης με κλίμακα ελιάς (από την παλέτα της αρχικής) — το κείμενο αλλάζει χρώμα για αντίθεση.
+// Η κλίμακα ξεκινά ΠΑΝΤΑ από το 0% (όχι από την ελάχιστη τιμή), ώστε μικρές διαφορές να μη φαίνονται μεγάλες.
 export function heat(v: number, lo: number, hi: number) {
   const t = hi > lo ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : 0.5;
   const a = [247, 249, 236], b = [60, 79, 18];
@@ -159,6 +161,16 @@ export function heat(v: number, lo: number, hi: number) {
   return { bg: `rgb(${c[0]},${c[1]},${c[2]})`, fg: t > 0.55 ? '#fff' : T.ink };
 }
 
+export function HeatLegend({ max }: { max: number }) {
+  const steps = [0, 0.25, 0.5, 0.75, 1];
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: T.mut, marginTop: 10 }} aria-label={`Κλίμακα χρώματος από 0% έως ${pct(max, 0)}`}>
+      <span>0%</span>
+      <span aria-hidden style={{ display: 'flex', borderRadius: 6, overflow: 'hidden' }}>{steps.map((x) => <span key={x} style={{ width: 28, height: 10, background: heat(x * max, 0, max).bg }} />)}</span>
+      <span>{pct(max, 0)}</span>
+    </div>
+  );
+}
 export function Skeleton({ h = 16, w = '100%', r = 10 }: { h?: number; w?: number | string; r?: number }) {
   return <div className="hx-skel" aria-hidden style={{ height: h, width: w, borderRadius: r }} />;
 }

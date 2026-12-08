@@ -70,7 +70,15 @@ export const STUDIO_FIXTURES: Record<string, StudioVM> = {
     studies: [S({ id: 'r1', title: 'Κατάστημα ποδηλάτων: τι θέλουν οι πελάτες από το service;', type: 'basic', status: 'running', created: '2026-12-08T08:05:00Z', n: 500, audience: 'Ποδηλάτες 18–54' })], exports: ['PDF'] },
   error: { ...base, fixture: 'error', account: 'Ενδεικτικός λογαριασμός', plan: { id: null, name: '—', family: 'none', status: 'none' }, problem: 'temporary' }
 };
-export const STUDIO_FIXTURE_LABELS: [string, string][] = [['new', 'Νέος χρήστης'], ['few', 'Λίγες έρευνες'], ['pro', 'Επαγγελματίας (Pro)'], ['business', 'Εταιρικός (Business)'], ['expired', 'Ληγμένο πακέτο'], ['running', 'Έρευνα σε εξέλιξη'], ['error', 'Προσωρινό πρόβλημα']];
+STUDIO_FIXTURES.one = { ...base, fixture: 'one', account: 'Πρώτη γνωριμία (ενδεικτικό)', plan: { id: 'one', name: 'One', family: 'prepaid', status: 'active', until: '2027-01-07' }, rights: { quick: 1, expires: '2027-01-07' }, exports: ['PDF'] };
+STUDIO_FIXTURES.starter = { ...base, fixture: 'starter', account: 'Μικρομεσαία επιχείρηση (ενδεικτικό)', plan: { id: 'starter', name: 'Starter', family: 'subscription', status: 'active', renews: '2027-01-03' },
+  credits: { month: 18, monthTotal: 30, monthExpires: '2027-01-03', extra: 0 }, units: { used: 9, total: 30, label: 'μηνύματα Advisor' },
+  studies: PRO_STUDIES.slice(1, 5), projects: [{ name: 'Πελάτης: Foodbox', studies: 1, updated: '2026-12-02' }, { name: 'Brand tracking', studies: 1, updated: '2026-11-18' }],
+  audiences: [{ name: 'Εργαζόμενοι 25–44, Αττική', detail: '1.000 προφίλ · Αττική', used: 1 }], exports: ['PDF', 'Συγκεντρωτικό CSV'] };
+STUDIO_FIXTURES.enterprise = { ...STUDIO_FIXTURES.business, fixture: 'enterprise', account: 'Όμιλος (ενδεικτικό)', plan: { id: 'enterprise', name: 'Enterprise', family: 'enterprise', status: 'active', renews: '2027-09-01' },
+  credits: { month: 640, monthTotal: 1000, monthExpires: '2026-12-31', extra: 0 }, units: { used: 410, total: 1000, label: 'μονάδες Advisor & Personas (κατά σύμβαση)' }, personasNew: { used: 31, total: 150 }, intel: { comparisons: [6, 10], strategic: [18, 25] } };
+// Ετικέτες προεπισκόπησης: όλα τα συμφωνημένα πακέτα + ειδικές καταστάσεις
+export const STUDIO_FIXTURE_LABELS: [string, string][] = [['one', 'One'], ['new', 'Explore · νέος χρήστης'], ['running', 'Launch · έρευνα σε εξέλιξη'], ['few', 'Growth'], ['starter', 'Starter'], ['pro', 'Pro'], ['business', 'Business'], ['enterprise', 'Enterprise'], ['expired', 'Ληγμένο πακέτο'], ['error', 'Προσωρινό πρόβλημα']];
 
 // ── Admin ──
 export const ADMIN_FIXTURE = {
@@ -81,6 +89,8 @@ export const ADMIN_FIXTURE = {
   margin: [{ plan: 'Explore', net: 23.39, ai: 0.62 }, { plan: 'Growth', net: 63.71, ai: 2.31 }, { plan: 'Starter', net: 79.84, ai: 4.4 }, { plan: 'Pro', net: 233.87, ai: 12.6 }, { plan: 'Business', net: 402.42, ai: 24.1 }],
   ai: { cost30: 812.4, byFn: [['Εκτιμήσεις απαντήσεων', 286.2], ['Σχεδιασμός & έλεγχος ποιότητας', 171.9], ['Αναζητήσεις', 118.7], ['Advisor', 97.3], ['Strategic', 64.8], ['Φωτογραφίες Personas', 41.2], ['Λοιπά', 32.3]] as [string, number][], failed30: 37, downgrades30: 0 },
   studies: { total30: 1964, byType: [['Quick', 61], ['Basic', 1012], ['Plus', 611], ['Deep', 236], ['Strategic', 44]] as [string, number][], avgMin: { basic: 1.6, plus: 2.4, deep: 4.1, strategic: 6.3 } },
+  costByType: [['Quick', 61, 0.06], ['Basic', 1012, 0.11], ['Plus', 611, 0.29], ['Deep', 236, 0.62], ['Strategic', 44, 1.31]] as [string, number, number][],
+  errors: [{ at: '2026-12-08T06:12:00Z', what: 'OpenAI 429 (όριο ρυθμού)', detail: 'Η ουρά περίμενε 40″ και συνέχισε· καμία χαμένη έρευνα' }, { at: '2026-12-07T22:41:00Z', what: 'Αποτυχία έρευνας Deep', detail: 'Λήξη χρόνου στο βήμα «Απαντήσεις» μετά από 3 προσπάθειες · τα credits αποδεσμεύτηκαν' }],
   queue: { running: 6, queued: 11, max: 8, waitP50s: 42, failed24h: 2, paused: false },
   alerts: [
     { tone: 'warn' as const, title: '3 πληρωμές σε εκκρεμότητα', text: 'Συνδρομές Pro/Starter με αποτυχημένη πληρωμή — το Polar ξαναδοκιμάζει. Δεν δόθηκαν νέα credits.' },

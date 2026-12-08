@@ -209,3 +209,22 @@ export const DEMO_DATA: Record<number, DemoStudy> = {
     ]
   }
 };
+
+// «Η ταυτότητα της έρευνας»: προσομοιωμένες απαντήσεις = μία ανά συνθετικό προφίλ σε κάθε ερώτηση που το αφορά (βάση ερώτησης).
+// Κανόνας βάσης: ερώτηση με περιορισμένη βάση («Όσες ανέφεραν τουλάχιστον ένα πρόβλημα στην προηγούμενη ερώτηση») αφορά
+// όσα προφίλ ΔΕΝ επέλεξαν «Κανένα…» στην προηγούμενη ερώτηση. Όλες οι άλλες ερωτήσεις αφορούν όλο το δείγμα.
+// Οι ενδεικτικές έρευνες αποθηκεύουν συγκεντρωτικές εκτιμήσεις· οι ατομικές εγγραφές (Synthetic Response Records)
+// ανασυνθέτονται με κώδικα (microcore.ts) όταν ζητηθούν, ώστε τα σύνολα να συμφωνούν.
+export function questionBase(s: DemoStudy, i: number): number {
+  const q = s.q[i];
+  if (!q.base || new RegExp('^όλ', 'i').test(q.base.trim())) return s.sample.n;
+  const prev = s.q[i - 1];
+  const none = (prev?.d ?? []).filter(([l]) => new RegExp('^κανέν|^καμία', 'i').test(l.trim())).reduce((a, [, v]) => a + v, 0);
+  return Math.round(s.sample.n * (1 - none / 100));
+}
+export function studyIdentity(s: DemoStudy) {
+  const responses = s.q.reduce((a, _q, i) => a + questionBase(s, i), 0);
+  const measured = s.q.filter((q) => q.k === 'measured').length;
+  const limited = s.q.map((q, i) => ({ i, n: questionBase(s, i) })).filter((x) => x.n !== s.sample.n);
+  return { profiles: s.sample.n, questions: s.q.length, responses, measured, limited };
+}

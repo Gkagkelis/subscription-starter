@@ -39,8 +39,9 @@ export function creditMixes(id: PlanId) {
 
 // Οι σημαντικότερες παροχές της πρώτης όψης κάθε κάρτας: δείκτες στις συμφωνημένες παροχές (CARDS[id].features), αυτούσιες
 export const HIGHLIGHTS: Partial<Record<PlanId, number[]>> = {
-  one: [0, 1, 2, 7], explore: [0, 1, 2, 7], launch: [0, 1, 3, 9], growth: [0, 1, 9, 10],
-  starter: [0, 1, 6, 7], pro: [0, 1, 6, 8, 11], business: [0, 1, 15, 9, 20], enterprise: [0, 1, 2, 3]
+  // πρώτα ό,τι παίρνεις και τι σε βοηθά να αποφασίσεις· τα τεχνικά όρια (ερωτήσεις/προφίλ) μένουν στις «Όλες οι παροχές» και στη σύγκριση
+  one: [0, 7, 3], explore: [0, 7, 4], launch: [0, 1, 9, 8], growth: [0, 1, 7, 9],
+  starter: [0, 5, 7, 9], pro: [0, 9, 6, 11], business: [0, 15, 9, 20], enterprise: [0, 1, 2, 3]
 };
 
 export const TYPE_LABEL: Record<string, string> = { quick: 'Quick', basic: 'Basic', plus: 'Plus', deep: 'Deep', strategic: 'Strategic' };
@@ -71,8 +72,8 @@ export const COMPARE: CmpGroup[] = [
     { label: 'Executive reports', get: (id) => has(id, ['business', 'enterprise']) }
   ] },
   { title: 'Personas', rows: [
-    { label: 'AI Personas', get: (id) => has(id, ['pro', 'business', 'enterprise']) },
-    { label: 'Νέες Personas ανά μήνα', get: (id) => (id === 'pro' ? '20' : id === 'business' ? '60' : id === 'enterprise' ? 'Κατά συμφωνία' : false) },
+    { label: 'Synthetic Personas (συνθετικά πρόσωπα)', get: (id) => has(id, ['pro', 'business', 'enterprise']) },
+    { label: 'Νέα συνθετικά πρόσωπα ανά μήνα', get: (id) => (id === 'pro' ? '20' : id === 'business' ? '60' : id === 'enterprise' ? 'Κατά συμφωνία' : false) },
     { label: 'Κοινό υπόλοιπο μηνυμάτων Advisor & Personas', note: 'μήνυμα 1 μονάδα · φωτογραφία 3 · ερωτηματολόγιο 2', get: (id) => (id === 'pro' ? '100/μήνα' : id === 'business' ? '250/μήνα' : id === 'enterprise' ? 'Κατά συμφωνία' : false) }
   ] },
   { title: 'Εξαγωγές', rows: [

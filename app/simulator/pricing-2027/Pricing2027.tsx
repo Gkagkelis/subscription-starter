@@ -164,8 +164,9 @@ function PlanCard({ id, period, one, busy, onBuy }: { id: PlanId; period: Period
         {c.highlight && <Tag tone="neon">Προτεινόμενο</Tag>}
         {isOne && <Tag tone="olive">Εισαγωγική προσφορά</Tag>}
       </div>
-      <p className="hx-serif" style={{ fontSize: 18, fontWeight: 600, margin: '10px 0 0', lineHeight: 1.35 }}>{p.message}</p>
-      <p className="hx-small" style={{ margin: '6px 0 0' }}>Για {forWhom(c.ideal)}.</p>
+      <p className="hx-serif" style={{ fontSize: 19, fontWeight: 600, margin: '10px 0 0', lineHeight: 1.35 }}>{p.message}</p>
+      <p style={{ color: T.ink, fontSize: 15, margin: 0, lineHeight: 1.55 }}>{c.value}</p>
+      <p className="hx-small" style={{ margin: 0 }}>Για {forWhom(c.ideal)}.</p>
 
       <div className="p-price">
         {sub && pp ? (
@@ -181,7 +182,7 @@ function PlanCard({ id, period, one, busy, onBuy }: { id: PlanId; period: Period
         )}
       </div>
 
-      <p style={{ color: T.mut, fontSize: 15, margin: 0 }}>{c.value}</p>
+      <p className="hx-label" style={{ margin: 0 }}>Περιλαμβάνει</p>
       <ul className="p-feat">{(HIGHLIGHTS[id] ?? []).map((i) => c.features[i]).filter(Boolean).map((f) => <li key={f.t}>{f.t}</li>)}</ul>
       <div style={{ flex: 1 }} />
       {oneLocked

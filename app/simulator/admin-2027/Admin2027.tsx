@@ -11,8 +11,8 @@ type Sec = 'overview' | 'products' | 'ai' | 'system';
 const SECTIONS: [Sec, string, string, [string, string][]][] = [
   ['overview', 'Επισκόπηση επιχείρησης', 'Πελάτες, πωλήσεις, συνδρομές και οικονομική εικόνα', [['kpi', 'Βασικοί δείκτες'], ['sales', 'Πωλήσεις ανά πακέτο'], ['margin', 'Περιθώριο συνεισφοράς'], ['attention', 'Χρειάζονται την προσοχή σου']]],
   ['products', 'Πακέτα & πελάτες', 'Πακέτα, τιμές, δικαιώματα, credits και λογαριασμοί', [['catalog', 'Κατάλογος & τιμές'], ['customers', 'Πελάτες & συνδρομές'], ['credits', 'Credits']]],
-  ['ai', 'AI & λειτουργία ερευνών', 'Κόστος, μοντέλα, εφεδρικά, ποιότητα και ουρά ερευνών', [['cost', 'Κόστος AI'], ['models', 'Μοντέλα & εφεδρικά'], ['queue', 'Ουρά ερευνών']]],
-  ['system', 'Διαχείριση συστήματος', 'Υποδομή, χώρος, flags, ειδοποιήσεις, σφάλματα και ιστορικό', [['infra', 'Υποδομή & χώρος'], ['flags', 'Λειτουργίες (flags)'], ['settings', 'Ρυθμίσεις & όρια'], ['audit', 'Ιστορικό αλλαγών']]]
+  ['ai', 'AI & λειτουργία ερευνών', 'Κόστος, μοντέλα, εφεδρικά, ποιότητα και ουρά ερευνών', [['cost', 'Κόστος AI'], ['types', 'Κόστος ανά τύπο έρευνας'], ['models', 'Μοντέλα & εφεδρικά'], ['queue', 'Ουρά ερευνών']]],
+  ['system', 'Διαχείριση συστήματος', 'Υποδομή, χώρος, flags, ειδοποιήσεις, σφάλματα και ιστορικό', [['infra', 'Υποδομή & χώρος'], ['flags', 'Λειτουργίες (flags)'], ['alerts', 'Ειδοποιήσεις & σφάλματα'], ['settings', 'Ρυθμίσεις & όρια'], ['audit', 'Ιστορικό αλλαγών']]]
 ];
 const post = (url: string, body: any) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
 const net = (price: number, sub: boolean) => Math.round((price / 1.24 - price * (sub ? 0.055 : 0.05) - 0.47) * 100) / 100;
@@ -184,8 +184,13 @@ function Ai({ fx, d, m, setMsg, reload }: { fx: boolean; d: any; m: any; setMsg:
   return (
     <div className="a-stack">
       <Block id="cost" title="Κόστος AI" note={fx ? `${usd(F.ai.cost30)} τις τελευταίες 30 ημέρες · ${F.ai.failed30} αποτυχημένες κλήσεις · ${F.ai.downgrades30} μεταβάσεις σε κατώτερο μοντέλο` : 'Μετρημένο από τις κλήσεις, ανά λειτουργία (30 ημέρες)'}>
-        {fx ? <div className="a-two"><Bars rows={F.ai.byFn} unit="$" /><div className="a-mini"><p className="hx-label">Μέσο κόστος ανά έρευνα</p><div style={{ display: 'grid', gap: 6, marginTop: 8, fontSize: 14 }}>{[['Basic', 0.11], ['Plus', 0.29], ['Deep', 0.62], ['Strategic', 1.31]].map(([k, v]) => <div key={k as string} style={{ display: 'flex', justifyContent: 'space-between' }}><span>{k}</span><b>{usd(v as number)}</b></div>)}</div></div></div>
+        {fx ? <Bars rows={F.ai.byFn} unit="$" />
           : objRows(o.ai_cost_30d).length ? <Bars rows={objRows(o.ai_cost_30d)} unit="$" /> : <NotConnected>Η μόνιμη καταγραφή κόστους ενεργοποιείται με το HYPERADAR_COSTLOG (μετά τη migration 002).</NotConnected>}
+      </Block>
+      <Block id="types" title="Κόστος ανά τύπο έρευνας" note="Πραγματικό κόστος AI ανά ολοκληρωμένη έρευνα (σχεδιασμός, αναζητήσεις, απαντήσεις, έλεγχος ποιότητας) — χωρίς Advisor και Personas">
+        {fx ? <div className="hx-scroll"><table className="hx-table"><thead><tr><th scope="col">Τύπος</th><th scope="col">Έρευνες 30 ημερών</th><th scope="col">Μέσο κόστος</th><th scope="col">Σύνολο</th></tr></thead>
+          <tbody>{F.costByType.map(([t, n, c]) => <tr key={t}><th scope="row">{t}</th><td>{num(n)}</td><td>{usd(c)}</td><td>{usd(n * c)}</td></tr>)}</tbody></table></div>
+          : objRows(o.ai_cost_by_type_30d).length ? <Bars rows={objRows(o.ai_cost_by_type_30d)} unit="$" /> : <NotConnected>{DB_NOTE}</NotConnected>}
       </Block>
       <Block id="models" title="Μοντέλα & εφεδρικά" note={fx ? 'Προεπιλογές από την αξιολόγηση της 8/12' : `Σύνολο σε χρήση: ${m?.mode === 'v2' ? 'νέα μοντέλα (GPT-6)' : 'σημερινά μοντέλα'} · έκδοση ρυθμίσεων ${m?.active?.version ?? 0} · τιμές ελέγχθηκαν ${m?.price_checked ?? '—'}`}>
         {!fx && (d?.models?.deprecations ?? []).length > 0 && <div style={{ marginBottom: 12 }}><Notice tone="warn" title="Μοντέλα που αποσύρονται">{d.models.deprecations.map((r: any) => `${r.label}: ${r.shutdown} (${r.days_left} ημέρες)`).join(' · ')}</Notice></div>}
@@ -231,6 +236,11 @@ function System({ fx, d, setMsg, reload }: { fx: boolean; d: any; setMsg: (x: an
       </Block>
       <Block id="flags" title="Λειτουργίες (flags)" note="Αλλάζουν μόνο από τις μεταβλητές του Vercel, ανά περιβάλλον. Εδώ φαίνεται η τρέχουσα κατάσταση.">
         <div className="a-flags">{Object.entries(fx ? { HYPERADAR_LEDGER: false, HYPERADAR_COSTLOG: false, HYPERADAR_QUEUE: false, HYPERADAR_INTEL: false, HYPERADAR_WORKSPACES: false, HYPERADAR_MODELS_V2: false, HYPERADAR_BILLING_2027: false, HYPERADAR_PRICING_2027: false, HYPERADAR_ADMIN_2027: false } : d?.flags ?? {}).map(([k, v]) => <div key={k} className="a-flag"><code>{k}</code>{v ? <Tag tone="olive">Ανοιχτό</Tag> : <Tag>Κλειστό</Tag>}</div>)}</div>
+      </Block>
+      <Block id="alerts" title="Ειδοποιήσεις & σφάλματα" note="Πληρωμές που χρειάζονται έλεγχο, αποτυχίες ερευνών, όρια παρόχων">
+        {fx ? <div className="a-stack" style={{ gap: 10 }}>{F.alerts.map((a) => <Notice key={a.title} tone={a.tone === 'info' ? 'info' : a.tone} title={a.title}>{a.text}</Notice>)}{F.errors.map((e) => <div key={e.at} className="a-row"><span><b>{e.what}</b><span className="hx-small" style={{ display: 'block' }}>{e.detail}</span></span><span className="hx-small">{new Date(e.at).toLocaleString('el-GR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></div>)}</div>
+          : (d?.alerts ?? []).length ? <div>{d.alerts.map((a: any) => <div key={a.id} className="a-row"><span><b>{a.kind}</b><span className="hx-small" style={{ display: 'block' }}>{a.ref ?? ''}</span></span><button type="button" className="hx-btn hx-btn-quiet hx-btn-sm" onClick={() => post('/api/hyperadar/admin2027', { action: 'alert_resolve', id: a.id }).then(() => reload())}>Σημείωση ως ελεγμένο</button></div>)}</div>
+            : <p className="hx-small" style={{ fontSize: 14 }}>Καμία ανοιχτή ειδοποίηση.{o.ai_failed_30d ? ` Αποτυχημένες κλήσεις AI (30 ημέρες): ${o.ai_failed_30d}.` : ''}</p>}
       </Block>
       <Block id="settings" title="Ρυθμίσεις & όρια" note="Μόνο επιτρεπτά κλειδιά. Κάθε αλλαγή καταγράφεται με την προηγούμενη και τη νέα τιμή.">
         <div className="a-form">

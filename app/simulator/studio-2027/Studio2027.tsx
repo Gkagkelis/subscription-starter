@@ -3,7 +3,7 @@
 // Πραγματικά δεδομένα: /api/hyperadar/studio (μόνο ανάγνωση, χωρίς χρέωση, χωρίς κλήση AI).
 // Προεπισκόπηση: ?preview=<κατάσταση> με ΕΝΔΕΙΚΤΙΚΑ δεδομένα — μόνο εκτός παραγωγής, πάντα σημασμένα, χωρίς καμία κλήση API.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CATALOG, type PlanId } from '@/lib/hyperadar/plans2027';
+import { CATALOG, RESEARCH_TYPES, type PlanId } from '@/lib/hyperadar/plans2027';
 import { STUDIO_FIXTURES, STUDIO_FIXTURE_LABELS, type StudioVM, type FxStudy } from '@/lib/hyperadar/fixtures2027';
 import { Shell, Tag, Notice, Empty, Loading, FixtureBanner, T, SERIF, num } from '@/components/hyperadar/ds2027';
 
@@ -54,8 +54,11 @@ export default function Studio2027({ preview, fixturesAllowed }: { preview?: str
       <div className="hx-wrap" style={{ paddingTop: 12 }}>
         {fixturesAllowed && (
           <div style={{ display: 'grid', gap: 10, marginBottom: 22 }}>
-            <FixtureBanner>{fx ? 'Δοκιμαστική προεπισκόπηση: κανένα από αυτά δεν είναι πραγματικός πελάτης, έρευνα ή υπόλοιπο. Καμία ανάγνωση ή εγγραφή στη βάση.' : 'Διάλεξε μια κατάσταση χρήστη για να δεις το Studio με ενδεικτικά δεδομένα (μόνο στην προεπισκόπηση).'}</FixtureBanner>
-            <nav aria-label="Καταστάσεις προεπισκόπησης" className="s-fxnav">{STUDIO_FIXTURE_LABELS.map(([k, l]) => <a key={k} href={`?preview=${k}`} aria-current={preview === k ? 'page' : undefined}>{l}</a>)}<a href="?" aria-current={!fx ? 'page' : undefined}>Πραγματικός λογαριασμός</a></nav>
+            <FixtureBanner>{fx ? <><b style={{ color: '#fff' }}>Δοκιμαστική προεπισκόπηση.</b> Κανένα από αυτά δεν είναι πραγματικός πελάτης, έρευνα ή υπόλοιπο· καμία ανάγνωση ή εγγραφή στη βάση. Η προεπισκόπηση υπάρχει μόνο εκτός παραγωγής.</> : 'Διάλεξε πακέτο ή κατάσταση για να δεις το Studio με ενδεικτικά δεδομένα (μόνο στην προεπισκόπηση, εκτός παραγωγής).'}</FixtureBanner>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+              <nav aria-label="Πακέτα και καταστάσεις προεπισκόπησης" className="s-fxnav">{STUDIO_FIXTURE_LABELS.map(([k, l]) => <a key={k} href={`?preview=${k}`} aria-current={preview === k ? 'page' : undefined}>{l}</a>)}</nav>
+              {fx && <a href="?" className="hx-btn hx-btn-quiet hx-btn-sm">Έξοδος από την προεπισκόπηση</a>}
+            </div>
           </div>
         )}
         {state === 'loading' && <div className="hx-card" style={{ padding: 28 }}><Loading label="Φόρτωση του Studio…" lines={4} /></div>}
@@ -84,7 +87,7 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
   const studies = useMemo(() => vm.studies.filter((s) => (!q || (s.title + ' ' + s.brief).toLocaleLowerCase('el-GR').includes(q.toLocaleLowerCase('el-GR'))) && (!type || s.type === type) && (!status || s.status === status)), [vm, q, type, status]);
   const expired = vm.plan.status === 'expired';
   const has = { folders: Boolean(p?.studio.folders), personas: Boolean(p?.personas), intel: Boolean(p?.comparisons || p?.strategic), team: (p?.users === 'custom' || (typeof p?.users === 'number' && p.users > 1)) };
-  const tabs: [Tab, string, boolean][] = [['studies', 'Έρευνες', true], ['projects', 'Projects & φάκελοι', has.folders], ['audiences', 'Αποθηκευμένα κοινά', has.folders], ['intel', 'Intelligence', has.intel], ['personas', 'Personas', has.personas], ['exports', 'Εξαγωγές', true], ['team', 'Ομάδα', has.team]];
+  const tabs: [Tab, string, boolean][] = [['studies', 'Έρευνες', true], ['projects', 'Projects & φάκελοι', has.folders], ['audiences', 'Αποθηκευμένα κοινά', has.folders], ['intel', 'Intelligence', has.intel], ['personas', 'Synthetic Personas', has.personas], ['exports', 'Εξαγωγές', true], ['team', 'Ομάδα', has.team]];
   const newBtn = <a href="/simulator" className="hx-btn hx-btn-ink">Νέα έρευνα</a>;
 
   if (vm.problem) return (
@@ -114,7 +117,7 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
               <p className="hx-serif" style={{ fontSize: 34, fontWeight: 700, marginTop: 6 }}>{vm.credits.month + vm.credits.extra}</p>
               <p style={{ fontSize: 13 }}>{vm.credits.month} από {vm.credits.monthTotal} μηνιαία, έως {dt(vm.credits.monthExpires)}{vm.credits.extra ? ` · ${vm.credits.extra} extra, έως ${dt(vm.credits.extraExpires)}` : ''}</p>
               <Meter used={vm.credits.monthTotal - vm.credits.month} total={vm.credits.monthTotal} />
-              <p style={{ fontSize: 12, marginTop: 8, opacity: 0.85 }}>Basic 1 · Plus 3 · Deep 8 · Strategic 20</p>
+              {p && p.types.length > 0 && <p style={{ fontSize: 12, marginTop: 8, opacity: 0.85 }}>{p.types.filter((t) => t !== 'quick').map((t) => `${TYPE[t]} ${RESEARCH_TYPES[t].credits}`).join(' · ')} credits</p>}
             </div>
           )}
           {vm.rights && (
@@ -130,7 +133,8 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
               <p className="hx-serif" style={{ fontSize: 34, fontWeight: 700, marginTop: 6 }}>{vm.units.total - vm.units.used}<span style={{ fontSize: 16, fontWeight: 500 }}> / {vm.units.total}</span></p>
               <p style={{ fontSize: 13 }}>{vm.units.label} απομένουν</p>
               <Meter used={vm.units.used} total={vm.units.total} />
-              {vm.personasNew && <p style={{ fontSize: 12, marginTop: 8 }}>Νέες Personas: {vm.personasNew.total - vm.personasNew.used} από {vm.personasNew.total} αυτόν τον μήνα</p>}
+              {vm.personasNew && <p style={{ fontSize: 12, marginTop: 8 }}>Νέα συνθετικά πρόσωπα: {vm.personasNew.total - vm.personasNew.used} από {vm.personasNew.total} αυτόν τον μήνα</p>}
+              {has.personas && <button type="button" className="s-link" onClick={() => setTab('personas')} style={{ color: T.plum }}>Τα συνθετικά σου πρόσωπα</button>}
             </div>
           )}
           {vm.intel && (
@@ -139,6 +143,7 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
               {vm.intel.comparisons && <p style={{ marginTop: 8 }}><span className="hx-serif" style={{ fontSize: 28, fontWeight: 700 }}>{vm.intel.comparisons[0]}</span> <span style={{ fontSize: 13 }}>από {vm.intel.comparisons[1]} συγκριτικές</span></p>}
               {vm.intel.strategic && <p><span className="hx-serif" style={{ fontSize: 28, fontWeight: 700 }}>{vm.intel.strategic[0]}</span> <span style={{ fontSize: 13 }}>από {vm.intel.strategic[1]} στρατηγικές αναλύσεις</span></p>}
               <p style={{ fontSize: 12, marginTop: 6 }}>Ανανεώνονται κάθε μήνα</p>
+              <button type="button" className="s-link" onClick={() => setTab('intel')} style={{ color: T.clay }}>Οι αναλύσεις σου</button>
             </div>
           )}
         </section>
@@ -168,7 +173,7 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
             <>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
                 <input className="hx-input" style={{ flex: '1 1 220px' }} aria-label="Αναζήτηση στις έρευνες" placeholder="Αναζήτηση σε τίτλους και αιτήματα" value={q} onChange={(e) => setQ(e.target.value)} />
-                <select className="hx-input" aria-label="Τύπος έρευνας" value={type} onChange={(e) => setType(e.target.value)}><option value="">Όλοι οι τύποι</option>{Object.keys(TYPE).map((k) => <option key={k} value={k}>{TYPE[k]}</option>)}</select>
+                <select className="hx-input" aria-label="Τύπος έρευνας" value={type} onChange={(e) => setType(e.target.value)}><option value="">Όλοι οι τύποι</option>{Object.keys(TYPE).filter((k) => (p?.types ?? []).indexOf(k as any) >= 0 || vm.studies.some((x) => x.type === k)).map((k) => <option key={k} value={k}>{TYPE[k]}</option>)}</select>
                 <select className="hx-input" aria-label="Κατάσταση" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Όλες οι καταστάσεις</option>{Object.keys(STATUS).map((k) => <option key={k} value={k}>{STATUS[k][0]}</option>)}</select>
               </div>
               {studies.length === 0 ? <Empty title="Καμία έρευνα δεν ταιριάζει στα φίλτρα" action={<button type="button" className="hx-btn hx-btn-quiet hx-btn-sm" onClick={() => { setQ(''); setType(''); setStatus(''); }}>Καθαρισμός φίλτρων</button>} /> :
@@ -181,8 +186,8 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
             : <Empty title="Δεν έχεις αποθηκευμένα κοινά">Όταν αποθηκεύεις ένα κοινό, το ξαναχρησιμοποιείς σε επόμενες έρευνες με ένα πάτημα.</Empty>) : <Locked what="Αποθηκευμένα κοινά" plans="Starter, Pro και Business" />)}
           {tab === 'intel' && (has.intel ? (vm.analyses.length ? <div className="s-grid">{vm.analyses.map((x) => <div key={x.title} className="hx-card s-card"><Tag tone={x.kind === 'comparison' ? 'olive' : x.kind === 'strategic' ? 'plum' : 'ink'}>{x.kind === 'comparison' ? 'Συγκριτική ανάλυση' : x.kind === 'strategic' ? 'Strategic Intelligence' : 'Executive report'}</Tag><p className="hx-serif" style={{ fontSize: 18, fontWeight: 600, marginTop: 8 }}>{x.title}</p><p className="hx-small">{x.studies} έρευνες · {dt(x.date)}</p></div>)}</div>
             : <Empty title="Δεν υπάρχουν ακόμη αναλύσεις">Σύγκρινε ολοκληρωμένες έρευνες ή σύνθεσε πολλές μαζί σε στρατηγική εικόνα για τη διοίκηση.</Empty>) : <Locked what="Συγκριτικές αναλύσεις και Strategic Intelligence" plans="Pro (συγκριτικές) και Business (Strategic)" />)}
-          {tab === 'personas' && (has.personas ? (vm.personas.length ? <div className="s-grid">{vm.personas.map((x) => <div key={x.name} className="hx-card s-card"><Tag tone="plum">Συνθετική Persona</Tag><p className="hx-serif" style={{ fontSize: 18, fontWeight: 600, marginTop: 8 }}>{x.name}</p><p className="hx-small">{x.detail}</p><p className="hx-small">Από: {x.study}</p></div>)}</div>
-            : <Empty title="Δεν έχεις ακόμη Personas">Οι Συνθετικές Personas δημιουργούνται από το δείγμα μιας έρευνας και απαντούν στις ερωτήσεις σου με βάση τα αποτελέσματά της.</Empty>) : <Locked what="AI Personas" plans="Pro και Business" />)}
+          {tab === 'personas' && (has.personas ? (vm.personas.length ? <div className="s-grid">{vm.personas.map((x) => <div key={x.name} className="hx-card s-card"><Tag tone="plum">Συνθετικό πρόσωπο</Tag><p className="hx-serif" style={{ fontSize: 18, fontWeight: 600, marginTop: 8 }}>{x.name}</p><p className="hx-small">{x.detail}</p><p className="hx-small">Από: {x.study}</p></div>)}</div>
+            : <Empty title="Δεν έχεις ακόμη συνθετικά πρόσωπα">Τα συνθετικά πρόσωπα (Synthetic Personas) δημιουργούνται από το κοινό μιας έρευνας και απαντούν σε συνεντεύξεις σε βάθος με βάση τα αποτελέσματά της.</Empty>) : <Locked what="Synthetic Personas" plans="Pro και Business" />)}
           {tab === 'exports' && <div className="hx-card" style={{ padding: 22 }}><p style={{ fontWeight: 700 }}>Μορφές εξαγωγής στο πακέτο σου</p><div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>{vm.exports.map((e) => <Tag key={e} tone="olive">{e}</Tag>)}</div><p className="hx-small" style={{ marginTop: 12 }}>Οι εξαγωγές γίνονται από την προβολή κάθε ολοκληρωμένης έρευνας και υπολογίζονται από τα ίδια αποθηκευμένα δεδομένα με τα γραφήματα.</p></div>}
           {tab === 'team' && (has.team ? (vm.team?.length ? <div className="hx-card" style={{ overflow: 'hidden' }}><table className="hx-table"><thead><tr><th scope="col">Μέλος</th><th scope="col">Ρόλος</th></tr></thead><tbody>{vm.team.map((m) => <tr key={m.name}><td>{m.name}</td><td>{m.role}</td></tr>)}</tbody></table></div>
             : <Empty title="Δεν έχεις προσκαλέσει ακόμη συνεργάτες">Το {p?.name} περιλαμβάνει {p?.users === 'custom' ? 'εξατομικευμένο αριθμό' : p?.users} χρήστες με κοινό υπόλοιπο.</Empty>) : <Locked what="Ομαδική εργασία" plans="Pro (3 χρήστες) και Business (10 χρήστες)" />)}
@@ -207,10 +212,10 @@ function Locked({ what, plans }: { what: string; plans: string }) {
 function Welcome({ vm }: { vm: StudioVM }) {
   const ideas = ['Θα αγόραζαν το νέο μου προϊόν; Σε ποια τιμή;', 'Ποιο από δύο μηνύματα πείθει περισσότερο;', 'Τι εμποδίζει τους πελάτες μου να επιστρέψουν;'];
   return (
-    <div className="hx-panel" style={{ padding: 'clamp(24px,4vw,40px)', display: 'grid', gap: 18 }}>
+    <div className="hx-panel" style={{ padding: 'clamp(20px,4vw,40px)', display: 'grid', gap: 18, gridTemplateColumns: 'minmax(0,1fr)' }}>
       <div><h2 className="hx-h2">Η πρώτη σου έρευνα ξεκινά με μια ερώτηση</h2><p className="hx-lead" style={{ marginTop: 10 }}>Γράψε με δικά σου λόγια τι θέλεις να μάθεις. Το Hyperadar σχεδιάζει το ερωτηματολόγιο και εσύ αποφασίζεις πριν τρέξει.{vm.rights?.basic ? ` Έχεις ${vm.rights.basic} Basic έρευνες διαθέσιμες έως ${dt(vm.rights.expires)}.` : ''}</p></div>
       <div className="s-grid">{ideas.map((x) => <div key={x} className="hx-card s-card"><p className="hx-label">Για παράδειγμα</p><p className="hx-serif" style={{ fontSize: 17, marginTop: 6 }}>«{x}»</p></div>)}</div>
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><a href="/simulator" className="hx-btn hx-btn-ink">Ξεκίνα την πρώτη σου έρευνα</a><a href="/simulator/demo-2027" className="hx-btn hx-btn-quiet">Δες πρώτα μια ολοκληρωμένη έρευνα</a></div>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><a href="/simulator" className="hx-btn hx-btn-ink" style={{ whiteSpace: 'normal' }}>Ξεκίνα την πρώτη σου έρευνα</a><a href="/simulator/demo-2027" className="hx-btn hx-btn-quiet" style={{ whiteSpace: 'normal' }}>Δες πρώτα μια ολοκληρωμένη έρευνα</a></div>
     </div>
   );
 }
@@ -248,9 +253,11 @@ function StudyPanel({ s, fixture, onClose }: { s: FxStudy; fixture: boolean; onC
 
 const SCSS = `
 .s-fxnav{display:flex;gap:6px;flex-wrap:wrap}
+.s-link{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:6px 0;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.s-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
 .s-fxnav a{border:1px solid ${T.line};background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:${T.mut}}
 .s-fxnav a[aria-current="page"]{background:${T.black};border-color:${T.black};color:#fff}
-.s-tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.s-tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .s-tile{border-radius:18px;padding:18px 20px;min-width:0}
 .s-tl{font-size:12.5px;font-weight:700}
 .s-stages{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:4px;flex-wrap:wrap}
@@ -266,7 +273,7 @@ const SCSS = `
 .s-tabs button[aria-pressed="true"]{color:${T.ink};border-bottom-color:${T.black}}
 .s-tabs button:hover{color:${T.ink}}
 .s-tabs button:focus-visible{outline:2px solid ${T.black};outline-offset:-2px;border-radius:8px}
-.s-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.s-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .s-card{padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .s-study:hover{border-color:#CFC8BA}
 .s-brief{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

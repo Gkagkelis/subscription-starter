@@ -47,7 +47,7 @@ export function buildRowFiles(m: ExportMicro, brief: string, o: { weighting?: st
     `* Για σωστά ελληνικά: Edit > Options > Language > Unicode (πριν ανοίξεις δεδομένα).`,
     `GET DATA`, `  /TYPE=TXT`, `  /FILE='hyperadar_data.csv'`, `  /ENCODING='UTF8'`, `  /DELCASE=LINE`, `  /DELIMITERS=";"`, `  /ARRANGEMENT=DELIMITED`, `  /FIRSTCASE=2`, `  /VARIABLES=`,
     `  id A6`, ...cols.map((c) => `  ${c.name} ${c.fmt}`), `.`,
-    `VARIABLE LABELS`, `  id 'Συνθετικός ερωτώμενος'`, ...cols.map((c) => `  /${c.name} ${q(c.label)}`), `.`,
+    `VARIABLE LABELS`, `  id 'Συνθετικό προφίλ (Synthetic Profile)'`, ...cols.map((c) => `  /${c.name} ${q(c.label)}`), `.`,
     `VALUE LABELS`, ...cols.filter((c) => c.values).map((c, k) => `  ${k ? '/' : ''}${c.name} ${Object.entries(c.values!).map(([v, l]) => `${v} ${q(l)}`).join(' ')}`), `.`,
     ...(cols.some((c) => c.miss) ? [`MISSING VALUES ${cols.filter((c) => c.miss).map((c) => c.name).join(' ')} (99).`] : []),
     `EXECUTE.`
@@ -68,6 +68,6 @@ export function buildAggCsv(results: any[], o: { weighting?: string; n?: number 
     else if (Array.isArray(r.themes)) for (const t of r.themes) out.push([Q, esc(r.text), esc(t.theme), String(t.pct).replace('.', ','), src].join(';'));
     else out.push([Q, esc(r.text), '', '', src].join(';'));
   });
-  out.push('', `"Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών — δεν είναι πραγματικοί ερωτώμενοι.";;;;`, `"Στάθμιση: ${o.weighting && o.weighting !== 'none' ? o.weighting : 'καμία'}${o.n ? ` · ${o.n} συνθετικά προφίλ` : ''}";;;;`);
+  out.push('', `"Προσομοιωμένη έρευνα (Simulated Research): προσομοιωμένες απαντήσεις συνθετικών προφίλ, βασισμένες σε πραγματικά ιστορικά δεδομένα ερευνών — όχι απαντήσεις πραγματικών συμμετεχόντων.";;;;`, `"Στάθμιση: ${o.weighting && o.weighting !== 'none' ? o.weighting : 'καμία'}${o.n ? ` · ${o.n} συνθετικά προφίλ` : ''}";;;;`);
   return '\ufeff' + out.join('\r\n');
 }
