@@ -278,8 +278,8 @@ function Cite({ text, onOpen }: { text: string; onOpen: (n: number) => void }) {
   return <>{parts.map((p, i) => (new RegExp('^Q\\d+$').test(p) ? <button key={i} type="button" className="d-cite" onClick={() => onOpen(Number(p.slice(1)) - 1)} aria-label={`Δες την ερώτηση ${p}`}>{p}</button> : <span key={i}>{p}</span>))}</>;
 }
 
-function Layer({ kind, children }: { kind: 'result' | 'meaning' | 'action' | 'limit'; children: ReactNode }) {
-  const m = { result: ['Αποτέλεσμα προσομοίωσης', 'stone'], meaning: ['Ερμηνεία', 'olive'], action: ['Προτεινόμενη ενέργεια', 'neon'], limit: ['Περιορισμός', 'clay'] } as const;
+function Layer({ kind, children }: { kind: 'result' | 'meaning' | 'action' | 'limit' | 'risk'; children: ReactNode }) {
+  const m = { result: ['Αποτέλεσμα προσομοίωσης', 'stone'], meaning: ['Ερμηνεία', 'olive'], action: ['Προτεινόμενη ενέργεια', 'neon'], limit: ['Περιορισμός', 'clay'], risk: ['Κίνδυνος', 'plum'] } as const;
   return <div className={`d-layer ${kind}`}><Tag tone={m[kind][1] as any}>{m[kind][0]}</Tag><div style={{ marginTop: 8 }}>{children}</div></div>;
 }
 
@@ -342,7 +342,7 @@ function StepAct({ s, onOpen }: { s: DemoStudy; onOpen: (n: number) => void }) {
             <div style={{ display: 'grid', gap: 10, alignContent: 'start' }}><p className="hx-h3" style={{ fontSize: 18 }}>Προτεινόμενες ενέργειες, κατά προτεραιότητα</p>
               <ol className="d-prio">{DEMO_STRATEGIC.recommendations.map((x) => <li key={x}>{x}</li>)}</ol></div>
             <div style={{ display: 'grid', gap: 10, alignContent: 'start' }}><p className="hx-h3" style={{ fontSize: 18 }}>Κίνδυνοι</p>
-              {DEMO_STRATEGIC.risks.map((x) => <Layer key={x} kind="limit"><p style={{ fontSize: 15 }}>{x}</p></Layer>)}</div>
+              {DEMO_STRATEGIC.risks.map((x) => <Layer key={x} kind="risk"><p style={{ fontSize: 15 }}>{x}</p></Layer>)}</div>
           </div>
           {s.id === 52 && <p className="hx-small">Τα ποσοστά του σαμπουάν προέρχονται από τις ερωτήσεις {[12, 13, 28, 30, 33].map((n, i) => <span key={n}>{i ? ', ' : ''}<button type="button" className="d-cite" onClick={() => onOpen(n - 1)}>Q{n}</button></span>)} της έρευνας. Για το ηλιακό πάνελ, άλλαξε έρευνα στην κορυφή της σελίδας.</p>}
         </div>
@@ -417,6 +417,6 @@ const DCSS = `
 .d-msg.me{background:${T.black};color:#fff;justify-self:end}
 .d-msg.me .hx-small{color:#CFCBC0}
 .d-msg.ai{background:#fff;border:1px solid ${T.line}}
-.d-prio{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px}
+.d-prio{margin:0;padding-left:24px;display:grid;gap:10px;font-size:15px;list-style:decimal}
 .d-prio li::marker{font-weight:800;font-family:${SERIF}}
 `;
