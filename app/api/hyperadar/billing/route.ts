@@ -7,6 +7,7 @@ import { getCaller } from '@/lib/hyperadar/credits';
 import { CATALOG, type PlanId } from '@/lib/hyperadar/plans2027';
 import { productSpecs, agreementIssues, polarCreateBody, checkoutCheck, type ProductMeta } from '@/lib/hyperadar/billing';
 import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
+import { newPagesVisible } from '@/lib/hyperadar/publicRoutes';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -33,7 +34,8 @@ async function listProducts() {
   return out;
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!newPagesVisible(req.headers.get('host'))) return NextResponse.json({ error: 'not_found' }, { status: 404 });   // πριν το λανσάρισμα: τίποτα νέο ορατό στο hyperadar.eu
   const launch = flags.billing() ? await setting('launch_date') : null;
   const launch_date = typeof launch === 'string' ? launch : launch?.date ?? null;
   const now = Date.now();

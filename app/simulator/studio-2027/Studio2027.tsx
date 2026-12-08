@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CATALOG, RESEARCH_TYPES, type PlanId } from '@/lib/hyperadar/plans2027';
 import { STUDIO_FIXTURES, STUDIO_FIXTURE_LABELS, type StudioVM, type FxStudy } from '@/lib/hyperadar/fixtures2027';
 import { Shell, Tag, Notice, Empty, Loading, FixtureBanner, T, SERIF, num } from '@/components/hyperadar/ds2027';
+import { hxHref } from '@/lib/hyperadar/publicRoutes';
 
 const TYPE: Record<string, string> = { quick: 'Quick', basic: 'Basic', plus: 'Plus', deep: 'Deep', strategic: 'Strategic' };
 const STATUS: Record<string, [string, 'olive' | 'clay' | 'stone' | 'ink' | 'bad']> = { completed: ['Ολοκληρώθηκε', 'olive'], running: ['Σε εξέλιξη', 'ink'], queued: ['Στην ουρά', 'ink'], draft: ['Πρόχειρο', 'stone'], failed: ['Δεν ολοκληρώθηκε', 'bad'], cancelled: ['Ακυρώθηκε', 'stone'] };
@@ -62,7 +63,7 @@ export default function Studio2027({ preview, fixturesAllowed }: { preview?: str
           </div>
         )}
         {state === 'loading' && <div className="hx-card" style={{ padding: 28 }}><Loading label="Φόρτωση του Studio…" lines={4} /></div>}
-        {state === 'login' && <Empty title="Συνδέσου για να δεις το Studio σου" action={<a className="hx-btn hx-btn-ink" href="/simulator/signin?next=/simulator/studio-2027">Σύνδεση</a>}>Εδώ αποθηκεύονται όλες οι έρευνές σου, τα υπόλοιπα του πακέτου σου και οι αναλύσεις του Hyperadar Intelligence.</Empty>}
+        {state === 'login' && <Empty title="Συνδέσου για να δεις το Studio σου" action={<a className="hx-btn hx-btn-ink" href={`/simulator/signin?next=${encodeURIComponent(hxHref('studio'))}`}>Σύνδεση</a>}>Εδώ αποθηκεύονται όλες οι έρευνές σου, τα υπόλοιπα του πακέτου σου και οι αναλύσεις του Hyperadar Intelligence.</Empty>}
         {state === 'error' && <ProblemNotice onRetry={load} />}
         {state === 'ready' && vm && <StudioView vm={vm} fixture={Boolean(fx)} onRetry={load} />}
       </div>
@@ -98,8 +99,8 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
   );
   return (
     <div style={{ display: 'grid', gap: 26, gridTemplateColumns: 'minmax(0,1fr)' }}>
-      <Header vm={vm} action={expired ? <a href="/simulator/pricing-2027" className="hx-btn hx-btn-ink">Δες τα πακέτα</a> : newBtn} />
-      {expired && <Notice tone="warn" title={`Το πακέτο ${vm.plan.name} έληξε στις ${dt(vm.plan.until)}`} action={<a href="/simulator/pricing-2027" className="hx-btn hx-btn-ink hx-btn-sm">Ανανέωση πακέτου</a>}>Οι έρευνές σου μένουν εδώ για ανάγνωση και λήψη έως {dt(vm.studies[0]?.retention)}. Νέες έρευνες ξεκινούν μόλις ενεργοποιήσεις ένα πακέτο.</Notice>}
+      <Header vm={vm} action={expired ? <a href={hxHref('pricing')} className="hx-btn hx-btn-ink">Δες τα πακέτα</a> : newBtn} />
+      {expired && <Notice tone="warn" title={`Το πακέτο ${vm.plan.name} έληξε στις ${dt(vm.plan.until)}`} action={<a href={hxHref('pricing')} className="hx-btn hx-btn-ink hx-btn-sm">Ανανέωση πακέτου</a>}>Οι έρευνές σου μένουν εδώ για ανάγνωση και λήψη έως {dt(vm.studies[0]?.retention)}. Νέες έρευνες ξεκινούν μόλις ενεργοποιήσεις ένα πακέτο.</Notice>}
       {vm.plan.status === 'past_due' && <Notice tone="warn" title="Εκκρεμεί η πληρωμή της συνδρομής σου">Μέχρι να ολοκληρωθεί, δεν προστίθενται νέα μηνιαία credits. Οι έρευνές σου και τα υπόλοιπα που έχεις παραμένουν.</Notice>}
 
       {/* Πακέτο και υπόλοιπα */}
@@ -109,7 +110,7 @@ function StudioView({ vm, fixture, onRetry }: { vm: StudioVM; fixture: boolean; 
             <p className="s-tl" style={{ color: '#CFCBC0' }}>Το πακέτο σου</p>
             <p className="hx-serif" style={{ fontSize: 30, fontWeight: 700, marginTop: 8 }}>{vm.plan.name}</p>
             <p style={{ fontSize: 13, color: '#CFCBC0', marginTop: 4 }}>{vm.plan.family === 'subscription' ? (vm.plan.status === 'cancelling' ? `Λήγει ${dt(vm.plan.until)}` : `Ανανεώνεται ${dt(vm.plan.renews)}`) : `Ισχύει έως ${dt(vm.plan.until)}`}</p>
-            <a href="/simulator/pricing-2027" style={{ display: 'inline-block', marginTop: 6, padding: '8px 0', fontSize: 13, fontWeight: 700, color: T.neon }}>Αλλαγή πακέτου</a>
+            <a href={hxHref('pricing')} style={{ display: 'inline-block', marginTop: 6, padding: '8px 0', fontSize: 13, fontWeight: 700, color: T.neon }}>Αλλαγή πακέτου</a>
           </div>
           {vm.credits && (
             <div className="s-tile" style={{ background: T.oliveBg, color: T.olive }}>
@@ -202,12 +203,12 @@ function Header({ vm, action }: { vm: StudioVM; action: React.ReactNode }) {
   return (
     <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', paddingTop: 8 }}>
       <div><p className="hx-label">My Hyperadar Studio</p><h1 className="hx-h2" style={{ fontSize: 'clamp(30px,4vw,42px)', marginTop: 6 }}>Ο χώρος της έρευνάς σου</h1><p className="hx-small" style={{ marginTop: 6 }}>{vm.account}{vm.role ? ` · ${vm.role}` : ''}</p></div>
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><a href="/simulator/demo-2027" className="hx-btn hx-btn-quiet">Δες το demo</a>{action}</div>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><a href={hxHref('demo')} className="hx-btn hx-btn-quiet">Δες το demo</a>{action}</div>
     </header>
   );
 }
 function Locked({ what, plans }: { what: string; plans: string }) {
-  return <Empty title={`${what}: δεν περιλαμβάνεται στο πακέτο σου`} action={<a href="/simulator/pricing-2027" className="hx-btn hx-btn-quiet hx-btn-sm">Δες τι περιλαμβάνει κάθε πακέτο</a>}>Διαθέσιμο στα {plans}. Ό,τι έχεις ήδη δημιουργήσει μένει πάντα στο Studio σου.</Empty>;
+  return <Empty title={`${what}: δεν περιλαμβάνεται στο πακέτο σου`} action={<a href={hxHref('pricing')} className="hx-btn hx-btn-quiet hx-btn-sm">Δες τι περιλαμβάνει κάθε πακέτο</a>}>Διαθέσιμο στα {plans}. Ό,τι έχεις ήδη δημιουργήσει μένει πάντα στο Studio σου.</Empty>;
 }
 function Welcome({ vm }: { vm: StudioVM }) {
   const ideas = ['Θα αγόραζαν το νέο μου προϊόν; Σε ποια τιμή;', 'Ποιο από δύο μηνύματα πείθει περισσότερο;', 'Τι εμποδίζει τους πελάτες μου να επιστρέψουν;'];
@@ -215,7 +216,7 @@ function Welcome({ vm }: { vm: StudioVM }) {
     <div className="hx-panel" style={{ padding: 'clamp(20px,4vw,40px)', display: 'grid', gap: 18, gridTemplateColumns: 'minmax(0,1fr)' }}>
       <div><h2 className="hx-h2">Η πρώτη σου έρευνα ξεκινά με μια ερώτηση</h2><p className="hx-lead" style={{ marginTop: 10 }}>Γράψε με δικά σου λόγια τι θέλεις να μάθεις. Το Hyperadar σχεδιάζει το ερωτηματολόγιο και εσύ αποφασίζεις πριν τρέξει.{vm.rights?.basic ? ` Έχεις ${vm.rights.basic} Basic έρευνες διαθέσιμες έως ${dt(vm.rights.expires)}.` : ''}</p></div>
       <div className="s-grid">{ideas.map((x) => <div key={x} className="hx-card s-card"><p className="hx-label">Για παράδειγμα</p><p className="hx-serif" style={{ fontSize: 17, marginTop: 6 }}>«{x}»</p></div>)}</div>
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><a href="/simulator" className="hx-btn hx-btn-ink" style={{ whiteSpace: 'normal' }}>Ξεκίνα την πρώτη σου έρευνα</a><a href="/simulator/demo-2027" className="hx-btn hx-btn-quiet" style={{ whiteSpace: 'normal' }}>Δες πρώτα μια ολοκληρωμένη έρευνα</a></div>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><a href="/simulator" className="hx-btn hx-btn-ink" style={{ whiteSpace: 'normal' }}>Ξεκίνα την πρώτη σου έρευνα</a><a href={hxHref('demo')} className="hx-btn hx-btn-quiet" style={{ whiteSpace: 'normal' }}>Δες πρώτα μια ολοκληρωμένη έρευνα</a></div>
     </div>
   );
 }
@@ -242,7 +243,7 @@ function StudyPanel({ s, fixture, onClose }: { s: FxStudy; fixture: boolean; onC
     <section className="hx-card" style={{ padding: 'clamp(20px,3vw,32px)' }} aria-labelledby="s-open">
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start' }}><h2 id="s-open" className="hx-h3">{s.title}</h2><button type="button" className="hx-btn hx-btn-quiet hx-btn-sm" onClick={onClose}>Κλείσιμο</button></div>
       {s.brief && <p style={{ color: T.mut, marginTop: 10 }}>{s.brief}</p>}
-      {fixture && <div style={{ marginTop: 14 }}><Notice title="Ενδεικτική έρευνα">Στην προεπισκόπηση με ενδεικτικά δεδομένα δεν υπάρχουν αποθηκευμένα αποτελέσματα. Για να δεις πώς εμφανίζεται μια ολοκληρωμένη έρευνα, άνοιξε το <a href="/simulator/demo-2027" style={{ fontWeight: 700, textDecoration: 'underline' }}>demo</a>.</Notice></div>}
+      {fixture && <div style={{ marginTop: 14 }}><Notice title="Ενδεικτική έρευνα">Στην προεπισκόπηση με ενδεικτικά δεδομένα δεν υπάρχουν αποθηκευμένα αποτελέσματα. Για να δεις πώς εμφανίζεται μια ολοκληρωμένη έρευνα, άνοιξε το <a href={hxHref('demo')} style={{ fontWeight: 700, textDecoration: 'underline' }}>demo</a>.</Notice></div>}
       {!fixture && s.status !== 'completed' && <p className="hx-small" style={{ marginTop: 12 }}>Τα αποτελέσματα εμφανίζονται όταν ολοκληρωθεί η έρευνα.</p>}
       {!fixture && s.status === 'completed' && !full && <div style={{ marginTop: 14 }}><Loading lines={3} /></div>}
       {full && (full.results?.results ?? []).slice(0, 100).map((r: any, i: number) => { const top = (r.distribution ?? []).slice().sort((a: any, b: any) => b.pct - a.pct)[0]; return <div key={i} style={{ borderTop: `1px solid ${T.line}`, padding: '10px 0', fontSize: 14.5 }}><b>Q{i + 1}.</b> {r.text}{top ? <span style={{ color: T.mut }}> — {top.label}: {String(top.pct).replace('.', ',')}%</span> : null}</div>; })}

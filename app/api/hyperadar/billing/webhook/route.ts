@@ -1,4 +1,4 @@
-// HYPERADAR 2027 — Webhook Polar SANDBOX (ξεχωριστό από το σημερινό webhook παραγωγής) → Credit Engine, ΜΙΑ φορά ανά γεγονός.
+// HYPERADAR 2027 — Webhook Polar (sandbox ή, στο Στάδιο Γ, παραγωγή — ΞΕΧΩΡΙΣΤΟ από το σημερινό webhook /api/hyperadar/polar/webhook) → Credit Engine, ΜΙΑ φορά ανά γεγονός.
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyWebhook } from '@/lib/hyperadar/polar';
 import { flags, serviceDb, entitlementsOf } from '@/lib/hyperadar/engine2027';
@@ -7,7 +7,8 @@ import { processEvent } from '@/lib/hyperadar/billing';
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
-  const secret = process.env.HYPERADAR_POLAR_SANDBOX_WEBHOOK_SECRET;
+  // Ξεχωριστό μυστικό ανά περιβάλλον Polar: παραγωγή ΜΟΝΟ με HYPERADAR_BILLING_2027_PRODUCTION=1 (Στάδιο Γ), αλλιώς sandbox
+  const secret = process.env.HYPERADAR_BILLING_2027_PRODUCTION === '1' ? process.env.HYPERADAR_POLAR_WEBHOOK_SECRET : process.env.HYPERADAR_POLAR_SANDBOX_WEBHOOK_SECRET;
   const body = await req.text();
   if (!secret || !verifyWebhook(body, req.headers, secret)) return NextResponse.json({ ok: false }, { status: 403 });
   if (!flags.billing()) return NextResponse.json({ ok: true, ignored: 'billing_2027_disabled' });

@@ -1,9 +1,13 @@
-// HYPERADAR 2027 — Δωρεάν διαδραστικό demo (Φάση 6). Ορατό σε προεπισκοπήσεις ή με HYPERADAR_PRICING_2027=1.
+// HYPERADAR 2027 — Δωρεάν διαδραστικό demo (Φάση 6). Στην παραγωγή ορατό ΜΟΝΟ με NEXT_PUBLIC_HYPERADAR_2027_PUBLIC=1 (κανονικό URL /demo) ή HYPERADAR_PRICING_2027=1.
 import { notFound } from 'next/navigation';
-import Demo2027 from './Demo2027';
+import { headers } from 'next/headers';
+import { isLive } from '@/lib/hyperadar/liveEnv';
 
-export const metadata = { title: 'Hyperadar — Επίδειξη', robots: { index: false, follow: false } };
+import Demo2027 from './Demo2027';
+import { pageMeta, publicMode } from '@/lib/hyperadar/publicRoutes';
+
+export const metadata = pageMeta('demo');
 export default function Page() {
-  if (process.env.VERCEL_ENV === 'production' && process.env.HYPERADAR_PRICING_2027 !== '1') notFound();
+  if (isLive(headers().get('host')) && !publicMode() && process.env.HYPERADAR_PRICING_2027 !== '1') notFound();
   return <Demo2027 />;
 }

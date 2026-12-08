@@ -6,6 +6,7 @@ import { HERO, CATEGORIES, CARDS, CREDITS_EXPLAINER, INTELLIGENCE, METHOD, FAQ, 
 import { COMPARE, PREPAID_IDS, SUB_IDS, HIGHLIGHTS, TYPE_LABEL, creditMixes, periodPrice, type Period } from '@/lib/hyperadar/pricingView';
 import { CATALOG, RESEARCH_TYPES, type PlanId } from '@/lib/hyperadar/plans2027';
 import { Shell, Tag, Notice, T, SERIF, eur } from '@/components/hyperadar/ds2027';
+import { hxHref } from '@/lib/hyperadar/publicRoutes';
 
 type Data = { one: { open: boolean; launch_date: string | null; window_days: number }; purchases_open: boolean; mode: string };
 type Route = 'prepaid' | 'subscription';
@@ -42,7 +43,7 @@ export default function Pricing2027() {
     try {
       const r = await fetch('/api/hyperadar/billing', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'checkout', plan: id, period: CATALOG[id].family === 'prepaid' ? 'once' : period }) });
       const j = await r.json();
-      if (r.status === 401) { window.location.href = `/simulator/signin?next=${encodeURIComponent('/simulator/pricing-2027')}`; return; }
+      if (r.status === 401) { window.location.href = `/simulator/signin?next=${encodeURIComponent(hxHref('pricing'))}`; return; }
       if (j.url) window.location.href = j.url; else setMsg({ tone: 'bad', text: j.message ?? 'Η μετάβαση στην πληρωμή δεν ολοκληρώθηκε. Δοκίμασε ξανά σε λίγο.' });
     } catch { setMsg({ tone: 'bad', text: 'Η μετάβαση στην πληρωμή δεν ολοκληρώθηκε. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.' }); } finally { setBusy(''); }
   };
@@ -57,7 +58,7 @@ export default function Pricing2027() {
         <p className="hx-lead" style={{ margin: '20px auto 0' }}>{HERO.sub}</p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 26 }}>
           <a href="#p-plans" className="hx-btn hx-btn-ink">Δες τα πακέτα</a>
-          <a href="/simulator/demo-2027" className="hx-btn hx-btn-line">Δες πρώτα το demo</a>
+          <a href={hxHref('demo')} className="hx-btn hx-btn-line">Δες πρώτα το demo</a>
         </div>
         <p className="hx-small" style={{ marginTop: 14 }}>{HERO.tagline}</p>
       </section>
@@ -104,7 +105,7 @@ export default function Pricing2027() {
           {ids.map((id) => <PlanCard key={id} id={id} period={period} one={one} busy={busy === id} onBuy={() => buy(id)} />)}
         </div>
         {route === 'subscription' && <EnterpriseCard onBuy={() => buy('enterprise')} />}
-        {msg && <div style={{ marginTop: 16 }}><Notice tone={msg.tone} action={msg.tone === 'info' ? <a href="/simulator/demo-2027" className="hx-btn hx-btn-ink hx-btn-sm">Άνοιξε το demo</a> : undefined}>{msg.text}</Notice></div>}
+        {msg && <div style={{ marginTop: 16 }}><Notice tone={msg.tone} action={msg.tone === 'info' ? <a href={hxHref('demo')} className="hx-btn hx-btn-ink hx-btn-sm">Άνοιξε το demo</a> : undefined}>{msg.text}</Notice></div>}
         <p className="hx-small" style={{ marginTop: 18 }}>Τα επαγγέλματα σε κάθε πακέτο είναι ενδεικτικά — κάθε πακέτο απευθύνεται σε όποιον το χρειάζεται. Η πληρωμή γίνεται μέσω της Polar (Merchant of Record), που εκδίδει και το παραστατικό.{d?.mode === 'sandbox' ? ' Περιβάλλον δοκιμών: δεν γίνονται πραγματικές χρεώσεις.' : ''}</p>
       </section>
 
@@ -135,7 +136,7 @@ export default function Pricing2027() {
           <h3 className="hx-h2" style={{ color: '#fff' }}>Δες πώς δουλεύει, πριν αγοράσεις</h3>
           <p style={{ color: '#CFCBC0', maxWidth: 560, margin: '12px auto 0', fontSize: 15 }}>Μια ολοκληρωμένη έρευνα, από το αίτημα μέχρι τις προτεινόμενες ενέργειες. Αποθηκευμένη επίδειξη, χωρίς χρέωση και χωρίς εγγραφή.</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 24 }}>
-            <a href="/simulator/demo-2027" className="hx-btn hx-btn-neon">Άνοιξε το demo</a>
+            <a href={hxHref('demo')} className="hx-btn hx-btn-neon">Άνοιξε το demo</a>
             <a href="/simulator/signin?mode=up&next=/simulator" className="hx-btn" style={{ border: '1px solid #4A4845', color: '#fff' }}>Εγγραφή δωρεάν</a>
           </div>
         </div>
@@ -348,7 +349,7 @@ function Intelligence() {
           </li>
         ))}
       </ol>
-      <p className="hx-small" style={{ marginTop: 12 }}>{INTELLIGENCE[2].name}: {INTELLIGENCE[2].text} <a href="/simulator/demo-2027#intelligence" style={{ fontWeight: 700, color: T.ink, textDecoration: 'underline', textUnderlineOffset: 4 }}>Δες πραγματικά παραδείγματα στο demo</a></p>
+      <p className="hx-small" style={{ marginTop: 12 }}>{INTELLIGENCE[2].name}: {INTELLIGENCE[2].text} <a href={`${hxHref('demo')}#intelligence`} style={{ fontWeight: 700, color: T.ink, textDecoration: 'underline', textUnderlineOffset: 4 }}>Δες πραγματικά παραδείγματα στο demo</a></p>
     </section>
   );
 }

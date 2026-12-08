@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DEMO_DATA, studyIdentity, questionBase, type DemoQ, type DemoStudy } from '@/lib/hyperadar/demoData';
 import { DEMO_INSIGHTS, DEMO_STRATEGIC, DEMO_ADVISOR_BIZ, DEMO_PERSONAS, PERSONA_PROMPTS, STRATEGIC_SECTIONS, type DemoPersona } from '@/lib/hyperadar/demoContent';
 import { Shell, Tag, Bars, heat, HeatLegend, Notice, T, SERIF, pct, num } from '@/components/hyperadar/ds2027';
+import { hxHref } from '@/lib/hyperadar/publicRoutes';
 
 const STEPS = ['Περιγράφεις τι θέλεις να μάθεις', 'Δημιουργείται το ερωτηματολόγιο', 'Επιλέγεις το κοινό σου', 'Πραγματοποιείται η προσομοίωση', 'Εξερευνάς τα αποτελέσματα', 'Καταλαβαίνεις τι σημαίνουν', 'Ανακαλύπτεις τι μπορείς να κάνεις'];
 const SHORT = ['Αίτημα', 'Ερωτηματολόγιο', 'Κοινό', 'Προσομοίωση', 'Αποτελέσματα', 'Insights', 'Advisor & Strategic'];
@@ -83,7 +84,7 @@ export default function Demo2027() {
           <p style={{ color: '#CFCBC0', margin: '14px auto 0', maxWidth: 560 }}>Γράψε με δικά σου λόγια τι θέλεις να μάθεις. Η εγγραφή είναι δωρεάν.</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 24 }}>
             <a href="/simulator/signin?mode=up&next=/simulator" className="hx-btn hx-btn-neon">Ξεκίνα τη δική σου έρευνα</a>
-            <a href="/simulator/pricing-2027" className="hx-btn" style={{ border: '1px solid #4A4845', color: '#fff' }}>Δες τα πακέτα</a>
+            <a href={hxHref('pricing')} className="hx-btn" style={{ border: '1px solid #4A4845', color: '#fff' }}>Δες τα πακέτα</a>
           </div>
           <p style={{ color: '#9D988D', fontSize: 13, marginTop: 22 }}>Human Data. Artificial Intelligence. Real Decisions.</p>
         </div>
@@ -180,7 +181,7 @@ function Identity({ s }: { s: DemoStudy }) {
       <div className="d-human">
         <p className="hx-serif" style={{ fontSize: 'clamp(19px,2.2vw,24px)', fontWeight: 600 }}>Human Data. Artificial Intelligence. Real Decisions.</p>
         <p style={{ marginTop: 8, fontSize: 15.5 }}>Πραγματικά ιστορικά ερευνητικά δεδομένα και τεχνητή νοημοσύνη συνδυάζονται σε μια νέα προσέγγιση έρευνας αγοράς.</p>
-        <p className="hx-small" style={{ marginTop: 10, fontSize: 13.5 }}>Τα ιστορικά δεδομένα 74.503 πραγματικών ερωτώμενων (2015–2025) δίνουν τη σύνθεση κάθε δείγματος και, όταν μια ερώτηση έχει ήδη μετρηθεί, την ίδια την απάντηση. Επίσημα στατιστικά και δημοσιευμένες έρευνες δίνουν πλαίσιο. Το μοντέλο AI εκτιμά τις υπόλοιπες απαντήσεις και κάθε αποτέλεσμα δείχνει από πού προέρχεται — σε αυτή την έρευνα, {id.measured === 0 ? 'καμία ερώτηση δεν είχε προηγούμενη μέτρηση στο πάνελ, οπότε όλες οι απαντήσεις είναι εκτιμήσεις με πλαίσιο' : `${id.measured === 1 ? '1 ερώτηση απαντήθηκε' : `${id.measured} ερωτήσεις απαντήθηκαν`} από μετρήσεις του πάνελ και οι υπόλοιπες είναι εκτιμήσεις με πλαίσιο`}.</p>
+        <p className="hx-small" style={{ marginTop: 10, fontSize: 13.5 }}>Τα ιστορικά δεδομένα 74.503 πραγματικών ερωτώμενων (2000–2025) δίνουν τη σύνθεση κάθε δείγματος και, όταν μια ερώτηση έχει ήδη μετρηθεί, την ίδια την απάντηση. Επίσημα στατιστικά και δημοσιευμένες έρευνες δίνουν πλαίσιο. Το μοντέλο AI εκτιμά τις υπόλοιπες απαντήσεις και κάθε αποτέλεσμα δείχνει από πού προέρχεται — σε αυτή την έρευνα, {id.measured === 0 ? 'καμία ερώτηση δεν είχε προηγούμενη μέτρηση στο πάνελ, οπότε όλες οι απαντήσεις είναι εκτιμήσεις με πλαίσιο' : `${id.measured === 1 ? '1 ερώτηση απαντήθηκε' : `${id.measured} ερωτήσεις απαντήθηκαν`} από μετρήσεις του πάνελ και οι υπόλοιπες είναι εκτιμήσεις με πλαίσιο`}.</p>
       </div>
     </section>
   );

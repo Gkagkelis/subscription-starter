@@ -13,6 +13,7 @@ import { OUTLINE_SYSTEM, PARSE_SYSTEM, REVIEW_SYSTEM, PROFILE_SYSTEM } from '@/l
 import { CONSIST_SYSTEM } from '@/lib/hyperadar/qc';
 import { webStat, webErrors } from '@/lib/hyperadar/web';
 import { generateInsights, generateAdvisorReport, advisorChatTurn, generateStrategic, type Llm } from '@/lib/hyperadar/intelligence';
+import { isLive } from '@/lib/hyperadar/liveEnv';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -78,7 +79,7 @@ async function handle(b: any) {
 }
 
 export async function POST(req: NextRequest) {
-  if (process.env.VERCEL_ENV === 'production') return NextResponse.json({ error: 'not_found' }, { status: 404 });
+  if (isLive(req.headers.get('host'))) return NextResponse.json({ error: 'not_found' }, { status: 404 });   // ποτέ στο ζωντανό site (το hyperadar.eu είναι Preview του gsrl-build)
   const c = await getCaller();
   if (c.plan !== 'admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   let b: any; try { b = await req.json(); } catch { return NextResponse.json({ error: 'invalid_json' }, { status: 400 }); }

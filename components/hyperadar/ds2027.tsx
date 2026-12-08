@@ -3,6 +3,7 @@
 // Πρότυπο: η αρχική hyperadar.eu (app/hyperadar/page.tsx) — ίδιο off-white, μαύρο, lime, Literata/Georgia στους τίτλους,
 // sans του συστήματος στο interface, στρογγυλεμένες κάρτες, «χάπια» κουμπιά, τονισμένες επιφάνειες. Καμία νέα ταυτότητα.
 import { useState, type PropsWithChildren, type ReactNode } from 'react';
+import { hxHref } from '@/lib/hyperadar/publicRoutes';
 
 export const T = {
   paper: '#FAF7F2', panel: '#F3EEE3', card: '#FFFFFF', line: '#E8E3D9', ink: '#1F1E1B', black: '#141413', mut: '#6B675F', soft: '#736E66',
@@ -78,7 +79,8 @@ export const DS_CSS = `
 .hx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 `;
 
-const NAV: [string, string, string][] = [['how', 'Πώς δουλεύει', '/hyperadar#how'], ['demo', 'Demo', '/simulator/demo-2027'], ['pricing', 'Τιμές', '/simulator/pricing-2027'], ['studio', 'My Studio', '/simulator/studio-2027']];
+// Σύνδεσμοι από το publicRoutes: με τα flags κλειστά = τα URLs προεπισκόπησης· στο λανσάρισμα = /demo, /pricing, /studio (ή /simulator)
+const NAV: [string, string, string][] = [['how', 'Πώς δουλεύει', '/hyperadar#how'], ['demo', 'Demo', hxHref('demo')], ['pricing', 'Τιμές', hxHref('pricing')], ['studio', 'My Studio', hxHref('studio')]];
 
 // Κέλυφος: ίδια μπάρα και υποσέλιδο με την αρχική — ο χρήστης δεν «αλλάζει εφαρμογή»
 export function Shell({ children, active, cta = true }: PropsWithChildren<{ active?: string; cta?: boolean }>) {
@@ -114,7 +116,7 @@ export function Shell({ children, active, cta = true }: PropsWithChildren<{ acti
       <footer className="hx-wrap" style={{ marginTop: 72 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, borderTop: `1px solid ${T.line}`, padding: '22px 0 40px', fontSize: 12.5, color: T.mut }}>
           <span>Research. Understand. Decide. — Προσομοιωμένη έρευνα με πραγματικά ιστορικά δεδομένα και τεχνητή νοημοσύνη</span>
-          <span className="hx-foot" style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}><a href="mailto:info@viewscope.gr">info@viewscope.gr</a><a href="/simulator/pricing-2027">Τιμές</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
+          <span className="hx-foot" style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}><a href="mailto:info@viewscope.gr">info@viewscope.gr</a><a href={hxHref('pricing')}>Τιμές</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
         </div>
       </footer>
     </div>

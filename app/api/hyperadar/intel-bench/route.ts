@@ -9,6 +9,7 @@ import { totalUsd, rowUsd } from '@/lib/hyperadar/costlog';
 import { llmJson } from '@/lib/hyperadar/brain';
 import { greekify } from '@/lib/hyperadar/survey';
 import { generateInsights, generateAdvisorReport, advisorChatTurn, generateStrategic, buildPack, type Llm } from '@/lib/hyperadar/intelligence';
+import { isLive } from '@/lib/hyperadar/liveEnv';
 
 export const maxDuration = 60;
 const llm: Llm = (system, user, o) => llmJson(system, user, o.maxTokens, 55000, 0, o.model);
@@ -63,7 +64,7 @@ async function handle(body: any) {
 }
 
 export async function POST(req: NextRequest) {
-  if (process.env.VERCEL_ENV === 'production') return NextResponse.json({ error: 'not_found' }, { status: 404 });
+  if (isLive(req.headers.get('host'))) return NextResponse.json({ error: 'not_found' }, { status: 404 });   // ποτέ στο ζωντανό site (το hyperadar.eu είναι Preview του gsrl-build)
   let body: any;
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'invalid_json' }, { status: 400 }); }
   const m = withMeter(() => handle(body));

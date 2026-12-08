@@ -3,11 +3,13 @@
 // Οι εικόνες δημιουργήθηκαν από μοντέλο εικόνας κατά την έρευνα — δεν είναι φωτογραφίες πραγματικών ανθρώπων.
 import { NextRequest, NextResponse } from 'next/server';
 import { DEMO_PERSONAS } from '@/lib/hyperadar/demoContent';
+import { newPagesVisible } from '@/lib/hyperadar/publicRoutes';
 
 export const runtime = 'nodejs';
 export const revalidate = 86400;
 
 export async function GET(req: NextRequest) {
+  if (!newPagesVisible(req.headers.get('host'))) return NextResponse.json({ error: 'not_found' }, { status: 404 });   // πριν το λανσάρισμα: τίποτα νέο ορατό στο hyperadar.eu
   const s = Number(req.nextUrl.searchParams.get('s'));
   const p = String(req.nextUrl.searchParams.get('p') ?? '');
   if (!DEMO_PERSONAS[s]?.some((x) => x.id === p)) return new NextResponse('not found', { status: 404 });

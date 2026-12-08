@@ -1,5 +1,14 @@
 import type { Metadata } from 'next';
 import HeroVideo from './HeroVideo';
+import { publicMode, studioMode } from '@/lib/hyperadar/publicRoutes';
+
+// HYPERADAR 2027 (Final Release Preparation): με κλειστά flags η αρχική είναι ΑΚΡΙΒΩΣ η σημερινή.
+// Στάδιο Α (PUB): σύνδεσμοι προς /pricing και /demo, ουδέτερη περιγραφή χωρίς τα όρια των παλιών πακέτων.
+// Στάδιο Β (STU): χωρίς την υπόσχεση «4 δωρεάν έρευνες» — οι νέοι λογαριασμοί μετά το λανσάρισμα ξεκινούν από το δωρεάν demo.
+const PUB = publicMode();
+const STU = PUB && studioMode();
+const EXAMPLE = PUB ? '/demo' : '/simulator?example=1';
+const SIGNUP_LABEL = STU ? 'Εγγραφή δωρεάν' : 'Εγγραφή — 4 δωρεάν έρευνες';
 
 // Hyperadar — Αρχική (από τη μακέτα «Landing»): hero, πώς δουλεύει, χρήσεις, δεδομένα, FAQ, CTA
 const OG_TITLE = 'Hyperadar — Ρώτησε το κοινό σου. Πάρε απαντήσεις σε δευτερόλεπτα.';
@@ -18,7 +27,8 @@ export const metadata: Metadata = {
     title: OG_TITLE,
     description: OG_DESC
   },
-  twitter: { card: 'summary_large_image', title: OG_TITLE, description: OG_DESC }
+  twitter: { card: 'summary_large_image', title: OG_TITLE, description: OG_DESC },
+  ...(PUB ? { alternates: { canonical: 'https://hyperadar.eu/' } } : {})
 };
 
 const NEON = '#D9F21C';
@@ -39,11 +49,12 @@ export default function HyperadarLanding() {
         <nav className="hidden gap-6 text-sm font-semibold md:flex" style={{ color: MUT }}>
           <a href="#how">Πώς δουλεύει</a>
           <a href="#data">Τα δεδομένα μας</a>
-          <a href="/simulator/pricing">Τιμές</a>
+          {PUB && <a href="/demo">Demo</a>}
+          <a href={PUB ? '/pricing' : '/simulator/pricing'}>Τιμές</a>
         </nav>
         <div className="flex items-center gap-3">
           <a href="/simulator/signin" className="whitespace-nowrap text-sm font-semibold">Σύνδεση</a>
-          <a href="/simulator?example=1" className="hidden text-sm font-semibold md:inline" style={{ color: MUT }}>Δες ένα παράδειγμα</a>
+          <a href={EXAMPLE} className="hidden text-sm font-semibold md:inline" style={{ color: MUT }}>Δες ένα παράδειγμα</a>
           <a href="/simulator/signin?mode=up&next=/simulator" className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold sm:px-4" style={{ background: NEON, color: '#141413' }}><span className="sm:hidden">Εγγραφή</span><span className="hidden sm:inline">Εγγραφή δωρεάν</span></a>
         </div>
       </header>
@@ -59,13 +70,13 @@ export default function HyperadarLanding() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-7 py-3.5 text-base font-bold" style={{ background: '#141413', color: NEON }}>
-            Εγγραφή — 4 δωρεάν έρευνες
+            {SIGNUP_LABEL}
           </a>
-          <a href="/simulator?example=1" className="rounded-full border px-7 py-3.5 text-base font-bold" style={{ borderColor: '#141413', color: INK }}>
+          <a href={EXAMPLE} className="rounded-full border px-7 py-3.5 text-base font-bold" style={{ borderColor: '#141413', color: INK }}>
             Δες ένα παράδειγμα
           </a>
         </div>
-        <p className="mt-3 text-xs" style={{ color: MUT }}>Έως 100 ερωτώμενοι η καθεμία · η πρώτη με όλα τα Pro · Χωρίς κάρτα.</p>
+        <p className="mt-3 text-xs" style={{ color: MUT }}>{STU ? 'Η εγγραφή είναι δωρεάν και χωρίς κάρτα · Δες πρώτα μια ολοκληρωμένη έρευνα στο demo.' : PUB ? 'Έως 100 ερωτώμενοι η καθεμία · Χωρίς κάρτα.' : 'Έως 100 ερωτώμενοι η καθεμία · η πρώτη με όλα τα Pro · Χωρίς κάρτα.'}</p>
       </section>
 
       {/* Βίντεο: πώς δουλεύει σε 90″ */}
@@ -98,9 +109,9 @@ export default function HyperadarLanding() {
         <h2 className="text-center text-3xl font-semibold" style={{ fontFamily: SERIF }}>Πώς δουλεύει</h2>
         <div className="mt-8 divide-y" style={{ borderColor: LINE }}>
           {[
-            ['Γράψε τι θες να μάθεις', 'Με δικά σου λόγια. Το Hyperadar φτιάχνει αυτόματα ερωτηματολόγιο 10 ερωτήσεων — το διαβάζεις, αλλάζεις τη διατύπωση ή βγάζεις όποια ερώτηση δεν θέλεις πριν τρέξει. Στο Pro ανεβάζεις και το δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις.'],
-            ['Διάλεξε το δείγμα σου', 'Μέγεθος (έως 100 προφίλ στη δωρεάν δοκιμή, έως 1.000 στο Starter, έως 2.000 στο Pro), φύλο, ηλικίες, πόλη ή περιοχή. Το δείγμα στήνεται από τα προφίλ 74.503 πραγματικών ερωτώμενων, από έρευνες 25 ετών· οι απαντήσεις είναι συνθετικές εκτιμήσεις πάνω σε αυτά τα δεδομένα.'],
-            ['Δες τα αποτελέσματα', 'Για κάθε ερώτηση: γράφημα, βασικό εύρημα και πού στηρίζεται η εκτίμηση. Μιλάς με συνθετικές Personas του δείγματός σου, κατεβάζεις PDF ή στέλνεις την έρευνα στην ομάδα σου. Στο Pro επιπλέον: σύγκριση 2–4 εκδοχών (A/B) στο ίδιο δείγμα, λήψη σε CSV για Excel, η Συμβουλή του Hyperadar σε βάθος, σύγκριση ανά ηλικία, χοάνη αγοράς και χάρτης ανταγωνισμού (όπου υπάρχουν στοιχεία αγοράς).']
+            ['Γράψε τι θες να μάθεις', 'Με δικά σου λόγια. Το Hyperadar φτιάχνει αυτόματα ερωτηματολόγιο 10 ερωτήσεων — το διαβάζεις, αλλάζεις τη διατύπωση ή βγάζεις όποια ερώτηση δεν θέλεις πριν τρέξει. ' + (PUB ? 'Ανάλογα με το πακέτο σου, μπορείς να ανεβάσεις και το δικό σου ερωτηματολόγιο.' : 'Στο Pro ανεβάζεις και το δικό σου ερωτηματολόγιο, έως 50 ερωτήσεις.')],
+            ['Διάλεξε το δείγμα σου', (PUB ? 'Μέγεθος (ανάλογα με το πακέτο σου)' : 'Μέγεθος (έως 100 προφίλ στη δωρεάν δοκιμή, έως 1.000 στο Starter, έως 2.000 στο Pro)') + ', φύλο, ηλικίες, πόλη ή περιοχή. Το δείγμα στήνεται από τα προφίλ 74.503 πραγματικών ερωτώμενων, από έρευνες 25 ετών· οι απαντήσεις είναι συνθετικές εκτιμήσεις πάνω σε αυτά τα δεδομένα.'],
+            ['Δες τα αποτελέσματα', 'Για κάθε ερώτηση: γράφημα, βασικό εύρημα και πού στηρίζεται η εκτίμηση. ' + (STU ? 'Με το Hyperadar Intelligence παίρνεις Insights, τον Advisor και στρατηγικές αναλύσεις· μιλάς με Synthetic Personas (συνθετικά πρόσωπα) του δείγματός σου και κατεβάζεις τα αποτελέσματα. Τι περιλαμβάνει κάθε πακέτο θα το βρεις στις Τιμές.' : PUB ? 'Μιλάς με συνθετικά πρόσωπα του δείγματός σου και κατεβάζεις τα αποτελέσματα. Τι περιλαμβάνει κάθε πακέτο θα το βρεις στις Τιμές.' : 'Μιλάς με συνθετικές Personas του δείγματός σου, κατεβάζεις PDF ή στέλνεις την έρευνα στην ομάδα σου. Στο Pro επιπλέον: σύγκριση 2–4 εκδοχών (A/B) στο ίδιο δείγμα, λήψη σε CSV για Excel, η Συμβουλή του Hyperadar σε βάθος, σύγκριση ανά ηλικία, χοάνη αγοράς και χάρτης ανταγωνισμού (όπου υπάρχουν στοιχεία αγοράς).')]
           ].map(([t, d]) => (
             <div key={t} className="grid gap-2 py-6 md:grid-cols-[260px_1fr]" style={{ borderColor: LINE }}>
               <p className="text-lg font-semibold">{t}</p>
@@ -150,10 +161,10 @@ export default function HyperadarLanding() {
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <div className="rounded-3xl px-6 py-10 text-center sm:p-12" style={{ background: '#141413', color: '#fff' }}>
           <h2 className="text-3xl font-semibold sm:text-4xl" style={{ fontFamily: SERIF }}>Έτοιμος να ρωτήσεις;</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm" style={{ color: '#CFCBC0' }}>{STU ? 'Η εγγραφή γίνεται σε 1 λεπτό, χωρίς κάρτα. Δες πρώτα δωρεάν μια ολοκληρωμένη έρευνα και διάλεξε το πακέτο που σου ταιριάζει.' : PUB ? 'Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία. Χωρίς κάρτα, χωρίς χρέωση.' : 'Εγγραφή σε 1 λεπτό και παίρνεις 4 δωρεάν έρευνες, έως 100 ερωτώμενοι η καθεμία — την πρώτη με όλα τα Pro. Χωρίς κάρτα, χωρίς χρέωση.'}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>Εγγραφή — 4 δωρεάν έρευνες</a>
-            <a href="/simulator?example=1" className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες ένα παράδειγμα</a>
+            <a href="/simulator/signin?mode=up&next=/simulator" className="rounded-full px-6 py-3 text-sm font-bold" style={{ background: NEON, color: '#141413' }}>{SIGNUP_LABEL}</a>
+            <a href={EXAMPLE} className="rounded-full border px-6 py-3 text-sm font-bold" style={{ borderColor: '#4A4845', color: '#fff' }}>Δες ένα παράδειγμα</a>
           </div>
         </div>
       </section>
@@ -173,7 +184,7 @@ export default function HyperadarLanding() {
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t px-6 pb-10 pt-6 text-xs" style={{ color: MUT, borderColor: LINE }}>
         <span>Συνθετική εκτίμηση βασισμένη σε ιστορικά δεδομένα ερευνών</span>
-        <span className="flex flex-wrap gap-4"><a href="mailto:info@viewscope.gr">info@viewscope.gr</a><a href="/simulator/pricing">Από 99€/μήνα</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
+        <span className="flex flex-wrap gap-4"><a href="mailto:info@viewscope.gr">info@viewscope.gr</a><a href={PUB ? '/pricing' : '/simulator/pricing'}>{PUB ? 'Τιμές' : 'Από 99€/μήνα'}</a><a href="/hyperadar/terms">Όροι</a><a href="/hyperadar/privacy">Απόρρητο</a></span>
       </footer>
     </main>
   );
